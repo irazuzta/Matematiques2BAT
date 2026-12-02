@@ -1,0 +1,9 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-3.5, xmax=3.5, ymin=-1, ymax=6, xtick={-3,-2,-1,1,2,3}, ytick={1,2,3,4,5}]
+  \addplot[blau, very thick, domain=-3.5:1.75, samples=100] {exp(x)};
+  \addplot[vermell, very thick, domain=-2.55:3.5, samples=100] {0.5^x};
+  \punt{0}{1}
+  \node[blau, anchor=west, font=\small] at (axis cs:1.2,4.6) {$y=e^x$};
+  \node[vermell, anchor=east, font=\small] at (axis cs:-1.4,4.6) {$y=\left(\tfrac12\right)^x$};
+\end{axis}
+\end{tikzpicture}

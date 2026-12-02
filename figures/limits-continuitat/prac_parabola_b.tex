@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-2.5, xmax=4.5, ymin=-4, ymax=10, xtick={-2,-1,1,2,3,4}, ytick={-2,2,4,6,8}]
+  \addplot[blau, very thick, domain=-1.6:3.6, samples=100] {-2*x^2+4*x+6};
+  \addplot[gray, dashed] coordinates {(1,0) (1,8)};
+  \punt{1}{8}
+  \punt{-1}{0}
+  \punt{3}{0}
+  \punt{0}{6}
+  \node[anchor=south west, font=\small] at (axis cs:1,8) {$V(1,8)$};
+\end{axis}
+\end{tikzpicture}

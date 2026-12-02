@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-1, xmax=7, ymin=-5, ymax=7, xtick={1,2,3,4,5,6}, ytick={-4,-2,2,4,6}]
+  \addplot[blau, very thick, domain=-0.4:6.4, samples=100] {x^2-6*x+5};
+  \addplot[gray, dashed] coordinates {(3,0) (3,-4)};
+  \punt{3}{-4}
+  \punt{1}{0}
+  \punt{5}{0}
+  \punt{0}{5}
+  \node[anchor=north, font=\small] at (axis cs:3,-4) {$V(3,-4)$};
+\end{axis}
+\end{tikzpicture}

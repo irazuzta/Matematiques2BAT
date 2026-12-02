@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-4.5, xmax=3, ymin=-4, ymax=9, xtick={-4,-3,-2,-1,1,2}, ytick={-2,2,4,6,8}]
+  \addplot[blau, very thick, domain=-3.8:2.8, samples=100] {x^2-3};
+  \addplot[vermell, very thick, domain=-4:2.5, samples=2] {-2*x+1};
+  \punt{-1}{3}
+  \punt{2}{-3}
+  \addplot[only marks, mark=*, mark size=2.4pt, color=black] coordinates {(1.2361,-1.4721) (-3.2361,7.4721)};
+  \node[vermell, anchor=south west, font=\small] at (axis cs:-1,3) {$A$};
+  \node[vermell, anchor=north east, font=\small] at (axis cs:2,-3) {$B$};
+\end{axis}
+\end{tikzpicture}

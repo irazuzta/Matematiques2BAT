@@ -15,3 +15,7 @@ En aquest tema repassem les **funcions** que ja coneixes i refermem el **concept
 - [Teorema de Bolzano](07_teorema_bolzano.md) — zeros d'una funció, teorema de Bolzano, solucions d'equacions, conservació del signe i mètode de bisecció.
 - [Valors intermedis i teorema de Weierstrass](08_valors_intermedis_weierstrass.md) — apartat extra: teorema dels valors intermedis, màxim i mínim absoluts, teorema de Weierstrass i imatge d'un interval tancat.
 - [Nota històrica](09_nota_historica.md) — de les paradoxes de Zenó a la definició rigorosa de límit i continuïtat al segle XIX.
+
+## Per practicar
+
+- [Exercicis i problemes](practicar/index.md) — relació d'exercicis de tot el bloc, ordenada com els apartats i de menys a més dificultat. Cada exercici té la solució pas a pas plegada.

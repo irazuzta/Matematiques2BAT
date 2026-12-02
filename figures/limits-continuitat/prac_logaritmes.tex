@@ -1,0 +1,9 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-1, xmax=11, ymin=-4, ymax=4, xtick={1,2,4,6,8,10}, ytick={-3,-2,-1,1,2,3}]
+  \addplot[blau, very thick, domain=0.01:11, samples=200] {log10(x)};
+  \addplot[vermell, very thick, domain=0.07:11, samples=200] {ln(x)/ln(0.5)};
+  \punt{1}{0}
+  \node[blau, anchor=south, font=\small] at (axis cs:8,1) {$y=\log x$};
+  \node[vermell, anchor=north, font=\small] at (axis cs:8,-3.1) {$y=\log_{0{,}5} x$};
+\end{axis}
+\end{tikzpicture}
