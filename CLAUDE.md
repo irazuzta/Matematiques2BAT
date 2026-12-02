@@ -25,7 +25,7 @@ Treballa sempre en **català** i tracta en Jordi de tu.
 
 ### Eines
 
-- **Zensical** (successor de Material for MkDocs), versió fixada a `requirements.txt`. El projecte de 1r fa servir `zensical==0.0.54`; comprova quina és l'última versió estable abans de fixar-la i fes servir la mateixa a tots dos llocs si és possible.
+- **Zensical** (successor de Material for MkDocs), versió fixada a `requirements.txt`: `zensical==0.1.4` (a 1r encara hi ha la 0.0.54; convé pujar-la també allà).
 - **KaTeX** per a les fórmules, **incrustat** a `docs/assets/katex/` (no carregat d'unpkg). Copia la carpeta tal qual de `Matematiques1BAT/docs/assets/katex/`.
 - **Python 3.10+** amb entorn virtual a `.venv`.
 - **XeLaTeX** (TeX Live, fonts TeX Gyre Pagella, `texlive-lang-spanish` per als patrons de partició del català) per als PDF.
@@ -309,8 +309,8 @@ Si alguna part no s'ha pogut verificar, digues quina i per què.
 
 - [x] Confirmar les dades de la secció 0 (nom del lloc, nom del repositori, carpeta dels .tex).
 - [ ] Llegir tots els `.tex` de `font/` i proposar la llista de temes i apartats (secció 1).
-- [ ] Muntar l'esquelet copiant de `Matematiques1BAT`: `zensical.toml`, `katex.js`, `extra.css`, `assets/katex/`, workflow, `install.*`, `README.md`, `.gitignore`, `docs/index.md`.
-- [ ] `./install.sh` i `zensical build --clean` sense errors.
+- [x] Muntar l'esquelet copiant de `Matematiques1BAT`: `zensical.toml`, `katex.js`, `extra.css`, `assets/katex/`, workflow, `install.*`, `README.md`, `.gitignore`, `docs/index.md`.
+- [x] `./install.sh` i `zensical build --clean` sense errors.
 - [ ] `git init`, primer commit, crear el repositori a GitHub i activar Pages amb Actions (amb el vistiplau d'en Jordi per al push).
 - [ ] Comprovar que el web es publica a la URL de la secció 0.
 - [ ] Començar pel primer tema, apartat a apartat.
