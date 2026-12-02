@@ -7,7 +7,7 @@ nav = [
   { "Inici" = "index.md" },
   { "Límits i continuïtat" = [
     { "Introducció" = "limits-continuitat/index.md" },
-    { "Teoria" = [{ "Repàs de funcions" = "limits-continuitat/01_funcions.md" }, { "Concepte de límit" = "limits-continuitat/02_concepte_limit.md" }, { "Operacions amb límits i indeterminacions" = "limits-continuitat/03_operacions_limits.md" }, { "Càlcul de límits" = "limits-continuitat/04_calcul_limits.md" }, { "Asímptotes" = "limits-continuitat/05_asimptotes.md" }, { "Continuïtat" = "limits-continuitat/06_continuitat.md" }] },
+    { "Teoria" = [{ "Repàs de funcions" = "limits-continuitat/01_funcions.md" }, { "Concepte de límit" = "limits-continuitat/02_concepte_limit.md" }, { "Operacions amb límits i indeterminacions" = "limits-continuitat/03_operacions_limits.md" }, { "Càlcul de límits" = "limits-continuitat/04_calcul_limits.md" }, { "Asímptotes" = "limits-continuitat/05_asimptotes.md" }, { "Continuïtat" = "limits-continuitat/06_continuitat.md" }, { "Teorema de Bolzano" = "limits-continuitat/07_teorema_bolzano.md" }] },
   ] },
 ]
 

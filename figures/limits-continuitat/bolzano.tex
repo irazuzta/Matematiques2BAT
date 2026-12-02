@@ -1,0 +1,14 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=0.4, xmax=2.3, ymin=-4, ymax=2.2, xtick=\empty, ytick=\empty, grid=none]
+  \addplot[blau, very thick, domain=0.4:2.3, samples=150] {x^3-3*x-1};
+  \addplot[gray, dashed] coordinates {(1,0) (1,-3)};
+  \addplot[gray, dashed] coordinates {(2,0) (2,1)};
+  \addplot[only marks, mark=*, mark size=2.2pt, color=vermell] coordinates {(1,-3) (2,1)};
+  \addplot[only marks, mark=*, mark size=2.4pt, color=black] coordinates {(1.8794,0)};
+  \node[anchor=south, font=\small] at (axis cs:1,0) {$a$};
+  \node[anchor=north, font=\small] at (axis cs:2,0) {$b$};
+  \node[anchor=south east, font=\small] at (axis cs:1.88,0) {$c$};
+  \node[vermell, anchor=east, font=\small] at (axis cs:0.97,-3) {$f(a)<0$};
+  \node[vermell, anchor=west, font=\small] at (axis cs:2.03,1) {$f(b)>0$};
+\end{axis}
+\end{tikzpicture}

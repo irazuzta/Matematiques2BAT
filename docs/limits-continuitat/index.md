@@ -12,3 +12,4 @@ En aquest tema repassem les **funcions** que ja coneixes i refermem el **concept
 - [Càlcul de límits](04_calcul_limits.md) — el cas $\dfrac{L}{0}$, factorització, conjugat, termes dominants, comú denominador, el nombre $e$, funcions compostes i guió general.
 - [Asímptotes](05_asimptotes.md) — asímptotes verticals, horitzontals i obliqües, i estudi complet de les asímptotes d'una funció.
 - [Continuïtat](06_continuitat.md) — continuïtat en un punt i en un interval, tipus de discontinuïtats, estudi de la continuïtat i càlcul de paràmetres.
+- [Teorema de Bolzano](07_teorema_bolzano.md) — zeros d'una funció, teorema de Bolzano, solucions d'equacions, conservació del signe i mètode de bisecció.
