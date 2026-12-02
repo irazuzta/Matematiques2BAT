@@ -3,6 +3,9 @@ site/
 .cache/
 _to_delete/
 
+# Exàmens PAU (material de consulta, només en local)
+PAU/*/
+
 # Fitxers auxiliars de LaTeX
 *.aux
 *.log
