@@ -1,0 +1,19 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-2.2, xmax=2, ymin=-2.6, ymax=2.6, xtick=\empty, ytick=\empty, grid=none]
+  \addplot[blau, very thick, domain=-1.8:1.6, samples=150] {x^3-3*x};
+  \addplot[gray, dashed] coordinates {(-1.8,0) (-1.8,-0.432)};
+  \addplot[gray, dashed] coordinates {(1.6,0) (1.6,-0.704)};
+  \addplot[vermell, dashed] coordinates {(-2.2,2) (2,2)};
+  \addplot[vermell, dashed] coordinates {(-2.2,-2) (2,-2)};
+  \addplot[black!60, thick] coordinates {(-2.2,1) (2,1)};
+  \punt{-1.8}{-0.432}
+  \punt{1.6}{-0.704}
+  \addplot[only marks, mark=*, mark size=2.4pt, color=vermell] coordinates {(-1,2) (1,-2)};
+  \addplot[only marks, mark=*, mark size=2.2pt, color=black] coordinates {(-1.5321,1) (-0.3473,1)};
+  \node[anchor=south, font=\small] at (axis cs:-1.8,0) {$a$};
+  \node[anchor=south, font=\small] at (axis cs:1.6,0) {$b$};
+  \node[vermell, anchor=south west, font=\small] at (axis cs:1.15,2) {$M$};
+  \node[vermell, anchor=north west, font=\small] at (axis cs:1.15,-2) {$m$};
+  \node[black!70, anchor=south west, font=\small] at (axis cs:1.15,1) {$k$};
+\end{axis}
+\end{tikzpicture}
