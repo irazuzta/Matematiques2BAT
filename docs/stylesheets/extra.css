@@ -1,0 +1,112 @@
+/* Material shrinks admonition text by default (~0.64rem); these apunts are
+   full of formulas inside admonitions, so keep the text (and therefore the
+   KaTeX formulas, which scale with the surrounding font-size) exactly the
+   same size as the body text around it. `inherit` pulls the real computed
+   size from the surrounding article instead of guessing a fixed rem value. */
+.md-typeset .admonition,
+.md-typeset details {
+  font-size: inherit;
+}
+
+.md-typeset .admonition-title,
+.md-typeset summary {
+  font-size: inherit;
+}
+
+/* ------------------------------------------------------------------
+   Impressió dels llibrets (pàgines llibre.md de cada bloc)
+
+   Cada llibre.md només inclou els apartats del seu tema amb snippets, i
+   tota la maquetació de paper es controla des d'aquí. Com que les regles
+   viuen dins de @media print, no afecten gens la visualització en línia.
+   ------------------------------------------------------------------ */
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+
+  /* La interfície del lloc no té sentit en paper. */
+  .md-header,
+  .md-tabs,
+  .md-sidebar,
+  .md-footer,
+  .md-top,
+  .md-content__button,
+  .headerlink {
+    display: none !important;
+  }
+
+  .md-main__inner,
+  .md-content {
+    margin: 0 !important;
+  }
+
+  .md-content__inner {
+    padding: 0 !important;
+  }
+
+  /* Cada apartat del llibret comença en pàgina nova. Com que cada fitxer
+     inclòs aporta el seu propi `# Títol`, n'hi ha prou de trencar abans de
+     cada h1 i excloure'n el primer, que obre el document. */
+  .md-typeset h1 {
+    break-before: page;
+  }
+
+  .md-typeset h1:first-of-type {
+    break-before: auto;
+  }
+
+  /* Aquests elements són unitats visuals: partir-los pel mig trenca la
+     vora de color del quadre o deixa una taula sense capçalera. */
+  .md-typeset .admonition,
+  .md-typeset details,
+  .md-typeset table,
+  .md-typeset .highlight,
+  .md-typeset blockquote,
+  .md-typeset figure {
+    break-inside: avoid;
+  }
+
+  /* Un títol no s'ha de quedar sol al peu d'una pàgina. */
+  .md-typeset h2,
+  .md-typeset h3 {
+    break-after: avoid;
+  }
+
+  .md-typeset img {
+    max-width: 100% !important;
+  }
+}
+
+/* Text només per al llibre en PDF (llibre/llibre.py l'inclou): al web no es mostra. */
+.only-print {
+  display: none !important;
+}
+
+/* Elements només per a la versió en línia (no entren al llibre imprimible). */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Pantalles estretes (mòbil): evitem l'scroll horitzontal de fórmules i
+   taules. Les fórmules destacades es fan una mica més petites i les
+   cel·les de les taules ja no tenen l'amplada mínima de Material. */
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .katex-display > .katex {
+    font-size: 1.05em;
+  }
+
+  .md-typeset table:not([class]) th,
+  .md-typeset table:not([class]) td {
+    min-width: 0;
+    padding: 0.55em 0.7em;
+  }
+}
+
+/* Taules d'apartats d'exercicis: el Markdown obliga a posar una fila de
+   capçalera, però la deixem buida. L'amaguem perquè no quedi una franja buida. */
+.md-typeset table:not([class]) thead:not(:has(th:not(:empty))) {
+  display: none;
+}
