@@ -9,3 +9,4 @@ En aquest tema repassem les **funcions** que ja coneixes i refermem el **concept
 - [Repàs de funcions](01_funcions.md) — funció real de variable real, domini de les funcions de referència, rectes, paràboles, exponencials i logaritmes, operacions i composició.
 - [Concepte de límit](02_concepte_limit.md) — idea de límit, càlcul directe, límits laterals, límits infinits i a l'infinit, i límits de polinomis a l'infinit.
 - [Operacions amb límits i indeterminacions](03_operacions_limits.md) — propietats dels límits, operacions amb infinits i amb zero, i els set tipus d'indeterminació.
+- [Càlcul de límits](04_calcul_limits.md) — el cas $\dfrac{L}{0}$, factorització, conjugat, termes dominants, comú denominador, el nombre $e$, funcions compostes i guió general.
