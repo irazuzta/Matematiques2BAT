@@ -85,6 +85,8 @@ La resta s'anirà numerant a mesura que en Jordi deixi els `.tex` a `font/`. Pro
 
 Esquema aprovat del tema 1 (teoria): `01_funcions` (repàs), `02_concepte_limit`, `03_operacions_limits`, `04_calcul_limits`, `05_asimptotes`, `06_continuitat`, `07_teorema_bolzano`, `08_valors_intermedis_weierstrass` (apartat extra), `09_nota_historica`. Practicar: funcions, concepte de límit, càlcul de límits, asímptotes, continuïtat, Bolzano, problemes, PAU.
 
+Exercicis del tema 1 (decidit): les activitats surten de les «Activitats de consolidació» de cada `.tex` i de `Activitats_finals.tex`. De la «Miscel·lània» de límits només s'agafen els apartats que no repeteixen exercicis anteriors. L'activitat «$\frac{e^x-1}{x}$ en $x=0$» es guarda per al tema de derivades (L'Hôpital). El bloc PAU s'espera fins que hi hagi exàmens a `PAU/`. Pendent de decidir: la gràfica $h(x)$ oscil·lant de l'activitat de gràfiques (discontinuïtat de 2a espècie).
+
 El número de tema (1, 2, 3…) segueix l'ordre del menú i s'usa als noms dels PDF (`3_sistemes.pdf`) i al diccionari `TEMES` de `llibre/llibre.py`.
 
 ---
