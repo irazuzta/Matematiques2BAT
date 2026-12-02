@@ -6,7 +6,9 @@ Aquest lloc recull, tema per tema, el contingut treballat a classe, amb explicac
 
 ## Temes disponibles
 
-Els temes s'aniran publicant a mesura que estiguin enllestits.
+- [Límits i continuïtat](limits-continuitat/index.md) — repàs de funcions, concepte i càlcul de límits, indeterminacions, asímptotes, continuïtat i teorema de Bolzano.
+
+Els altres temes s'aniran publicant a mesura que estiguin enllestits.
 
 ## Autoria
 

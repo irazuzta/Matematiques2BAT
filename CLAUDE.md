@@ -75,18 +75,15 @@ Matematiques2BAT/
 
 Noms de fitxer: minúscules, sense accents, paraules separades per `_`, prefix numèric de dues xifres (`01_`, `02_`…). Carpetes de tema amb guionet (`nombres-reals`, `geometria-espai`).
 
-### Temes (proposta, per validar)
+### Temes
 
-L'ordre i la divisió exactes surten dels apunts LaTeX de `font/`. Proposta de partida per a Matemàtiques II:
+L'ordre i la divisió exactes surten dels apunts LaTeX de `font/`. Decidit fins ara:
 
-1. `matrius` — Matrius
-2. `determinants` — Determinants
-3. `sistemes` — Sistemes d'equacions lineals (Gauss, Rouché–Frobenius, Cramer, discussió amb paràmetre)
-4. `geometria-espai` — Vectors a l'espai, rectes i plans, posicions relatives, angles i distàncies
-5. `limits-continuitat` — Límits i continuïtat (Bolzano, Weierstrass)
-6. `derivades` — Derivades i aplicacions (Rolle, valor mitjà, L'Hôpital, optimització, representació de funcions)
-7. `integrals` — Primitives, integral definida, àrees
-8. `probabilitat` — si el temari de `font/` l'inclou
+1. `limits-continuitat` — Límits i continuïtat (**tema 1 oficial**, font: `font/20260818_BATX2_Limits_continuitat/`)
+
+La resta s'anirà numerant a mesura que en Jordi deixi els `.tex` a `font/`. Proposta orientativa: derivades i aplicacions, integrals, matrius, determinants, sistemes, geometria de l'espai i, si cal, probabilitat.
+
+Esquema aprovat del tema 1 (teoria): `01_funcions` (repàs), `02_concepte_limit`, `03_operacions_limits`, `04_calcul_limits`, `05_asimptotes`, `06_continuitat`, `07_teorema_bolzano`, `08_valors_intermedis_weierstrass` (apartat extra), `09_nota_historica`. Practicar: funcions, concepte de límit, càlcul de límits, asímptotes, continuïtat, Bolzano, problemes, PAU.
 
 El número de tema (1, 2, 3…) segueix l'ordre del menú i s'usa als noms dels PDF (`3_sistemes.pdf`) i al diccionari `TEMES` de `llibre/llibre.py`.
 
@@ -169,6 +166,10 @@ Mateixa estructura i textos que a 1r, adaptats a 2n:
 ## 5. Del LaTeX d'origen al Markdown
 
 Els apunts de `font/` són **material d'en Jordi**: el contingut matemàtic (definicions, teoremes, exemples, ordre) es respecta, però **es reescriu** seguint l'estil d'aquest projecte (secció 6). No és una conversió mecànica tipus pandoc.
+
+**Què no es passa al web:** les notes al marge (`\notaLateral`) i les ampliacions o annexos que vagin més enllà del currículum de 2n de Batxillerat (p. ex. el criteri de l'entrepà, les discontinuïtats de 2a espècie, la definició ε–δ). Ens mantenim en contingut de 2n BAT. Si una nota al marge conté una idea necessària per entendre el text, s'integra al paràgraf, no com a quadre a part. Els continguts propis de 2n que a la font són en un annex (p. ex. el conjugat i la indeterminació $1^\infty$) sí que van al cos de l'apartat que toca. Quan un tema necessiti un resultat més teòric però curricular (p. ex. Weierstrass i valors intermedis), va com a **apartat extra** al final de la teoria, abans de la nota històrica.
+
+**Compatibilitat amb 1r:** l'estil, l'estructura dels fitxers i la manera de presentar (admonitions, exemples numerats, taules resum, solucions plegades) han de ser els de `Matematiques1BAT`. Abans d'escriure un apartat, mira'n un de semblant a 1r.
 
 Procediment, **tema a tema** i **apartat a apartat**:
 

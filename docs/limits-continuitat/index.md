@@ -1,0 +1,9 @@
+# Límits i continuïtat
+
+L'**anàlisi matemàtica** estudia com canvien les coses: com varia la temperatura d'un procés, la concentració d'un fàrmac a la sang o el preu d'un producte quan en canvia una altra magnitud. L'eina central és el **límit**, que ens permet descriure què fa una funció quan ens acostem a un punt o quan la variable es fa molt gran, encara que no puguem calcular-hi directament el valor. Sobre els límits es construeixen la derivada i la integral, que són el nucli d'aquest curs.
+
+En aquest tema repassem les **funcions** que ja coneixes i refermem el **concepte de límit** i els **límits laterals**. Després aprendrem a operar amb límits, a reconèixer les **indeterminacions** i a resoldre-les, i farem servir els límits per trobar les **asímptotes** d'una funció. Amb tot això estudiarem la **continuïtat** i classificarem les discontinuïtats. Acabarem amb el **teorema de Bolzano**, que garanteix l'existència de solucions d'equacions que no sabem resoldre, i amb el mètode de bisecció per aproximar-les.
+
+## Apartats
+
+- [Repàs de funcions](01_funcions.md) — funció real de variable real, domini de les funcions de referència, rectes, paràboles, exponencials i logaritmes, operacions i composició.

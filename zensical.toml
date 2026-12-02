@@ -5,6 +5,10 @@ site_author = "Jordi Irazuzta i Ignasi Irazuzta"
 
 nav = [
   { "Inici" = "index.md" },
+  { "Límits i continuïtat" = [
+    { "Introducció" = "limits-continuitat/index.md" },
+    { "Teoria" = [{ "Repàs de funcions" = "limits-continuitat/01_funcions.md" }] },
+  ] },
 ]
 
 extra_javascript = [
