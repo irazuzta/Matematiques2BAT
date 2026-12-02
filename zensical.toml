@@ -60,7 +60,7 @@ features = [
 # logo = "assets/logo.png"
 
 [project.theme.icon]
-logo = "material/math-integral"
+logo = "lucide/sigma"
 
 # [project.theme.font]
 # text = "Inter"
