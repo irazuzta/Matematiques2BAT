@@ -1,0 +1,10 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-5, xmax=8, ymin=-8, ymax=14, xtick={-4,-2,2,4,6}, ytick={-5,5,10}, restrict y to domain=-10:16]
+  \addplot[vermell, dashed, thick] coordinates {(2,-8) (2,14)};
+  \addplot[vermell, dashed, thick, domain=-5:8, samples=2] {x+2};
+  \addplot[blau, very thick, domain=-5:1.93, samples=200] {(x^2-3)/(x-2)};
+  \addplot[blau, very thick, domain=2.08:8, samples=200] {(x^2-3)/(x-2)};
+  \node[vermell, anchor=west, font=\small] at (axis cs:2.1,-6.5) {$x=2$};
+  \node[vermell, anchor=north west, font=\small] at (axis cs:5.2,7) {$y=x+2$};
+\end{axis}
+\end{tikzpicture}

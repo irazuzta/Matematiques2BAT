@@ -1,0 +1,10 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-6, xmax=10, ymin=-6, ymax=10, xtick={-4,-2,2,4,6,8}, ytick={-4,-2,2,4,6,8}, restrict y to domain=-8:12]
+  \addplot[vermell, dashed, thick] coordinates {(3,-6) (3,10)};
+  \addplot[vermell, dashed, thick] coordinates {(-6,2) (10,2)};
+  \addplot[blau, very thick, domain=-6:2.2, samples=200] {(2*x+1)/(x-3)};
+  \addplot[blau, very thick, domain=3.9:10, samples=200] {(2*x+1)/(x-3)};
+  \node[vermell, anchor=south west, font=\small] at (axis cs:3.1,8.3) {$x=3$};
+  \node[vermell, anchor=south, font=\small] at (axis cs:-4.3,2.1) {$y=2$};
+\end{axis}
+\end{tikzpicture}
