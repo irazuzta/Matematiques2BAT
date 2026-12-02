@@ -9,3 +9,4 @@ Relació d'exercicis de tot el bloc, ordenada com els apartats de la teoria. Cad
 | [Càlcul de límits](03_calcul_limits.md) | 12–26 |
 | [Asímptotes](04_asimptotes.md) | 27–29 |
 | [Continuïtat](05_continuitat.md) | 30–42 |
+| [Teorema de Bolzano](06_bolzano.md) | 43–53 |
