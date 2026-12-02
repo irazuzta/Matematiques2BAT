@@ -1,0 +1,8 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-1, xmax=5.5, ymin=-1, ymax=9, xtick={1,2,3,4,5}, ytick={2,4,6,8}]
+  \addplot[blau, very thick, domain=-1:5.5, samples=2] {x+3};
+  \addplot[gray, dashed] coordinates {(3,0) (3,6) (0,6)};
+  \forat{3}{6}
+  \node[blau, anchor=north west] at (axis cs:3.2,5.6) {$f(x)=\dfrac{x^2-9}{x-3}$};
+\end{axis}
+\end{tikzpicture}

@@ -110,3 +110,20 @@
 .md-typeset table:not([class]) thead:not(:has(th:not(:empty))) {
   display: none;
 }
+
+/* Figures SVG (TikZ): traç fosc sobre fons transparent. En el tema fosc les
+   posem sobre una targeta clara perquè es llegeixin. */
+[data-md-color-scheme="slate"] .md-typeset img[src$=".svg"] {
+  background: #fff;
+  border-radius: 0.4rem;
+  padding: 0.4rem;
+}
+
+/* Figures centrades i a mida raonable. */
+.md-typeset .figura {
+  text-align: center;
+}
+
+.md-typeset .figura img {
+  width: min(100%, 24rem);
+}

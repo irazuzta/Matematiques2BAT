@@ -7,3 +7,4 @@ En aquest tema repassem les **funcions** que ja coneixes i refermem el **concept
 ## Apartats
 
 - [Repàs de funcions](01_funcions.md) — funció real de variable real, domini de les funcions de referència, rectes, paràboles, exponencials i logaritmes, operacions i composició.
+- [Concepte de límit](02_concepte_limit.md) — idea de límit, càlcul directe, límits laterals, límits infinits i a l'infinit, i límits de polinomis a l'infinit.

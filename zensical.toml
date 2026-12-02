@@ -7,7 +7,7 @@ nav = [
   { "Inici" = "index.md" },
   { "Límits i continuïtat" = [
     { "Introducció" = "limits-continuitat/index.md" },
-    { "Teoria" = [{ "Repàs de funcions" = "limits-continuitat/01_funcions.md" }] },
+    { "Teoria" = [{ "Repàs de funcions" = "limits-continuitat/01_funcions.md" }, { "Concepte de límit" = "limits-continuitat/02_concepte_limit.md" }] },
   ] },
 ]
 

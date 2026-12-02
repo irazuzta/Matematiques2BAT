@@ -241,6 +241,7 @@ Macros pròpies del LaTeX d'origen: substitueix-les per la seva expansió (KaTeX
 ### 6.5 Figures i interactius
 
 - Figures estàtiques en SVG a `docs/img/<tema>/` amb nom descriptiu (`pla_tres_punts.svg`). Coherents amb el tema clar i el fosc.
+- **Com es fan:** la font TikZ/pgfplots va a `figures/<tema>/<nom>.tex` (només el `tikzpicture`); el preàmbul comú, amb els colors `blau`/`vermell`, l'estil `eixos` i les macros `\forat` i `\punt`, és a `figures/preambul.tex`. `python figures/compila.py <tema> [nom]` les compila amb `latex` + `dvisvgm --no-fonts` a `docs/img/<tema>/`. Al Markdown: `<div class="figura" markdown="1">![text alternatiu](../img/<tema>/<nom>.svg)</div>`. En el tema fosc, `extra.css` posa les SVG sobre una targeta blanca.
 - Interactius (com `trig-lab.js`, `sistemes-lab.js` a 1r): un `<div class="<tema>-fig" data-…="…" markdown="1"></div>` al Markdown, la lògica a `docs/javascripts/<tema>-lab.js` i l'estil a `docs/stylesheets/<tema>-lab.css`. Han de tenir un **mode `?print=1`** (estat fix, sense controls) per al llibre en PDF.
 - Text que només té sentit al web («Mou el punt…») dins de `<div class="no-print" markdown="1">`; la versió per al paper dins de `<div class="only-print" markdown="1">`.
 - Candidats naturals a 2n: discussió gràfica de sistemes 3×3 (posició de tres plans), rectes i plans a l'espai, recta tangent, àrea sota una corba (sumes de Riemann).
@@ -278,6 +279,7 @@ Macros pròpies del LaTeX d'origen: substitueix-les per la seva expansió (KaTeX
 .venv/bin/zensical build --clean     # construcció completa (ha d'acabar sense avisos de fitxers no trobats)
 python3 llibre/llibre.py <tema> --pdf
 node llibre/figures.js <tema>        # només si el tema té figures JS (abans, zensical build)
+python figures/compila.py <tema>     # figures TikZ -> SVG a docs/img/<tema>/
 cd exercicis/tex && xelatex <n>_<tema>.tex
 ```
 

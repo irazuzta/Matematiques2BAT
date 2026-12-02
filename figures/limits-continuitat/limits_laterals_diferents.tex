@@ -1,0 +1,8 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-2.5, xmax=2.5, ymin=-1, ymax=3, xtick={-2,-1,1,2}, ytick={1,2}]
+  \addplot[blau, very thick, domain=-2.5:0, samples=2] {-x+1};
+  \addplot[blau, very thick, domain=0:2.5, samples=2] {x};
+  \forat{0}{1}
+  \punt{0}{0}
+\end{axis}
+\end{tikzpicture}
