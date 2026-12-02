@@ -1,0 +1,8 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-2.5, xmax=6, ymin=-2, ymax=6, xtick={-2,-1,1,2,3,4,5}, ytick={-1,1,2,3,4,5}]
+  \addplot[vermell, dashed, thick] coordinates {(2,-2) (2,6)};
+  \addplot[blau, very thick, domain=-2.5:2, samples=100] {-x^2+4};
+  \addplot[blau, very thick, domain=2.34:6, samples=100] {2/(x-2)};
+  \forat{2}{0}
+\end{axis}
+\end{tikzpicture}

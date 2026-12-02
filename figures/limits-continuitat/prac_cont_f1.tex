@@ -1,0 +1,7 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-4, xmax=3, ymin=-4, ymax=3.5, xtick={-3,-2,-1,1,2}, ytick={-3,-2,-1,1,2,3}]
+  \addplot[blau, very thick, domain=-4:0, samples=2] {x+2};
+  \addplot[blau, very thick, domain=0:2.4, samples=100] {2-x^2};
+  \punt{0}{2}
+\end{axis}
+\end{tikzpicture}
