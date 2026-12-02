@@ -311,6 +311,6 @@ Si alguna part no s'ha pogut verificar, digues quina i per què.
 - [ ] Llegir tots els `.tex` de `font/` i proposar la llista de temes i apartats (secció 1).
 - [x] Muntar l'esquelet copiant de `Matematiques1BAT`: `zensical.toml`, `katex.js`, `extra.css`, `assets/katex/`, workflow, `install.*`, `README.md`, `.gitignore`, `docs/index.md`.
 - [x] `./install.sh` i `zensical build --clean` sense errors.
-- [ ] `git init`, primer commit, crear el repositori a GitHub i activar Pages amb Actions (amb el vistiplau d'en Jordi per al push).
-- [ ] Comprovar que el web es publica a la URL de la secció 0.
+- [x] `git init`, primer commit, crear el repositori a GitHub i activar Pages amb Actions (amb el vistiplau d'en Jordi per al push).
+- [x] Comprovar que el web es publica a la URL de la secció 0.
 - [ ] Començar pel primer tema, apartat a apartat.
