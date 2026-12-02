@@ -1,0 +1,18 @@
+# Nota històrica
+
+La idea de límit és molt més antiga que la seva definició. Al segle V aC, **Zenó d'Elea** va plantejar les seves famoses paradoxes: per arribar a un lloc, primer cal recórrer la meitat del camí, després la meitat del que queda, i així indefinidament. Com es pot completar un nombre infinit de passos en un temps finit? Avui sabem que la suma $\dfrac12+\dfrac14+\dfrac18+\cdots$ té límit $1$, però als grecs aquella barreja d'infinit i de finit els resultava inquietant.
+
+**Arquimedes**, al segle III aC, va trobar la manera de treballar-hi sense dir mai la paraula *infinit*. Amb el **mètode d'exhaustió** aproximava l'àrea d'un cercle amb polígons inscrits i circumscrits de cada vegada més costats, i demostrava que l'àrea no podia ser ni més gran ni més petita que un cert valor. És, en essència, un càlcul de límits: el valor exacte s'obté com a terme final d'una successió d'aproximacions.
+
+Al segle XVII, **Isaac Newton** i **Gottfried Wilhelm Leibniz** van crear el càlcul diferencial i integral. Les seves tècniques funcionaven de meravella per calcular velocitats, tangents i àrees, però es basaven en quantitats «infinitament petites», els **infinitesimals**, que de vegades es tractaven com si fossin diferents de zero i de vegades com si fossin zero. Ningú no sabia explicar exactament què eren.
+
+!!! note "Els fantasmes de les quantitats difuntes"
+    El 1734 el filòsof i bisbe irlandès **George Berkeley** va publicar *The Analyst*, una crítica ferotge als fonaments del càlcul. Es burlava dels infinitesimals dient que no eren ni quantitats finites, ni quantitats infinitament petites, ni res, i els va anomenar els *fantasmes de les quantitats difuntes*. Els matemàtics sabien que el càlcul donava resultats correctes, però Berkeley tenia raó: faltava una base sòlida.
+
+Al mateix segle XVIII, **Leonhard Euler** va fer servir els límits amb una habilitat extraordinària. Va estudiar el nombre que apareix en el càlcul de l'interès compost (que **Jakob Bernoulli** ja havia trobat en estudiar $\left(1+\dfrac1n\right)^n$) i li va donar el nom amb què el coneixem: $e$. És el nombre que ens ha permès resoldre les indeterminacions $1^\infty$.
+
+La base sòlida va arribar al segle XIX. El 1817 **Bernard Bolzano**, sacerdot i professor a Praga, va publicar una demostració «purament analítica» del teorema que avui porta el seu nom. La novetat era que no es recolzava en la intuïció geomètrica de la gràfica que talla l'eix, sinó en una definició precisa de funció contínua. El seu treball, publicat en un racó d'Europa i en alemany, va passar gairebé desapercebut durant dècades. Poc després, el 1821, **Augustin-Louis Cauchy** va publicar el seu *Cours d'analyse*, on definia el límit i la continuïtat de manera molt semblant a la que fem servir avui.
+
+Qui va acabar de polir l'edifici va ser **Karl Weierstrass**, que va passar gairebé quinze anys fent classes de matemàtiques en escoles de secundària abans d'obtenir, ja quarantí, una plaça de professor a Berlín. Weierstrass va donar la definició de límit totalment rigorosa, sense infinitesimals, i va demostrar resultats com el teorema del màxim i el mínim que hem vist a l'apartat anterior. Amb ell, l'anàlisi matemàtica va deixar de dependre de la intuïció per passar a dependre de definicions i demostracions.
+
+Aquestes idees, que poden semblar molt teòriques, són a dins de qualsevol ordinador. Quan una calculadora gràfica, un full de càlcul o un programa d'enginyeria busquen la solució d'una equació que no es pot resoldre algebraicament, fan servir mètodes com el de **bisecció**, sovint combinats amb altres de més ràpids. El teorema de Bolzano és el que garanteix que la solució que busquen existeix i que l'algorisme no perseguirà un fantasma.

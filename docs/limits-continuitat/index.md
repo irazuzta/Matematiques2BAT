@@ -14,3 +14,4 @@ En aquest tema repassem les **funcions** que ja coneixes i refermem el **concept
 - [Continuïtat](06_continuitat.md) — continuïtat en un punt i en un interval, tipus de discontinuïtats, estudi de la continuïtat i càlcul de paràmetres.
 - [Teorema de Bolzano](07_teorema_bolzano.md) — zeros d'una funció, teorema de Bolzano, solucions d'equacions, conservació del signe i mètode de bisecció.
 - [Valors intermedis i teorema de Weierstrass](08_valors_intermedis_weierstrass.md) — apartat extra: teorema dels valors intermedis, màxim i mínim absoluts, teorema de Weierstrass i imatge d'un interval tancat.
+- [Nota històrica](09_nota_historica.md) — de les paradoxes de Zenó a la definició rigorosa de límit i continuïtat al segle XIX.
