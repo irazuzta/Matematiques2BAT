@@ -73,7 +73,9 @@ def enunciat(lines, carpeta):
 
     def flush():
         if para:
-            out.append(inline(" ".join(p.strip() for p in para)) + "\\par")
+            # « · » separa dades (p. ex. la procedència PAU i la puntuació)
+            text = inline(" ".join(p.strip() for p in para))
+            out.append(text.replace(" · ", " \\textperiodcentered\\ ") + "\\par")
             para.clear()
 
     while i < len(lines):

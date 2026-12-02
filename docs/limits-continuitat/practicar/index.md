@@ -13,3 +13,4 @@ Relació d'exercicis de tot el bloc, ordenada com els apartats de la teoria. Cad
 | [Continuïtat](05_continuitat.md) | 30–42 |
 | [Teorema de Bolzano](06_bolzano.md) | 43–53 |
 | [Problemes](07_problemes.md) | 54–57 |
+| [Exercicis inspirats en les PAU](08_pau.md) | 58–64 |

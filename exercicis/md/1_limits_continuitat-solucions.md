@@ -72,3 +72,12 @@
 **55.** a) tendeix a $0$ · b) $C(0{,}5)\approx1{,}18<2<2{,}31\approx C(3)$; de fet, $t=1$ h.
 **56.** a) $50$ · b) sí, $80$ · c) $V(5)\approx56{,}55<65<70{,}39\approx V(15)$; de fet, $t\approx10{,}73$ setmanes.
 **57.** a) $T(0)=-1<0<1=T(2)$ · b) $[0;\ 0{,}5]$ · c) $t\approx0{,}125$ h, uns $7$ min i mig · d) $T(1)=3>0$ i $T(3)=-1<0$: torna a passar per $0\,{}^\circ\text{C}$ a $(1,3)$.
+
+**Bloc 8.**
+**58.** $\operatorname{Dom}f=[-1,+\infty)$; talls $(0,1)$ i $(-1,0)$.
+**59.** Talls $(0,0)$ i $(2,0)$; asímptota vertical $x=1$, cap d'horitzontal, obliqua $y=x-1$.
+**60.** Cap asímptota vertical; horitzontal $y=0$; funció senar amb màxim $\left(1,\frac52\right)$ i mínim $\left(-1,-\frac52\right)$.
+**61.** $m=-2$.
+**62.** $g=f-2$: $g(-1)=1+e^{-3}>0$ i $g(0)=e^{-1}-2<0$; $c\approx-0{,}58$.
+**63.** $f(-2)=-24\,614<0<2=f(0)$; interval $[-1;\ -0{,}5]$.
+**64.** $f(1)=-2<0$, $f(1{,}5)\approx0{,}03>0$; interval $[1{,}4;\ 1{,}5]$.

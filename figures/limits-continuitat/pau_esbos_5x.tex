@@ -1,0 +1,7 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-8, xmax=8, ymin=-3.5, ymax=3.5, xtick={-6,-4,-2,2,4,6}, ytick={-3,-2,-1,1,2,3}]
+  \addplot[vermell, dashed, thick] coordinates {(-8,0) (8,0)};
+  \addplot[blau, very thick, domain=-8:8, samples=200] {5*x/(x^2+1)};
+  \node[vermell, anchor=south, font=\small] at (axis cs:6.3,0.1) {$y=0$};
+\end{axis}
+\end{tikzpicture}
