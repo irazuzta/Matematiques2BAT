@@ -1,0 +1,8 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-2.8, xmax=2.8, ymin=-2.8, ymax=2.8, xtick={-2,-1,1,2}, ytick={-2,-1,1,2}]
+  \addplot[blau, thick, variable=\t, domain=1.14:40, samples=800] ({3.2/t}, {0.4*3.2/t + 1.1*sqrt(3.2/t)*sin(deg(t))});
+  \addplot[blau, thick, variable=\t, domain=1.14:40, samples=800] ({-3.2/t}, {-0.4*3.2/t - 1.1*sqrt(3.2/t)*sin(deg(-t))});
+  \punt{0}{0}
+  \node[blau, anchor=north east, font=\small] at (axis cs:-1.4,2.6) {$y=f(x)$};
+\end{axis}
+\end{tikzpicture}

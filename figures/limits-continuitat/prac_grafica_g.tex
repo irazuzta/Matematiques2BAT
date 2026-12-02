@@ -1,0 +1,9 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-2.8, xmax=2.8, ymin=-2.8, ymax=2.8, xtick={-2,-1,1,2}, ytick={-2,-1,1,2}]
+  \addplot[gray, dashed] coordinates {(-2.8,-1) (2.8,-1)};
+  \addplot[blau, very thick, domain=-2.8:0, samples=2] {2+x/3};
+  \addplot[blau, very thick, domain=0.26:2.8, samples=100] {-1+1/x};
+  \punt{0}{2}
+  \node[blau, anchor=north east, font=\small] at (axis cs:-1.4,2.6) {$y=g(x)$};
+\end{axis}
+\end{tikzpicture}
