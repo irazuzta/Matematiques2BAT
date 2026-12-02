@@ -2,6 +2,8 @@
 
 Relació d'exercicis de tot el bloc, ordenada com els apartats de la teoria. Cada exercici té la **solució pas a pas** plegada: intenta'l primer i desplega-la després per comprovar el procediment.
 
+[Descarrega el llistat en PDF, amb solucions](../../assets/exercicis/1_limits_continuitat-complet.pdf)
+
 | Bloc | Exercicis |
 |:--|:--:|
 | [Funcions](01_funcions.md) | 1–6 |

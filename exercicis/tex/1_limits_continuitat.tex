@@ -1,0 +1,864 @@
+% Document generat per exercicis/genera.py a partir de docs/limits-continuitat/practicar/
+% i exercicis/md/1_limits_continuitat-solucions.md. No l'editis a mà: torna'l a generar.
+\documentclass[13pt,a4paper]{extarticle}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{multicol}
+\setlength{\columnsep}{1.2em}
+\linespread{1.04}
+\renewcommand{\arraystretch}{1.28}
+\usepackage{newunicodechar}
+\newunicodechar{·}{\kern-.13em\textperiodcentered\kern-.13em}
+\usepackage{parskip}
+\setlength{\parindent}{0pt}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{blau}{HTML}{1565C0}
+\definecolor{vermell}{HTML}{C62828}
+\pgfplotsset{
+  eixos/.style={axis lines=middle, axis line style={-latex, thick},
+    xlabel={$x$}, ylabel={$y$}, grid=both, grid style={gray!20},
+    tick label style={font=\small}, width=7.5cm, height=6cm, clip mode=individual,
+    xlabel style={anchor=north west}, ylabel style={anchor=south east}},
+}
+\newcommand{\forat}[2]{\addplot[only marks, mark=*, mark size=2.2pt, mark options={fill=white, draw=blau, thick}] coordinates {(#1,#2)};}
+\newcommand{\punt}[2]{\addplot[only marks, mark=*, mark size=2.2pt, color=blau] coordinates {(#1,#2)};}
+
+\begin{document}
+\section*{Límits i continuïtat: exercicis i problemes}
+
+\begin{quote}\small Llistat d'exercicis per practicar i consolidar els continguts del tema. Segueix l'ordre dels apunts i, dins de cada bloc, va de menys a més dificultat. Les respostes finals són al final; la resolució pas a pas de cada exercici és al web.\end{quote}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{1. Funcions}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{1.} Determina el \textbf{domini} de les funcions següents:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $f(x)=\dfrac{2x-5}{x^2-4x+3}$ & \textbf{b)} $g(x)=\sqrt{x^2-9}$ \\[8pt]
+\textbf{c)} $h(x)=\ln\left(x^2-5x+6\right)$ & \textbf{d)} $k(x)=\dfrac{\sqrt{x+1}}{x-2}$ \\[8pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{2.} Troba el \textbf{vèrtex} i els \textbf{punts de tall amb els eixos} de les paràboles següents i fes-ne un esbós de la gràfica:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $f(x)=x^2-6x+5$
+\item \textbf{b)} $g(x)=-2x^2+4x+6$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{3.} Troba l'equació explícita de la \textbf{recta} que passa pels punts $A(-1,3)$ i $B(2,-3)$, i calcula'n els \textbf{punts d'intersecció} amb la paràbola $y=x^2-3$.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{4.} Representa gràficament les funcions \textbf{exponencials} i \textbf{logarítmiques} següents i indica'n el domini, el recorregut, el creixement i les asímptotes:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $f(x)=e^x$ & \textbf{b)} $g(x)=\left(\dfrac12\right)^x$ \\[8pt]
+\textbf{c)} $h(x)=\log x$ & \textbf{d)} $k(x)=\log_{0{,}5}x$ \\[2pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{5.} Determina el domini de les funcions \textbf{definides a trossos} següents i representa-les gràficament:\par
+
+\[
+\begin{gathered}
+\text{a) } f(x)=\begin{cases} 2x+1 & \text{si } x\leq1\\ x^2-4 & \text{si } x>1\end{cases}\\[6pt]
+\text{b) } g(x)=\begin{cases} \dfrac1x & \text{si } x<0\\[4pt] \sqrt{x} & \text{si } x\geq0\end{cases}
+\end{gathered}
+\]
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{6.} Donades les funcions $f(x)=\dfrac{1}{x-1}$ i $g(x)=\sqrt x$:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Calcula l'expressió de $(g\circ f)(x)$ i el seu domini.
+\item \textbf{b)} Calcula l'expressió de $(f\circ g)(x)$ i el seu domini.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{2. Concepte de límit}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{7.} Calcula els límits següents per \textbf{substitució directa}, comprovant abans que el punt pertany al domini de la funció:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $\lim\limits_{x\to3}\left(x^2-4x+7\right)$ & \textbf{b)} $\lim\limits_{x\to-1}\dfrac{2x+3}{x^2+1}$ \\[8pt]
+\textbf{c)} $\lim\limits_{x\to0}\dfrac{e^x}{x+2}$ & \textbf{d)} $\lim\limits_{x\to4}\sqrt{2x+1}$ \\[8pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{8.} Considera la funció definida a trossos\par
+
+\[
+f(x)=\begin{cases} 2x+1 & \text{si } x<1\\ x^2+2 & \text{si } x\geq1\end{cases}
+\]
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Calcula el límit lateral per l'esquerra, $\lim\limits_{x\to1^-}f(x)$.
+\item \textbf{b)} Calcula el límit lateral per la dreta, $\lim\limits_{x\to1^+}f(x)$.
+\item \textbf{c)} Existeix $\lim\limits_{x\to1}f(x)$? Raona la resposta.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{9.} Límits amb \textbf{valor absolut}.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Escriu $g(x)=|x-2|$ com una funció definida a trossos.
+\item \textbf{b)} Calcula $\lim\limits_{x\to2^-}\dfrac{|x-2|}{x-1}$ i $\lim\limits_{x\to2^+}\dfrac{|x-2|}{x-1}$.
+\item \textbf{c)} Existeix $\lim\limits_{x\to2}\dfrac{|x-2|}{x-1}$?
+\item \textbf{d)} Fes el mateix estudi per a $\lim\limits_{x\to2}\dfrac{|x-2|}{x-2}$.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{10.} Calcula els límits a l'infinit d'aquestes \textbf{funcions polinòmiques}, raonant el signe a partir del terme de grau més alt:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $\lim\limits_{x\to+\infty}\left(3x^4-2x^3+5x-1\right)$
+\item \textbf{b)} $\lim\limits_{x\to-\infty}\left(-2x^3+4x^2-7\right)$
+\item \textbf{c)} $\lim\limits_{x\to-\infty}\left(5x^6-10x^3+x\right)$
+\item \textbf{d)} $\lim\limits_{x\to-\infty}\left(-x^5+3x^2-8x+2\right)$
+\item \textbf{e)} $\lim\limits_{x\to-\infty}\left(5x^4-3x^2+1\right)$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{11.} Observa les gràfiques de les funcions $f$ i $g$ i determina els límits que es demanen. Si algun no existeix, explica per què. Suposa que, fora de la finestra, la gràfica de $g$ continua amb la mateixa tendència.\par
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-2.8, xmax=2.8, ymin=-2.8, ymax=2.8, xtick={-2,-1,1,2}, ytick={-2,-1,1,2}]
+  \addplot[blau, thick, variable=\t, domain=1.14:40, samples=800] ({3.2/t}, {0.4*3.2/t + 1.1*sqrt(3.2/t)*sin(deg(t))});
+  \addplot[blau, thick, variable=\t, domain=1.14:40, samples=800] ({-3.2/t}, {-0.4*3.2/t - 1.1*sqrt(3.2/t)*sin(deg(-t))});
+  \punt{0}{0}
+  \node[blau, anchor=north east, font=\small] at (axis cs:-1.4,2.6) {$y=f(x)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-2.8, xmax=2.8, ymin=-2.8, ymax=2.8, xtick={-2,-1,1,2}, ytick={-2,-1,1,2}]
+  \addplot[gray, dashed] coordinates {(-2.8,-1) (2.8,-1)};
+  \addplot[blau, very thick, domain=-2.8:0, samples=2] {2+x/3};
+  \addplot[blau, very thick, domain=0.26:2.8, samples=100] {-1+1/x};
+  \punt{0}{2}
+  \node[blau, anchor=north east, font=\small] at (axis cs:-1.4,2.6) {$y=g(x)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $\lim\limits_{x\to0^-}f(x)$, $\lim\limits_{x\to0^+}f(x)$ i $\lim\limits_{x\to0}f(x)$.
+\item \textbf{b)} $\lim\limits_{x\to0^-}g(x)$, $\lim\limits_{x\to0^+}g(x)$, $\lim\limits_{x\to0}g(x)$, $\lim\limits_{x\to+\infty}g(x)$ i $\lim\limits_{x\to-\infty}g(x)$.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{3. Càlcul de límits}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{12.} Siguin $f$ i $g$ dues funcions tals que $\lim\limits_{x\to2}f(x)=4$, $\lim\limits_{x\to2}g(x)=-2$, $\lim\limits_{x\to+\infty}f(x)=3$ i $\lim\limits_{x\to+\infty}\big(f(x)-g(x)\big)=5$. Calcula:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $\lim\limits_{x\to2}\big(3f(x)+2g(x)\big)$
+\item \textbf{b)} $\lim\limits_{x\to2}\dfrac{f(x)\cdot g(x)}{f(x)-g(x)}$
+\item \textbf{c)} $\lim\limits_{x\to+\infty}g(x)$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{13.} Calcula els límits següents. Comprova que no hi ha cap indeterminació.\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $\lim\limits_{x\to+\infty}\left(x^3+2x^2\right)$ & \textbf{b)} $\lim\limits_{x\to0^+}\left(5+\dfrac1x\right)$ \\[8pt]
+\textbf{c)} $\lim\limits_{x\to-\infty}\left(-x^4-x^2\right)$ & \textbf{d)} $\lim\limits_{x\to-\infty}\left(x^3-x^2\right)$ \\[2pt]
+\textbf{e)} $\lim\limits_{x\to0^-}\left(\dfrac2x-4\right)$ & \textbf{f)} $\lim\limits_{x\to-2^+}\left(\dfrac{1}{x+2}+3\right)$ \\[8pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{14.} Calcula els límits següents aplicant la \textbf{regla dels signes}:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $\lim\limits_{x\to+\infty}\big(-4\left(x^2+1\right)\big)$ & \textbf{b)} $\lim\limits_{x\to-\infty}\left(x^3\cdot x^5\right)$ \\[2pt]
+\textbf{c)} $\lim\limits_{x\to0^-}\left(\dfrac2x\cdot(3-x)\right)$ & \textbf{d)} $\lim\limits_{x\to0^+}\left(\dfrac{-1}{x}\cdot(-2x+5)\right)$ \\[8pt]
+\textbf{e)} $\lim\limits_{x\to-\infty}\big((x-2)\left(1-x^2\right)\big)$ & \textbf{f)} $\lim\limits_{x\to+\infty}\big(-2x^3(x+4)\big)$ \\[2pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{15.} Calcula els límits següents atenent als \textbf{signes} del numerador i del denominador:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $\lim\limits_{x\to+\infty}\dfrac{12}{x^2+3}$ & \textbf{b)} $\lim\limits_{x\to1^+}\dfrac{2x+1}{x-1}$ \\[8pt]
+\textbf{c)} $\lim\limits_{x\to-\infty}\dfrac{x^3-1}{-5}$ & \textbf{d)} $\lim\limits_{x\to-\infty}\dfrac{7}{2-x^3}$ \\[8pt]
+\textbf{e)} $\lim\limits_{x\to2^-}\dfrac{x-5}{x-2}$ & \textbf{f)} $\lim\limits_{x\to0^-}\dfrac{-4}{x^2}$ \\[8pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{16.} Calcula els límits següents, del tipus $\dfrac{L}{0}$. Estudia els \textbf{límits laterals} i decideix si existeix el límit.\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $\lim\limits_{x\to2}\dfrac{x+1}{x-2}$ & \textbf{b)} $\lim\limits_{x\to3}\dfrac{5}{3-x}$ \\[8pt]
+\textbf{c)} $\lim\limits_{x\to-1}\dfrac{x^2+1}{(x+1)^2}$ & \textbf{d)} $\lim\limits_{x\to0}\dfrac{2-x}{x^2}$ \\[8pt]
+\textbf{e)} $\lim\limits_{x\to-4}\dfrac{x-1}{x+4}$ & \textbf{f)} $\lim\limits_{x\to5}\dfrac{-3}{(x-5)^2}$ \\[8pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{17.} Resol les indeterminacions $\dfrac00$ següents \textbf{factoritzant} i simplificant:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $\lim\limits_{x\to2}\dfrac{x^2-4}{x^2-2x}$ & \textbf{b)} $\lim\limits_{x\to-3}\dfrac{x^2+5x+6}{x^2-9}$ \\[8pt]
+\textbf{c)} $\lim\limits_{x\to1}\dfrac{x^3-1}{x^2-1}$ & \textbf{d)} $\lim\limits_{x\to0}\dfrac{x^3-4x}{x^2+2x}$ \\[8pt]
+\textbf{e)} $\lim\limits_{x\to-1}\dfrac{x^2-1}{x^2+3x+2}$ & \textbf{f)} $\lim\limits_{x\to3}\dfrac{x^2-6x+9}{x^2-9}$ \\[8pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{18.} Resol els límits següents multiplicant pel \textbf{conjugat}:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $\lim\limits_{x\to+\infty}\left(\sqrt{x}-\sqrt{2x+1}\right)$
+\item \textbf{b)} $\lim\limits_{x\to+\infty}\left(\sqrt{x^2+5x}-x\right)$
+\item \textbf{c)} $\lim\limits_{x\to2}\dfrac{\sqrt{x+2}-2}{x-2}$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{19.} Resol les indeterminacions $\dfrac{\infty}{\infty}$ següents comparant els \textbf{termes dominants}:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $\lim\limits_{x\to+\infty}\dfrac{6x^2-4x+1}{2x^2+3}$ & \textbf{b)} $\lim\limits_{x\to-\infty}\dfrac{3x+5}{x^3-2x}$ \\[8pt]
+\textbf{c)} $\lim\limits_{x\to-\infty}\dfrac{-x^5+2x}{4x^2+1}$ & \textbf{d)} $\lim\limits_{x\to+\infty}\dfrac{5x^3-2x+1}{-x^3+4}$ \\[8pt]
+\textbf{e)} $\lim\limits_{x\to+\infty}\dfrac{x^4-3x}{2x^2+7}$ & \textbf{f)} $\lim\limits_{x\to-\infty}\dfrac{4x^2+1}{x^3-x^2}$ \\[8pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{20.} Resol les indeterminacions $\infty-\infty$ següents fent \textbf{comú denominador}:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $\lim\limits_{x\to+\infty}\left(\dfrac{x^2}{x-1}-x\right)$
+\item \textbf{b)} $\lim\limits_{x\to1}\left(\dfrac{1}{x-1}-\dfrac{2}{x^2-1}\right)$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{21.} Resol les indeterminacions $1^\infty$ següents amb la fórmula del \textbf{nombre $e$}:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $\lim\limits_{x\to+\infty}\left(1+\dfrac2x\right)^{x}$
+\item \textbf{b)} $\lim\limits_{x\to+\infty}\left(\dfrac{x+3}{x+1}\right)^{2x}$
+\item \textbf{c)} $\lim\limits_{x\to+\infty}\left(\dfrac{x^2+1}{x^2-2}\right)^{x^2}$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{22.} Calcula els límits següents de \textbf{funcions amb radicals}. Si algun no té sentit, explica per què.\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $\lim\limits_{x\to4}\sqrt{\dfrac{2x+1}{x-3}}$ & \textbf{b)} $\lim\limits_{x\to-\infty}\sqrt[3]{2x-5}$ \\[8pt]
+\textbf{c)} $\lim\limits_{x\to+\infty}\sqrt{3x-1}$ & \textbf{d)} $\lim\limits_{x\to-\infty}\sqrt{5-2x^2}$ \\[2pt]
+\textbf{e)} $\lim\limits_{x\to1}\sqrt{\dfrac{x-3}{x+1}}$ & \textbf{f)} $\lim\limits_{x\to-2}\sqrt[3]{x-6}$ \\[8pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{23.} Calcula els límits següents de \textbf{funcions exponencials}:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $\lim\limits_{x\to+\infty}\left(\dfrac52\right)^x$ & \textbf{b)} $\lim\limits_{x\to+\infty}\left(\dfrac23\right)^x$ \\[8pt]
+\textbf{c)} $\lim\limits_{x\to-\infty}3^x$ & \textbf{d)} $\lim\limits_{x\to+\infty}3^{\frac{2x+1}{x-1}}$ \\[8pt]
+\textbf{e)} $\lim\limits_{x\to+\infty}\left(\dfrac12\right)^{x^2-4x}$ & \textbf{f)} $\lim\limits_{x\to-\infty}e^{5x-2}$ \\[8pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{24.} Calcula els límits següents de \textbf{funcions logarítmiques}. Si algun límit lateral no té sentit, explica per què.\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $\lim\limits_{x\to2}\ln\left(x^2-4\right)$ & \textbf{b)} $\lim\limits_{x\to+\infty}\ln\dfrac{x+3}{2x-1}$ \\[8pt]
+\textbf{c)} $\lim\limits_{x\to1}\log_{1/2}\left(x^2-1\right)$ & \textbf{d)} $\lim\limits_{x\to-1}\log_{5/4}\left(x^2-1\right)$ \\[2pt]
+\textbf{e)} $\lim\limits_{x\to+\infty}\ln(2-5x)$ & \textbf{f)} $\lim\limits_{x\to-\infty}\log(3-x)$ \\[2pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{25.} \textbf{Miscel·lània.} Identifica el tipus de límit en cada cas i resol-lo. Decideix si cal estudiar els límits laterals.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $\lim\limits_{x\to4}\sqrt{2x-8}$
+\item \textbf{b)} $\lim\limits_{x\to+\infty}\ln\dfrac{6x+2}{2x-1}$
+\item \textbf{c)} $\lim\limits_{x\to2}g(x)$, on $g(x)=\begin{cases}\dfrac{x^2-4}{x-2} & \text{si } x<2\\[6pt] 3x-2 & \text{si } x\geq2\end{cases}$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{26.} \textbf{Recapitulació.} Identifica la tipologia de cada límit i resol-lo amb la tècnica adequada:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $\lim\limits_{x\to3}\dfrac{2x+1}{x-3}$ & \textbf{b)} $\lim\limits_{x\to-2}\dfrac{x^2+5}{(x+2)^2}$ \\[8pt]
+\textbf{c)} $\lim\limits_{x\to1}\dfrac{x^2-3x+2}{x^3-1}$ & \textbf{d)} $\lim\limits_{x\to-4}\dfrac{x^2+4x}{x^2-16}$ \\[8pt]
+\textbf{e)} $\lim\limits_{x\to-\infty}\left(-3x^5+2x^2-7\right)$ & \textbf{f)} $\lim\limits_{x\to+\infty}\left(4x^3-10x^4+1\right)$ \\[2pt]
+\textbf{g)} $\lim\limits_{x\to+\infty}\left(\dfrac35\right)^{-2x+1}$ & \textbf{h)} $\lim\limits_{x\to-\infty}e^{\frac{x+1}{x^2+2}}$ \\[8pt]
+\textbf{i)} $\lim\limits_{x\to0^+}\ln\dfrac{x}{x^2+1}$ & \textbf{j)} $\lim\limits_{x\to+\infty}\log_2\dfrac{4x^2-1}{x^2+3}$ \\[8pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{4. Asímptotes}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{27.} Troba les \textbf{asímptotes verticals i horitzontals} de les funcions següents. Si alguna no en té o presenta una discontinuïtat evitable, indica-ho.\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $f(x)=\dfrac{3x-2}{x+4}$ & \textbf{b)} $f(x)=\dfrac{2x^2}{x^2-9}$ \\[8pt]
+\textbf{c)} $f(x)=\dfrac{x+1}{x^2+2}$ & \textbf{d)} $f(x)=\dfrac{x^2-4}{x-2}$ \\[8pt]
+\textbf{e)} $f(x)=\dfrac{5}{x-1}$ & \textbf{f)} $f(x)=\dfrac{2x^3+1}{x^2+1}$ \\[8pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{28.} Justifica si les funcions següents tenen \textbf{asímptota obliqua} i, si és així, calcula-la:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $f(x)=\dfrac{2x^2+3x-1}{x-1}$ & \textbf{b)} $f(x)=\dfrac{x^3}{x^2+1}$ \\[8pt]
+\textbf{c)} $f(x)=\dfrac{x^3+2}{x-3}$ & \textbf{d)} $f(x)=\dfrac{3x-5}{x+2}$ \\[8pt]
+\textbf{e)} $f(x)=\dfrac{x^2-5x+4}{x}$ & \textbf{f)} $f(x)=\dfrac{-x^2+4x+1}{2x-1}$ \\[8pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{29.} Fes un \textbf{estudi complet de les asímptotes} (verticals, horitzontals i obliqües) de les funcions següents:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $f(x)=\dfrac{x^2-4}{x+1}$ & \textbf{b)} $f(x)=\dfrac{2x^2+1}{x^2-1}$ \\[8pt]
+\textbf{c)} $f(x)=\dfrac{x^3+1}{x-2}$ & \textbf{d)} $f(x)=\dfrac{x^3-1}{x^2-4}$ \\[8pt]
+\textbf{e)} $f(x)=\dfrac{4}{x^2+3}$ & \textbf{f)} $f(x)=\dfrac{x^3-3x}{x^2+1}$ \\[8pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{5. Continuïtat}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{30.} Comprova si les funcions següents són contínues en el punt indicat, verificant les \textbf{tres condicions} de continuïtat:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $f(x)=x^3-2x+5$ en $x=2$
+\item \textbf{b)} $f(x)=\dfrac{x+2}{x-1}$ en $x=1$
+\item \textbf{c)} $f(x)=\dfrac{x^2-9}{x-3}$ en $x=3$
+\item \textbf{d)} $f(x)=\begin{cases} x+1 & \text{si } x<0\\ 1 & \text{si } x\geq0\end{cases}$ en $x=0$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{31.} Determina el \textbf{domini} i els \textbf{intervals de continuïtat} de les funcions següents:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $f(x)=4x^3-7x+1$ & \textbf{b)} $f(x)=\dfrac{2x+1}{x^2-4}$ \\[8pt]
+\textbf{c)} $f(x)=\sqrt{x-3}$ & \textbf{d)} $f(x)=e^{2x-1}$ \\[2pt]
+\textbf{e)} $f(x)=\ln(x+2)$ & \textbf{f)} $f(x)=\dfrac{x}{x^2+1}$ \\[8pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{32.} Calcula els límits necessaris i \textbf{classifica} la discontinuïtat de cada funció en el punt $x=a$:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $f(x)=\dfrac{x^2-4}{x-2}$ en $a=2$
+\item \textbf{b)} $f(x)=\dfrac{3}{x+1}$ en $a=-1$
+\item \textbf{c)} $f(x)=\begin{cases} 2x-1 & \text{si } x<1\\ x^2+2 & \text{si } x\geq1\end{cases}$ en $a=1$
+\item \textbf{d)} $f(x)=\begin{cases} e^x & \text{si } x<0\\ x+2 & \text{si } x\geq0\end{cases}$ en $a=0$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{33.} Troba els punts que no són del domini de les funcions racionals següents, calcula'n els límits i decideix si són discontinuïtats \textbf{evitables} o \textbf{de salt infinit}:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $f(x)=\dfrac{x^2-1}{x+1}$ & \textbf{b)} $f(x)=\dfrac{x+2}{x^2-4}$ \\[8pt]
+\textbf{c)} $f(x)=\dfrac{x^2-5x+6}{x^2-9}$ & \textbf{d)} $f(x)=\dfrac{2}{x^2-3x}$ \\[8pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{34.} Estudia la \textbf{continuïtat} de les funcions següents a tot $\mathbb{R}$:\par
+
+\[
+\begin{gathered}
+\text{a) } f(x)=\begin{cases} x^2-1 & \text{si } x<2\\ 2x-1 & \text{si } x\geq2\end{cases}\\[8pt]
+\text{b) } g(x)=\begin{cases} \dfrac1x & \text{si } x<0\\[4pt] x+1 & \text{si } 0\leq x<3\\[4pt] 4 & \text{si } x\geq3\end{cases}\\[8pt]
+\text{c) } h(x)=\begin{cases} e^x & \text{si } x\leq0\\ \log(x+1)+1 & \text{si } x>0\end{cases}
+\end{gathered}
+\]
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{35.} Troba el valor del paràmetre perquè les funcions següents siguin \textbf{contínues} a tot el seu domini:\par
+
+\[
+\begin{gathered}
+\text{a) } f(x)=\begin{cases} x^2+k & \text{si } x<2\\ 3x-1 & \text{si } x\geq2\end{cases}\\[8pt]
+\text{b) } g(x)=\begin{cases} \dfrac{x^2-16}{x-4} & \text{si } x\neq4\\[4pt] k & \text{si } x=4\end{cases}\\[8pt]
+\text{c) } h(x)=\begin{cases} ax+2 & \text{si } x\leq1\\ 2x^2-a & \text{si } x>1\end{cases}
+\end{gathered}
+\]
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{36.} Fes un \textbf{estudi complet de la continuïtat} de les funcions següents: domini, intervals de continuïtat i tipus de discontinuïtat en els punts on no ho siguin.\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $f(x)=-x^4+3x^2-2$ & \textbf{b)} $f(x)=\dfrac{x+3}{x^2-1}$ \\[8pt]
+\textbf{c)} $f(x)=\dfrac{x^2-2x}{x^2-4}$ & \textbf{d)} $f(x)=\sqrt{2x-6}$ \\[8pt]
+\textbf{e)} $f(x)=e^{1/x}$ & \textbf{f)} $f(x)=\ln\left(x^2-4\right)$ \\[2pt]
+\end{tabular}\par
+
+\[
+\begin{gathered}
+\text{g) } f(x)=\begin{cases} 2x+3 & \text{si } x<-1\\ x^2 & \text{si } -1\leq x<2\\ 5-x & \text{si } x\geq2\end{cases}\\[8pt]
+\text{h) } f(x)=\begin{cases} \dfrac{1}{x-1} & \text{si } x<1\\[4pt] x^2-1 & \text{si } x\geq1\end{cases}
+\end{gathered}
+\]
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{37.} Indica si les funcions següents són contínues en els punts indicats i, si no ho són, classifica la discontinuïtat:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $g(x)=\ln|x-1|$ en $x=1$
+\item \textbf{b)} $h(x)=\sqrt{\dfrac{x}{x-2}}$ en $x=0$ i en $x=2$
+\item \textbf{c)} $k(x)=\dfrac{x^2-1}{x-1}$ en $x=1$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{38.} Per a cadascuna de les funcions següents:\par
+
+\begin{itemize}[itemsep=2pt,topsep=3pt]
+\item representa-la gràficament;
+\item troba'n els intervals de continuïtat i classifica les discontinuïtats.
+\end{itemize}
+
+\[
+\begin{gathered}
+f_1(x)=\begin{cases} x+2 & \text{si } x<0\\ 2-x^2 & \text{si } x\geq0\end{cases}\\[10pt]
+f_2(x)=\begin{cases} \dfrac1x & \text{si } x<-1\\[4pt] x^2-2 & \text{si } x\geq-1\end{cases}\\[10pt]
+f_3(x)=\begin{cases} 2x-1 & \text{si } x\leq1\\ 3 & \text{si } 1<x<3\\ \dfrac9x & \text{si } x\geq3\end{cases}\\[10pt]
+f_4(x)=\begin{cases} -x^2+4 & \text{si } x<2\\[4pt] \dfrac{2}{x-2} & \text{si } x>2\end{cases}
+\end{gathered}
+\]
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{39.} Estudia la continuïtat a $\mathbb{R}$ de les funcions següents, amb atenció als punts de canvi i al domini de cada tros:\par
+
+\[
+\begin{gathered}
+g_1(x)=\begin{cases} \sqrt{\dfrac1x} & \text{si } x>0\\[6pt] x^2+1 & \text{si } x\leq0\end{cases}\\[10pt]
+g_2(x)=\begin{cases} \ln|x| & \text{si } x\neq0\\ 0 & \text{si } x=0\end{cases}\\[10pt]
+g_3(x)=\begin{cases} \dfrac{x^2-9}{x-3} & \text{si } x\neq3\\[4pt] 6 & \text{si } x=3\end{cases}
+\end{gathered}
+\]
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{40.} Determina el valor dels paràmetres perquè les funcions següents siguin \textbf{contínues} a tot el seu domini:\par
+
+\[
+\begin{gathered}
+\text{a) } f(x)=\begin{cases} ax+3 & \text{si } x<2\\ x^2-a & \text{si } x\geq2\end{cases}\\[10pt]
+\text{b) } g(x)=\begin{cases} \dfrac{x^2-1}{x+1} & \text{si } x\neq-1\\[4pt] k & \text{si } x=-1\end{cases}\\[10pt]
+\text{c) } h(x)=\begin{cases} e^{x-1}+a & \text{si } x<1\\ bx+2 & \text{si } 1\leq x\leq3\\ \dfrac{x^2-9}{x-3} & \text{si } x>3\end{cases}\\[10pt]
+\text{d) } p(x)=\begin{cases} ax^2-1 & \text{si } x\leq0\\ 2x+b & \text{si } 0<x<2\\ \ln(x-1)+5 & \text{si } x\geq2\end{cases}\\[10pt]
+\text{e) } q(x)=\begin{cases} \dfrac{m}{x+2} & \text{si } x<0\\[4pt] x^2+n & \text{si } 0\leq x\leq1\\ 3\sqrt x & \text{si } x>1\end{cases}\\[10pt]
+\text{f) } r(x)=\begin{cases} a\cdot2^x-1 & \text{si } x<0\\ x^2+bx+3 & \text{si } 0\leq x\leq2\\ \dfrac{x^2-4}{x-2}+a & \text{si } x>2\end{cases}
+\end{gathered}
+\]
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{41.} Escriu les funcions següents \textbf{a trossos}, descomponent el valor absolut, i estudia'n la continuïtat:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $f(x)=\left|x^2-4\right|$
+\item \textbf{b)} $g(x)=x+|x-3|$
+\item \textbf{c)} $h(x)=\dfrac{|x+1|}{x+1}$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{42.} Fes un estudi complet de la \textbf{continuïtat} i de totes les \textbf{asímptotes} de les funcions següents:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $f(x)=\dfrac{x^2-x-2}{x^2-1}$ & \textbf{b)} $g(x)=\dfrac{x^3}{x^2-4}$ \\[8pt]
+\textbf{c)} $h(x)=x^4-2x^2+1$ & \textbf{d)} $k(x)=\dfrac{2x^2+1}{x-3}$ \\[8pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{6. Teorema de Bolzano}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{43.} Comprova que les funcions següents compleixen les hipòtesis del teorema de Bolzano a l'interval indicat i justifica que hi tenen almenys una arrel:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $f(x)=x^3-4x+1$ a $[0,1]$
+\item \textbf{b)} $g(x)=e^x-3x$ a $[0,1]$
+\item \textbf{c)} $h(x)=\ln x+x-2$ a $[1,e]$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{44.} Troba un interval de la forma $[k,k+1]$, amb $k\in\mathbb{Z}$, on es pugui assegurar que $f(x)=x^3+2x-5$ té almenys una arrel.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{45.} Demostra que les gràfiques de $f(x)=\cos x$ i $g(x)=x$ es tallen en almenys un punt de l'interval $\left[0,\dfrac\pi2\right]$.\par
+
+\emph{Indicació:} fes servir la funció auxiliar $h(x)=f(x)-g(x)$.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{46.} Respon de manera raonada:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Una funció compleix $f(-2)=-3$ i $f(2)=5$. Podem afirmar amb certesa que existeix $c\in(-2,2)$ amb $f(c)=0$?
+\item \textbf{b)} La funció $f(x)=x^2$ compleix $f(-1)=f(1)=1>0$. Vol dir això que no té cap zero a $(-1,1)$?
+\item \textbf{c)} Es pot aplicar el teorema de Bolzano a $f(x)=\dfrac{2x-1}{x-2}$ a l'interval $[1,3]$?
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{47.} Fes servir la propietat de \textbf{conservació del signe}:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Demostra que $f(x)=\dfrac{1}{x^2+1}$ és positiva per a tot $x\in\mathbb{R}$.
+\item \textbf{b)} Justifica que $g(x)=x^4-4x^2+5$ no té cap arrel real i dedueix-ne el signe a tot $\mathbb{R}$.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{48.} Volem aproximar la solució real de l'equació $x^3-3=0$ a l'interval $[1,2]$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Comprova que $p(x)=x^3-3$ compleix les hipòtesis de Bolzano a $[1,2]$.
+\item \textbf{b)} Fes tres iteracions del \textbf{mètode de bisecció} i resumeix-les en una taula.
+\item \textbf{c)} Indica l'interval final i dona una aproximació de l'arrel amb una fita de l'error.
+\item \textbf{d)} Sense fer els càlculs, quantes iteracions caldrien com a mínim per garantir un error menor que $0{,}0001$?
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{49.} Justifica que les funcions següents tenen almenys una arrel a l'interval indicat, o troba'n un d'amplitud $1$ i extrems enters. Si el teorema de Bolzano no es pot aplicar, explica per què.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $g(x)=x^4-4x-1$ (troba un interval d'amplitud $1$)
+\item \textbf{b)} $h(x)=\dfrac{x}{x-1}-e^{-x}$ a $[2,3]$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{50.} Comprova que les equacions següents tenen almenys una solució real:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $e^x=3-x$
+\item \textbf{b)} $x^3=3x-1$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{51.} Demostra que qualsevol polinomi de grau $3$, $P(x)=a_3x^3+a_2x^2+a_1x+a_0$ amb $a_3\neq0$, té almenys una arrel real.\par
+
+\emph{Indicació:} estudia els límits de $P(x)$ quan $x\to\pm\infty$.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{52.} Respon de manera raonada:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Demostra que, si $f$ és contínua a $[a,b]$ i no té cap zero en aquest interval, aleshores $f$ té el mateix signe a tot l'interval.
+\item \textbf{b)} Considera $f(x)=\begin{cases} -1 & \text{si } x<0\\ 1 & \text{si } x\geq0\end{cases}$ a l'interval $[-1,1]$. Comprova que $f(-1)\cdot f(1)<0$, però que $f$ no té cap zero. Contradiu el teorema de Bolzano?
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{53.} \textbf{Valors intermedis i Weierstrass.}\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Justifica que $f(x)=x^3-x+1$ pren el valor $5$ en algun punt de l'interval $(1,2)$.
+\item \textbf{b)} Justifica que $g(x)=\dfrac{1}{x-2}$ té màxim i mínim absoluts a l'interval $[0,1]$, i calcula'ls sabent que $g$ és decreixent en aquest interval.
+\item \textbf{c)} Es pot aplicar el teorema de Weierstrass a la mateixa funció $g$ a l'interval $[1,3]$?
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{7. Problemes}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{54.} Una impremta calcula el cost total, en euros, d'imprimir $x$ exemplars d'un llibre amb la funció\par
+
+\[
+C(x)=\begin{cases} 2000+15x & \text{si } 0<x\le 500 \\[5pt] k+12x & \text{si } x>500 \end{cases}
+\]
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Troba el valor de $k$ perquè el cost total sigui una \textbf{funció contínua}.
+\item \textbf{b)} Amb aquest valor de $k$, calcula el límit del \textbf{cost mitjà per exemplar}, $M(x)=\dfrac{C(x)}{x}$, quan $x\to+\infty$, i interpreta'l.
+\item \textbf{c)} Calcula $\displaystyle\lim_{x\to0^+}M(x)$ i explica per què el resultat és raonable.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{55.} La concentració d'un fàrmac en sang, en $\text{mg}/\text{L}$, $t$ hores després d'haver-lo pres, és\par
+
+\[
+C(t)=\frac{10t}{t^2+4},\qquad t\ge0.
+\]
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Què passa amb la concentració del fàrmac \textbf{a llarg termini}?
+\item \textbf{b)} Demostra, sense calcular-lo, que hi ha un instant $t\in[0{,}5;\,3]$ en què la concentració és exactament de $2\ \text{mg}/\text{L}$.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{56.} La capacitat aeròbica d'un atleta d'elit, mesurada pel consum màxim d'oxigen en $\text{mL}/(\text{kg}\cdot\text{min})$, evoluciona amb les setmanes $t\ge0$ d'entrenament continuat segons el model\par
+
+\[
+V(t)=40+\frac{40}{1+3e^{-0{,}15t}}.
+\]
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Calcula la capacitat aeròbica \textbf{inicial} de l'atleta.
+\item \textbf{b)} La millora té un \textbf{sostre} si l'entrenament es perllonga indefinidament?
+\item \textbf{c)} Demostra que entre la setmana $5$ i la $15$ hi ha un moment en què la capacitat aeròbica és exactament de $65\ \text{mL}/(\text{kg}\cdot\text{min})$.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{57.} La temperatura $T(t)$, en $^\circ\text{C}$, de la mescla d'un procés químic evoluciona amb el temps $t$, en hores, segons el model\par
+
+\[
+T(t)=t^3-6t^2+9t-1,\qquad t\ge0.
+\]
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Justifica que en algun moment de les \textbf{dues primeres hores} la mescla és exactament a $0\,{}^\circ\text{C}$.
+\item \textbf{b)} Amb el \textbf{mètode de bisecció}, troba un interval de $0{,}5$ hores (30 minuts) on hi hagi aquest instant.
+\item \textbf{c)} Continua la bisecció fins a aproximar l'instant amb un \textbf{error inferior a $15$ minuts}. Dona el resultat en hores i minuts.
+\item \textbf{d)} Un tècnic afirma: «A $t=0$ la temperatura és de $-1\,{}^\circ\text{C}$ i a $t=3$ torna a ser de $-1\,{}^\circ\text{C}$; per tant, durant les tres primeres hores la temperatura no ha superat mai els $0\,{}^\circ\text{C}$». Fes servir el teorema de Bolzano a l'interval $[1,3]$ per demostrar que s'equivoca.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{Solucions}
+\small\begin{multicols}{2}
+\textbf{Bloc 1.}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{1.} a) $\mathbb{R}\setminus\{1,3\}$ \textperiodcentered\ b) $(-\infty,-3]\cup[3,+\infty)$ \textperiodcentered\ c) $(-\infty,2)\cup(3,+\infty)$ \textperiodcentered\ d) $[-1,2)\cup(2,+\infty)$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{2.} a) $V(3,-4)$; talls $(1,0)$, $(5,0)$ i $(0,5)$ \textperiodcentered\ b) $V(1,8)$; talls $(-1,0)$, $(3,0)$ i $(0,6)$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{3.} $y=-2x+1$; talls $\left(-1+\sqrt5,\ 3-2\sqrt5\right)$ i $\left(-1-\sqrt5,\ 3+2\sqrt5\right)$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{4.} a) $\mathbb{R}$, $(0,+\infty)$, creixent, AH $y=0$ a $-\infty$ \textperiodcentered\ b) $\mathbb{R}$, $(0,+\infty)$, decreixent, AH $y=0$ a $+\infty$ \textperiodcentered\ c) $(0,+\infty)$, $\mathbb{R}$, creixent, AV $x=0$ \textperiodcentered\ d) $(0,+\infty)$, $\mathbb{R}$, decreixent, AV $x=0$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{5.} a) $\mathbb{R}$; salt en $x=1$ \textperiodcentered\ b) $\mathbb{R}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{6.} a) $\sqrt{\dfrac{1}{x-1}}$, domini $(1,+\infty)$ \textperiodcentered\ b) $\dfrac{1}{\sqrt x-1}$, domini $[0,1)\cup(1,+\infty)$.
+\end{minipage}\par\vspace{1.6mm}
+\textbf{Bloc 2.}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{7.} a) $4$ \textperiodcentered\ b) $\dfrac12$ \textperiodcentered\ c) $\dfrac12$ \textperiodcentered\ d) $3$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{8.} a) $3$ \textperiodcentered\ b) $3$ \textperiodcentered\ c) sí, val $3$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{9.} a) $|x-2|=2-x$ si $x<2$ i $x-2$ si $x\geq2$ \textperiodcentered\ b) $0$ i $0$ \textperiodcentered\ c) sí, val $0$ \textperiodcentered\ d) laterals $-1$ i $1$: no existeix.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{10.} a), b), c), d) i e): $+\infty$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{11.} a) $0$, $0$ i $0$ \textperiodcentered\ b) $2$, $+\infty$, no existeix, $-1$ i $-\infty$.
+\end{minipage}\par\vspace{1.6mm}
+\textbf{Bloc 3.}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{12.} a) $8$ \textperiodcentered\ b) $-\dfrac43$ \textperiodcentered\ c) $-2$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{13.} a) $+\infty$ \textperiodcentered\ b) $+\infty$ \textperiodcentered\ c) $-\infty$ \textperiodcentered\ d) $-\infty$ \textperiodcentered\ e) $-\infty$ \textperiodcentered\ f) $+\infty$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{14.} a) $-\infty$ \textperiodcentered\ b) $+\infty$ \textperiodcentered\ c) $-\infty$ \textperiodcentered\ d) $-\infty$ \textperiodcentered\ e) $+\infty$ \textperiodcentered\ f) $-\infty$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{15.} a) $0$ \textperiodcentered\ b) $+\infty$ \textperiodcentered\ c) $+\infty$ \textperiodcentered\ d) $0$ \textperiodcentered\ e) $+\infty$ \textperiodcentered\ f) $-\infty$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{16.} a) no existeix \textperiodcentered\ b) no existeix \textperiodcentered\ c) $+\infty$ \textperiodcentered\ d) $+\infty$ \textperiodcentered\ e) no existeix \textperiodcentered\ f) $-\infty$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{17.} a) $2$ \textperiodcentered\ b) $\dfrac16$ \textperiodcentered\ c) $\dfrac32$ \textperiodcentered\ d) $-2$ \textperiodcentered\ e) $-2$ \textperiodcentered\ f) $0$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{18.} a) $-\infty$ \textperiodcentered\ b) $\dfrac52$ \textperiodcentered\ c) $\dfrac14$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{19.} a) $3$ \textperiodcentered\ b) $0$ \textperiodcentered\ c) $+\infty$ \textperiodcentered\ d) $-5$ \textperiodcentered\ e) $+\infty$ \textperiodcentered\ f) $0$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{20.} a) $1$ \textperiodcentered\ b) $\dfrac12$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{21.} a) $e^2$ \textperiodcentered\ b) $e^4$ \textperiodcentered\ c) $e^3$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{22.} a) $3$ \textperiodcentered\ b) $-\infty$ \textperiodcentered\ c) $+\infty$ \textperiodcentered\ d) no té sentit \textperiodcentered\ e) no existeix (no definida a prop de $1$) \textperiodcentered\ f) $-2$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{23.} a) $+\infty$ \textperiodcentered\ b) $0$ \textperiodcentered\ c) $0$ \textperiodcentered\ d) $9$ \textperiodcentered\ e) $0$ \textperiodcentered\ f) $0$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{24.} a) només per la dreta: $-\infty$ \textperiodcentered\ b) $-\ln2$ \textperiodcentered\ c) només per la dreta: $+\infty$ \textperiodcentered\ d) només per l'esquerra: $-\infty$ \textperiodcentered\ e) no té sentit \textperiodcentered\ f) $+\infty$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{25.} a) només per la dreta: $0$ \textperiodcentered\ b) $\ln3$ \textperiodcentered\ c) $4$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{26.} a) no existeix \textperiodcentered\ b) $+\infty$ \textperiodcentered\ c) $-\dfrac13$ \textperiodcentered\ d) $\dfrac12$ \textperiodcentered\ e) $+\infty$ \textperiodcentered\ f) $-\infty$ \textperiodcentered\ g) $+\infty$ \textperiodcentered\ h) $1$ \textperiodcentered\ i) $-\infty$ \textperiodcentered\ j) $2$.
+\end{minipage}\par\vspace{1.6mm}
+\textbf{Bloc 4.}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{27.} a) $x=-4$, $y=3$ \textperiodcentered\ b) $x=\pm3$, $y=2$ \textperiodcentered\ c) $y=0$ \textperiodcentered\ d) cap (discontinuïtat evitable en $x=2$) \textperiodcentered\ e) $x=1$, $y=0$ \textperiodcentered\ f) cap vertical ni horitzontal (obliqua $y=2x$).
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{28.} a) $y=2x+5$ \textperiodcentered\ b) $y=x$ \textperiodcentered\ c) no en té \textperiodcentered\ d) no en té (horitzontal $y=3$) \textperiodcentered\ e) $y=x-5$ \textperiodcentered\ f) $y=-\dfrac12x+\dfrac74$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{29.} a) $x=-1$, $y=x-1$ \textperiodcentered\ b) $x=\pm1$, $y=2$ \textperiodcentered\ c) $x=2$ \textperiodcentered\ d) $x=\pm2$, $y=x$ \textperiodcentered\ e) $y=0$ \textperiodcentered\ f) $y=x$.
+\end{minipage}\par\vspace{1.6mm}
+\textbf{Bloc 5.}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{30.} a) contínua \textperiodcentered\ b) salt infinit \textperiodcentered\ c) evitable \textperiodcentered\ d) contínua.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{31.} Totes són contínues al seu domini: a) $\mathbb{R}$ \textperiodcentered\ b) $\mathbb{R}\setminus\{-2,2\}$ \textperiodcentered\ c) $[3,+\infty)$ \textperiodcentered\ d) $\mathbb{R}$ \textperiodcentered\ e) $(-2,+\infty)$ \textperiodcentered\ f) $\mathbb{R}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{32.} a) evitable \textperiodcentered\ b) salt infinit \textperiodcentered\ c) salt finit (salt $2$) \textperiodcentered\ d) salt finit (salt $1$).
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{33.} a) evitable en $x=-1$ \textperiodcentered\ b) evitable en $x=-2$, salt infinit en $x=2$ \textperiodcentered\ c) evitable en $x=3$, salt infinit en $x=-3$ \textperiodcentered\ d) salts infinits en $x=0$ i $x=3$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{34.} a) contínua a $\mathbb{R}$ \textperiodcentered\ b) salt infinit en $x=0$ \textperiodcentered\ c) contínua a $\mathbb{R}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{35.} a) $k=1$ \textperiodcentered\ b) $k=8$ \textperiodcentered\ c) $a=0$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{36.} a) $\mathbb{R}$ \textperiodcentered\ b) salts infinits en $x=\pm1$ \textperiodcentered\ c) evitable en $x=2$, salt infinit en $x=-2$ \textperiodcentered\ d) $[3,+\infty)$ \textperiodcentered\ e) salt infinit en $x=0$ \textperiodcentered\ f) $(-\infty,-2)\cup(2,+\infty)$ \textperiodcentered\ g) salt finit en $x=2$ \textperiodcentered\ h) salt infinit en $x=1$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{37.} a) salt infinit \textperiodcentered\ b) en $x=0$ contínua només per l'esquerra; en $x=2$, salt infinit \textperiodcentered\ c) evitable.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{38.} $f_1$ i $f_2$: contínues a $\mathbb{R}$ \textperiodcentered\ $f_3$: salt finit en $x=1$ \textperiodcentered\ $f_4$: salt infinit en $x=2$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{39.} $g_1$: salt infinit en $x=0$ \textperiodcentered\ $g_2$: salt infinit en $x=0$ \textperiodcentered\ $g_3$: contínua a $\mathbb{R}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{40.} a) $a=\dfrac13$ \textperiodcentered\ b) $k=-2$ \textperiodcentered\ c) $a=\dfrac73$, $b=\dfrac43$ \textperiodcentered\ d) impossible \textperiodcentered\ e) $m=4$, $n=2$ \textperiodcentered\ f) $a=4$, $b=\dfrac12$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{41.} a) contínua a $\mathbb{R}$ \textperiodcentered\ b) contínua a $\mathbb{R}$ \textperiodcentered\ c) salt finit en $x=-1$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{42.} a) evitable en $x=-1$, salt infinit en $x=1$; $x=1$, $y=1$ \textperiodcentered\ b) $x=\pm2$, $y=x$ \textperiodcentered\ c) contínua, sense asímptotes \textperiodcentered\ d) $x=3$, $y=2x+6$.
+\end{minipage}\par\vspace{1.6mm}
+\textbf{Bloc 6.}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{43.} a) arrel a $(0,1)$ \textperiodcentered\ b) arrel a $(0,1)$ \textperiodcentered\ c) arrel a $(1,e)$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{44.} $[1,2]$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{45.} $h(0)=1>0$ i $h\left(\frac\pi2\right)=-\frac\pi2<0$: es tallen a $\left(0,\frac\pi2\right)$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{46.} a) no: cal que $f$ sigui contínua \textperiodcentered\ b) no: té el zero $x=0$ \textperiodcentered\ c) no: no és contínua en $x=2$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{47.} a) no s'anul·la mai i $f(0)=1>0$ \textperiodcentered\ b) $g(x)>0$ per a tot $x$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{48.} a) $p(1)=-2<0$, $p(2)=5>0$ \textperiodcentered\ c) $[1{,}375;\ 1{,}5]$, $c\approx1{,}4375$ amb error $\leq0{,}0625$ \textperiodcentered\ d) $13$ iteracions.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{49.} a) $[-1,0]$ (també $[1,2]$) \textperiodcentered\ b) no hi ha canvi de signe: no es pot aplicar.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{50.} a) i b): solució a $(0,1)$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{51.} Els límits a $\pm\infty$ tenen signes contraris; Bolzano en un interval prou gran.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{52.} a) si canviés de signe, Bolzano donaria un zero \textperiodcentered\ b) no: $f$ no és contínua en $x=0$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{53.} a) $f(1)=1<5<7=f(2)$ \textperiodcentered\ b) màxim $-\dfrac12$ en $x=0$, mínim $-1$ en $x=1$ \textperiodcentered\ c) no: no és contínua en $x=2$.
+\end{minipage}\par\vspace{1.6mm}
+\textbf{Bloc 7.}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{54.} a) $k=3500$ \textperiodcentered\ b) $12$ €: el cost per exemplar tendeix a $12$ € \textperiodcentered\ c) $+\infty$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{55.} a) tendeix a $0$ \textperiodcentered\ b) $C(0{,}5)\approx1{,}18<2<2{,}31\approx C(3)$; de fet, $t=1$ h.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{56.} a) $50$ \textperiodcentered\ b) sí, $80$ \textperiodcentered\ c) $V(5)\approx56{,}55<65<70{,}39\approx V(15)$; de fet, $t\approx10{,}73$ setmanes.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{57.} a) $T(0)=-1<0<1=T(2)$ \textperiodcentered\ b) $[0;\ 0{,}5]$ \textperiodcentered\ c) $t\approx0{,}125$ h, uns $7$ min i mig \textperiodcentered\ d) $T(1)=3>0$ i $T(3)=-1<0$: torna a passar per $0\,{}^\circ\text{C}$ a $(1,3)$.
+\end{minipage}\par\vspace{1.6mm}
+\end{multicols}
+\end{document}

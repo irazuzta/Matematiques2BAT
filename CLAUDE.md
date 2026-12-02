@@ -264,6 +264,7 @@ Macros pròpies del LaTeX d'origen: substitueix-les per la seva expansió (KaTeX
 - Cada exercici: `### Exercici N` (**numeració contínua a tot el tema**), enunciat amb la idea clau en negreta, apartats com a llista `- **a)** …`, i solució dins de `??? note "Mostra la solució"` amb el mateix nivell de detall que els exemples de teoria i comentaris breus del perquè de cada pas.
 - Ordenats com la teoria i **de menys a més dificultat**. L'últim bloc del tema: `Problemes` (en context) i `Exercicis inspirats en les PAU` (a 2n, aquest bloc té molt pes: fes servir `PAU/` com a referència de nivell i format, sense copiar enunciats literalment si no s'indica la procedència).
 - PDF del llistat: `exercicis/tex/<n>_<tema>.tex` (XeLaTeX, `extarticle` 13pt, Latin Modern, cada exercici en un `minipage` perquè no es parteixi, apartats curts en graella de dues columnes) → `exercicis/pdf/` i còpia a `docs/assets/exercicis/`. Copia l'estructura del `.tex` de 1r.
+- A 2n el `.tex` **no s'escriu a mà**: `python exercicis/genera.py <tema> --pdf` treu els enunciats de `docs/<tema>/practicar/*.md` (en l'ordre de la taula de `practicar/index.md`, amb les figures des de la font TikZ) i les respostes breus d'`exercicis/md/<n>_<tema>-solucions.md`, que sí que s'escriu a mà (format de 1r: `**Bloc N.**` i `**k.** a) … · b) …`). Si canvies un enunciat al web, torna a generar el PDF; si canvies un resultat, actualitza també el fitxer de solucions.
 
 ### 6.8 Llibre en PDF de la teoria
 
