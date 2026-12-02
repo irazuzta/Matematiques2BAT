@@ -1,0 +1,62 @@
+% --- PÀGINA 1: QÜESTIONS DE PREAVALUACIÓ (Pàgina senar/parell segons maquetació) ---
+\newpage
+\registrarSeccioAval{Preavaluació Diagnòstica: Concepte de Funció}
+
+\begin{caixaAval}[PREAVALUACIÓ DIAGNÒSTICA: QÜESTIONS PREVIES]
+    
+    \filaAval{
+        \comp Dominis racionals.
+        \comp Discontinuitats.
+    }{Determineu el domini de definició de la funció $f(x) = \dfrac{2x - 1}{x^2 - 9}$. Quins valors de $x$ s'han d'excloure?}
+
+    \filaAval{
+        \comp Dominis irracionals.
+        \comp Inequacions.
+    }{Trobeu el domini de la funció $g(x) = \sqrt{3x - 6}$. Quina condició algebraica ha de complir el radicand?}
+
+    \filaAval{
+        \comp Logaritmes.
+        \comp Domini restringit.
+    }{Quin és el domini de $h(x) = \ln{x^2 - 4}$? Resoleu la inequació associada a l'argument.}
+
+    \filaAval{
+        \comp Funcions a trossos.
+        \comp Avaluació d'imatges.
+    }{Donada la funció $f(x) = \begin{cases} x^2 - 1, & x < 1 \\ 2x + 1, & x \ge 1 \end{cases}$, calculeu les imatges $f(-2)$, $f(1)$ i $f(3)$.}
+
+    \filaAval{
+        \comp Geometria analítica.
+        \comp Paràboles i vèrtex.
+    }{Determineu les coordenades del vèrtex i els punts de tall amb l'eix $X$ de la paràbola $y = x^2 - 6x + 5$.}
+
+    \filaAval{
+        \comp Operacions amb funcions.
+        \comp Composició.
+    }{Donades les funcions $f(x) = \dfrac{1}{x-1}$ i $g(x) = \sqrt{x}$, trobeu l'expressió analítica simplificada de $(g \circ f)(x)$.}
+
+\end{caixaAval}
+
+% --- PÀGINA 2: SOLUCIONS I TAULA D'AUTOASSIGNACIÓ ---
+\newpage
+
+\begin{caixaAval}[PREAVALUACIÓ DIAGNÒSTICA: SOLUCIONS I ORIENTACIÓ]
+
+    \itemSol{\textbf{Solució:} $x^2 - 9 = 0 \implies x = \pm 3$. Per tant, $D(f) = \mathbb{R} \setminus \{-3, 3\}$.
+    \hfill \textit{[Si has fallat, repassa l'Exemple~\ref{ex:calcul_domini_racional}]}}
+
+    \itemSol{\textbf{Solució:} Cal que $3x - 6 \ge 0 \implies 3x \ge 6 \implies x \ge 2$. Per tant, $D(g) = [2, +\infty)$.
+    \hfill \textit{[Si has fallat, repassa l'Exemple~\ref{ex:calcul_domini_irracional}]}}
+
+    \itemSol{\textbf{Solució:} L'argument ha de ser estrictament positiu: $x^2 - 4 > 0 \implies x \in (-\infty, -2) \cup (2, +\infty) = D(h)$.
+    \hfill \textit{[Si has fallat, repassa l'Exemple~\ref{ex:calcul_domini_log}]}}
+
+    \itemSol{\textbf{Solució:} Per $x=-2 < 1$: $f(-2)=(-2)^2-1 = 3$. Per $x=1 \ge 1$: $f(1)=2(1)+1 = 3$. Per $x=3 \ge 1$: $f(3)=2(3)+1 = 7$.
+    \hfill \textit{[Si has fallat, repassa l'Exemple~\ref{ex:calcul_domini_trossos}]}}
+
+    \itemSol{\textbf{Solució:} Vèrtex: $x_v = -\frac{-6}{2(1)} = 3 \implies y_v = 3^2 - 6(3) + 5 = -4 \implies V(3, -4)$. Talls eix $X$: $x^2-6x+5=0 \implies x=1, x=5 \implies (1,0), (5,0)$.
+    \hfill \textit{[Si has fallat, repassa la Proposició~\ref{prop:afins_quadratiques}]}}
+
+    \itemSol{\textbf{Solució:} $(g \circ f)(x) = g(f(x)) = g\left(\frac{1}{x-1}\right) = \sqrt{\frac{1}{x-1}} = \frac{1}{\sqrt{x-1}}$.
+    \hfill \textit{[Si has fallat, repassa la Definició~\ref{def:operacions_funcions}]}}
+
+\end{caixaAval}

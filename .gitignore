@@ -1,0 +1,14 @@
+.venv/
+site/
+.cache/
+_to_delete/
+
+# Fitxers auxiliars de LaTeX
+*.aux
+*.log
+*.toc
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.xdv

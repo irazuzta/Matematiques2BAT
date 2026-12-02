@@ -1,0 +1,176 @@
+% =================================================================
+% ANNEX: MÈTODES PER A LA RESOLUCIÓ D'INDETERMINACIONS
+% =================================================================
+
+\annex{Resolució d'indeterminacions}\label{sec:annex_indeterminacions}
+
+\paragraph{} Quan en el càlcul d'un límit l'avaluació directa condueix a una expressió indeterminada, cal aplicar tècniques algebraicament o analíticament transformadores per tal de determinar la seva existència i valor. En aquest annex es detallen els mètodes fonamentals per resoldre les diferències d'expressions infinites i les indeterminacions de tipus exponencial.
+
+% -----------------------------------------------------------------
+% SUBANNEX 1: DIFERÈNCIA D'EXPRESSIONS INFINITES
+% -----------------------------------------------------------------
+\subannex{Diferència d'expressions infinites}
+
+\paragraph{} Les expressions que condueixen a la indeterminació del tipus $\infty - \infty$ apareixen habitualment en restar dues funcions que creixen de manera il·limitada. La resolució depèn directament de la naturalesa de les funcions implicades.
+
+\caixa{prop}{Resta de funcions racionals}{\label{prop:dif_racionals}
+Quan ens trobem amb una diferència de funcions racionals de la forma
+\[
+    \limit{x}{a}{\Big( R_1(x) - R_2(x) \Big)} \quad \text{amb tipus } \infty - \infty,
+\]
+el procediment general consisteix a \textbf{operar la resta reducint a comú denominador}.
+
+D'aquesta manera, la diferència es transforma en una sola fracció racional que acostuma a conduir a una indeterminació del tipus $\dfrac{0}{0}$ o $\dfrac{\infty}{\infty}$, la qual es resol factoritzant o simplificant els termes dominants.
+}
+
+\caixa{exemple}{Diferència de funcions racionals}{\label{ex:dif_racionals}
+Calcula el límit següent:
+\[
+    \limit{x}{1}{\left( \dfrac{1}{1-x} - \dfrac{3}{1-x^3} \right)}
+\]
+\textbf{Resolució:}
+Resta de funcions racionals amb indeterminació $\infty - \infty$. Triem com a comú denominador $(1-x^3) = (1-x)(1+x+x^2)$:
+\[
+    \limit{x}{1}{\left( \dfrac{(1+x+x^2) - 3}{(1-x)(1+x+x^2)} \right)} = \limit{x}{1}{\dfrac{x^2 + x - 2}{(1-x)(1+x+x^2)}}
+\]
+Això genera una indeterminació $\dfrac{0}{0}$. Factoritzem el numerador $x^2 + x - 2 = (x-1)(x+2) = -(1-x)(x+2)$:
+\[
+    \limit{x}{1}{\dfrac{-(1-x)(x+2)}{(1-x)(1+x+x^2)}} = \limit{x}{1}{\dfrac{-(x+2)}{1+x+x^2}} = \dfrac{-3}{3} = -1.
+\]
+}
+
+\caixa{prop}{Mètode del conjugat o expressió complementària}{\label{prop:metode_conjugat}
+Quan la diferència d'expressions infinites conté radicals (habitualment arrels quadrades), s'utilitza la identitat notable diferència de quadrats $(A-B)(A+B) = A^2 - B^2$.
+
+Per eliminar l'arrel que genera la indeterminació, es \textbf{multiplica i es divideix pel conjugat} (o expressió complementària):
+\[
+    \sqrt{f(x)} - \sqrt{g(x)} = \dfrac{\left(\sqrt{f(x)} - \sqrt{g(x)}\right)\left(\sqrt{f(x)} + \sqrt{g(x)}\right)}{\sqrt{f(x)} + \sqrt{g(x)}} = \dfrac{f(x) - g(x)}{\sqrt{f(x)} + \sqrt{g(x)}}.
+\]
+Aquesta transformació converteix la indeterminació $\infty - \infty$ en un quocient del tipus $\dfrac{\infty}{\infty}$, que es resol dividint pel terme dominant.
+}
+
+\caixa{exemple}{Aplicació del mètode del conjugat}{\label{ex:conjugat}
+Calcula el límit següent:
+\[
+    \limit{x}{+\infty}{\left( \sqrt{x^2 + 3x} - x \right)}
+\]
+\textbf{Resolució:}
+L'avaluació directa dona $\infty - \infty$. Multipliquem i dividim pel conjugat $\sqrt{x^2 + 3x} + x$:
+\[
+\begin{aligned}
+    \limit{x}{+\infty}{\dfrac{(\sqrt{x^2 + 3x} - x)(\sqrt{x^2 + 3x} + x)}{\sqrt{x^2 + 3x} + x}} &= \limit{x}{+\infty}{\dfrac{(x^2 + 3x) - x^2}{\sqrt{x^2 + 3x} + x}} \\
+    &= \limit{x}{+\infty}{\dfrac{3x}{\sqrt{x^2 + 3x} + x}}
+\end{aligned}
+\]
+Dividint ara numerador i denominador per la potència dominant $x$:
+\[
+    \limit{x}{+\infty}{\dfrac{3}{\sqrt{1 + \frac{3}{x}} + 1}} = \dfrac{3}{\sqrt{1+0} + 1} = \dfrac{3}{2}.
+\]
+}
+
+
+% -----------------------------------------------------------------
+% SUBANNEX 2: EXPRESSIONS INDETERMINADES EXPONENCIALS
+% -----------------------------------------------------------------
+\subannex{Expressions indeterminades exponencials}
+
+\paragraph{} Les funcions de la forma $f(x)^{g(x)}$ (amb $f(x) > 0$) s'anomenen funcions \textbf{exponencials-potencials}. No són funcions elementals simples, ja que tant la base com l'exponent varien simultàniament amb la variable $x$.
+
+\paragraph{} Segons el comportament límit de la base $f(x)$ i de l'exponent $g(x)$, es poden generar tres formes indeterminades exponencials principals:
+\begin{itemize}
+    \item \textbf{Indeterminació del tipus $1^\infty$}: Apareix quan la base tendeix a $1$ i l'exponent tendeix a $\pm\infty$.
+    \item \textbf{Indeterminació del tipus $0^0$}: Apareix quan la base tendeix a $0^+$ i l'exponent tendeix a $0$.
+    \item \textbf{Indeterminació del tipus $\infty^0$}: Apareix quan la base tendeix a $+\infty$ i l'exponent tendeix a $0$.
+\end{itemize}
+
+\caixa{prop}{Resolució de la indeterminació $1^\infty$ amb el nombre $e$}{\label{prop:indeterminacio_1_infinit}
+Si ens trobem davant d'un límit de la forma $\displaystyle \limit{x}{a}{f(x)^{g(x)}}$ on
+\[
+    \limit{x}{a}{f(x)} = 1 \quad \text{i} \quad \limit{x}{a}{g(x)} = \pm\infty,
+\]
+la indeterminació es resol relacionant-la amb la definició del nombre $e$:
+\[
+    \limit{x}{\pm\infty}{\left(1 + \dfrac{1}{x}\right)^x} = e.
+\]
+Això permet aplicar la fórmula pràctica equivalent:
+\[
+    \limit{x}{a}{f(x)^{g(x)}} = e^{\displaystyle \limit{x}{a}{g(x) \cdot \big(f(x) - 1\big)}}
+\]
+}
+
+\caixa{exemple}{Aplicació de la regla del nombre $e$}{\label{ex:nombre_e}
+Calcula el límit següent:
+\[
+    \limit{x}{+\infty}{\left( \dfrac{2x + 1}{2x - 3} \right)^{x + 2}}
+\]
+\textbf{Resolució:}
+Com que $\displaystyle \limit{x}{+\infty}{\dfrac{2x+1}{2x-3}} = 1$ i el grau de l'exponent tendeix a $+\infty$, apliquem la regla:
+\[
+    \limit{x}{+\infty}{\left( \dfrac{2x + 1}{2x - 3} \right)^{x + 2}} = e^{\displaystyle \limit{x}{+\infty}{(x + 2) \cdot \left( \dfrac{2x + 1}{2x - 3} - 1 \right)}}
+\]
+Operem l'exponent:
+\[
+    \limit{x}{+\infty}{(x + 2) \cdot \left( \dfrac{(2x + 1) - (2x - 3)}{2x - 3} \right)} = \limit{x}{+\infty}{\dfrac{4(x + 2)}{2x - 3}} = \limit{x}{+\infty}{\dfrac{4x + 8}{2x - 3}} = 2
+\]
+Per tant, el límit resulta $e^2$.
+}
+
+\paragraph{} Per a la resta d'indeterminacions exponencials ($0^0$ i $\infty^0$), així com per a determinats casos de $1^\infty$, el procediment general consisteix a transformar la funció mitjançant logaritmes i aplicar la \textbf{Regla de l'Hôpital}.
+
+\caixa{prop}{Regla de l'Hôpital (Enunciat general)}{\label{prop:lhopital}
+Siguin $f$ i $g$ dues funcions derivables en un entorn del punt $a$ (excepte potser en el mateix $a$). Si $\displaystyle \limit{x}{a}{\dfrac{f(x)}{g(x)}}$ presenta una indeterminació del tipus $\dfrac{0}{0}$ o $\dfrac{\pm\infty}{\pm\infty}$, aleshores:
+\[
+    \limit{x}{a}{\dfrac{f(x)}{g(x)}} = \limit{x}{a}{\dfrac{f'(x)}{g'(x)}},
+\]
+sempre que aquest darrer límit existeixi o sigui infinit.
+
+\medskip
+\textit{Nota}: Aquesta regla s'estudiarà en detall i es demanarà com a aplicació directa del càlcul diferencial en temes posteriors.
+}
+
+\caixa{exemple}{Càlcul de la indeterminació $0^0$: $\displaystyle \limit{x}{0^+}{x^x}$}{\label{ex:limit_x_x}
+Anem a calcular el límit exponencial $\displaystyle \limit{x}{0^+}{x^x}$, el qual presenta una indeterminació del tipus $0^0$.
+
+\medskip
+\textbf{a) Deducció de la identitat $x^x = e^{x\ln{x}}$:}
+Sigui $y = x^x$. Aplicant logaritmes neperians a ambdós costats de la igualtat:
+\[
+    \ln{y} = \ln{x^x} = x \ln{x}.
+\]
+Prenent ara la funció exponencial a banda i banda:
+\[
+    y = e^{\ln{y}} \implies x^x = e^{x\ln{x}}
+\]
+
+\textbf{b) Trasllat del límit a l'exponent:}
+Atès que la funció exponencial és contínua, podem intercanviar el límit amb la funció $e^t$:
+\[
+    \limit{x}{0^+}{x^x} = \limit{x}{0^+}{e^{x\ln{x}}} = e^{\left(\displaystyle \limit{x}{0^+}{x\ln{x}}\right)}
+\]
+
+\textbf{c) Transformació en quocient i aplicació de la Regla de l'Hôpital:}
+El límit de l'exponent $\displaystyle \limit{x}{0^+}{x\ln{x}}$ presenta una indeterminació de tipus $0 \cdot (-\infty)$. Per poder aplicar Hôpital, expressem el producte com un quocient:
+\[
+    x\ln{x} = \dfrac{\ln{x}}{\frac{1}{x}}
+\]
+Així s'obté una indeterminació del tipus $\dfrac{-\infty}{+\infty}$. Aplicant la Regla de l'Hôpital (derivant numerador i denominador):
+\[
+    \limit{x}{0^+}{\dfrac{\ln{x}}{\frac{1}{x}}} = \limit{x}{0^+}{\dfrac{(\ln{x})'}{\left(\frac{1}{x}\right)'}} = \limit{x}{0^+}{\dfrac{\frac{1}{x}}{-\frac{1}{x^2}}} = \limit{x}{0^+}{\left( \dfrac{1}{x} \cdot (-x^2) \right)} = \limit{x}{0^+}{(-x)} = 0
+\]
+
+\textbf{d) Conclusió del límit:}
+Substituint el valor trobat per a l'exponent en l'expressió original:
+\[
+    \limit{x}{0^+}{x^x} = e^0 = 1.
+\]
+}
+
+\notaLateral[6.0]{Derivades bàsiques utilitzades}{
+    Per aplicar la regla de l'Hôpital en l'exemple del límit $x^x$, s'utilitzen les derivades elementals següents:
+    \[
+        (\ln{x})' = \dfrac{1}{x}
+    \]
+    \[
+        \left(\dfrac{1}{x}\right)' = -\dfrac{1}{x^2}
+    \]
+}

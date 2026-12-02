@@ -1,0 +1,502 @@
+\section{Funcions contínues}\label{sec:funcions_continues}
+
+\subsection{Definició i primers exemples}
+
+\paragraph{}{En aquest apartat introduirem el concepte de continuïtat d’una funció, primer en un punt i després en intervals. També veurem alguns exemples senzills de funcions contínues i de funcions que no ho són.}
+
+\caixa{def}{continuïtat en un punt}{\label{def:continuitat_punt}
+    Es diu que una funció $f(x)$ és \textit{contínua en un punt} $x=a$ si es compleixen simultàniament les tres condicions següents:
+    \begin{enumerate}
+        \item $f(a)$ està definida.
+        \item Existeix el límit $\displaystyle \limit{x}{a}{f(x)}$.
+        \item Es compleix la igualtat
+        \[
+            \limit{x}{a}{f(x)} = f(a).
+        \]
+    \end{enumerate}
+}
+
+\caixa{def}{continuïtat en un interval}{\label{def:continuitat_interval}
+    Una funció $f(x)$ és contínua en un interval $I \subset \mathbb{R}$ si és contínua en tots i cadascun dels punts de $I$.
+}
+
+\caixa{prop}{Funcions contínues habituals}{\label{prop:funcions_continues}
+    Són contínues en el seu domini totes les funcions polinòmiques, exponencials, trigonomètriques i logarítmiques, així com les combinacions d’aquestes mitjançant suma, producte, quocient (si el denominador no s’anul·la) i composició.
+}
+
+\subsection{Exemples}
+
+\caixa{exemple}{funció polinòmica}{\label{ex:continuitat_polinomica}
+    La funció $f(x)=x^2-3x+2$ és contínua en tot $\mathbb{R}$, ja que és una funció polinòmica.
+}
+
+\caixa{exemple}{funció racional}{\label{ex:continuitat_racional}
+    La funció $f(x)=\dfrac{1}{x-1}$ és contínua en el seu domini $\mathbb{R}\setminus\{1\}$. En $x=1$ no és contínua perquè no hi està definida.
+}
+
+\caixa{exemple}{funció definida a trossos}{\label{ex:continuitat_trossos}
+    Considerem
+    \[
+        f(x)=
+        \begin{cases}
+            x+1, & x<0 \\
+            x^2, & x\geq 0
+        \end{cases}
+    \]
+    
+    Comprovem la continuïtat en $x=0$:
+    \[
+        \limit{x}{0^-}{f(x)} = 1, 
+        \qquad
+        \limit{x}{0^+}{f(x)} = 0, 
+        \qquad
+        f(0)=0.
+    \]
+    Atès que els límits laterals no coincideixen, la funció \textbf{no és contínua en $x=0$}.
+}
+
+\subsection{Tipus de discontinuïtats} \label{sec:tipus_discontinuitats}
+
+\paragraph{}{Quan una funció no és contínua en un punt, diem que hi ha una \textit{discontinuïtat}. Les discontinuïtats es classifiquen en diversos tipus, segons el comportament del límit.}
+
+\caixa{def}{discontinuïtat}{\label{def:discont}
+    Donada una funció $f(x)$ definida en un punt $x=a$, diem que $f$ té una \textit{discontinuïtat} en $a$ si no es compleix alguna de les tres condicions de la definició de continuïtat (vegeu \ref{def:continuitat_punt}).
+}
+
+\paragraph{}{Quan una funció presenta una discontinuïtat en $x=a$, aquesta es pot classificar en tres tipus principals segons el comportament dels límits laterals: \textit{evitable}, \textit{de salt finit} o \textit{de salt infinit}.}
+
+\notaLateral[5.5]{Terminologia sobre discontinuïtats}{
+    En alguns llibres de text es distingeix entre \textit{discontinuïtat de salt} (quan els límits laterals són finits i diferents) i \textit{discontinuïtat infinita} (quan algun dels límits laterals és infinit).  
+
+    En aquest material, per reforçar el paral·lelisme didàctic, es fa servir la classificació en \textbf{discontinuïtat de salt finit} i \textbf{discontinuïtat de salt infinit}.  
+    Cal tenir present que el cas de “salt infinit” correspon al que habitualment s’anomena simplement “discontinuïtat infinita”.
+}
+
+\caixa{def}{discontinuïtat evitable}{\label{def:discont_evitable}
+    En un punt $x=a$ hi ha una discontinuïtat \textbf{evitable} si:
+    \[
+        \limit{x}{a}{f(x)} \text{ existeix i és finit}, \qquad \text{però } f(a)\; \text{no existeix o bé } f(a)\neq \limit{x}{a}{f(x)}.
+    \]
+}
+
+\caixa{def}{discontinuïtat de salt finit}{\label{def:discont_salt}
+    En un punt $x=a$ hi ha una discontinuïtat \textbf{de salt finit} si existeixen els límits laterals
+    \[
+        \limit{x}{a^-}{f(x)} \quad\text{i}\quad \limit{x}{a^+}{f(x)},
+    \]
+    però són finits i diferents.
+}
+
+\caixa{def}{discontinuïtat de salt infinit}{\label{def:discont_infinita}
+    En un punt $x=a$ hi ha una discontinuïtat  \textbf{de salt infinit} o \textbf{infinita} si almenys un dels límits laterals és infinit:
+    \[
+        \limit{x}{a^-}{f(x)}=\pm\infty \quad\text{o}\quad \limit{x}{a^+}{f(x)}=\pm\infty.
+    \]
+}
+
+\subsubsection{Exemples de discontinuïtats}
+
+Tot seguit es presenten alguns exemples de discontinuïtats i el seu estudi:
+
+\caixa{exemple}{discontinuïtat evitable}{\label{ex:discont_evitable}
+    La funció
+    \[
+        f(x)=\frac{x^2-1}{x-1}, \quad x\neq 1
+    \]
+    presenta discontinuïtat en $x=1$.  
+    De fet,
+    \[
+        \limit{x}{1}{f(x)} = \limit{x}{1}{\frac{\cancel{(x-1)}(x+1)}{\cancel{x-1}}} = \limit{x}{1}{(x+1)} = 2,
+    \]
+    però $f(1)$ no està definit. Per tant, és una discontinuïtat evitable.
+
+    Observem que hem fet la descomposició factorial del numerador ja que estem davant d'un cas d'indeterminació del tipus $\frac{0}{0}$ que cal resoldre.
+    
+    \begin{center}
+    \begin{tikzpicture}[scale=0.9]
+        \begin{axis}[
+            axis lines=middle,
+            xmin=-3,xmax=3,
+            ymin=-1,ymax=5,
+            xlabel=$x$, ylabel=$y$,
+            domain=-3:3,
+            samples=200,
+            smooth,
+            grid=both
+        ]
+        \addplot[blue,thick] {x+1};
+        \addplot[white,only marks,mark=*] coordinates {(1,2)}; % punt ocult
+        \addplot[blue,only marks,mark=o,mark size=2pt] coordinates {(1,2)}; % forat
+        \end{axis}
+    \end{tikzpicture}
+    \end{center}
+}
+
+\notaLateral[13.2]{Discontinuïtats evitables}{
+    Aquest tipus de discontinuïtat es pot "reparar" redefinint la funció en aquell punt amb el valor del límit.  
+    Per exemple, a l’exemple \ref{ex:discont_evitable} si definíssim $f(1)=2$, la funció passaria a ser contínua en $x=1$.
+}
+
+\caixa{exemple}{discontinuïtat de salt}{\label{ex:discont_salt}
+    Considerem
+    \[
+        f(x)=
+        \begin{cases}
+            1, & x<0 \\
+            2, & x\geq 0
+        \end{cases}
+    \]
+    Els límits laterals són $\limit{x}{0^-}{f(x)}=1$ i $\limit{x}{0^+}{f(x)}=2$.  
+    Com que són diferents, en $x=0$ hi ha una discontinuïtat de salt.
+    
+    \begin{center}
+    \begin{tikzpicture}[scale=0.9]
+      \begin{axis}[
+        axis lines=middle,
+        xmin=-3, xmax=3,
+        ymin=0, ymax=3,
+        xlabel={$x$}, ylabel={$y$},
+        grid=both
+      ]
+        \addplot[blue, thick, domain=-3:0] {1};
+        \addplot[only marks, mark=o, mark size=2pt, draw=blue] coordinates {(0,1)};
+        \addplot[blue, thick, domain=0:3] {2};
+        \addplot[only marks, mark=*, draw=blue] coordinates {(0,2)};
+      \end{axis}
+    \end{tikzpicture}
+    \end{center}
+}
+
+\caixa{exemple}{discontinuïtat infinita}{\label{ex:discont_infinita}
+    La funció $f(x)=\dfrac{1}{x}$ té una discontinuïtat en $x=0$, ja que
+    \[
+        \limit{x}{0^-}{f(x)}=-\infty, \qquad \limit{x}{0^+}{f(x)}=+\infty.
+    \]
+    Per tant, la discontinuïtat és infinita.
+    
+    \begin{center}
+    \begin{tikzpicture}[scale=0.9]
+        \begin{axis}[
+            axis lines=middle,
+            xmin=-3,xmax=3,
+            ymin=-5,ymax=5,
+            xlabel=$x$, ylabel=$y$,
+            domain=-3:-0.1,
+            samples=200,
+            smooth,
+            grid=both
+        ]
+        \addplot[blue,thick] {1/x};
+        \addplot[blue,thick,domain=0.1:3] {1/x};
+        \end{axis}
+    \end{tikzpicture}
+    \end{center}
+}
+
+\subsection{Estudi de la continuïtat de funcions}
+
+\subsubsection{Guia general per a l'estudi de la continuïtat}
+
+\paragraph{}{L'estudi de la continuïtat d'una funció consisteix a determinar en quins punts és contínua i a classificar el tipus de discontinuïtat en aquells on no ho és. Les funcions elementals, amb excepció de les definides a trossos, són contínues en tot el seu domini. Per aquest motiu, el primer pas serà sempre l'estudi del domini de la funció.}
+
+\paragraph{}{Tot seguit es mostra una guia general dels passos a seguir per estudiar la continuïtat de funcions elementals. Tot i que pot haver-hi variacions depenent del tipus de funció, aquestes consideracions són vàlides de manera general.}
+
+\notaLateral[-1.5]{Funcions elementals}{
+    Recordem que les funcions polinòmiques, racionals, irracionals, exponencials, trigonomètriques i logarítmiques són contínues en tot el seu domini.  
+    Per això, l'estudi de la continuïtat se centra sobretot en:
+    \begin{enumLat}
+        \item Punts exclosos del domini.
+        \item Extrems del domini.
+        \item Punts de transició en funcions definides a trossos.
+    \end{enumLat}
+}
+
+\paragraph{}{Sigui $f$ una funció real de variable real elemental.}
+\begin{enumerate}
+    \item Determinem el domini $D$ de la funció.
+    \begin{enumerate}
+        \item Si la funció \textbf{no està definida a trossos}, serà contínua en tots els punts del seu domini $D$.
+        \item Si la funció \textbf{està definida a trossos}, serà contínua en l'interior de cada interval de definició (on les diferents branques siguin funcions elementals), però caldrà analitzar la continuïtat en els punts de contacte entre trossos (pas 4), encara que pertanyin al domini.
+    \end{enumerate}
+    
+    \item Analitzem els punts aïllats de $\mathbb{R}$ que no pertanyen al domini $D$, però que són propers a ell.
+    \begin{enumerate}
+        \item Si el límit $\displaystyle \limit{x}{a}{f(x)}$ existeix i és finit, hi ha una discontinuïtat evitable.
+        \item Si el límit és $\infty$, $+\infty$ o $-\infty$, hi ha una discontinuïtat de salt infinit.
+    \end{enumerate}
+    
+    \item Estudiem el comportament de la funció en els extrems del domini $D$ (quan aquests són nombres reals i no $\pm\infty$).  
+    En aquests casos només tindrà sentit un dels límits laterals, però cal calcular-lo perquè pot donar lloc a asímptotes verticals.
+    
+    \item Si la funció és definida a trossos, cal analitzar el comportament en els punts de contacte entre els diferents intervals de definició. En concret, sempre que tingui sentit, calculem:
+    \[
+        L_1=\limit{x}{a^-}{f(x)}, 
+        \quad L_2=\limit{x}{a^+}{f(x)},
+        \quad f(a).
+    \]
+    Aleshores:
+    \begin{enumerate}
+        \item Si $L_1=L_2=f(a)$, la funció és contínua en $a$.
+        \item Si $L_1=L_2\neq f(a)$ i són reals, hi ha una discontinuïtat evitable.
+        \item Si $L_1\neq L_2$ i tots dos són reals, hi ha una discontinuïtat de salt finit.
+        \item Si $L_1$ o $L_2$ són infinits, hi ha una discontinuïtat de salt infinit.
+    \end{enumerate}
+
+    \item Sempre que tingui sentit, estudiarem els límits a $+\infty$ i $-\infty$ per detectar si hi ha asímptotes horitzontals o obliqües.
+\end{enumerate}
+
+\subsubsection{Exemples}
+
+\caixa{exemple}{funció polinòmica}{\label{ex:continuitat_polinomi}
+    Considerem la funció
+    \[
+        f(x) = 2x^3 - 5x + 1.
+    \]
+
+    \textbf{Pas 1. Domini.}  
+    Com que és una funció polinòmica, el seu domini és tot $\mathbb{R}$.
+
+    \textbf{Pas 2. Punts exclosos del domini.}  
+    No n’hi ha, ja que $D=\mathbb{R}$.
+
+    \textbf{Pas 3. Extrems del domini.}  
+    No hi ha extrems reals exclosos del domini.
+
+    \textbf{Pas 4. Definició a trossos.}  
+    La funció no està definida a trossos.
+
+    \textbf{Pas 5. Comportament asimptòtic.}  
+    La funció no té asímptotes.
+
+    \medskip
+    Per tant, podem concloure que la funció $f(x)=2x^3-5x+1$ és contínua en tot $\mathbb{R}$.
+    
+    \begin{center}
+    \begin{tikzpicture}[scale=0.9]
+      \begin{axis}[
+        axis lines=middle,
+        xmin=-3, xmax=3,
+        ymin=-10, ymax=10,
+        xlabel={$x$}, ylabel={$y$},
+        grid=both,
+        samples=200,
+        domain=-3:3
+      ]
+        \addplot[blue, thick, smooth] {2*x^3 - 5*x + 1};
+      \end{axis}
+    \end{tikzpicture}
+    \end{center}
+}
+
+\caixa{exemple}{funció racional amb discontinuïtat evitable i asimptòtica}{\label{ex:continuitat_racional_mixta}
+    Considerem la funció
+    \[
+        f(x)=\frac{x-1}{x^{2}-1}.
+    \]
+    El denominador factoritza com $(x-1)(x+1)$, i per tant
+    \[
+        f(x)=\frac{x-1}{(x-1)(x+1)}=\frac{1}{x+1},\qquad x\ne \pm 1.
+    \]
+
+    \textbf{Pas 1. Domini.}  
+    El domini és $D=\mathbb{R}\setminus\{-1,\,1\}$.
+
+    \textbf{Pas 2. Punts exclosos del domini.}  
+    Són $a=-1$ i $a=1$.
+    \begin{itemize}
+        \item En $x=1$,
+        \[
+            \limit{x}{1}{f(x)}=\limit{x}{1}{\frac{1}{x+1}}=\frac{1}{2}.
+        \]
+        El límit existeix i és finit, però $f(1)$ no està definit $\Rightarrow$ \textbf{discontinuïtat evitable} (forat) en $x=1$.
+        \item En $x=-1$,
+        \[
+            \limit{x}{-1^-}{\frac{1}{x+1}}=-\infty, \qquad \limit{x}{-1^+}{\frac{1}{x+1}}=+\infty.
+        \]
+        Hi ha \textbf{discontinuïtat de salt infinit} (asímptota vertical $x=-1$).
+    \end{itemize}
+
+    \textbf{Pas 3. Extrems del domini.}  
+    No hi ha extrems reals finits al domini. Per tant, no cal estudiar-ne cap. L'estudi dels extrems infinits el farem al pas 5.
+
+    \textbf{Pas 4. Definició a trossos.}  
+    No és una funció definida a trossos.
+
+    \textbf{Pas 5. Comportament asimptòtic.}  
+    Tal com hem vist, la funció té una asímptota vertical ($x=-1$) i una d'horitzontal ($y=0$). No té asímptotes obliqües.
+
+    \medskip
+    Per tant, podem concloure que $f$ és contínua en tot el seu domini $D=\mathbb{R}\setminus\{-1,\,1\}$, amb discontinuïtat \textit{evitable} en $x=1$ i \textit{asimptòtica} (salt infinit) en $x=-1$.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.9]
+      \begin{axis}[
+        axis lines=middle,
+        xmin=-3, xmax=5,
+        ymin=-6, ymax=6,
+        xlabel={$x$}, ylabel={$y$},
+        grid=both
+      ]
+        % Gràfica de f(x)=1/(x+1) en els intervals on no travessa l'asímptota
+        \addplot[blue, thick, domain=-3:-1.1, samples=200, smooth] {1/(x+1)};
+        \addplot[blue, thick, domain=-0.9:5, samples=200, smooth] {1/(x+1)};
+        % Forat en x=1: valor límit 1/2
+        \addplot[only marks, mark=*, mark options={fill=white,draw=blue}, mark size=2pt] coordinates {(1,0.5)};
+        % Asímptotes
+        \addplot[gray, dashed] coordinates {(-1,-6) (-1,6)};   % x=-1
+        \addplot[gray, dashed, domain=-3:5] {0};               % y=0
+      \end{axis}
+    \end{tikzpicture}
+    \end{center}
+}
+
+\caixa{exemple}{funció definida a trossos amb salt finit i salt infinit}{\label{ex:continuitat_trossos_salts}
+    Considerem la funció definida a trossos
+    \[
+        f(x)=
+        \begin{cases}
+            2, & x<0 \\[4pt]
+            -x+1, & 0 \le x < 2 \\[4pt]
+            \dfrac{1}{x-2}, & x>2
+        \end{cases}
+    \]
+
+    \textbf{Pas 1. Domini.}  
+    El domini és $D=\mathbb{R}\setminus\{2\}$, atès que el tercer tros no està definit a $x=2$.
+
+    \textbf{Pas 2. Punts exclosos del domini.}  
+    L’únic punt exclòs és $a=2$.  
+    \[
+        \limit{x}{2^-}{f(x)}=\limit{x}{2^-}{(-x+1)}=-1, 
+        \qquad 
+        \limit{x}{2^+}{f(x)}=\limit{x}{2^+}{\frac{1}{x-2}}=+\infty.
+    \]
+    Com que almenys un límit lateral és infinit, en $x=2$ hi ha una \textbf{discontinuïtat de salt infinit} (asímptota vertical $x=2$).
+
+    \textbf{Pas 3. Extrems del domini.}  
+    No hi ha extrems reals del domini a estudiar (el domini és obert a $2$ i s’estén a $\pm\infty$).
+
+    \textbf{Pas 4. Punts de contacte entre trossos.}  
+    En $a=0$:
+    \[
+        L_1=\limit{x}{0^-}{f(x)}=2,\qquad 
+        L_2=\limit{x}{0^+}{f(x)}=\limit{x}{0^+}{(-x+1)}=1,\qquad 
+        f(0)=1.
+    \]
+    Com que $L_1\neq L_2$ i tots dos són reals, en $x=0$ hi ha una \textbf{discontinuïtat de salt finit}.
+
+    \textbf{Pas 5. Comportament asimptòtic.}  
+    Hem vist que hi ha una asímptota vertical en $x=2$ i una d'horitzontal en $y=0$. No té asímptotes obliqües.
+
+    \medskip
+    Podem concloure que $f$ és contínua a cada tros del seu domini i presenta:
+    \begin{itemize}
+        \item Salt finit en $x=0$ (canvi de $2$ a $1$).
+        \item Salt infinit en $x=2$ (asímptota vertical).
+    \end{itemize}
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.9]
+      \begin{axis}[
+        axis lines=middle,
+        xmin=-4, xmax=4.5,
+        ymin=-4, ymax=4,
+        xlabel={$x$}, ylabel={$y$},
+        grid=both
+      ]
+        % TROS 1: constant y=2 per x<0
+        \addplot[blue, thick, domain=-4:-0.05, samples=2] {2};
+        % Punt obert a (0,2)
+        \addplot[only marks, mark=o, draw=blue, mark size=2pt] coordinates {(0,2)};
+
+        % TROS 2: recta y=-x+1 per 0<=x<2
+        \addplot[blue, thick, domain=0:1.95, samples=200, smooth] {-x+1};
+        % Punt ple a (0,1) (inclòs)
+        \addplot[only marks, mark=*, draw=blue, fill=blue] coordinates {(0,1)};
+        % Punt obert a (2,-1) (no inclòs)
+        \addplot[only marks, mark=o, draw=blue, mark size=2pt] coordinates {(2,-1)};
+
+        % TROS 3: hiperbola y=1/(x-2) per x>2
+        \addplot[blue, thick, domain=2.05:4.5, samples=200, smooth] {1/(x-2)};
+
+        % Asímptota vertical a x=2
+        \addplot[gray, dashed] coordinates {(2,-4) (2,4)};
+      \end{axis}
+    \end{tikzpicture}
+    \end{center}
+}
+
+\subsection{Activitats de consolidació}
+
+\begin{questions}[resume]
+    \item \textitem{Verificació de les condicions de continuïtat en un punt} Basant-vos en la Definició~\ref{def:continuitat_punt}, comproveu si les funcions següents són contínues en el punt indicat verificant cadascuna de les tres condicions de continuïtat:
+        \begin{questions}
+            \item $f(x) = x^3 - 2x + 5$ en $x = 2$
+            \item $f(x) = \dfrac{x + 2}{x - 1}$ en $x = 1$
+            \item $f(x) = \dfrac{x^2 - 9}{x - 3}$ en $x = 3$
+            \item $f(x) = \begin{cases} x + 1, & \text{si } x < 0 \\ 1, & \text{si } x \geq 0 \end{cases}$ en $x = 0$
+        \end{questions}
+
+    \item \textitem{Intervals de continuïtat en funcions elementals} Tenint en compte la Proposició~\ref{prop:funcions_continues}, determineu el domini i els intervals de continuïtat de les funcions següents:
+        \begin{multicols}{2}
+        \begin{questions}
+            \item $f(x) = 4x^3 - 7x + 1$
+            \item $f(x) = \dfrac{2x + 1}{x^2 - 4}$
+            \item $f(x) = \sqrt{x - 3}$
+            \item $f(x) = \e^{2x - 1}$
+            \item $f(x) = \ln(x + 2)$
+            \item $f(x) = \dfrac{x}{x^2 + 1}$
+        \end{questions}
+        \end{multicols}
+
+    \item \textitem{Classificació de discontinuïtats} A partir de les definicions dels diferents tipus de discontinuïtat (Definició~\ref{def:discont_evitable}, Definició~\ref{def:discont_salt} i Definició~\ref{def:discont_infinita}), calculeu els límits corresponents i classifiqueu la discontinuïtat que presenta cada funció en el punt $x = a$:
+        \begin{questions}
+            \item $f(x) = \dfrac{x^2 - 4}{x - 2}$ en $a = 2$
+            \item $f(x) = \dfrac{3}{x + 1}$ en $a = -1$
+            \item $f(x) = \begin{cases} 2x - 1, & \text{si } x < 1 \\ x^2 + 2, & \text{si } x \geq 1 \end{cases}$ en $a = 1$
+            \item $f(x) = \begin{cases} \e^x, & \text{si } x < 0 \\ x + 2, & \text{si } x \geq 0 \end{cases}$ en $a = 0$
+        \end{questions}
+
+    \item \textitem{Estudi de discontinuïtats en funcions racionals} Seguint el procediment il·lustrat a l'Exemple~\ref{ex:continuitat_racional_mixta}, trobeu els punts exclosos del domini de les funcions racionals següents, calculeu els seus límits i determineu si es tracta de discontinuïtats evitables o de salt infinit:
+        \begin{multicols}{2}
+        \begin{questions}
+            \item $f(x) = \dfrac{x^2 - 1}{x + 1}$
+            \item $f(x) = \dfrac{x + 2}{x^2 - 4}$
+            \item $f(x) = \dfrac{x^2 - 5x + 6}{x^2 - 9}$
+            \item $f(x) = \dfrac{2}{x^2 - 3x}$
+        \end{questions}
+        \end{multicols}
+
+    \item \textitem{Continuïtat en funcions definides a trossos} Analitzeu el comportament en els punts de contacte entre intervals seguint la metodologia de l'Exemple~\ref{ex:continuitat_trossos_salts} i estudieu la continuïtat de les funcions següents a tot $\mathbb{R}$:
+        \begin{questions}
+            \item $f(x) = \begin{cases} x^2 - 1, & \text{si } x < 2 \\ 2x - 1, & \text{si } x \geq 2 \end{cases}$
+            \item $g(x) = \begin{cases} \dfrac{1}{x}, & \text{si } x < 0 \\[6pt] x + 1, & \text{si } 0 \le x < 3 \\[6pt] 4, & \text{si } x \geq 3 \end{cases}$
+            \item $h(x) = \begin{cases} \e^{x}, & \text{si } x \le 0 \\ \log{}{x + 1} + 1, & \text{si } x > 0 \end{cases}$
+        \end{questions}
+
+    \item \textitem{Càlcul de paràmetres per garantir la continuïtat} Aplicant la definició de continuïtat en un punt (Definició~\ref{def:continuitat_punt}), trobeu el valor del paràmetre real $k$ (o $a$) perquè les funcions següents siguin contínues en tot el seu domini:
+        \begin{questions}
+            \item $f(x) = \begin{cases} x^2 + k, & \text{si } x < 2 \\ 3x - 1, & \text{si } x \geq 2 \end{cases}$
+            \item $g(x) = \begin{cases} \dfrac{x^2 - 16}{x - 4}, & \text{si } x \neq 4 \\[8pt] k, & \text{si } x = 4 \end{cases}$
+            \item $h(x) = \begin{cases} a x + 2, & \text{si } x \le 1 \\ 2x^2 - a, & \text{si } x > 1 \end{cases}$
+        \end{questions}
+
+    \item \textitem{Estudi global de la continuïtat de diferents tipus de funcions} Seguint els passos de la \textbf{Guia general per a l'estudi de la continuïtat}, feu un estudi complet de la continuïtat de cadascuna de les funcions següents. Indiqueu el domini, els intervals on la funció és contínua i el tipus concret de discontinuïtat (evitable, de salt finit o de salt infinit) en els punts on no ho sigui:
+        \begin{multicols}{2}
+        \begin{questions}
+            % Polinòmiques i Racionals
+            \item $f(x) = -x^4 + 3x^2 - 2$
+            \item $f(x) = \dfrac{x + 3}{x^2 - 1}$
+            \item $f(x) = \dfrac{x^2 - 2x}{x^2 - 4}$
+            
+            % Radicals, Exponencials i Logarítmiques
+            \item $f(x) = \sqrt{2x - 6}$
+            \item $f(x) = \e^{\frac{1}{x}}$
+            \item $f(x) = \ln{x^2 - 4}$
+            
+            % A trossos
+            \item $f(x) = \begin{cases} 2x + 3, & \text{si } x < -1 \\ x^2, & \text{si } -1 \le x < 2 \\ 5 - x, & \text{si } x \geq 2 \end{cases}$
+            \item $f(x) = \begin{cases} \dfrac{1}{x - 1}, & \text{si } x < 1 \\[8pt] x^2 - 1, & \text{si } x \geq 1 \end{cases}$
+        \end{questions}
+        \end{multicols}
+\end{questions}

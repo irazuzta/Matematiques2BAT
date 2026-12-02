@@ -1,0 +1,14 @@
+\chapter{\@tema}
+%\thispagestyle{empty}
+\begin{tikzpicture}[overlay, remember picture]
+    % Fons blau per a la capçalera
+    \fill[Blue1] (current page.north west) rectangle ($(current page.north east)+(0,-1in)$);
+\end{tikzpicture}
+\begin{tikzpicture}[remember picture, overlay]
+    % Inserir una imatge a la cantonada inferior dreta amb marge
+    \node[anchor=south east, xshift=-2cm, yshift=2cm, opacity=0.4] at (current page.south east) {
+        \includegraphics[width=2cm]{Imatges/Logo_mat.png}
+    };
+\end{tikzpicture}
+\minitoc % Insereix el minitoc per a aquest capítol
+\restoregeometry

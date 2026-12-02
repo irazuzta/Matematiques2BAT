@@ -1,0 +1,87 @@
+\documentclass[twoside,a4paper,11pt,explicit]{book}
+
+\PassOptionsToPackage{table}{xcolor}
+
+\usepackage[catalan]{babel} % Gestió de la configuració lingüística del document
+\usepackage{lipsum}         % Per generar text d'exemple
+\usepackage{minitoc}        % Per generar els índexos de capítol
+\usepackage{geometry}
+\usepackage{fp}
+\usepackage{cancel}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[table]{xcolor}  % Per generar taules enriquides
+\usepackage{schemata}       % Paquet per generar esquemes matemàtics i lògics
+\usepackage{booktabs,multirow,array,colortbl}
+\usepackage{nicematrix}     % taules amb blocs i colors robustos
+\usepackage{adjustbox}
+\usepackage{tabularx,xcolor}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}} % columna centrada h i v
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}} % columna esquerra vcentrada
+\usepackage{multicol}
+\usepackage{makecell}
+\usepackage{pdflscape}
+\usepackage{fullwidth}
+\usepackage{caption}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+
+%-- PAQUETS PROPIS --
+\usepackage{Paquets/matematiques}   % Paquet amb macros i constants matemàtiques
+\usepackage{Paquets/constDef}       % Paquet de definicions i constants
+\usepackage{Paquets/configuracio}   % Paquet amb la connfiguració general 
+\usepackage{Paquets/caixes}         % Paquet amb macros per tractar caixes
+\usepackage{Paquets/funcsAux}       % Paquet amb macros auxiliars
+\usepackage{Paquets/autoavaluacio}  % Paquest amb macros per a l'apartat d'autoavaluació
+
+\dominitoc % Activa les taules de contingut locals als capítol
+
+\includeonly
+{
+    Apartats/Auto-avaluacio-pre,
+    Apartats/Index,
+    Apartats/Funcions,
+    Apartats/Limits,
+    Apartats/Continuitat,
+    Apartats/Teorema_Bolzano,
+    Apartats/Activitats_finals,
+    Apartats/Annex-entrepa,
+    Apartats/Annex_disc_2a_especie,
+    Apartats/Annex_indeterminacions,
+    Apartats/Taules_i_figures
+}
+
+
+\begin{document}
+    \maketitle %Generem la portada
+    \customtableofcontents{false}   %Dintre d'aquesta macro es neteja el format i queda una pàgina en blanc
+    
+    \newgeometry{
+        left=2cm,
+        right=2cm
+    }
+    \pagestyle{fancy} % <--- AFEGIR AQUESTA LÍNIA AQUÍ PER AFORÇAR FANCYHDR
+    
+    \makeatletter
+    
+    % --Inicialitzem el comptador de capítols al capítol corresponent
+    \setcounter{chapter}{\@capitol}
+    \FPset{\myResult}{\value{chapter}-1}
+    \setcounter{chapter}{\myResult} % Ens assegurem que comença pel capítol apropiat
+
+    %----
+    
+    \include{Apartats/Index}
+    \include{Apartats/Auto-avaluacio-pre}
+    \include{Apartats/Funcions}
+    \include{Apartats/Limits}
+    \include{Apartats/Continuitat}
+    \include{Apartats/Teorema_Bolzano}
+    \include{Apartats/Activitats_finals}
+    \include{Apartats/Annex-entrepa}
+    \include{Apartats/Annex_disc_2a_especie}
+    \include{Apartats/Annex_indeterminacions}
+    \include{Apartats/Taules_i_figures}
+    
+    \makeatother
+\end{document}

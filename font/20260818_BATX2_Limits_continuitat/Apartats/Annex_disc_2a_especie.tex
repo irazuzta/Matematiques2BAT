@@ -1,0 +1,157 @@
+% =================================================================
+% ANNEX B: DISCONTINUÏTATS DE 2A ESPÈCIE
+% =================================================================
+
+\annex{Discontinuïtats de 2a espècie}\label{sec:annex_discontinuitats_2a}
+
+\paragraph{} En el desenvolupament del capítol (Secció \ref{sec:tipus_discontinuitats}), s'ha presentat la classificació habitual de les discontinuïtats en tres categories principals: evitables, de salt finit i de salt infinit. Aquesta classificació cobreix la pràctica totalitat de les funcions elementals estudiades al batxillerat i és l'exigida en les proves d'accés a la universitat (PAU).
+
+\paragraph{} Tanmateix, des del punt de vista rigorós de l'anàlisi matemàtica, existeixen situacions on el comportament d'una funció en un entorn d'un punt $x=a$ no s'ajusta a cap d'aquests tres casos. Aquest annex analitza les anomenades \textbf{discontinuïtats de 2a espècie} (o discontinuïtats essencials), un concepte complementari que permet obtenir una visió completa de la continuïtat funcional.
+
+% -----------------------------------------------------------------
+% SUBANNEX B.1: DEFINICIÓ I FONAMENT TEÒRIC
+% -----------------------------------------------------------------
+\subannex{Definició i classificació rigorosa}
+
+\paragraph{} Recordem que per tal que una funció $f(x)$ sigui contínua en $x=a$, cal que els dos límits laterals existeixin, siguin finits i coincideixin amb el valor de la imatge $f(a)$. Quan algun dels límits laterals falla en la seva existència bàsica, entrem en el domini de la segona espècie.
+
+\caixa{prop}{Discontinuïtat de 2a espècie}{\label{prop:def_disc_2a_especie}
+Una funció $f(x)$ presenta una \textbf{discontinuïtat de 2a espècie} en un punt $x=a$ si \textbf{almenys un dels dos límits laterals no existeix}, és a dir:
+\[
+    \limit{x}{a^{-}}{f(x)} \quad \text{no existeix} \quad \text{o bé} \quad \limit{x}{a^{+}}{f(x)} \quad \text{no existeix}.
+\]
+\textit{Nota}: La no-existència d'un límit lateral pot ser deguda a dos motius principals:
+\begin{enumerate}
+    \item La funció presenta un \textbf{comportament oscil·latori infinit} en les proximitats de $a$.
+    \item El punt $a$ és un \textbf{extrem del domini de definició}, de manera que la funció no està definida a un dels costats de $a$ i, per tant, el límit lateral corresponent no té sentit en el camp real $\mathbb{R}$.
+\end{enumerate}
+}
+
+\notaLateral[15.0]{Nomenclatura segons diferents autors}{
+    En determinats tractats d'anàlisi matemàtica, les discontinuïtats es divideixen unicament en dues espècies:
+    \begin{itemize}
+        \item \textbf{1a espècie}: Existeixen els dos límits laterals (siguin finits o infinits). Inclou les evitables, les de salt finit i les de salt infinit.
+        \item \textbf{2a espècie}: Almenys un dels límits laterals no existeix.
+    \end{itemize}
+    En el nostre curs, mantenim la classificació en 4 blocs per a més claredat didàctica.
+}
+
+\paragraph{} Per tal de disposar d'una visió global de totes les possibilitats analítiques, la taula següent sintetitza el Quadre General de Discontinuïtats Puntuals:
+
+\bigskip
+{\centering
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{adjustbox}{max width=\linewidth}
+\begin{NiceTabular}{
+    >{\centering\arraybackslash}m{0.25\linewidth}
+    >{\centering\arraybackslash}m{0.42\linewidth}
+    >{\centering\arraybackslash}m{0.28\linewidth}
+}[code-before = {\arrayrulecolor{TaulaPropRule}}, rules/width=0.8pt]
+    \toprule
+    \rowcolor{TaulaPropHdr}\textbf{Tipus de discontinuïtat} & \textbf{Condició sobre els límits laterals} & \textbf{Observacions / Classificació} \\
+    \midrule
+    \rowcolor{TaulaPropBandPos} Evitable & $\limit{x}{a^-}{f(x)} = \limit{x}{a^+}{f(x)} = L \in \mathbb{R}$ & $f(a)$ no existeix o $f(a) \neq L$ \\
+    \rowcolor{TaulaPropBandPos} Salt finit & $\limit{x}{a^-}{f(x)} \neq \limit{x}{a^+}{f(x)} \quad (\text{ambdós } \in \mathbb{R})$ & Salt $|L_1 - L_2| < \infty$ \\
+    \rowcolor{TaulaPropBandPos} Salt infinit & $\limit{x}{a^-}{f(x)} = \pm\infty \quad \text{o} \quad \limit{x}{a^+}{f(x)} = \pm\infty$ & Genera asímptota vertical \\
+    \midrule
+    \rowcolor{TaulaPropBandNeg} \textbf{2a espècie} & \textbf{Almenys un dels límits laterals no existeix} & \textbf{Oscil·lació o fora de domini} \\
+    \bottomrule
+\end{NiceTabular}
+\end{adjustbox}
+\captionof{table}[Classificació general de discontinuïtats]{Quadre comparatiu global de les discontinuïtats puntuals segons l'existència i naturalesa dels límits laterals.}
+\par}
+\bigskip
+
+% -----------------------------------------------------------------
+% SUBANNEX B.2: CASOS CARACTERÍSTICS I EXEMPLES
+% -----------------------------------------------------------------
+\subannex{Casos característics}
+
+\paragraph{} A continuació s'estudien detalladament els dos escenaris on apareixen discontinuïtats de 2a espècie.
+
+\subsubsection*{A) Discontinuïtat per oscil·lació infinita}
+
+\paragraph{} Apareix en funcions on l'argument varia de manera infinitament ràpida quan ens acostem al punt $a$, provocant que la funció oscil·li indefinidament entre dos valors sense estabilitzar-se mai al voltant de cap límit concret.
+
+\caixa{exemple}{Funció oscil·latòria $\sin(1/x)$}{\label{ex:disc_2a_sin_1_x}
+Estudieu la continuïtat de la funció $f(x) = \sin\left(\dfrac{1}{x}\right)$ en el punt $x=0$.
+
+\medskip
+\textbf{Resolució:}
+\begin{enumerate}
+    \item \textbf{Domini:} La funció no està definida en $x=0$, ja que el denominador s'anul·la. Per tant, $D(f) = \mathbb{R} \setminus \{0\}$.
+    \item \textbf{Estudi del límit quan $x \to 0$:} Quan $x \to 0$, l'expressió $\dfrac{1}{x}$ tendeix a $\pm\infty$. La funció sinus pren de manera periòdica tots els valors de l'interval $[-1, 1]$ a mesura que el seu argument creix cap a l'infinit.
+    \item \textbf{Conclusió:} Com que la funció oscil·la infinitament entre $-1$ i $1$ en qualsevol entorn de $x=0$, ni el límit per l'esquerra $\displaystyle \limit{x}{0^-}{\sin(1/x)}$ ni el límit per la dreta $\displaystyle \limit{x}{0^+}{\sin(1/x)}$ no existeixen.
+\end{enumerate}
+Per tant, la funció $f(x) = \sin\left(\dfrac{1}{x}\right)$ presenta una \textbf{discontinuïtat de 2a espècie} en $x=0$.
+}
+
+\bigskip
+{\centering
+\begin{tikzpicture}[scale=0.95]
+    % Eixos coordenats
+    \draw[->, gray, thick] (-0.5,0) -- (5.2,0) node[right] {\tiny $x$};
+    \draw[->, gray, thick] (0,-1.6) -- (0,1.6) node[above] {\tiny $y$};
+    
+    % Línies de cota [-1, 1]
+    \draw[gray, dashed] (-0.2,1) -- (5,1) node[right] {\tiny $y=1$};
+    \draw[gray, dashed] (-0.2,-1) -- (5,-1) node[right] {\tiny $y=-1$};
+    
+    % Etiquetes d'eixos
+    \node[left] at (0,1) {\tiny $1$};
+    \node[left] at (0,-1) {\tiny $-1$};
+    \node[below left] at (0,0) {\tiny $0$};
+    
+    % Corba f(x) = sin(1/x) dibuixada per t > 0
+    \draw[blue, thick, domain=0.035:1.2, samples=600, variable=\t] 
+        plot ({4*\t}, {sin(deg(1/(1.1*\t)))});
+        
+    % Punt d'indefinició a l'origen
+    \draw[red, fill=white, thick] (0,0) circle (2pt);
+\end{tikzpicture}
+\captionof{figure}[Representació de la funció oscil·latòria $\sin(1/x)$]{Comportament de la funció $f(x)=\sin(1/x)$ entorn de $x=0$. L'acumulació infinita d'oscil·lacions impedeix l'existència del límit lateral, contaminant el punt amb una discontinuïtat de 2a espècie.}
+\par\egroup
+}
+\bigskip
+
+\subsubsection*{B) Discontinuïtat en punts frontera del domini}
+
+\paragraph{} En determinades funcions irracionals o logarítmiques, el domini de definició s'interromp bruscament en un punt $x=a$. En aquests punts extrems, un dels dos costats no conté punts del domini i, per tant, el límit lateral corresponent no es pot calcular en el camp dels nombres reals.
+
+\caixa{exemple}{Funció arrel quadrada en l'origen}{\label{ex:disc_2a_arrel}
+Analitzeu la continuïtat de la funció $f(x) = \sqrt{x}$ en el punt $x=0$.
+
+\medskip
+\textbf{Resolució:}
+\begin{enumerate}
+    \item \textbf{Domini:} La funció requereix radicand no negatiu: $x \ge 0$. Per tant, $D(f) = [0, +\infty)$.
+    \item \textbf{Avaluació en $x=0$:} La imatge existeix i val $f(0) = \sqrt{0} = 0$.
+    \item \textbf{Límits laterals:}
+    \begin{itemize}
+        \item Pel costat dret: $\displaystyle \limit{x}{0^+}{\sqrt{x}} = 0$.
+        \item Pel costat esquerre: Per a $x < 0$, la funció no pren valors reals ($\sqrt{x} \notin \mathbb{R}$). Per tant, $\displaystyle \limit{x}{0^-}{\sqrt{x}}$ \textbf{no existeix} en $\mathbb{R}$.
+    \end{itemize}
+\end{enumerate}
+Atès que el límit lateral per l'esquerra no existeix en el camp real, d'acord amb la Proposició~\ref{prop:def_disc_2a_especie}, la funció presenta una \textbf{discontinuïtat de 2a espècie} en $x=0$ (tot i ser contínua per la dreta).
+}
+
+\notaLateral[8.0]{Continuïtat lateral en intervals tancats}{
+    Quan es diu que $f(x) = \sqrt{x}$ és contínua en el seu domini $[0, +\infty)$, s'entén que és \textbf{contínua per la dreta} en $x=0$. La classificació com a "discontinuïtat de 2a espècie" apareix quan s'analitza la continuïtat global en la recta real $\mathbb{R}$, ja que l'entorn bilateral no està completament definit.
+}
+
+\caixa{exemple}{Funció logarítmica en el límit del domini}{\label{ex:disc_2a_log}
+Considereu la funció $g(x) = \ln(x)$. Estudieu el tipus de discontinuïtat en $x=0$.
+
+\medskip
+\textbf{Resolució:}
+\begin{enumerate}
+    \item \textbf{Domini:} L'argument ha de ser estrictament positiu: $D(g) = (0, +\infty)$.
+    \item \textbf{Límits laterals:}
+    \begin{itemize}
+        \item Pel costat dret: $\displaystyle \limit{x}{0^+}{\ln(x)} = -\infty$.
+        \item Pel costat esquerre: Per a $x \le 0$, el logaritme no està definit. Per tant, $\displaystyle \limit{x}{0^-}{\ln(x)}$ \textbf{no existeix}.
+    \end{itemize}
+\end{enumerate}
+En aquest cas es produeix una combinació: per la dreta la funció té un comportament de salt infinit (asímptota vertical $x=0$), mentre que per l'esquerra el límit no existeix per absència de domini. Formalment, pel fet de no existir el límit lateral esquerre, s'adscriu també a la classe de les \textbf{discontinuïtats de 2a espècie}.
+}

@@ -1,0 +1,239 @@
+\section{Activitats de síntesi}
+
+\begin{questions}[resume]
+
+% ==============================================================================
+% BLOC 1: CÀLCUL DE LÍMITS
+% ==============================================================================
+
+    \item \textitem{Deducció de límits a partir de gràfiques} Observeu les gràfiques de les tres funcions següents ($f$, $g$ i $h$), representades en el seu domini de definició, i determineu visualment els límits sol·licitats a $x \to 0^-$, $x \to 0^+$, $x \to 0$, $x \to +\infty$ i $x \to -\infty$. En cas que algun límit no existeixi, indiqueu-ho raonadament.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.75]
+        % Gràfica 1: Oscil·lació esmorteïda cap a 0 (f)
+        % Gràfica 1: Oscil·lació esmorteïda cap a 0 (f)
+        % Gràfica 1: Oscil·lació esmorteïda cap a 0 (f) [Efecte Zoom a l'Origen]
+        \begin{scope}[xshift=-6cm]
+            \draw[->,thick] (-2.8,0) -- (2.8,0) node[above] {\footnotesize $x$};
+            \draw[->,thick] (0,-2.8) -- (0,2.8) node[above] {\footnotesize $y$};
+            \draw[step=0.5,gray!20,very thin] (-3,-3) grid (3,3);
+            \node at (0,4) {\small \textbf{Funció $f(x)$}};
+            
+            % Parametrització t = 3.2/x amb envolvent sqrt(|x|) per a efecte "zoom"
+            % Branca positiva (x > 0)
+            \draw[variable=\t, domain=1.14:40, samples=500, smooth, thick, blue] 
+                plot ({3.2/\t}, {0.4*(3.2/\t) + 1.1*sqrt(3.2/\t)*sin(\t r)});
+                
+            % Branca negativa (x < 0)
+            \draw[variable=\t, domain=1.14:40, samples=500, smooth, thick, blue] 
+                plot ({-3.2/\t}, {-0.4*(3.2/\t) - 1.1*sqrt(3.2/\t)*sin(-\t r)});
+                
+            \fill[blue] (0,0) circle (2pt);
+        \end{scope}
+
+        % Gràfica 2: Discontinuïtat de salt/asímptota lateral (g)
+        \begin{scope}[xshift=0cm]
+            \draw[->,thick] (-2.8,0) -- (2.8,0) node[above] {\footnotesize $x$};
+            \draw[->,thick] (0,-2.8) -- (0,2.8) node[above] {\footnotesize $y$};
+            \draw[step=0.5,gray!20,very thin] (-3,-3) grid (3,3);
+            \node at (0,4) {\small \textbf{Funció $g(x)$}};
+            
+            % Branques de g(x)
+            \draw[domain=-2.8:-0.1,samples=100,smooth,thick,red] plot (\x, {2 + \x/3});
+            \draw[domain=0.25:2.8,samples=100,smooth,thick,red] plot (\x, {-1 + 1/\x});
+            \draw[dashed,red!60] (0,-3) -- (0,3);
+            \fill[red] (0,2) circle (2pt);
+            \draw[red,fill=white] (0,-1) circle (2pt);
+        \end{scope}
+
+       % Gràfica 3: Oscil·lació infinita no esmorteïda i asímptotes a l'infinit (h)
+        \begin{scope}[xshift=6cm]
+            \draw[->,thick] (-2.8,0) -- (2.8,0) node[above] {\footnotesize $x$};
+            \draw[->,thick] (0,-2.8) -- (0,2.8) node[above] {\footnotesize $y$};
+            \draw[step=0.5,gray!20,very thin] (-3,-3) grid (3,3);
+            \node at (0,4) {\small \textbf{Funció $h(x)$}};
+            
+            \draw[dashed,gray] (-2.8,1) -- (2.8,1);
+            
+            % Parametrització t = 1/x (branca positiva i negativa)
+            % t varia de 0.357 (x = 2.8) a 30 (x ≈ 0.033) amb mostreig uniforme de fase
+            \draw[variable=\t, domain=0.357:30, samples=400, smooth, thick, green!50!black] 
+                plot ({1/\t}, {1 + sin(\t r)});
+            \draw[variable=\t, domain=0.357:30, samples=400, smooth, thick, green!50!black] 
+                plot ({-1/\t}, {1 + sin(-\t r)});
+        \end{scope}
+    \end{tikzpicture}
+    \end{center}
+
+    \begin{questions}
+        \item Calculeu $\displaystyle \limit{x}{0^-}{f(x)}$, $\displaystyle \limit{x}{0^+}{f(x)}$, $\displaystyle \limit{x}{0}{f(x)}$, $\displaystyle \limit{x}{+\infty}{f(x)}$ i $\displaystyle \limit{x}{-\infty}{f(x)}$.
+        \item Calculeu $\displaystyle \limit{x}{0^-}{g(x)}$, $\displaystyle \limit{x}{0^+}{g(x)}$, $\displaystyle \limit{x}{0}{g(x)}$, $\displaystyle \limit{x}{+\infty}{g(x)}$ i $\displaystyle \limit{x}{-\infty}{g(x)}$.
+        \item Calculeu $\displaystyle \limit{x}{0^-}{h(x)}$, $\displaystyle \limit{x}{0^+}{h(x)}$, $\displaystyle \limit{x}{0}{h(x)}$, $\displaystyle \limit{x}{+\infty}{h(x)}$ i $\displaystyle \limit{x}{-\infty}{h(x)}$.
+    \end{questions}
+
+    \item \textitem{Càlcul sistemàtic de límits per tipologies} Identifiqueu la tipologia o indeterminació de cadascun dels límits següents i resoleu-los aplicant les tècniques algebraiques corresponents:
+    \begin{multicols}{2}
+    \begin{questions}
+        % Tipus L/x o L/0
+        \item $\displaystyle \limit{x}{3}{\frac{2x + 1}{x - 3}}$
+        \item $\displaystyle \limit{x}{-2}{\frac{x^2 + 5}{(x + 2)^2}}$
+        % Indeterminació 0/0
+        \item $\displaystyle \limit{x}{1}{\frac{x^2 - 3x + 2}{x^3 - 1}}$
+        \item $\displaystyle \limit{x}{-4}{\frac{x^2 + 4x}{x^2 - 16}}$
+        % Polinomis a l'infinit
+        \item $\displaystyle \limit{x}{-\infty}{\left(-3x^5 + 2x^2 - 7\right)}$
+        \item $\displaystyle \limit{x}{+\infty}{\left(4x^3 - 10x^4 + 1\right)}$
+        % Exponencials
+        \item $\displaystyle \limit{x}{+\infty}{\left(\frac{3}{5}\right)^{-2x + 1}}$
+        \item $\displaystyle \limit{x}{-\infty}{\e^{\frac{x+1}{x^2+2}}}$
+        % Logarítmiques
+        \item $\displaystyle \limit{x}{0^+}{\ln\left(\frac{x}{x^2 + 1}\right)}$
+        \item $\displaystyle \limit{x}{+\infty}{\log{2}{\frac{4x^2 - 1}{x^2 + 3}}}$
+    \end{questions}
+    \end{multicols}
+
+    \item \textitem{Càlcul de límits amb radicals mitjançant la tècnica del conjugat} Resoleu els límits següents fent servir la tècnica dels conjugats explicada a l'annex \ref{sec:annex_indeterminacions}:
+    \begin{questions}
+        \item $\displaystyle \limit{x}{+\infty}{\left(\sqrt{x} - \sqrt{2x + 1}\right)}$
+        \item $\displaystyle \limit{x}{+\infty}{\left(\sqrt{x^2 + 5x} - x\right)}$
+        \item $\displaystyle \limit{x}{2}{\frac{\sqrt{x+2} - 2}{x - 2}}$
+    \end{questions}
+
+
+% ==============================================================================
+% BLOC 2: CONTINUÏTAT
+% ==============================================================================
+
+    \item \textitem{Estudi de la continuïtat puntual en funcions elementals} Indiqueu si les funcions següents són contínues en els punts indicats. En cas que presentin una discontinuïtat, classifiqueu-ne el tipus (evitable, de salt finit o de salt infinit):
+    \begin{questions}
+        \item $f(x) = \displaystyle \frac{\e^x - 1}{x}$ en el punt $x = 0$.
+        \item $g(x) = \ln(|x - 1|)$ en el punt $x = 1$.
+        \item $h(x) = \displaystyle \sqrt{\frac{x}{x - 2}}$ en els punts $x = 0$ i $x = 2$.
+        \item $k(x) = \displaystyle \frac{x^2 - 1}{x - 1}$ en el punt $x = 1$.
+    \end{questions}
+
+    \item \textitem{Estudi i representació de funcions definides a trossos simples} Per a cadascuna de les funcions següents, definides a partir de rectes, paràboles i funcions de proporcionalitat inversa:
+    \begin{enumerate}[label=\roman*)]
+        \item Representeu la funció gràficament en el pla cartesià.
+        \item Calculeu els intervals de continuïtat i determineu els punts de discontinuïtat, indicant-ne el tipus.
+    \end{enumerate}
+    \begin{questions}
+        \item $f_1(x) = \begin{cases} x + 2, & \text{si } x < 0 \\ 2 - x^2, & \text{si } x \geq 0 \end{cases}$
+        \item $f_2(x) = \begin{cases} \dfrac{1}{x}, & \text{si } x < -1 \\[6pt] x^2 - 2, & \text{si } x \geq -1 \end{cases}$
+        \item $f_3(x) = \begin{cases} 2x - 1, & \text{si } x \leq 1 \\[3pt] 3, & \text{si } 1 < x < 3 \\[3pt] \dfrac{9}{x}, & \text{si } x \geq 3 \end{cases}$
+        \item $f_4(x) = \begin{cases} -x^2 + 4, & \text{si } x < 2 \\[3pt] \dfrac{2}{x - 2}, & \text{si } x > 2 \end{cases}$
+    \end{questions}
+
+    \item \textitem{Continuïtat en funcions definides a trossos generals} Estudieu la continuïtat en tot $\mathbb{R}$ de les funcions següents, prestant especial atenció als punts de canvi de branca i al domini de les funcions components:
+    \begin{questions}
+        \item $g_1(x) = \begin{cases} \sqrt{\dfrac{1}{x}}, & \text{si } x > 0 \\[8pt] x^2 + 1, & \text{si } x \leq 0 \end{cases}$
+        \item $g_2(x) = \begin{cases} \ln(|x|), & \text{si } x \neq 0 \\[3pt] 0, & \text{si } x = 0 \end{cases}$
+        \item $g_3(x) = \begin{cases} \dfrac{x^2 - 9}{x - 3}, & \text{si } x \neq 3 \\[8pt] 6, & \text{si } x = 3 \end{cases}$
+    \end{questions}
+
+    \item \textitem{Càlcul de paràmetres per a la continuïtat} Determineu el valor dels paràmetres reals ($a$, $b$, $k$, $m$ o $n$) perquè les funcions següents siguin contínues en tot el seu domini:
+    \begin{multicols}{2}
+    \begin{questions}
+        \item $f(x) = \begin{cases} 
+            ax + 3, & \text{si } x < 2 \\ 
+            x^2 - a, & \text{si } x \geq 2 
+        \end{cases}$
+
+        \item $g(x) = \begin{cases} 
+            \dfrac{x^2 - 1}{x + 1}, & \text{si } x \neq -1 \\[8pt] 
+            k, & \text{si } x = -1 
+        \end{cases}$
+
+        \item $h(x) = \begin{cases} 
+            \e^{x-1} + a, & \text{si } x < 1 \\[3pt] 
+            bx + 2, & \text{si } 1 \leq x \leq 3 \\[8pt] 
+            \dfrac{x^2 - 9}{x - 3}, & \text{si } x > 3 
+        \end{cases}$
+
+        \item $p(x) = \begin{cases} 
+            ax^2 - 1, & \text{si } x \leq 0 \\[3pt] 
+            2x + b, & \text{si } 0 < x < 2 \\[3pt] 
+            \ln{x - 1} + 5, & \text{si } x \geq 2 
+        \end{cases}$
+
+        \item $q(x) = \begin{cases} 
+            \dfrac{m}{x + 2}, & \text{si } x < 0 \\[8pt] 
+            x^2 + n, & \text{si } 0 \leq x \leq 1 \\[3pt] 
+            3\sqrt{x}, & \text{si } x > 1 
+        \end{cases}$
+
+        \item $r(x) = \begin{cases} 
+            a \cdot 2^x - 1, & \text{si } x < 0 \\[3pt] 
+            x^2 + bx + 3, & \text{si } 0 \leq x \leq 2 \\[8pt] 
+            \dfrac{x^2 - 4}{x - 2} + a, & \text{si } x > 2 
+        \end{cases}$
+    \end{questions}
+    \end{multicols}
+
+    \item \textitem{Expressió de valors absoluts com a funcions a trossos i estudi de continuïtat} Reescriviu les funcions següents en forma de funcions definides a trossos descomponent el valor absolut i analitzeu-ne la continuïtat en $\mathbb{R}$:
+    \begin{questions}
+        \item $f(x) = |x^2 - 4|$
+        \item $g(x) = x + |x - 3|$
+        \item $h(x) = \displaystyle \frac{|x + 1|}{x + 1}$
+    \end{questions}
+
+    \item \textitem{Estudi global de continuïtat i totes les asímptotes} Realitzeu un estudi complet de la continuïtat (domini i tipus de discontinuïtats) i trobeu totes les asímptotes (verticals, horitzontals i obliques) de les funcions següents:
+    \begin{multicols}{2}
+    \begin{questions}
+        \item $f(x) = \displaystyle \frac{x^2 - x - 2}{x^2 - 1}$
+        \item $g(x) = \displaystyle \frac{x^3}{x^2 - 4}$
+        \item $h(x) = x^4 - 2x^2 + 1$
+        \item $k(x) = \displaystyle \frac{2x^2 + 1}{x - 3}$
+    \end{questions}
+    \end{multicols}
+
+
+% ==============================================================================
+% BLOC 3: TEOREMA DE BOLZANO I APLICACIONS
+% ==============================================================================
+
+    \item \textitem{Localització d'intervals amb zeros mitjançant el Teorema de Bolzano} Demostreu que cadascuna de les funcions següents té almenys una arrel real en l'interval indicat o trobeu un interval d'amplitud 1 amb extrems enters que en garanteixi l'existència:
+    \begin{questions}
+        \item $f(x) = x^3 + 2x - 5$ en l'interval $[1, 2]$.
+        \item $g(x) = x^4 - 4x - 1$ (trobeu un interval d'amplitud 1).
+        \item $h(x) = \displaystyle \frac{x}{x-1} - \e^{-x}$ en l'interval $[2, 3]$.
+        \item $k(x) = \ln(x) + x - 2$ en l'interval $[1, \e]$.
+    \end{questions}
+
+    \item \textitem{Existència de solucions d'equacions no algebraiques} Apliqueu el Teorema de Bolzano per comprovar que les equacions següents admeten almenys una solució real en el conjunt dels números reals:
+    \begin{questions}
+        \item $\e^x = 3 - x$
+        \item $x^3 = 3x - 1$
+        \item $\cos(x) = x$
+    \end{questions}
+
+    \item \textitem{Demostració teòrica del nombre d'arrels en polinomis de grau senar} Demostreu de forma rigorosa que qualsevol funció polinòmica de grau 3 de la forma $P(x) = a_3 x^3 + a_2 x^2 + a_1 x + a_0$ amb $a_3 \neq 0$ té, com a mínim, una arrel real en $\mathbb{R}$. \\
+    \textit{Indicació: Estudieu els límits de $P(x)$ quan $x \to +\infty$ i $x \to -\infty$ i feu servir el Teorema de Bolzano.}
+
+    \item \textitem{Exercicis de raonament teòric i contraexemples sobre Bolzano} Resoleu les qüestions teòriques següents raonant la resposta:
+    \begin{questions}
+        \item Demostreu que si una funció $f(x)$ és contínua en un interval tancat $[a, b]$ i no té cap zero en aquest interval, aleshores la funció manté el mateix signe en tot l'interval.
+        \item Considereu la funció $f(x) = \begin{cases} -1, & \text{si } x < 0 \\ 1, & \text{si } x \geq 0 \end{cases}$ definida en l'interval $[-1, 1]$. Comproveu que $f(-1) \cdot f(1) < 0$ però la funció no té cap zero en l'interval. Aquest fet contradiu el Teorema de Bolzano?
+        \item Considereu la funció $g(x) = x^2$ a l'interval $[-1, 1]$. Observeu que $g(-1) \cdot g(1) = 1 > 0$ (no compleix la hipòtesi de signe oposat als extrems). Tanmateix, la funció té un zero a $x = 0$. Expliqueu raonadament per què el no compliment d'una hipòtesi no implica la falsedat de la conclusió.
+    \end{questions}
+
+    \item \textitem{Model de capacitat aeròbica d'un atleta} En la ciència de l'entrenament esportiu, el model de millora de la capacitat aeròbica $V(t)$ (mesurada en $\text{mL}/(\text{kg}\cdot\text{min})$ de $\text{VO}_{2\text{màx}}$\footnote{Volum màxim d'oxigen}) d'un atleta d'elit en funció de les setmanes d'entrenament continuat $t \geq 0$ ve donat per la funció logística:
+    \[
+        V(t) = 40 + \frac{40}{1 + 3\e^{-0,15 t}}
+    \]
+    \begin{questions}
+        \item Calculeu la capacitat aeròbica inicial de l'atleta en iniciar el programa d'entrenament.
+        \item Determineu si la millora en el rendiment de l'atleta té un sostre fisiològic quan el temps d'entrenament es perllonga indefinidament.
+        \item Demostreu mitjançant el Teorema de Bolzano que existeix un moment comprés entre la setmana 5 i la setmana 15 d'entrenament ($t \in [5, 15]$) en què l'atleta arriba exactament a una capacitat aeròbica de $65 \text{ mL}/(\text{kg}\cdot\text{min})$.
+    \end{questions}
+
+    \item \textitem{Concentració farmacològica} La concentració d'un fàrmac en sang (en $\text{mg}/\text{L}$) $t$ hores després de la seva administració ve donada per la funció:
+    \[
+        C(t) = \frac{10t}{t^2 + 4}, \quad t \geq 0
+    \]
+    \begin{questions}
+        \item Determineu què li passa a la concentració del fàrmac a llarg termini.
+        \item Demostreu, sense calcular el valor explícitament, que existeix un instant $t \in [0.5, 3]$ en el qual la concentració en sang és exactament de $2 \text{ mg}/\text{L}$.
+    \end{questions}
+
+\end{questions}

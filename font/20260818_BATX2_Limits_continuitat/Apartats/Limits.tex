@@ -1,0 +1,1201 @@
+\section{Límits}\label{sec:limits}
+
+\subsection{Límit d'una funció. Primers càlculs}
+
+\subsubsection{Concepte de límit}
+
+En aquest apartat repassarem un concepte central de l'anàlisi matemàtica: els límits d'una funció i el seu càlcul. El principal objecte d'estudi de l'anàlisi són les relacions de dependència entre variables, és a dir, les funcions tal com hem vist en l'apartat anterior.
+
+Si considerem una funció \(f\) definida en un domini \(D\), la idea intuïtiva que el límit de \(f\) quan \(x\) (la variable independent) tendeix a un valor \(a\) és que podem aconseguir valors de \(f(x)\) arbitràriament propers a \(l\) prenent valors de \(x\) suficientment propers a \(a\).
+
+\caixa{not}{Límit d'una funció en un punt}{\label{not:limit_puntual}
+    Si \(l\) és el límit de \(f\) quan \(x\) tendeix a \(a\), ho expressarem així:
+    \[
+        l = \limit{x}{a}{f(x)}
+    \]
+    i es llegeix: “\(l\) és el límit de \(f\) quan \(x\) tendeix a \(a\)”.
+}
+
+\notaLateral[0]{Definició formal}{
+    Per a una definició rigorosa i formal del límit d'una funció en un punt (definició $\varepsilon$-$\delta$), consulteu l'\textbf{Annex A}.
+}
+
+\caixa{exemple}{Límit d'una funció en un punt}{\label{ex:limit_funcio_1}
+    Considerem la funció \(\displaystyle f(x)=\frac{x^2-9}{x-3}\). En aquest cas és senzill veure que \(D(f)=\mathbb{R}\setminus\{3\}\). Per tant, no té sentit calcular \(f(3)\), però sí que en té veure quin és el comportament de \(f\) quan \(x\) s'acosta a \(3\), és a dir, trobar el límit de \(f\) quan \(x\) tendeix a \(3\). La taula següent mostra el comportament de la funció quan ens hi acostem prenent valors més petits que \(3\), però molt propers:
+
+    \begin{center}
+        \setlength{\tabcolsep}{6pt}
+        \renewcommand{\arraystretch}{1.2}
+        \begin{adjustbox}{max width=\linewidth}
+            \begin{NiceTabular}{
+                  >{\centering\arraybackslash}m{2cm}
+                  >{\centering\arraybackslash}m{3cm}
+                }[code-before = {\arrayrulecolor{TaulaPropRule}}, rules/width=0.8pt]
+                \toprule
+                \rowcolor{TaulaPropHdr}\textbf{Valor de $x$} & \textbf{Valor de $f(x)$} \\
+                \midrule
+                \rowcolor{TaulaPropBandPos} $2{,}5$    & $5{,}5$ \\
+                \midrule
+                \rowcolor{TaulaPropBandNeg} $2{,}9$    & $5{,}9$ \\
+                \midrule
+                \rowcolor{TaulaPropBandPos} $2{,}99$   & $5{,}99$ \\
+                \midrule
+                \rowcolor{TaulaPropBandNeg} $2{,}999$  & $5{,}999$ \\
+                \midrule
+                \rowcolor{TaulaPropBandPos} $2{,}9999$ & $5{,}9999$ \\
+                \midrule
+                \rowcolor{TaulaPropBandNeg} $\downarrow$ & $\downarrow$ \\
+                \rowcolor{TaulaPropBandNeg} $3$ & $6$ \\
+                \bottomrule
+            \end{NiceTabular}
+        \end{adjustbox}
+    \end{center}
+
+    Observem que \(f(x)\) estarà tan a prop de \(6\) com vulguem sempre que prenguem valors de \(x\) prou propers a \(3\). Això mostra que té sentit parlar de límit encara que la funció no estigui definida en aquell punt. A més, encara que definíssim la funció en el punt \(3\) assignant-li un valor qualsevol, el límit continuaria essent \(6\):
+    \[
+        \limit{x}{3}{\frac{x^2-9}{x-3}} = 6.
+    \]
+}
+
+\subsubsection{Càlcul de límits puntuals en funcions elementals}\label{sec:lim_puntuals}
+
+El càlcul de límits segueix un esquema general senzill: primer intentem avaluar directament l’expressió i després decidim segons el resultat obtingut. Així, podem establir la regla següent:
+
+\caixa{prop}{Càlcul de límits puntuals finits}{\label{prop:calcul_puntual_directe}
+Si $f$ és una funció elemental i $a \in D(f)$ és un nombre real del seu domini, aleshores:
+\[
+    \limit{x}{a}{f(x)} = f(a).
+\]
+}
+
+A efectes pràctics, això significa que el càlcul dels límits en punts del domini es redueix a avaluar la funció en aquest mateix punt.
+
+\caixa{exemple}{Exemples de càlcul de límits}{\label{ex:calcul_limits_puntuals}
+\begin{enumerate}
+    \item \textbf{Avaluació directa d'un polinomi:} 
+    \[
+        \limit{x}{2}{(x^2+3x-1)} = 2^2+3\cdot 2-1 = 9.
+    \]
+    El resultat és un nombre real; per tant, aquest és el límit.
+
+    \item \textbf{Avaluació directa d'una funció racional:} 
+    \[
+        \limit{x}{0}{\left(\frac{x+1}{x-1}\right)} = \frac{1}{-1} = -1.
+    \]
+    El resultat és un nombre real; per tant, aquest és el límit.
+\end{enumerate}
+
+{\small \textbf{Nota:} Observem que en tots dos casos el valor al qual tendeix $x$ pertany al domini de la funció corresponent.}
+}
+
+\subsection{Límits laterals}\label{sec:lim_laterals}
+
+Quan estudiem el comportament d'una funció en un punt, pot ser útil considerar per separat el que passa quan ens hi acostem per valors més petits (per l'esquerra) o per valors més grans (per la dreta). Això ens porta a la noció de límits laterals.
+
+\caixa{not}{Límits laterals}{\label{not:limits_laterals}
+    Si volem indicar que \(x\) tendeix a \(a\) prenent valors més petits que \(a\), escriurem:
+    \[
+        \limit{x}{a^-}{f(x)} \qquad \text{(límit lateral esquerre).}
+    \]
+    Si, en canvi, \(x\) tendeix a \(a\) per valors més grans que \(a\), escriurem:
+    \[
+        \limit{x}{a^+}{f(x)} \qquad \text{(límit lateral dret).}
+    \]
+}
+
+\caixa{prop}{Relació entre límit i límits laterals}{\label{prop:limit_laterals}
+    Una funció \(f\) té límit en un punt \(a\) si i només si els dos límits laterals existeixen i són iguals:
+    \[
+        \limit{x}{a}{f(x)} \;\; \text{existeix} \quad \Longleftrightarrow \quad 
+        \limit{x}{a^-}{f(x)} = \limit{x}{a^+}{f(x)}.
+    \]
+    En cas contrari, el límit en \(a\) no existeix.
+}
+
+\notaLateral[0]{Existència dels límits laterals}{
+    Cal tenir en compte que no sempre té sentit parlar dels dos límits laterals: per exemple, \(\displaystyle\limit{x}{0^+}{\log{}{x}}\) només té sentit per la dreta, ja que la funció logaritme no està definida per a nombres negatius ni per al zero.
+}
+
+En l’exemple \ref{ex:limit_funcio_1}, la taula mostrava que \(\displaystyle\limit{x}{3^-}{f(x)}=6\). Si repetim el mateix raonament prenent valors de \(x\) més grans que \(3\), veiem que també \(\displaystyle\limit{x}{3^+}{f(x)}=6\). Per tant, com que els dos límits laterals coincideixen, podem afirmar que:
+\[
+    \limit{x}{3}{f(x)}=6.
+\]
+
+\caixa{exemple}{Límits laterals diferents}{\label{ex:limits_diferents}
+    Considerem la funció definida a trossos:
+    \[
+        g(x) =
+        \begin{cases}
+            -x+1, & x<0, \\
+            x, & x\geq 0.
+        \end{cases}
+    \]
+
+    Calculem els seus límits laterals al punt \(x = 0\):
+    \[
+        \limit{x}{0^-}{g(x)} = \limit{x}{0^-}{(-x+1)} = 1 \qquad \text{i} \qquad \limit{x}{0^+}{g(x)} = \limit{x}{0^+}{(x)} = 0.
+    \]
+
+    Com que els dos límits laterals no coincideixen ($1 \neq 0$), el límit global de \(g(x)\) en el punt \(0\) no existeix.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.9]
+        % Eixos
+        \draw[->] (-2,0) -- (2,0) node[below] {$x$};
+        \draw[->] (0,-1) -- (0,2) node[left] {$y$};
+
+        % Funció g(x) a l'esquerra: -x+1
+        \draw[domain=-2:0,samples=50,blue,thick] plot(\x,-\x+1);
+
+        % Funció g(x) a la dreta: x
+        \draw[domain=0:2,samples=50,red,thick] plot(\x,\x);
+
+        % Punts oberts i tancats en x=0
+        \filldraw[fill=white,draw=blue,thick] (0,1) circle (2pt); % punt buit
+        \filldraw[red] (0,0) circle (2pt); % punt ple
+    \end{tikzpicture}
+    \end{center}
+}
+
+\subsection{Límits infinits i a l'infinit}
+
+\subsubsection{Límits infinits}
+
+Hi ha ocasions en què, en apropar-nos a un valor $a\in \mathbb{R}$, els valors de $f(x)$ creixen sense límit cap als positius. Dit d'una altra manera: podem aconseguir valors de $f(x)$ tan grans com vulguem, prenent $x$ tan proper a $a$ com calgui. En aquest cas direm que:
+\[
+    \limit{x}{a}{f(x)}=+\infty.
+\]
+Si aquest comportament només es produeix per un dels costats, aleshores direm que el límit \emph{lateral} corresponent és $+\infty$.
+
+Anàlogament, si els valors de $f(x)$ decreixen sense límit (és a dir, es fan tan petits com vulguem en el sentit negatiu), direm que:
+\[
+    \limit{x}{a}{f(x)}=-\infty.
+\]
+De nou, si aquest comportament només es produeix per un dels costats, aleshores direm que el límit lateral corresponent és $-\infty$.
+
+Si, més en general, el valor absolut $|f(x)|$ es fa arbitràriament gran quan $x$ s'apropa a $a$, sense que calgui fixar el signe, aleshores direm que:
+\[
+    \limit{x}{a}{f(x)}=\infty,
+\]
+entenent per $\infty$ que la funció creix en mòdul sense límit. En aquest cas pot passar que els límits laterals divergeixin amb signes oposats.
+
+\caixa{not}{Notació per a límits infinits}{\label{not:limits_infinits}
+    \begin{itemize}
+        \item $\displaystyle \limit{x}{a}{f(x)} = +\infty$  
+        vol dir que $f(x)$ creix sense límit en el sentit positiu quan $x$ s'apropa a $a$.
+        
+        \item $\displaystyle \limit{x}{a}{f(x)} = -\infty$  
+        vol dir que $f(x)$ decreix sense límit en el sentit negatiu quan $x$ s'apropa a $a$.
+        
+        \item $\displaystyle \limit{x}{a}{f(x)} = \infty$  
+        s’utilitza en sentit genèric per indicar que $|f(x)|$ creix sense límit quan $x$ s’apropa a $a$, 
+        sense precisar si ho fa en positiu o en negatiu. En aquest cas, pot passar que els límits laterals divergeixin amb signes oposats.
+    \end{itemize}
+}
+
+\notaLateral[7.3]{Límits laterals infinits}{
+    Podem tenir quatre casos possibles en aproximar-nos a un punt $a$ des de la dreta ($a^+$) o des de l'esquerra ($a^-$):
+
+    \begin{enumLat}
+        \item $\displaystyle \limit{x}{a^+}{f(x)} = +\infty$: en apropar-nos a $a$ \textbf{per la dreta}, $f(x)$ creix sense límit.
+        \item $\displaystyle \limit{x}{a^+}{f(x)} = -\infty$: en apropar-nos a $a$ \textbf{per la dreta}, $f(x)$ decreix sense límit.
+        \item $\displaystyle \limit{x}{a^-}{f(x)} = +\infty$: en apropar-nos a $a$ \textbf{per l'esquerra}, $f(x)$ creix sense límit.
+        \item $\displaystyle \limit{x}{a^-}{f(x)} = -\infty$: en apropar-nos a $a$ \textbf{per l'esquerra}, $f(x)$ decreix sense límit.
+    \end{enumLat}
+}
+
+\caixa{exemple}{Exemples de límits infinits (comparativa)}{\label{ex:limits_infinits_taula}
+    \begin{center}
+        \setlength{\tabcolsep}{6pt}
+        \renewcommand{\arraystretch}{1.2}
+        \begin{adjustbox}{max width=\linewidth}
+            \begin{NiceTabular}{
+                >{\centering\arraybackslash}m{0.28\linewidth}
+                >{\centering\arraybackslash}m{0.22\linewidth}
+                >{\raggedright\arraybackslash}m{0.42\linewidth}
+            }[code-before = {\arrayrulecolor{TaulaPropRule}}, rules/width=0.8pt]
+                \toprule
+                \rowcolor{TaulaPropHdr}
+                \textbf{Tipus de límit} & \textbf{Funció (exemple)} & \textbf{Comportament descrit breument} \\
+                \midrule
+
+                \rowcolor{TaulaPropBandPos}
+                $\displaystyle \limit{x}{0^+}{\frac{1}{x}}=+\infty$
+                &
+                $f(x)=\dfrac{1}{x}$
+                &
+                En apropar-nos a $0$ \textbf{per la dreta}, $f(x)$ \emph{creix sense límit} en el sentit positiu. Hi ha una asímptota vertical en $x=0$. \\
+                \midrule
+
+                \rowcolor{TaulaPropBandNeg}
+                $\displaystyle \limit{x}{0^-}{\frac{1}{x}}=-\infty$
+                &
+                $f(x)=\dfrac{1}{x}$
+                &
+                En apropar-nos a $0$ \textbf{per l'esquerra}, $f(x)$ \emph{decreix sense límit} en el sentit negatiu. Hi ha una asímptota vertical en $x=0$. \\
+                \midrule
+
+                \rowcolor{TaulaPropBandPos}
+                $\displaystyle \limit{x}{0}{\frac{1}{x}}=\infty$ \ (genèric)
+                &
+                $f(x)=\dfrac{1}{x}$
+                &
+                En apropar-nos a $0$ \textbf{sense especificar el costat}, el mòdul $|f(x)|$ \emph{creix sense límit}. Com que els límits laterals tenen signes oposats ($+\infty$ i $-\infty$), s’usa el símbol genèric $\infty$. \\
+                \bottomrule
+            \end{NiceTabular}
+        \end{adjustbox}
+    \end{center}
+}
+
+\notaLateral[12.8]{Asímptotes verticals}{
+    Una funció $f$ té una \textbf{asímptota vertical} en la recta $x=a$ si almenys un dels seus límits laterals quan $x\to a$ és $+\infty$ o $-\infty$.
+}
+
+\subsubsection{Límits a l'infinit}
+
+També podem estudiar el comportament d'una funció $f(x)$ quan la variable $x$ creix o decreix sense límit. En aquest cas calculem el límit de $f(x)$ quan $x$ tendeix a $+\infty$ o a $-\infty$.
+
+A diferència dels límits infinits en un punt (en què $x$ s'apropa a un nombre real $a$), ara és la variable independent la que es fa arbitràriament gran en valor absolut. El resultat d'aquest límit pot ser un valor real finit $L \in \mathbb{R}$ o bé un resultat infinit ($+\infty$ o $-\infty$).
+
+\caixa{not}{Límits a l'infinit}{\label{not:limits_a_infinit}
+    \begin{itemize}
+        \item $\displaystyle \limit{x}{+\infty}{f(x)} = L$  
+        indica el valor límit de $f(x)$ quan $x$ creix indefinidament ($x \to +\infty$).
+        
+        \item $\displaystyle \limit{x}{-\infty}{f(x)} = L$  
+        indica el valor límit de $f(x)$ quan $x$ decreix cap a valors negatius de mòdul molt gran ($x \to -\infty$).
+    \end{itemize}
+    En ambdós casos, el resultat $L$ pot ser finit o infinit: $L \in \mathbb{R}\cup\{+\infty,-\infty\}$.
+}
+
+\notaLateral[6.4]{Límits a $+\infty$ i a $-\infty$}{
+    \begin{itemize}
+        \item $x\to +\infty$: la variable $x$ pren valors positius cada vegada més grans.
+        \item $x\to -\infty$: la variable $x$ pren valors negatius de mòdul cada vegada més gran.
+    \end{itemize}
+}
+
+\caixa{exemple}{Exemples de límits quan $x\to +\infty$}{\label{ex:limits_mesinfinit}
+    \begin{center}
+        \setlength{\tabcolsep}{6pt}
+        \renewcommand{\arraystretch}{1.2}
+        \begin{adjustbox}{max width=\linewidth}
+            \begin{NiceTabular}{
+                >{\centering\arraybackslash}m{0.22\linewidth}
+                >{\centering\arraybackslash}m{0.22\linewidth}
+                >{\raggedright\arraybackslash}m{0.50\linewidth}
+            }[code-before = {\arrayrulecolor{TaulaPropRule}}, rules/width=0.8pt]
+                \toprule
+                \rowcolor{TaulaPropHdr}
+                \textbf{Límit} & \textbf{Funció (exemple)} & \textbf{Comportament} \\
+                \midrule
+
+                \rowcolor{TaulaPropBandPos}
+                $\displaystyle \limit{x}{+\infty}{\frac{1}{x}}=0$
+                &
+                $f(x)=\dfrac{1}{x}$
+                &
+                Quan $x$ creix indefinidament, els valors de $f(x)$ s’aproximen a $0$. La recta $y=0$ és una asímptota horitzontal. \\
+                \midrule
+
+                \rowcolor{TaulaPropBandNeg}
+                $\displaystyle \limit{x}{+\infty}{x} = +\infty$
+                &
+                $f(x)=x$
+                &
+                Quan $x$ creix indefinidament, també ho fa $f(x)$: el límit és $+\infty$. \\
+                \midrule
+
+                \rowcolor{TaulaPropBandPos}
+                $\displaystyle \limit{x}{+\infty}{(-x)} = -\infty$
+                &
+                $f(x)=-x$
+                &
+                Quan $x$ creix indefinidament, $f(x)$ decreix sense límit: el límit és $-\infty$. \\
+                \bottomrule
+            \end{NiceTabular}
+        \end{adjustbox}
+    \end{center}
+}
+
+\caixa{exemple}{Exemples de límits quan $x\to -\infty$}{\label{ex:limits_menysinfinit}
+    \begin{center}
+        \setlength{\tabcolsep}{6pt}
+        \renewcommand{\arraystretch}{1.2}
+        \begin{adjustbox}{max width=\linewidth}
+            \begin{NiceTabular}{
+                >{\centering\arraybackslash}m{0.22\linewidth}
+                >{\centering\arraybackslash}m{0.22\linewidth}
+                >{\raggedright\arraybackslash}m{0.50\linewidth}
+            }[
+                code-before = {\arrayrulecolor{TaulaPropRule}}, 
+                rules/width=0.8pt,
+                tabularnote = {\textbf{Nota}: Observem que en tots els casos estem aplicant la regla dels signes ja coneguda per a nombres reals.}
+            ]
+                \toprule
+                \rowcolor{TaulaPropHdr}
+                \textbf{Límit} & \textbf{Funció (exemple)} & \textbf{Comportament} \\
+                \midrule
+
+                \rowcolor{TaulaPropBandNeg}
+                $\displaystyle \limit{x}{-\infty}{x^2} = +\infty$
+                &
+                $f(x)=x^2$
+                &
+                Quan $x$ pren valors molt negatius, l'exponent parell fa que els quadrats siguin positius i creixin sense límit: el límit és $+\infty$. \\
+                \midrule
+
+                \rowcolor{TaulaPropBandPos}
+                $\displaystyle \limit{x}{-\infty}{x^3} = -\infty$
+                &
+                $f(x)=x^3$
+                &
+                Quan $x$ pren valors molt negatius, l'exponent senar conserva el signe negatiu i decreix sense límit: el límit és $-\infty$. \\
+                \bottomrule
+            \end{NiceTabular}%
+            \tabularnotes
+        \end{adjustbox}
+    \end{center}
+}
+
+\notaLateral[7.9]{Asímptotes horitzontals}{
+    Una funció $f$ té una \textbf{asímptota horitzontal} en la recta $y=L$ si $\displaystyle\limit{x}{+\infty}{f(x)} = L$ o bé $\displaystyle\limit{x}{-\infty}{f(x)} = L$, amb $L \in \mathbb{R}$.
+}
+
+\subsubsection{Càlcul de límits a l'infinit en funcions polinòmiques}\label{sec:lim_polinomis_infinit}
+
+El càlcul de límits a l'infinit per a polinomis és especialment senzill. Quan $x \to \pm\infty$, el terme de major grau del polinomi domina completament el seu comportament, ja que creix molt més ràpidament que la resta de termes.
+
+% 1. Caixa de la Proposició Teòrica
+\caixa{prop}{Límit a l'infinit d'un polinomi}{\label{prop:limit_polinomi_infinit}
+Sigui $P(x) = a_n x^n + a_{n-1}x^{n-1} + \dots + a_1 x + a_0$ un polinomi de grau $n \geq 1$. Aleshores, el seu límit quan $x \to \pm\infty$ ve determinat exclusivament pel seu terme de major grau (terme dominant):
+\[
+    \limit{x}{\pm\infty}{P(x)} = \limit{x}{\pm\infty}{(a_n x^n)} = \pm \infty.
+\]
+}
+
+% 2. Caixa independent per a la Taula de l'Avaluació
+\caixa{metode}{potències amb infinits}{\label{not:limit_polinomi_infinit}
+\bgroup
+\centering
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{adjustbox}{max width=\linewidth}
+    \begin{NiceTabular}{
+        >{\centering\arraybackslash}m{0.45\linewidth}
+        >{\centering\arraybackslash}m{0.45\linewidth}
+    }[
+        code-before = {\arrayrulecolor{TaulaPropRule}}, 
+        rules/width=0.8pt,
+        tabularnote = {\textbf{Nota}: Aquests resultats són una aplicació directa de la regla dels signes ja coneguda per a nombres reals.}
+    ]
+        \toprule
+        \rowcolor{TaulaPropHdr}\textbf{Expressió en el límit} & \textbf{Resultat} \\
+        \midrule
+        \rowcolor{TaulaPropBandPos} $a_n \cdot (+\infty)^n$, amb $a_n > 0$ & $+\infty$ \\
+        \midrule
+        \rowcolor{TaulaPropBandNeg} $a_n \cdot (+\infty)^n$, amb $a_n < 0$ & $-\infty$ \\
+        \midrule
+        \rowcolor{TaulaPropBandPos} $a_n \cdot (-\infty)^n$, amb $a_n > 0$ i $n$ parell & $+\infty$ \\
+        \midrule
+        \rowcolor{TaulaPropBandNeg} $a_n \cdot (-\infty)^n$, amb $a_n < 0$ i $n$ parell & $-\infty$ \\
+        \midrule
+        \rowcolor{TaulaPropBandPos} $a_n \cdot (-\infty)^n$, amb $a_n > 0$ i $n$ senar & $-\infty$ \\
+        \midrule
+        \rowcolor{TaulaPropBandNeg} $a_n \cdot (-\infty)^n$, amb $a_n < 0$ i $n$ senar & $+\infty$ \\
+        \bottomrule
+    \end{NiceTabular}%
+    \tabularnotes
+\end{adjustbox}
+
+\vspace{0.5em}
+\captionof{table}{Avaluació del terme dominant d'un polinomi en el límit a l'infinit segons el signe del coeficient $a_n$ i la paritat del grau $n$.}
+\label{tab:limit_polinomi_infinit}
+\par
+\egroup
+}
+
+\notaLateral[9]{Límits puntuals vs. límits a l'infinit}{
+    Recordem que els límits puntuals de les funcions polinòmiques sempre donen un valor real finit $P(a) \in \mathbb{R}$ (Secció~\ref{sec:lim_puntuals}). En canvi, els límits a l'infinit de polinomis no constants ($n \geq 1$) sempre divergeixen cap a $+\infty$ o $-\infty$.
+}
+
+\caixa{exemple}{Exemples de límits de polinomis a l'infinit}{\label{ex:calcul_polinomis_infinit}
+\begin{enumerate}
+    \item \textbf{Polinomi de grau parell quan $x \to -\infty$:}
+    \[
+        \limit{x}{-\infty}{(-2x^4 + 5x^2 - 1)} = \limit{x}{-\infty}{(-2x^4)} = -2 \cdot (+\infty)^4 = -\infty.
+    \]
+    Com que $(-x)^4 = x^4 > 0$, la potència és positiva, però en multiplicar pel coeficient negatiu ($-2$), el resultat és $-\infty$.
+
+    \item \textbf{Polinomi de grau senar quan $x \to -\infty$:}
+    \[
+        \limit{x}{-\infty}{(3x^3 - x + 4)} = \limit{x}{-\infty}{(3x^3)} = 3 \cdot (-\infty)^3 = -\infty.
+    \]
+    Com que $(-x)^3 = -x^3 < 0$, la potència conserva el signe negatiu.
+\end{enumerate}
+}
+
+\subsection{Regles de càlcul de límits}\label{subsec:regles_limits}
+
+\subsubsection{Propietats bàsiques}\label{subsubsec:propietats_basiques}
+
+El comportament dels límits de funcions respecte les operacions aritmètiques i les desigualtats és el que seria d’esperar. Això ens permet calcular i comparar límits amb regles senzilles, sempre que no es tracti de casos d’indeterminació.
+
+\caixa{prop}{Linealitat, producte, quocient i ordre}{\label{prop:linearitat_producte_quocient}
+Siguin $f$ i $g$ funcions definides en un entorn de $a$, i siguin $L,M\in\mathbb{R}$ límits finits. Aleshores:
+\begin{itemize}
+    \item \textbf{Suma i diferència}: si $\limit{x}{a}{f(x)}=L$ i $\limit{x}{a}{g(x)}=M$, llavors
+    \[
+       \limit{x}{a}{\big(f(x)\pm g(x)\big)}=L\pm M.
+    \]
+    \item \textbf{Producte}: $\displaystyle \limit{x}{a}{\big(f(x)\,g(x)\big)}=L\cdot M$.
+    \item \label{prop:quocient}\textbf{Quocient}: si $M\neq 0$, $\displaystyle \limit{x}{a}{\frac{f(x)}{g(x)}}=\frac{L}{M}$.
+    \item \textbf{Conservació d’ordre}: si $f(x)<g(x)$ en un entorn de $a$ i existeixen $\limit{x}{a}{f(x)}=l_1$ i $\limit{x}{a}{g(x)}=l_2$, ambdós finits, aleshores $l_1\le l_2$.
+\end{itemize}
+}
+
+\notaLateral[8.25]{Unicitat del límit}{
+Si $\limit{x}{a}{f(x)}=L$ amb $L\in\mathbb{R}$, aquest valor és \textbf{únic}.  
+Si en calcular límits laterals obtenim resultats diferents, el límit global \emph{no existeix}.
+}
+
+\notaLateral[4.25]{Conservació de l'ordre}{
+Observem que el fet que $f(x)<g(x)$ (estrictamennt) no es conserva necessàriament en els límits. Per tant, només podem afirmar que $l_1 \leq l_2$. Per exemple, si $f(x)=0$ i $g(x)=x^2$ es compleix que, en $(-a,a)\setminus \{0\} $, amb $a\neq 0$, $f(x)<g(x)$, però
+$$
+    \limit{x \to 0}{f(x)} = 0 = \limit{x \to 0}{g(x)}
+$$
+tot i que $f(x)<g(x)$ per a $x\neq 0$.
+}
+
+\subsubsection{Operacions amb límits infinits i nuls}\label{subsubsec:operacions_limits}
+
+Quan en un límit intervenen valors infinits o zeros, el resultat sovint es pot decidir directament mitjançant l'àlgebra d'infinits. Quan l'operació no determina un resultat únic, s'obté una \textbf{indeterminació}.
+
+\caixa{metode}{Suma i resta amb infinits}{\label{not:suma_limits}
+\bgroup
+\centering
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{adjustbox}{max width=\linewidth}
+\begin{NiceTabular}{
+    >{\centering\arraybackslash}m{0.40\linewidth}
+    >{\centering\arraybackslash}m{0.50\linewidth}
+}[code-before = {\arrayrulecolor{TaulaPropRule}}, rules/width=0.8pt]
+    \toprule
+    \rowcolor{TaulaPropHdr}\textbf{Operació} & \textbf{Resultat} \\
+    \midrule
+    \rowcolor{TaulaPropBandPos} $L \pm \infty$, amb $L\in\mathbb{R}$ & $\pm\infty$ \\
+    \midrule
+    \rowcolor{TaulaPropBandNeg} $(+\infty) + (+\infty)$ & $+\infty$ \\
+    \midrule
+    \rowcolor{TaulaPropBandPos} $(-\infty) + (-\infty)$ & $-\infty$ \\
+    \midrule
+    \rowcolor{TaulaPropBandNeg} $\infty - \infty$ & \textbf{Indeterminació} \\
+    \bottomrule
+\end{NiceTabular}%
+\tabularnotes
+\end{adjustbox}
+
+\vspace{0.5em}
+\captionof{table}{Regles de la suma i resta en el límit.}
+\label{tab:suma_limits}
+\par
+\egroup
+}
+
+\caixa{metode}{Producte amb infinits}{\label{not:producte_limits}
+\bgroup
+\centering
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{adjustbox}{max width=\linewidth}
+\begin{NiceTabular}{
+    >{\centering\arraybackslash}m{0.40\linewidth}
+    >{\centering\arraybackslash}m{0.50\linewidth}
+}[code-before = {\arrayrulecolor{TaulaPropRule}}, rules/width=0.8pt]
+    \toprule
+    \rowcolor{TaulaPropHdr}\textbf{Operació} & \textbf{Resultat} \\
+    \midrule
+    \rowcolor{TaulaPropBandPos} $(\pm\infty)\cdot L$, amb $L>0$ & $\pm\infty$ \\
+    \midrule
+    \rowcolor{TaulaPropBandNeg} $(\pm\infty)\cdot L$, amb $L<0$ & $\mp\infty$ \\
+    \midrule
+    \rowcolor{TaulaPropBandPos} $(\pm\infty)\cdot (\pm\infty)$ & Segons regla dels signes ($\pm\infty$) \\
+    \midrule
+    \rowcolor{TaulaPropBandNeg} $0 \cdot \infty$ & \textbf{Indeterminació} \\
+    \bottomrule
+\end{NiceTabular}%
+\tabularnotes
+\end{adjustbox}
+
+\vspace{0.5em}
+\captionof{table}{Regles del producte en el límit.}
+\label{tab:producte_limits}
+\par
+\egroup
+}
+
+\caixa{metode}{Quocient amb infinits}{\label{not:quocient_limits}
+\bgroup
+\centering
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{adjustbox}{max width=\linewidth}
+\begin{NiceTabular}{
+    >{\centering\arraybackslash}m{0.40\linewidth}
+    >{\centering\arraybackslash}m{0.50\linewidth}
+}[
+    code-before = {\arrayrulecolor{TaulaPropRule}}, 
+    rules/width=0.8pt,
+    tabularnote = {\textbf{Nota}: Vegeu la Secció~\ref{sec:lim_laterals} per al càlcul teòric dels límits laterals.}
+]
+    \toprule
+    \rowcolor{TaulaPropHdr}\textbf{Operació} & \textbf{Resultat} \\
+    \midrule
+    \rowcolor{TaulaPropBandPos} $\dfrac{L}{\pm\infty}$, amb $L\in\mathbb{R}$ & $0$ \\
+    \midrule
+    \rowcolor{TaulaPropBandNeg} $\dfrac{L}{0^\pm}$, amb $L \neq 0$ & $\pm\infty$ (Segons regla dels signes i límits laterals) \\
+    \midrule
+    \rowcolor{TaulaPropBandPos} $\dfrac{\pm\infty}{L}$, amb $L \neq 0$ & $\pm\infty$ (Segons regla dels signes) \\
+    \midrule
+    \rowcolor{TaulaPropBandNeg} $\dfrac{0}{0}$ & \textbf{Indeterminació} \\
+    \midrule
+    \rowcolor{TaulaPropBandPos} $\dfrac{\infty}{\infty}$ & \textbf{Indeterminació} \\
+    \bottomrule
+\end{NiceTabular}%
+\tabularnotes
+\end{adjustbox}
+
+\vspace{0.5em}
+\captionof{table}{Regles del quocient en el límit.}
+\label{tab:quocient_limits}
+\par
+\egroup
+}
+
+\subsubsection{Indeterminacions: definició i catàleg}\label{subsubsec:indeterminacions}
+
+\caixa{def}{Què és una indeterminació?}{
+Direm que l’aplicació directa de les propietats bàsiques condueix a una \textbf{indeterminació} quan l’expressió formal del límit no permet decidir el valor (ni la seva existència) sense \emph{transformacions} algebraicament equivalents prèvies.
+}
+
+La següent taula recull les setpossibles indeterminacions amb les que ens podem trobar. En aquest capítol veurem com resoldre'n algunes, però hii ha molts mètodes depenent del tipus. A l'annex \ref{sec:annex_indeterminacions} se'n mostren alguns.
+
+\bgroup
+\centering
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{adjustbox}{max width=\linewidth}
+\begin{NiceTabular}{
+    >{\centering\arraybackslash}m{0.25\linewidth}
+    >{\raggedright\arraybackslash}m{0.65\linewidth}
+}[code-before = {\arrayrulecolor{TaulaPropRule}}, rules/width=0.8pt]
+    \toprule
+    \rowcolor{TaulaPropHdr}\textbf{Forma} & \textbf{Exemple de context} \\
+    \midrule
+    \rowcolor{TaulaPropBandPos} $0/0$ & Quocient de polinomis quan el punt d'avaluació és arrel de tots dos; cal \textit{factoritzar i simplificar} o \textit{racionalitzar}.\\
+    \midrule
+    \rowcolor{TaulaPropBandNeg} $\infty/\infty$ & Quocients de polinomis a l'infinit; cal \textit{comparar graus} o \textit{dividir pel terme dominant}.\\
+    \midrule
+    \rowcolor{TaulaPropBandPos} $\infty-\infty$ & Diferència de fraccions o d'irracionals; cal \textit{mínim comú denominador} o \textit{multiplicar pel conjugat}.\\
+    \midrule
+    \rowcolor{TaulaPropBandNeg} $0\cdot\infty$ & Producte de funcions; cal \textit{reexpressar com a quocient} ($f\cdot g = f / (1/g)$).\\
+    \midrule
+    \rowcolor{TaulaPropBandPos} $1^{\infty}$, $0^{0}$, $\infty^{0}$ & Potències variable-variable; cal \textit{aplicar el nombre $\e$} o prendre \textit{logaritmes}.\\
+    \bottomrule
+\end{NiceTabular}%
+\tabularnotes
+\end{adjustbox}
+
+\vspace{0.5em}
+\captionof{table}{Resum del catàleg d'indeterminacions principals i mètodes d'actuació.}
+\label{tab:cataleg_indet}
+\par
+\egroup
+
+
+\notaLateral[10.8]{Sobre la regla de l’Hôpital}{
+La regla de l’Hôpital, que veurem en el següent capítol, és una eina molt útil per resoldre alguns casos d’indeterminació mitjançant la derivada.
+
+Tot i que \textbf{no és exigida} a les proves de selectivitat, el seu ús hi està permès i per tant l’inclourem més endavant.
+
+En qualsevol cas, és recomanable prioritzar mètodes algebraicis clàssics: \textit{factorització}, \textit{ús de conjugats}, \textit{denominadors comuns} i \textit{comparació de termes dominants}.
+}
+
+\subsubsection{Mètodes de resolució d'indeterminacions algebraiques}\label{subsubsec:metodes_indeterminacions}
+
+A continuació s'exposen els procediments estàndard per resoldre els dos casos d'indeterminació més freqüents en funcions racionals.
+
+\caixa{prop}{Resolució de la indeterminació $\frac{0}{0}$ en funcions racionals}{\label{prop:indet_0_0}
+Sigui $f(x) = \dfrac{P(x)}{Q(x)}$ un quocient de polinomis tal que $\limit{x}{a}{P(x)} = 0$ i $\limit{x}{a}{Q(x)} = 0$.
+
+Aleshores $x = a$ és una arrel comuna de $P(x)$ i $Q(x)$. Pel Teorema del Factor, podem escriure:
+\[
+    P(x) = (x-a) \cdot P_1(x) \quad \text{i} \quad Q(x) = (x-a) \cdot Q_1(x)
+\]
+i simplificar el factor comú $(x-a)$:
+\[
+    \limit{x}{a}{\frac{P(x)}{Q(x)}} = \limit{x}{a}{\frac{\cancel{(x-a)} \cdot P_1(x)}{\cancel{(x-a)} \cdot Q_1(x)}} = \limit{x}{a}{\frac{P_1(x)}{Q_1(x)}}.
+\]
+Arribats a aquest punt tornaríem a calcular el límit de la funció resultant i, si cal, repetim el procés fins a trobar el límit. Cal fer notar que en cada pas estem reduint en un grau cadascun dels polinomis originals i que, per tant, el procés serà finit.
+}
+
+\caixa{exemple}{Resolució d'una indeterminació $\frac{0}{0}$ per factorització}{\label{ex:indet_0_0_fact}
+Calculeu el límit $\displaystyle \limit{x}{2}{\frac{x^2 - 4}{x^2 - 3x + 2}}$.
+
+\textbf{Solució:}  
+En avaluar directament en $x=2$ obtenim $\frac{2^2-4}{2^2-6+2} = \frac{0}{0}$ (indeterminació).  
+Factoritzem el numerador i el denominador per $(x-2)$:
+\[
+    x^2 - 4 = (x-2)(x+2) \quad \text{i} \quad x^2 - 3x + 2 = (x-2)(x-1)
+\]
+Simplifiquem i calculem el nou límit:
+\[
+    \limit{x}{2}{\frac{x^2 - 4}{x^2 - 3x + 2}} = \limit{x}{2}{\frac{\cancel{(x-2)}(x+2)}{\cancel{(x-2)}(x-1)}} = \limit{x}{2}{\frac{x+2}{x-1}} = \frac{2+2}{2-1} = 4.
+\]
+}
+
+\caixa{prop}{Resolució de la indeterminació $\frac{\infty}{\infty}$ en quocients de polinomis}{\label{prop:indet_inf_inf}
+Siguin $P(x) = a_n x^n + \dots + a_0$ i $Q(x) = b_m x^m + \dots + b_0$ dos polinomis de graus $n$ i $m$ respectivament. El límit a l'infinit ve donat per la comparació dels seus termes dominants:
+\[
+    \limit{x}{\pm\infty}{\frac{P(x)}{Q(x)}} = \limit{x}{\pm\infty}{\frac{a_n x^n}{b_m x^m}} = \begin{cases}
+        0 & \text{si } n < m, \\[4pt]
+        \dfrac{a_n}{b_m} & \text{si } n = m, \\[8pt]
+        \pm\infty & \text{si } n > m.
+    \end{cases}
+\]
+En el cas $n > m$, el signe del resultat ($\pm\infty$) es determina pel signe dels coeficients principals $a_n$ i $b_m$, la paritat de la diferència de graus $n-m$ i si el límit s'avalua quan $x \to +\infty$ o $x \to -\infty$.
+}
+
+\caixa{exemple}{Resolució d'indeterminacions $\frac{\infty}{\infty}$ per terme dominant}{\label{ex:indet_inf_inf_ex}
+Calculeu els límits següents:
+\begin{enumerate}[label=\alph*)]
+    \item $\displaystyle \limit{x}{+\infty}{\frac{3x^2 - 5x + 1}{2x^2 + 7}} = \limit{x}{+\infty}{\frac{3x^2}{2x^2}} = \frac{3}{2} \quad (\text{mateix grau, } n=m=2).$
+    \item $\displaystyle \limit{x}{+\infty}{\frac{x+4}{2x^3 - x}} = \limit{x}{+\infty}{\frac{x}{2x^3}} = \limit{x}{+\infty}{\frac{1}{2x^2}} = 0 \quad (\text{grau numerador } < \text{ grau denominador}).$
+    \item $\displaystyle \limit{x}{-\infty}{\frac{-4x^3 + 2}{x^2 + 1}} = \limit{x}{-\infty}{\frac{-4x^3}{x^2}} = \limit{x}{-\infty}{(-4x)} = +\infty.$
+\end{enumerate}
+}
+
+\subsection{Càlcul de límits}
+
+\subsubsection{El cas $L/0$ i els límits laterals}\label{subsubsec:cas_L_zero}
+
+Com hem vist a la taula de quocients de límits (Proposició~\ref{not:quocient_limits}), en avaluar una expressió on el numerador tendeix a un nombre real no nul $L\neq 0$ i el denominator tendeix a zero, el resultat és infinit. Tanmateix, per precisar el signe ($\pm\infty$) o determinar si el límit global existeix, cal analitzar el comportament per l'esquerra i per la dreta.
+
+\caixa{prop}{Resolució del cas $L/0$ ($L\neq 0$)}{\label{prop:cas_L_zero}
+Si en avaluar $\displaystyle \limit{x}{a}{\frac{P(x)}{Q(x)}}$ s'obté $\frac{L}{0}$ amb $L\neq 0$, la funció creix o decreix sense límit en les proximitats de $a$. Per determinar el resultat, analitzem el signe del denominador a la dreta ($0^+$) i a l'esquerra ($0^-$):
+\[
+    \limit{x}{a^+}{\frac{P(x)}{Q(x)}} \quad \text{i} \quad \limit{x}{a^-}{\frac{P(x)}{Q(x)}}.
+\]
+Si ambdós límits laterals coincideixen, el límit global existeix i val $+\infty$ o $-\infty$. Si tenen signe diferent, el límit global no existeix.
+}
+
+\caixa{exemple}{Exemples de límits del cas $L/0$}{\label{ex:cas_L_zero}
+\begin{enumerate}
+    \item \textbf{Límits laterals de signe oposat:}
+    \[
+        \limit{x}{1}{\frac{2x}{x-1}} \implies \frac{2}{0}.
+    \]
+    Estudiem els límits laterals:
+    \[
+        \limit{x}{1^+}{\frac{2x}{x-1}} = \frac{2}{0^+} = +\infty, \qquad \limit{x}{1^-}{\frac{2x}{x-1}} = \frac{2}{0^-} = -\infty.
+    \]
+    Com que els límits laterals no coincideixen, no existeix $\displaystyle \limit{x}{1}{\frac{2x}{x-1}}$.
+
+    \item \textbf{Límits laterals del mateix signe:}
+    \[
+        \limit{x}{0}{\frac{1}{x^2}} = \frac{1}{0^+} = +\infty \quad (\text{ja que } x^2 > 0 \text{ per a tot } x \neq 0).
+    \]
+\end{enumerate}
+}
+
+\subsubsection{Estratègia general de càlcul}\label{subsubsec:estratègia_calcul}
+
+Una vegada conegudes les operacions bàsiques i la resolució de límits infinitaris puntuals, el càlcul de qualsevol límit es pot sistematitzar en el següent procediment.
+
+\caixa{prop}{Guió general per al càlcul de límits}{\label{prop:guio_calcul_limits}
+Per calcular $\displaystyle \limit{x}{a}{f(x)}$ en un punt $a$ (finit o infinit):
+\begin{enumerate}
+    \item \textbf{Avaluació directa}: substituïm $x=a$ a l'expressió. Si s'obté un nombre real $L\in\mathbb{R}$, aquest és el valor del límit.
+    \item \textbf{Operacions no indeterminades amb $0$ i $\infty$}: si apareixen expressions amb zeros o infinits que no siguin indeterminacions, apliquem les regles de l'àlgebra de límits (vegeu \ref{subsubsec:operacions_limits}).
+    \item \textbf{Cas $L/0$ amb $L\neq 0$}: apliquem l'estudi de límits laterals mitjançant el signe de $0^+$ i $0^-$ (vegeu \ref{subsubsec:cas_L_zero}).
+    \item \textbf{Indeterminacions}: si apareix una forma indeterminada ($\frac{0}{0}$, $\frac{\infty}{\infty}$, etc.), cal transformar l'expressió mitjançant les tècniques algebraicament adequades.
+\end{enumerate}
+}
+
+\subsubsection{Límits de composicions i funcions elementals}\label{subsubsec:limits_composicio}
+
+Quan la funció ve donada per la composició d'una funció elemental (arrels, exponencials, logaritmes) amb un terme $g(x)$, el càlcul del límit es simplifica avaluant primer el límit de l'interior.
+
+\caixa{prop}{Intercanvi del límit amb funcions elementals}{\label{prop:limit_composicio}
+Sigui $g(x)$ una funció tal que $\limit{x}{a}{g(x)} = L$. Per a les funcions elementals, el límit es pot «passar a l'interior» de l'expressió:
+\[
+    \limit{x}{a}{f\big(g(x)\big)} = f\left(\limit{x}{a}{g(x)}\right) = f(L),
+\]
+sempre que el valor $L$ estigui contingut en el domini de definició de la funció $f$.
+}
+
+\caixa{metode}{Límits de funcions radicals}{\label{not:limits_radicals}
+\bgroup
+\centering
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{adjustbox}{max width=\linewidth}
+\begin{NiceTabular}{
+    >{\centering\arraybackslash}m{0.22\linewidth}
+    >{\centering\arraybackslash}m{0.40\linewidth}
+    >{\centering\arraybackslash}m{0.33\linewidth}
+}[code-before = {\arrayrulecolor{TaulaPropRule}}, rules/width=0.8pt]
+    \toprule
+    \rowcolor{TaulaPropHdr}\textbf{Índex $n$} & \textbf{Límit de $g(x)$ ($L = \limit{x}{a}{g(x)}$)} & \textbf{Resultat de $\limit{x}{a}{\sqrt[n]{g(x)}}$} \\
+    \midrule
+    \rowcolor{TaulaPropBandPos} & $L \in \mathbb{R}$ & $\sqrt[n]{L}$ \\
+    \rowcolor{TaulaPropBandPos} $n$ senar & $L = +\infty$ & $+\infty$ \\
+    \rowcolor{TaulaPropBandPos} & $L = -\infty$ & $-\infty$ \\
+    \midrule
+    \rowcolor{TaulaPropBandNeg} & $L \ge 0$ & $\sqrt[n]{L}$ \\
+    \rowcolor{TaulaPropBandNeg} & $L < 0$ & No existeix en $\mathbb{R}$ \\
+    \rowcolor{TaulaPropBandNeg} $n$ parell & $L = +\infty$ & $+\infty$ \\
+    \rowcolor{TaulaPropBandNeg} & $L = -\infty$ & No existeix en $\mathbb{R}$ \\
+    \bottomrule
+\end{NiceTabular}
+\end{adjustbox}
+\captionof{table}[Límits de funcions radicals]{Resum dels límits de funcions radicals segons la paritat de l'índex $n$ i el valor del límit de l'argument.}
+\par\egroup
+}
+
+\caixa{metode}{Límits de funcions exponencials}{\label{not:limits_exponencials}
+\bgroup
+\centering
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{adjustbox}{max width=\linewidth}
+\begin{NiceTabular}{
+    >{\centering\arraybackslash}m{0.22\linewidth}
+    >{\centering\arraybackslash}m{0.40\linewidth}
+    >{\centering\arraybackslash}m{0.33\linewidth}
+}[code-before = {\arrayrulecolor{TaulaPropRule}}, rules/width=0.8pt]
+    \toprule
+    \rowcolor{TaulaPropHdr}\textbf{Base $b$} & \textbf{Límit de $g(x)$ ($L = \limit{x}{a}{g(x)}$)} & \textbf{Resultat de $\limit{x}{a}{b^{g(x)}}$} \\
+    \midrule
+    \rowcolor{TaulaPropBandPos} & $L \in \mathbb{R}$ & $b^L$ \\
+    \rowcolor{TaulaPropBandPos} $b > 1$ & $L = +\infty$ & $+\infty$ \\
+    \rowcolor{TaulaPropBandPos} & $L = -\infty$ & $0^+$ \\
+    \midrule
+    \rowcolor{TaulaPropBandNeg} & $L \in \mathbb{R}$ & $b^L$ \\
+    \rowcolor{TaulaPropBandNeg} $0 < b < 1$ & $L = +\infty$ & $0^+$ \\
+    \rowcolor{TaulaPropBandNeg} & $L = -\infty$ & $+\infty$ \\
+    \bottomrule
+\end{NiceTabular}
+\end{adjustbox}
+\captionof{table}[Límits de funcions exponencials]{Resum dels límits de funcions exponencials segons el valor de la base $b$ i el límit de l'exponent.}
+\par\egroup
+}
+
+\caixa{metode}{Límits de funcions logarítmiques}{\label{not:limits_logaritmes}
+\bgroup
+\centering
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{adjustbox}{max width=\linewidth}
+\begin{NiceTabular}{
+    >{\centering\arraybackslash}m{0.22\linewidth}
+    >{\centering\arraybackslash}m{0.40\linewidth}
+    >{\centering\arraybackslash}m{0.33\linewidth}
+}[code-before = {\arrayrulecolor{TaulaPropRule}}, rules/width=0.8pt]
+    \toprule
+    \rowcolor{TaulaPropHdr}\textbf{Base $b$} & \textbf{Límit de $g(x)$ ($L = \limit{x}{a}{g(x)}$)} & \textbf{Resultat de $\limit{x}{a}{\log{b}{g(x)}}$} \\
+    \midrule
+    \rowcolor{TaulaPropBandPos} & $L > 0$ & $\log{b}{L}$ \\
+    \rowcolor{TaulaPropBandPos} & $L \le 0 \quad (\text{o } L = -\infty)$ & No existeix en $\mathbb{R}$ \\
+    \rowcolor{TaulaPropBandPos} $b > 1$ & $L = 0^+$ & $-\infty$ \\
+    \rowcolor{TaulaPropBandPos} & $L = +\infty$ & $+\infty$ \\
+    \midrule
+    \rowcolor{TaulaPropBandNeg} & $L > 0$ & $\log{b}{L}$ \\
+    \rowcolor{TaulaPropBandNeg} & $L \le 0 \quad (\text{o } L = -\infty)$ & No existeix en $\mathbb{R}$ \\
+    \rowcolor{TaulaPropBandNeg} $0 < b < 1$ & $L = 0^+$ & $+\infty$ \\
+    \rowcolor{TaulaPropBandNeg} & $L = +\infty$ & $-\infty$ \\
+    \bottomrule
+\end{NiceTabular}
+\end{adjustbox}
+\captionof{table}[Límits de funcions logarítmiques]{Resum dels límits de funcions logarítmiques segons la base $b$ i el límit de l'argument.}
+\par\egroup
+}
+
+\caixa{exemple}{Exemples de composició de funcions elementals}{\label{ex:limits_composicio}
+\begin{enumerate}
+    \item \textbf{Radical en un punt:}
+    \[
+        \limit{x}{3}{\sqrt{x^2 - 5}} = \sqrt{\limit{x}{3}{(x^2 - 5)}} = \sqrt{3^2 - 5} = \sqrt{4} = 2.
+    \]
+
+    \item \textbf{Exponencial a l'infinit:}
+    \[
+        \limit{x}{+\infty}{\e^{-x+2}} = \e^{\limit{x}{+\infty}{(-x+2)}} = \e^{-\infty} = 0.
+    \]
+
+    \item \textbf{Logaritme amb límit lateral zero:}
+    \[
+        \limit{x}{1^+}{\ln{x - 1}} = \ln{\limit{x}{1^+}{(x - 1)}} = \ln{0^+} = -\infty.
+    \]
+\end{enumerate}
+}
+
+\subsection{Asímptotes}\label{subsec:asimptotes}
+
+En cursos anteriors ja hem tractat els conceptes d’asímptota horitzontal i vertical. Recordem breument aquests casos i introduïm l’asímptota obliqua, la qual requereix un estudi analític més detallat.
+
+\caixa{prop}{Asímptotes horitzontals i verticals (recordatori)}{\label{prop:asimptotes_basics}
+\begin{itemize}
+    \item \textbf{Asímptota horitzontal (AH):} Si $\displaystyle \limit{x}{\pm\infty}{f(x)} = L \in \mathbb{R}$, la recta $y = L$ és una asímptota horitzontal de $f(x)$.
+    \item \textbf{Asímptota vertical (AV):} Si $\displaystyle \limit{x}{a^\pm}{f(x)} = \pm\infty$, la recta $x = a$ és una asímptota vertical de $f(x)$.
+\end{itemize}
+}
+
+\caixa{prop}{Asímptota obliqua}{\label{prop:asimptota_obliqua}
+Una funció $f(x)$ té una \textbf{asímptota obliqua} (AO) representada per la recta $y = mx + n$ (amb $m \neq 0$) si:
+\[
+    \limit{x}{\pm\infty}{\big(f(x) - (mx + n)\big)} = 0.
+\]
+
+\textbf{Observacions:}
+\begin{itemize}
+    \item \textbf{Incompatibilitat:} Si una funció té asímptota horitzontal quan $x\to+\infty$ (o $x\to-\infty$), **no** pot tenir asímptota obliqua en aquell mateix sentit.
+    \item \textbf{Funcions racionals:} En una funció racional $\dfrac{P(x)}{Q(x)}$, existeix asímptota obliqua si i només si $\deg P = \deg Q + 1$.
+\end{itemize}
+}
+
+\caixa{prop}{Càlcul dels coeficients de l’asímptota obliqua}{\label{prop:calc_asimptota_obliqua}
+Si $f(x)$ presenta una asímptota obliqua $y = mx + n$ quan $x\to\pm\infty$, els seus coeficients es determinen mitjançant els límits següents:
+\[
+    m = \limit{x}{\pm\infty}{\frac{f(x)}{x}} \in \mathbb{R} \setminus \{0\}, 
+    \qquad 
+    n = \limit{x}{\pm\infty}{\big(f(x) - mx\big)} \in \mathbb{R}.
+\]
+}
+
+\notaLateral[11.0]{Generalització del concepte d'asímptota}{
+    La definició lineal $y = mx + n$ és un cas particular de comportament asimptòtic. Una funció o corba es pot aproximar indefinidament a altres corbes no rectilínies o presentar oscil·lacions entorn d'un límit:
+
+    \begin{itemLat}
+        \item \textbf{Asímptotes curvilínies:} La funció $f(x) = \frac{x^3 + 2x^2 + 3x + 4}{x} = x^2 + 2x + 3 + \frac{4}{x}$ s'aproxima a la paràbola $y = x^2 + 2x + 3$ quan $x \to \pm\infty$:
+
+        \centering
+        \begin{tikzpicture}[xscale=0.5, yscale=0.08]
+            % Finestra visible per evitar desbordaments
+            \clip (-4.2,-22) rectangle (4.2,22);
+        
+            % Eixos ajustats a la nova escala
+            \draw[->, gray] (-4,0) -- (4,0) node[right] {\tiny $x$};
+            \draw[->, gray] (0,-20) -- (0,20) node[above] {\tiny $y$};
+        
+            % Paràbola asímptota (puntejada)
+            \draw[red, dashed, thick, domain=-4.2:4.2, samples=100] 
+                plot (\x, {\x*\x + 2*\x + 3});
+        
+            % Funció: branca esquerra (x < 0)
+            \draw[blue, thick, domain=-4.2:-0.2, samples=100] 
+                plot (\x, {\x*\x + 2*\x + 3 + 4/\x});
+        
+            % Funció: branca dreta (x > 0)
+            \draw[blue, thick, domain=0.2:4.2, samples=100] 
+                plot (\x, {\x*\x + 2*\x + 3 + 4/\x});
+        \end{tikzpicture}
+
+        \item \textbf{Corbes paramètriques oscil·lants:} En corbes definides per
+        \[
+        \begin{aligned}
+            x(t) &= t + \dfrac{\cos(14t)}{t} \\[1pt]
+            y(t) &= t + \dfrac{\sin(14t)}{t}\text{, } \\[1pt]
+            & \text{amb } t > 0
+        \end{aligned}
+        \]
+        l'oscil·lació s'atenuïlla i la corba s'acosta a la recta $y = x$:
+
+        \centering
+        \begin{tikzpicture}[scale=0.5]
+            \draw[->, gray] (-0.5,0) -- (4.2,0) node[right] {\tiny $x$};
+            \draw[->, gray] (0,-0.5) -- (0,4.2) node[above] {\tiny $y$};
+            % Línia asímptota y = x (puntejada)
+            \draw[red, dashed, thick] (0,0) -- (3.8,3.8);
+            % Corba paramètrica
+            \draw[blue, thick, domain=0.5:3.8, samples=300, variable=\t] 
+                plot ({ \t + cos(deg(14*\t))/\t }, { \t + sin(deg(14*\t))/\t });
+        \end{tikzpicture}
+    \end{itemLat}
+}
+
+\caixa{exemple}{Càlcul d’una asímptota obliqua}{\label{ex:asimptota_obliqua}
+Considerem la funció racional:
+\[
+    f(x) = \frac{x^2 + 1}{x}.
+\]
+
+\begin{enumerate}
+    \item \textbf{Càlcul del pendent ($m$):}
+    \[
+        m = \limit{x}{\pm\infty}{\frac{f(x)}{x}} 
+        = \limit{x}{\pm\infty}{\frac{x^2 + 1}{x^2}} = 1.
+    \]
+
+    \item \textbf{Càlcul de l’ordenada en l’origen ($n$):}
+    \[
+        n = \limit{x}{\pm\infty}{\Big(f(x) - 1\cdot x\Big)} 
+        = \limit{x}{\pm\infty}{\left(\frac{x^2 + 1}{x} - x\right)} 
+        = \limit{x}{\pm\infty}{\frac{1}{x}} = 0.
+    \]
+\end{enumerate}
+
+Com que $m = 1 \neq 0$ i $n = 0 \in \mathbb{R}$, la recta **$y = x$** és l'asímptota obliqua de $f(x)$ quan $x\to\pm\infty$.
+}
+
+\subsection{Activitats de consolidació}
+
+\begin{questions}[resume]
+    \item \textitem{Càlcul de límits puntuals per substitució directa} Tenint en compte la regla d'avaluació directa explicada a la Secció~\ref{sec:lim_puntuals}, calculeu els límits següents comprovant prèviament que el punt pertany al domini de la funció:
+        \begin{questions}
+            \item $\displaystyle \limit{x}{3}{(x^2 - 4x + 7)}$
+            \item $\displaystyle \limit{x}{-1}{\frac{2x + 3}{x^2 + 1}}$
+            \item $\displaystyle \limit{x}{0}{\frac{\e^x}{x + 2}}$
+            \item $\displaystyle \limit{x}{4}{\sqrt{2x + 1}}$
+        \end{questions}
+
+    \item \textitem{Estudi de límits laterals i existència del límit} Basant-vos en els conceptes i la relació entre els límits laterals de la Secció~\ref{sec:lim_laterals}, considereu la funció definida a trossos:
+        \[
+            f(x) = \begin{cases}
+                2x + 1, & \text{si } x < 1, \\
+                x^2 + 2, & \text{si } x \geq 1.
+            \end{cases}
+        \]
+        \begin{questions}
+            \item Calculeu el límit lateral per l'esquerra: $\displaystyle \limit{x}{1^-}{f(x)}$.
+            \item Calculeu el límit lateral per la dreta: $\displaystyle \limit{x}{1^+}{f(x)}$.
+            \item Determineu si existeix el límit global $\displaystyle \limit{x}{1}{f(x)}$ i raoneu la resposta.
+        \end{questions}
+
+    \item \textitem{Límits en funcions amb valors absoluts} Utilitzant la definició de límits laterals (Secció~\ref{sec:lim_laterals}):
+    \begin{questions}
+        \item Expresseu la funció $g(x) = |x - 2|$ com una funció definida a trossos.
+        \item Calculeu $\displaystyle \limit{x}{2^-}{\frac{|x-2|}{x-1}}$ i $\displaystyle \limit{x}{2^+}{\frac{|x-2|}{x-1}}$.
+        \item Existeix el límit $\displaystyle \limit{x}{2}{\frac{|x-2|}{x-1}}$? Justifiqueu la resposta.
+    \end{questions}
+
+    \item \textitem{Càlcul de límits a l'infinit en funcions polinòmiques} Aplicant la Proposició~\ref{prop:limit_polinomi_infinit} sobre el terme dominant de la Secció~\ref{sec:lim_polinomis_infinit}:
+    \begin{questions}
+        \item Calculeu $\displaystyle \limit{x}{+\infty}{(3x^4 - 2x^3 + 5x - 1)}$ identificant el signe del coeficient principal i la paritat del grau.
+        \item Determineu el valor de $\displaystyle \limit{x}{-\infty}{(-2x^3 + 4x^2 - 7)}$ tenint en compte que l'exponent és senar.
+        \item Calculeu el límit $\displaystyle \limit{x}{-\infty}{(5x^6 - 10x^3 + x)}$ i expliqueu el comportament de l'exponent parell quan $x \to -\infty$.
+        \item Determineu el límit $\displaystyle \limit{x}{-\infty}{(-x^5 + 3x^2 - 8x + 2)}$ raonant el signe del resultat final.
+    \end{questions}
+
+    \item \textitem{Propietats de les operacions amb límits} Siguin $f(x)$ i $g(x)$ dues funcions tals que $\limit{x}{2}{f(x)} = 4$, $\limit{x}{2}{g(x)} = -2$, $\limit{x}{+\infty}{f(x)} = 3$ i $\limit{x}{+\infty}{\big(f(x) - g(x)\big)} = 5$:
+    \begin{questions}
+        \item Calculeu $\displaystyle \limit{x}{2}{\big(3f(x) + 2g(x)\big)}$.
+        \item Trobeu el valor de $\displaystyle \limit{x}{2}{\frac{f(x) \cdot g(x)}{f(x) - g(x)}}$.
+        \item Determineu el valor del límit a l'infinit $\displaystyle \limit{x}{+\infty}{g(x)}$ a partir dels límits coneguts.
+    \end{questions}
+
+    \item \textitem{Sumes i restes de límits directes} Calculeu els límits següents comprovant que no es produeix cap indeterminació:
+    \begin{multicols}{2}
+    \begin{questions}
+        \item $\displaystyle \limit{x}{+\infty}{(x^3 + 2x^2)}$
+        \item $\displaystyle \limit{x}{0^+}{\left( 5 + \frac{1}{x} \right)}$
+        \item $\displaystyle \limit{x}{-\infty}{(-x^4 - x^2)}$
+        \item $\displaystyle \limit{x}{-\infty}{(x^3 - x^2)}$
+        \item $\displaystyle \limit{x}{0^-}{\left( \frac{2}{x} - 4 \right)}$
+        \item $\displaystyle \limit{x}{-2^+}{\left( \frac{1}{x + 2} + 3 \right)}$
+    \end{questions}
+    \end{multicols}
+
+\item \textitem{Productes de límits directes} Resoleu els productes següents aplicant la regla dels signes per a límits infinits:
+    \begin{multicols}{2}
+    \begin{questions}
+        \item $\displaystyle \limit{x}{+\infty}{\big(-4 \cdot (x^2 + 1)\big)}$
+        \item $\displaystyle \limit{x}{-\infty}{(x^3 \cdot x^5)}$
+        \item $\displaystyle \limit{x}{0^-}{\left( \frac{2}{x} \cdot (3 - x) \right)}$
+        \item $\displaystyle \limit{x}{0^+}{\left( \frac{-1}{x} \cdot (-2x + 5) \right)}$
+        \item $\displaystyle \limit{x}{-\infty}{\big((x - 2) \cdot (1 - x^2)\big)}$
+        \item $\displaystyle \limit{x}{+\infty}{\big(-2x^3 \cdot (x + 4)\big)}$
+    \end{questions}
+    \end{multicols}
+
+\item \textitem{Quocients de límits directes} Determineu el valor dels límits següents atenent als signes del numerador i del denominador:
+    \begin{multicols}{2}
+    \begin{questions}
+        \item $\displaystyle \limit{x}{+\infty}{\frac{12}{x^2 + 3}}$
+        \item $\displaystyle \limit{x}{1^+}{\frac{2x + 1}{x - 1}}$
+        \item $\displaystyle \limit{x}{-\infty}{\frac{x^3 - 1}{-5}}$
+        \item $\displaystyle \limit{x}{-\infty}{\frac{7}{2 - x^3}}$
+        \item $\displaystyle \limit{x}{2^-}{\frac{x - 5}{x - 2}}$
+        \item $\displaystyle \limit{x}{0^-}{\frac{-4}{x^2}}$
+    \end{questions}
+    \end{multicols}
+
+\item \textitem{Indeterminacions del tipus $\frac{\infty}{\infty}$} Apliqueu la comparació de termes dominants (Proposició~\ref{prop:indet_inf_inf}) per resoldre:
+    \begin{multicols}{2}
+    \begin{questions}
+        \item $\displaystyle \limit{x}{+\infty}{\frac{6x^2 - 4x + 1}{2x^2 + 3}}$
+        \item $\displaystyle \limit{x}{-\infty}{\frac{3x + 5}{x^3 - 2x}}$
+        \item $\displaystyle \limit{x}{-\infty}{\frac{-x^5 + 2x}{4x^2 + 1}}$
+        \item $\displaystyle \limit{x}{+\infty}{\frac{5x^3 - 2x + 1}{-x^3 + 4}}$
+        \item $\displaystyle \limit{x}{+\infty}{\frac{x^4 - 3x}{2x^2 + 7}}$
+        \item $\displaystyle \limit{x}{-\infty}{\frac{4x^2 + 1}{x^3 - x^2}}$
+    \end{questions}
+    \end{multicols}
+
+\item \textitem{Indeterminacions del tipus $\frac{0}{0}$} Apliqueu el Teorema del Factor i la simplificació de fraccions racionals (Proposició~\ref{prop:indet_0_0}):
+    \begin{multicols}{2}
+    \begin{questions}
+        \item $\displaystyle \limit{x}{2}{\frac{x^2 - 4}{x^2 - 2x}}$
+        \item $\displaystyle \limit{x}{-3}{\frac{x^2 + 5x + 6}{x^2 - 9}}$
+        \item $\displaystyle \limit{x}{1}{\frac{x^3 - 1}{x^2 - 1}}$
+        \item $\displaystyle \limit{x}{0}{\frac{x^3 - 4x}{x^2 + 2x}}$
+        \item $\displaystyle \limit{x}{-1}{\frac{x^2 - 1}{x^2 + 3x + 2}}$
+        \item $\displaystyle \limit{x}{3}{\frac{x^2 - 6x + 9}{x^2 - 9}}$
+    \end{questions}
+    \end{multicols}
+
+\item \textitem{Límits del cas $L/0$ i límits laterals} Apliqueu l'estudi del signe del zero mitjançant els límits laterals per resoldre els casos infinitaris (Proposició~\ref{prop:cas_L_zero}) i determineu l'existència del límit global en cada cas:
+    \begin{multicols}{2}
+    \begin{questions}
+        \item $\displaystyle \limit{x}{2}{\frac{x + 1}{x - 2}}$
+        \item $\displaystyle \limit{x}{3}{\frac{5}{3 - x}}$
+        \item $\displaystyle \limit{x}{-1}{\frac{x^2 + 1}{(x + 1)^2}}$
+        \item $\displaystyle \limit{x}{0}{\frac{2 - x}{x^2}}$
+        \item $\displaystyle \limit{x}{-4}{\frac{x - 1}{x + 4}}$
+        \item $\displaystyle \limit{x}{5}{\frac{-3}{(x - 5)^2}}$
+    \end{questions}
+    \end{multicols}
+
+    \item \textitem{Límits de funcions radicals} Resoleu els límits següents atesa la paritat de l'índex $n$ i el comportament del radical (Taula~\ref{not:limits_radicals}). En cas que el límit no tingui sentit en $\mathbb{R}$, indiqueu-ho i justifiqueu-ho raonadament:
+    \begin{multicols}{2}
+    \begin{questions}
+        \item $\displaystyle \limit{x}{4}{\sqrt{\frac{2x + 1}{x - 3}}}$
+        \item $\displaystyle \limit{x}{-\infty}{\sqrt[3]{2x - 5}}$
+        \item $\displaystyle \limit{x}{+\infty}{\sqrt{3x - 1}}$
+        \item $\displaystyle \limit{x}{-\infty}{\sqrt{5 - 2x^2}}$
+        \item $\displaystyle \limit{x}{1}{\sqrt{\frac{x - 3}{x + 1}}}$
+        \item $\displaystyle \limit{x}{-2}{\sqrt[3]{x - 6}}$
+    \end{questions}
+    \end{multicols}
+
+\item \textitem{Límits de funcions exponencials} Analitzeu la tendència de la base i de l'exponent i apliqueu les propietats corresponents (Taula~\ref{not:limits_exponencials}):
+    \begin{multicols}{2}
+    \begin{questions}
+        \item $\displaystyle \limit{x}{+\infty}{\left(\frac{5}{2}\right)^x}$
+        \item $\displaystyle \limit{x}{+\infty}{\left(\frac{2}{3}\right)^x}$
+        \item $\displaystyle \limit{x}{-\infty}{3^x}$
+        \item $\displaystyle \limit{x}{+\infty}{3^{\frac{2x + 1}{x - 1}}}$
+        \item $\displaystyle \limit{x}{+\infty}{\left(\frac{1}{2}\right)^{x^2 - 4x}}$
+        \item $\displaystyle \limit{x}{-\infty}{\e^{5x - 2}}$
+    \end{questions}
+    \end{multicols}
+
+\item \textitem{Límits de funcions logarítmiques} Determineu el valor dels límits avaluant la tendència de l'argument i la base del logaritme (Taula~\ref{not:limits_logaritmes}). Si el límit o algun dels límits laterals no existeix en $\mathbb{R}$, justifiqueu-ne la raó:
+    \begin{multicols}{2}
+    \begin{questions}
+        \item $\displaystyle \limit{x}{2}{\ln{x^2 - 4}}$
+        \item $\displaystyle \limit{x}{+\infty}{\ln{\frac{x + 3}{2x - 1}}}$
+        \item $\displaystyle \limit{x}{1}{\log{1/2}{x^2 - 1}}$
+        \item $\displaystyle \limit{x}{-1}{\log{5/4}{x^2 - 1}}$
+        \item $\displaystyle \limit{x}{+\infty}{\ln{2 - 5x}}$
+        \item $\displaystyle \limit{x}{-\infty}{\log{}{3 - x}}$
+    \end{questions}
+    \end{multicols}
+
+    \item \textitem{Miscel·lània integral de càlcul de límits} 
+Analitzeu cada cas, identifiqueu la tipologia de límit o la indeterminació corresponent i resoleu.
+
+\textbf{Atenció:} Heu de decidir raonadament si cal estudiar els límits laterals (un de sol si el domini de la funció no permet l'altre, o tots dos si és necessari per determinar l'existència del límit global).
+
+\begin{multicols}{2}
+\begin{questions}
+    % --- Casos L/0 i Límits Laterals ---
+    \item $\displaystyle \limit{x}{2}{\frac{x + 1}{x - 2}}$
+    \item $\displaystyle \limit{x}{-1}{\frac{x^2 + 1}{(x + 1)^2}}$
+    \item $\displaystyle \limit{x}{3}{\frac{5}{3 - x}}$
+
+    % --- Indeterminacions 0/0 (Racionals per factorització) ---
+    \item $\displaystyle \limit{x}{-3}{\frac{x^2 + 5x + 6}{x^2 - 9}}$
+    \item $\displaystyle \limit{x}{2}{\frac{x^2 - 4}{x^2 - 2x}}$
+    \item $\displaystyle \limit{x}{1}{\frac{x^3 - 1}{x^2 - 1}}$
+
+    % --- Indeterminacions infinit / infinit ---
+    \item $\displaystyle \limit{x}{-\infty}{\frac{3x + 5}{x^3 - 2x}}$
+    \item $\displaystyle \limit{x}{+\infty}{\frac{6x^2 - 4x + 1}{2x^2 + 3}}$
+    \item $\displaystyle \limit{x}{-\infty}{\frac{-x^5 + 2x}{4x^2 + 1}}$
+
+    % --- Polinomis a l'infinit (Grau i Paritat) ---
+    \item $\displaystyle \limit{x}{-\infty}{(-2x^3 + 4x^2 - 7)}$
+    \item $\displaystyle \limit{x}{-\infty}{(5x^4 - 3x^2 + 1)}$
+
+    % --- Radicals (Domini, límit puntual i a l'infinit) ---
+    \item $\displaystyle \limit{x}{4}{\sqrt{2x - 8}}$
+    \item $\displaystyle \limit{x}{+\infty}{\sqrt{3x - 1}}$
+    \item $\displaystyle \limit{x}{-\infty}{\sqrt[3]{2x - 5}}$
+
+    % --- Valors Absoluts ---
+    \item $\displaystyle \limit{x}{2}{\frac{|x - 2|}{x - 2}}$
+    \item $\displaystyle \limit{x}{2}{\frac{|x - 2|}{x - 1}}$
+
+    % --- Funcions Exponencials ---
+    \item $\displaystyle \limit{x}{+\infty}{3^{\frac{2x + 1}{x - 1}}}$
+    \item $\displaystyle \limit{x}{+\infty}{\left(\frac{1}{2}\right)^{x^2 - 4x}}$
+    \item $\displaystyle \limit{x}{-\infty}{\e^{5x - 2}}$
+    \item $\displaystyle \limit{x}{+\infty}{\left(\frac{5}{2}\right)^x}$
+
+    % --- Funcions Logarítmiques ---
+    \item $\displaystyle \limit{x}{2}{\ln{x^2 - 4}}$
+    \item $\displaystyle \limit{x}{+\infty}{\ln{\frac{6x + 2}{2x - 1}}}$
+    \item $\displaystyle \limit{x}{1}{\log{1/2}{x^2 - 1}}$
+    \item $\displaystyle \limit{x}{-1}{\log{5/4}{x^2 - 1}}$
+\end{questions}
+\end{multicols}
+
+\begin{questions}[resume, start=25]
+    % --- Funcions a trossos ---
+    \item Sigui la funció $f(x) = \begin{cases} 2x + 1, & \text{si } x < 1 \\ x^2 + 2, & \text{si } x \geq 1 \end{cases}$ \\[3pt]
+    Determineu l'existència del límit $\displaystyle \limit{x}{1}{f(x)}$.
+
+    \item Sigui la funció $g(x) = \begin{cases} \dfrac{x^2 - 4}{x - 2}, & \text{si } x < 2 \\[8pt] 3x - 2, & \text{si } x \geq 2 \end{cases}$ \\[3pt]
+    Estudieu l'existència del límit global $\displaystyle \limit{x}{2}{g(x)}$.
+\end{questions}
+
+
+   \item \textitem{Asímptotes verticals i horitzontals} Determineu les equacions de les asímptotes verticals i horitzontals de les funcions següents (Proposició~\ref{prop:asimptotes_basics}). Si alguna funció no en té o presenta una discontinuïtat evitable, indiqueu-ho i justifiqueu-ho raonadament:
+    \begin{multicols}{2}
+    \begin{questions}
+        \item $f(x) = \displaystyle \frac{3x - 2}{x + 4}$
+        \item $f(x) = \displaystyle \frac{2x^2}{x^2 - 9}$
+        \item $f(x) = \displaystyle \frac{x + 1}{x^2 + 2}$
+        \item $f(x) = \displaystyle \frac{x^2 - 4}{x - 2}$
+        \item $f(x) = \displaystyle \frac{5}{x - 1}$
+        \item $f(x) = \displaystyle \frac{2x^3 + 1}{x^2 + 1}$
+    \end{questions}
+    \end{multicols}
+
+\item \textitem{Càlcul d'asímptotes obliques} Justifiqueu si les funcions següents tenen asímptotes obliques i, si és el cas, calculeu-ne els coeficients $m$ i $n$ i determineu la recta $y = mx + n$ (Proposició~\ref{prop:asimptota_obliqua} i Proposició~\ref{prop:calc_asimptota_obliqua}):
+    \begin{multicols}{2}
+    \begin{questions}
+        \item $f(x) = \displaystyle \frac{2x^2 + 3x - 1}{x - 1}$
+        \item $f(x) = \displaystyle \frac{x^3}{x^2 + 1}$
+        \item $f(x) = \displaystyle \frac{x^3 + 2}{x - 3}$
+        \item $f(x) = \displaystyle \frac{3x - 5}{x + 2}$
+        \item $f(x) = \displaystyle \frac{x^2 - 5x + 4}{x}$
+        \item $f(x) = \displaystyle \frac{-x^2 + 4x + 1}{2x - 1}$
+    \end{questions}
+    \end{multicols}
+
+\item \textitem{Estudi complet d'asímptotes} Realitzeu un estudi global de totes les asímptotes (verticals, horitzontals i obliques) per a cadascuna de les funcions racionals següents (Proposició~\ref{prop:asimptotes_basics} i Proposició~\ref{prop:asimptota_obliqua}):
+    \begin{multicols}{2}
+    \begin{questions}
+        \item $f(x) = \displaystyle \frac{x^2 - 4}{x + 1}$
+        \item $f(x) = \displaystyle \frac{2x^2 + 1}{x^2 - 1}$
+        \item $f(x) = \displaystyle \frac{x^3 + 1}{x - 2}$
+        \item $f(x) = \displaystyle \frac{x^3 - 1}{x^2 - 4}$
+        \item $f(x) = \displaystyle \frac{4}{x^2 + 3}$
+        \item $f(x) = \displaystyle \frac{x^3 - 3x}{x^2 + 1}$
+    \end{questions}
+    \end{multicols}
+    
+\end{questions}

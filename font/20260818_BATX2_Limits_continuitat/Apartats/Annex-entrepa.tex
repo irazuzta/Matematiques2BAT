@@ -1,0 +1,65 @@
+% =================================================================
+% ANNEX: EL TEOREMA DE L'ENTREPÀ (O DEL SANDWICH)
+% =================================================================
+
+\annex{El Teorema de l'Entrepà}
+
+\paragraph{} En el càlcul de límits, hi ha situacions en què l'àlgebra directa o les regles operatives habituals no permeten determinar el valor d'un límit. Quan una funció es troba «atrapada» o acotada entre dues altres funcions que convergeixen cap al mateix valor en un punt, podem determinar el seu límit mitjançant el \textbf{Teorema de l'Entrepà} (o \emph{Squeeze Theorem}).
+
+\subannex{Enunciat formal del teorema}
+
+\paragraph{} El resultat garanteix que si dues funcions límit (la inferior i la superior) coincideixen en un mateix valor en el punt d'acumulació, la funció intermèdia no té cap més opció que prendre aquest mateix valor.
+
+\caixa{prop}{Teorema de l’Entrepà (o del Sandwich)}{\label{prop:entrepas}
+Sigui $f,g,h$ funcions definides en un entorn de $a\in\mathbb{R}$, excepte potser al mateix $a$, i suposem que en aquest entorn es compleix
+\[
+    f(x) \leq g(x) \leq h(x).
+\]
+Si existeix $\displaystyle \lim_{x\to a} f(x) = \lim_{x\to a} h(x) = L$, amb $L\in\mathbb{R}$, aleshores també existeix
+\[
+    \lim_{x\to a} g(x) = L.
+\]
+
+\medskip
+Aquest resultat és una conseqüència immediata de la propietat de conservació de l’ordre en els límits.
+}
+
+\subannex{Aplicació a funcions acotades}
+
+\paragraph{} Una de les aplicacions més habituals d'aquest teorema apareix quan tenim funcions amb comportament oscil·lant o acotat (com les funcions trigonomètriques) combinades amb funcions que tendeixen a zero.
+
+\caixa{exemple}{Exemple d’aplicació del Teorema de l’Entrepà}{\label{ex:entrepas1}
+Suposem conegudes les desigualtats $-x \leq \sin x \leq x$ per a $x>0$. Com es compleix
+\[
+    \lim_{x\to 0}(-x)=0, \quad \lim_{x\to 0}(x)=0,
+\]
+aleshores, pel Teorema de l’Entrepà, es té que
+\[
+    \lim_{x\to 0}\sin x=0.
+\]
+}
+
+\subannex{Obtenció de límits trigonomètrics fonamentals}
+
+\paragraph{} El Teorema de l'Entrepà és essencial per establir de manera rigorosa límits notables que posteriorment s'utilitzen en el desenvolupament del càlcul diferencial i la derivació de funcions trigonomètriques.
+
+\caixa{exemple}{Un altre exemple del Teorema de l’Entrepà}{\label{ex:entrepas2}
+Suposem conegudes, per $x\in (0,\pi/2)$, les desigualtats
+\[
+    \sin{x} \leq x \leq \tan{x}.
+\]
+Si dividim tota la desigualtat per $\sin{x}$ (que és positiva en aquest interval), obtenim
+\[
+    1 \leq \frac{x}{\sin{x}} \leq \frac{1}{\cos{x}}.
+\]
+Com que $\displaystyle \lim_{x\to 0^+}1=1$ i
+\[
+    \lim_{x\to 0^+}\frac{1}{\cos{x}} 
+    = \frac{1}{\lim_{x\to 0^+}\cos{x}} 
+    = \frac{1}{1}=1,
+\]
+pel Teorema de l’Entrepà resulta
+\[
+    \lim_{x\to 0^+}\frac{x}{\sin x}=1.
+\]
+}

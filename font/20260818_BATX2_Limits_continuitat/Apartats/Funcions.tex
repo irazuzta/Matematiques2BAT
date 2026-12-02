@@ -1,0 +1,249 @@
+\setcounter{section}{-1}
+\section{Conceptes preliminars}\label{sec:preliminars}
+
+En aquest apartat es repassen els conceptes fonamentals sobre funcions reals de variable real indispensables per abordar l'estudi del càlcul diferencial.
+
+\subsection{Concepte de funció i domini de definició}
+
+\subsubsection{Funció real de variable real}
+
+\caixa{def}{Funció real de variable real}{\label{def:funcio}
+    Una funció real de variable real és una aplicació que assigna a cada valor d'un subconjunt \(D \subset \mathbb{R}\) un, i només un, valor real.
+}
+
+\caixa{not}{Notació d'una funció}{
+    Una funció \(f\) definida per a valors de \(D \subset \mathbb{R}\) s'escriu
+    \[
+        f:\;D\subset\mathbb{R} \;\longrightarrow\; \mathbb{R}.
+    \]    
+}
+
+\paragraph{}{Un valor genèric de $D$ s'escriu amb una lletra, habitualment $x$, i rep el nom de \textit{variable independent}. El valor que li assigna $f$ s'escriu també amb una lletra $y=f(x)$ i rep el nom de \textit{variable dependent}, atès que depèn del valor que assignem a la $x$.}
+
+\subsubsection{Domini d'una funció}
+
+\paragraph{}{Molts cops, en definir la funció \(f\), no s'explicita el domini \(D\). És important determinar-lo, ja que és el subconjunt on la funció té sentit. El següent quadre recull les funcions elementals que treballarem més endavant i el seu domini.}
+
+\caixa{def}{Domini d'una funció}{\label{def:domi}
+    Donada una funció com la definida a \ref{def:funcio}, s'anomena \textit{domini} de $f$ al conjunt $D=D(f)$.
+}
+
+\caixa{prop}{Classificació de funcions de referència i els seus dominis}{\label{prop:dominis_func_elementals}
+    \begin{center}
+        \setlength{\tabcolsep}{6pt}
+        \renewcommand{\arraystretch}{1.2}
+        \begin{adjustbox}{max width=\linewidth}
+            \begin{NiceTabular}{
+                  >{\centering\arraybackslash}m{3.5cm}
+                  >{\centering\arraybackslash}m{6cm}
+                  >{\centering\arraybackslash}m{5.5cm}
+                }[
+                    code-before = {\arrayrulecolor{TaulaPropRule}}, 
+                    rules/width=0.8pt,
+                    tabularnote = {\textbf{Nota}: En les funcions irracionals de límit parell i en les logarítmiques, cal tenir en compte les restriccions del domini intern de $g(x)$.} % <--- OPCIÓ 1: NOTA NATIVA
+                ]
+                \toprule
+                \rowcolor{TaulaPropHdr}\textbf{Tipus de funció} & \textbf{Expressió} & \textbf{Domini} \\
+                \midrule
+                
+                \rowcolor{TaulaPropBandPos}
+                Polinòmica & $f(x)=a_nx^n+\cdots+a_1x+a_0$ & $\mathbb{R}$ \\
+                \midrule
+                
+                \rowcolor{TaulaPropBandNeg}
+                Racional & $f(x)=\dfrac{p(x)}{q(x)}$, $q(x)\neq 0$ & $\mathbb{R}\setminus\{x\in\mathbb{R}\mid q(x)=0\}$ \\
+                \midrule
+                
+                \rowcolor{TaulaPropBandPos}
+                \Block{2-1}{Irracional} & $f(x)=\sqrt[2k]{\,g(x)\,}$ & $\{x\in\mathbb{R}\mid g(x)\ge 0\}$ \\
+                \cmidrule{2-3}
+                
+                \rowcolor{TaulaPropBandPos}
+                 & $f(x)=\sqrt[2k+1]{\,g(x)\,}$ & $\mathbb{R}$ \\
+                \midrule
+                
+                \rowcolor{TaulaPropBandNeg}
+                Exponencial & $f(x)=a^x,\; a>0,\,a\neq 1$ & $\mathbb{R}$ \\
+                \midrule
+                
+                \rowcolor{TaulaPropBandPos}
+                Logarítmica & $f(x)=\log{a}{g(x)},\; a>0,\,a\neq 1$ & $\{x\in\mathbb{R}\mid g(x)> 0\}$ \\
+                \midrule
+                
+                \rowcolor{TaulaPropBandNeg}
+                \Block{2-1}{Trigonomètrica} & $f(x)=\sinus[x][][p]$ o $f(x)=\cosinus[x][][p]$ & $\mathbb{R}$ \\
+                \cmidrule{2-3}
+                
+                \rowcolor{TaulaPropBandNeg}
+                 & $f(x)=\tangent[x][][p]=\dfrac{\sinus[x]}{\cosinus[x]}$ & $\mathbb{R}\setminus\left\{\tfrac{\pi}{2}+k\pi\mid k\in\mathbb{Z}\right\}$ \\
+                \midrule
+                
+                \rowcolor{TaulaPropBandPos}
+                Valor absolut & $f(x)=|x|$ & $\mathbb{R}$ \\
+                \midrule
+                
+                \rowcolor{TaulaPropBandNeg}
+                Definida a trossos & $\displaystyle f(x)=
+                  \begin{cases}
+                     g_1(x), & x\in D_1 \\
+                     g_2(x), & x\in D_2
+                  \end{cases}$ & $D_1\cup D_2$ (unió dels dominis parcials) \\
+                \bottomrule
+            \end{NiceTabular}
+        \end{adjustbox}
+
+        \vspace{0.5em}
+        % Utilitzem \captionof en lloc de l'entorn \begin{table}
+        \captionof{table}{Resum de les expressions analítiques i els dominis de referència per a les tipologies principals.}
+        \label{tab:dominis_func_elementals}
+    \end{center}
+}
+
+\notaLateral[11.1]{Índex parell i senar}{
+    Quan s’escriu \(2k\) (amb \(k \in \mathbb{Z}\)) s’estan representant tots els nombres enters parells, ja que sempre són múltiples de 2.  
+    De manera anàloga, \(2k+1\) representa tots els enters senars, perquè en dividir-los per 2 sempre resta un residu d’1.
+}
+
+\paragraph{}{Vegem-ne alguns exemples de càlcul de dominis:}
+
+\caixa{exemple}{Càlcul del domini d'una funció racional}{\label{ex:calcul_domini_racional}
+    Considerem la funció \(\displaystyle f(x)=\frac{x-1}{x^2-4}\). Calculeu el domini de $f$.
+    
+    \medskip
+    \textbf{Solució.} Com que $f$ és racional, hem d'excloure els valors que anul·len el denominador:
+    \[
+        x^2-4=(x-2)(x+2)=0 
+        \;\;\Longrightarrow\;\; x=\pm 2.
+    \]
+    Per tant, el domini és $D(f)=\mathbb{R}\setminus\{-2,\,2\}$.
+}
+
+\caixa{exemple}{Càlcul del domini d'una funció irracional}{\label{ex:calcul_domini_irracional}
+    Considerem la funció \(\displaystyle f(x)=\sqrt{3x-6}\). 
+    
+    \medskip
+    \textbf{Solució.} Perquè tingui sentit, cal que el radicand sigui no negatiu:
+    \[
+        3x-6 \geq 0 \;\;\Longrightarrow\;\; x\geq 2.
+    \]
+    Per tant, el domini és $D(f)=[2,+\infty)$.
+}
+
+\caixa{exemple}{Càlcul del domini d'una funció logarítmica}{\label{ex:calcul_domini_log}
+    Considerem la funció \(\displaystyle f(x)=\log{3}{x-1}\). 
+    
+    \medskip
+    \textbf{Solució.} El logaritme només té sentit si l’argument és estrictament positiu:
+    \[
+        x-1 > 0 \;\;\Longrightarrow\;\; x>1.
+    \]
+    Per tant, el domini és $D(f)=(1,+\infty)$.
+}
+
+\caixa{exemple}{Domini d'una funció definida a trossos}{\label{ex:calcul_domini_trossos}
+    Considerem la funció \(\displaystyle f(x)=
+    \begin{cases}
+        \dfrac{1}{x+1}, & \text{si } x < 0 \\[6pt]
+        \sqrt{x-2}, & \text{si } x \ge 0
+    \end{cases}\). Calculeu el domini de $f$.
+    
+    \medskip
+    \textbf{Solució.} Analitzem el domini de cada tram respecte al seu domini de definició:
+    \begin{itemize}
+        \item Per a $x < 0$, $g_1(x)=\frac{1}{x+1}$ s'anul·la en $x=-1$. Com que $-1 \in (-\infty, 0)$, hem d'excloure'l.
+        \item Per a $x \ge 0$, $g_2(x)=\sqrt{x-2}$ requereix $x-2 \ge 0 \Rightarrow x \ge 2$. La zona entre $[0, 2)$ no té imatge real.
+    \end{itemize}
+    Per tant, el domini global és $D(f) = (-\infty, -1) \cup (-1, 0) \cup [2, +\infty)$.
+}
+
+\subsection{Representació de funcions habituals}
+
+\notaLateral[-0.1]{Funcions lineals i afins}{
+    Recordem que les rectes es classifiquen en funcions lineals i afins:
+    \begin{itemize}
+        \item Si $n=0$, aleshores la recta passa per l'origen i diem que és una \textit{funció lineal}.
+        \item Si $n\neq 0$, la recta no passa per l'origen i direm que és una \textit{funció afí}.
+    \end{itemize}
+    En ambdós casos, si $m=0$ es tractarà d'una recta horitzontal.
+}
+
+\caixa{prop}{Funcions lineals i quadràtiques}{\label{prop:afins_quadratiques}
+    \begin{itemize}
+        \item \textbf{Rectes ($f(x) = mx + n$):} $m$ representa el pendent i $n$ l'ordenada a l'origen. El domini és $\mathbb{R}$. Per representar-les només cal calcular dos punts que hi pertanyin i dibuixar la recta que els conté.
+        \item \textbf{Paràboles ($f(x) = ax^2 + bx + c$):}
+        \begin{itemize}
+            \item Si $a > 0$, és convexa ($\cup$); si $a < 0$, és còncava ($\cap$).
+            \item El vèrtex es troba en $x_v = -\dfrac{b}{2a}$.
+            \item Punts de tall amb l'eix $X$: solucions de l'equació $ax^2 + bx + c = 0$.
+            \item Punt de tall amb l'eix $Y$: avaluació de la funció en $x=0$.
+        \end{itemize}
+    \end{itemize}
+}
+
+\caixa{prop}{Funcions exponencials i logarítmiques}{\label{prop:exp_log}
+    \begin{itemize}
+        \item \textbf{Funció exponencial ($f(x) = a^x$):} Té domini $\mathbb{R}$ i asímptota horitzontal en $y=0$.
+        \item \textbf{Funció logarítmica ($f(x) = \log{a}{x}$):} És la funció inversa de l'exponencial. Té domini $(0,+\infty)$ i asímptota vertical en $x=0$.
+    \end{itemize}
+}
+
+\subsection{Operacions amb funcions i composició}
+
+\caixa{def}{Operacions algebraiques amb funcions}{\label{def:operacions_funcions}
+    Donades dues funcions $f$ i $g$:
+    \begin{itemize}
+        \item \textbf{Suma, resta i producte:} Tenen com a domini $D(f) \cap D(g)$.
+        \item \textbf{Quocient:} $(f/g)(x) = \dfrac{f(x)}{g(x)}$, definit en $(D(f) \cap D(g)) \setminus \{x \mid g(x) = 0\}$.
+        \item \textbf{Composició:} $(g \circ f)(x) = g(f(x))$, amb domini $D(g \circ f) = \{x \in D(f) \mid f(x) \in D(g)\}$.
+    \end{itemize}
+}
+
+\subsection{Activitats de consolidació}
+
+\begin{questions}
+\item \textitem{Càlcul de dominis} Determineu el domini de definició de les funcions següents:
+\begin{questions}
+    \item $f(x) = \dfrac{2x - 5}{x^2 - 4x + 3}$
+    \item $g(x) = \sqrt{x^2 - 9}$
+    \item $h(x) = \ln{x^2 - 5x + 6}$
+    \item $k(x) = \dfrac{\sqrt{x+1}}{x - 2}$
+\end{questions}
+
+\item \textitem{Funcions elementals i geometria analítica} Trobeu el vèrtex, els punts de tall amb els eixos coordinats i esquematitzeu la gràfica de les paràboles següents:
+\begin{questions}
+    \item $f(x) = x^2 - 6x + 5$
+    \item $g(x) = -2x^2 + 4x + 6$
+\end{questions}
+
+\item Determineu l'equació explícita de la recta que passa pels punts $A(-1, 3)$ i $B(2, -3)$, i trobeu els seus punts d'intersecció amb la paràbola $y = x^2 - 3$.
+
+\notaLateral[0.3]{Comportament de l'exponencial i logarítmica}{
+    Per a $f(x)=a^x$ i $g(x)=\log{a}{x}$:
+    \begin{itemize}
+        \item Si $a > 1$: la funció és estrictament creixent.
+        \item Si $0 < a < 1$: la funció és estrictament decreixent.
+    \end{itemize}
+    La funció $f$ sempre pren valors positius, $\text{Im}(f)=(0,+\infty)$. Aquest és, també, el domini de $g$.
+    En qualsevol cas, $f$ sempre passa pels punts $(0,1)$ i $(1,a)$, i $g$ pels punts $(1,0)$ i $(a,1)$.
+}
+
+\item \textitem{Funcions exponencials i logarítmiques} Representeu les següents funcions exponencials i logarítmiques:
+\begin{questions}
+    \item $f(x)=e^x$
+    \item $g(x)=\left( \displaystyle\frac{1}{2}\right)^x$
+    \item $\log{}{x}$
+    \item $\log{0.5}{x}$ 
+\end{questions}
+
+\item \textitem{Funcions definides a trossos} Determineu el domini de les funcions següents i representeu-les gràficament:
+\begin{questions}
+    \item $\displaystyle f(x) = \begin{cases} 2x + 1, & x \le 1 \\ x^2 - 4, & x > 1 \end{cases}$
+    \item $\displaystyle g(x) = \begin{cases} \dfrac{1}{x}, & x < 0 \\[4pt] \sqrt{x}, & x \ge 0 \end{cases}$
+\end{questions}
+
+\item \textitem{Operacions i composició de funcions} Considerant les funcions $f(x) = \dfrac{1}{x-1}$ i $g(x) = \sqrt{x}$:
+\begin{questions}
+    \item Calculeu l'expressió analítica de $(g \circ f)(x)$ i el seu domini.
+    \item Calculeu l'expressió analítica de $(f \circ g)(x)$ i el seu domini.
+\end{questions}
+\end{questions}
