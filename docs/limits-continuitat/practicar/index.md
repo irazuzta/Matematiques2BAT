@@ -10,3 +10,4 @@ Relació d'exercicis de tot el bloc, ordenada com els apartats de la teoria. Cad
 | [Asímptotes](04_asimptotes.md) | 27–29 |
 | [Continuïtat](05_continuitat.md) | 30–42 |
 | [Teorema de Bolzano](06_bolzano.md) | 43–53 |
+| [Problemes](07_problemes.md) | 54–57 |
