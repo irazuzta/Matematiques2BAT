@@ -4,6 +4,12 @@ L'**anàlisi matemàtica** estudia com canvien les coses: com varia la temperatu
 
 En aquest tema repassem les **funcions** que ja coneixes i refermem el **concepte de límit** i els **límits laterals**. Després aprendrem a operar amb límits, a reconèixer les **indeterminacions** i a resoldre-les, i farem servir els límits per trobar les **asímptotes** d'una funció. Amb tot això estudiarem la **continuïtat** i classificarem les discontinuïtats. Acabarem amb el **teorema de Bolzano**, que garanteix l'existència de solucions d'equacions que no sabem resoldre, i amb el mètode de bisecció per aproximar-les.
 
+<div class="no-print" markdown="1">
+
+**Apunts en PDF:** [descarrega la teoria de tot el tema en format de llibre](../assets/llibre/1_limits_continuitat.pdf).
+
+</div>
+
 ## Apartats
 
 - [Repàs de funcions](01_funcions.md) — funció real de variable real, domini de les funcions de referència, rectes, paràboles, exponencials i logaritmes, operacions i composició.

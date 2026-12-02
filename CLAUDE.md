@@ -269,6 +269,9 @@ Macros pròpies del LaTeX d'origen: substitueix-les per la seva expansió (KaTeX
 
 - `docs/<tema>/llibre.md`: frontmatter `search: exclude: true`, un comentari HTML que expliqui què és, i només inclusions `--8<-- "<tema>/NN_x.md"` en ordre (introducció inclosa).
 - `llibre/llibre.py` + `llibre/estil/apunts.sty`: copia'ls de 1r i adapta `TEMES`, `WEB` (URL de la secció 0), `CURS = "2n de Batxillerat"` i el títol a l'`.sty`. Ús: `python3 llibre/llibre.py <tema> --pdf` → `llibre/pdf/<n>_<tema>.pdf` i còpia a `docs/assets/llibre/`.
+- Figures: per a cada SVG que tingui font a `figures/<tema>/<nom>.tex`, `llibre.py` fa `\input` de la font TikZ (mateixa lletra que el text); per això `apunts.sty` repeteix els colors, l'estil `eixos` i les macros de `figures/preambul.tex`. Si canvies el preàmbul, canvia també l'`.sty`. L'estil `eixos` porta `clip mode=individual` perquè les etiquetes no es retallin.
+- L'enllaç «Apunts en PDF» de `<tema>/index.md` va dins de `<div class="no-print" markdown="1">`, perquè no surti al llibre.
+- MiKTeX: si una compilació es queda encallada, és que vol instal·lar un paquet. Prova `xelatex -disable-installer` per veure quin fitxer falta i instal·la'l amb `miktex packages install <paquet>` (amb el vistiplau d'en Jordi).
 - Objectiu de mida: ~50 pàgines per tema. Els interactius hi surten com a figura fixa amb un codi QR cap a l'apartat del web.
 
 ---

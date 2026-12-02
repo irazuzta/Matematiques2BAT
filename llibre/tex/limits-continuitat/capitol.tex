@@ -1,0 +1,1675 @@
+% Contingut generat per llibre/llibre.py a partir de docs/limits-continuitat/.
+% No l'editis a mà: torna'l a generar.
+
+\chapter{Límits i continuïtat}
+
+L'\textbf{anàlisi matemàtica} estudia com canvien les coses: com varia la temperatura d'un procés, la concentració d'un fàrmac a la sang o el preu d'un producte quan en canvia una altra magnitud. L'eina central és el \textbf{límit}, que ens permet descriure què fa una funció quan ens acostem a un punt o quan la variable es fa molt gran, encara que no puguem calcular-hi directament el valor. Sobre els límits es construeixen la derivada i la integral, que són el nucli d'aquest curs.
+
+En aquest tema repassem les \textbf{funcions} que ja coneixes i refermem el \textbf{concepte de límit} i els \textbf{límits laterals}. Després aprendrem a operar amb límits, a reconèixer les \textbf{indeterminacions} i a resoldre-les, i farem servir els límits per trobar les \textbf{asímptotes} d'una funció. Amb tot això estudiarem la \textbf{continuïtat} i classificarem les discontinuïtats. Acabarem amb el \textbf{teorema de Bolzano}, que garanteix l'existència de solucions d'equacions que no sabem resoldre, i amb el mètode de bisecció per aproximar-les.
+
+\section{Repàs de funcions}
+
+Tot aquest curs d'anàlisi gira al voltant de les \textbf{funcions}: en calcularem límits, estudiarem si són contínues, les derivarem i les integrarem. Per això comencem repassant les idees de 1r que farem servir constantment: què és una funció, com se'n calcula el domini, com són les funcions de referència i com es combinen entre elles.
+
+\begin{nota}{Comprova què recordes}
+Abans de començar, intenta resoldre aquestes qüestions. Si les resols sense dificultat, pots passar directament a l'apartat següent; si no, cada solució t'indica què has de repassar.
+
+\begin{enumerate}
+\item Determina el domini de $f(x)=\dfrac{2x-1}{x^2-9}$.
+\item Troba el domini de $g(x)=\sqrt{3x-6}$.
+\item Quin és el domini de $h(x)=\ln\left(x^2-4\right)$?
+\item Donada $f(x)=\begin{cases} x^2-1, & x<1\\ 2x+1, & x\geq 1\end{cases}$, calcula $f(-2)$, $f(1)$ i $f(3)$.
+\item Troba el vèrtex i els punts de tall amb l'eix $X$ de la paràbola $y=x^2-6x+5$.
+\item Donades $f(x)=\dfrac{1}{x-1}$ i $g(x)=\sqrt{x}$, troba l'expressió de $(g\circ f)(x)$.
+\end{enumerate}
+\end{nota}
+
+\begin{nota}{Mostra les solucions}
+\begin{enumerate}
+\item $x^2-9=0 \Rightarrow x=\pm3$. Per tant, $\operatorname{Dom}(f)=\mathbb{R}\setminus\{-3,\,3\}$. \emph{(Repassa l'exemple 1.)}
+\item Cal que $3x-6\geq0 \Rightarrow x\geq2$. Per tant, $\operatorname{Dom}(g)=[2,+\infty)$. \emph{(Repassa l'exemple 2.)}
+\item Cal que $x^2-4>0 \Rightarrow x<-2$ o $x>2$. Per tant, $\operatorname{Dom}(h)=(-\infty,-2)\cup(2,+\infty)$. \emph{(Repassa l'exemple 3.)}
+\item Com que $-2<1$, $f(-2)=(-2)^2-1=3$. Com que $1\geq1$ i $3\geq1$, $f(1)=2\cdot1+1=3$ i $f(3)=2\cdot3+1=7$. \emph{(Repassa l'exemple 4.)}
+\item $x_v=-\dfrac{-6}{2}=3$ i $y_v=9-18+5=-4$, de manera que el vèrtex és $V(3,-4)$. Talls amb l'eix $X$: $x^2-6x+5=0 \Rightarrow x=1$ i $x=5$, és a dir, $(1,0)$ i $(5,0)$. \emph{(Repassa l'exemple 5.)}
+\item $(g\circ f)(x)=g\left(\dfrac{1}{x-1}\right)=\sqrt{\dfrac{1}{x-1}}=\dfrac{1}{\sqrt{x-1}}$, definida per a $x>1$. \emph{(Repassa l'exemple 6.)}
+\end{enumerate}
+\end{nota}
+
+\subsection{Funció real de variable real}
+
+\begin{definicio}{Definició: funció real de variable real}
+Una \textbf{funció real de variable real} és una correspondència que assigna a cada valor d'un subconjunt $D\subseteq\mathbb{R}$ \textbf{un únic} valor real. S'escriu
+
+\[
+f\colon D\subseteq\mathbb{R}\longrightarrow\mathbb{R},\qquad x\longmapsto y=f(x).
+\]
+\end{definicio}
+
+Un valor qualsevol de $D$ s'escriu amb una lletra, habitualment $x$, i s'anomena \textbf{variable independent}. El valor que li assigna la funció, $y=f(x)$, és la \textbf{variable dependent}, perquè depèn del valor que donem a $x$.
+
+\subsection{El domini}
+
+Sovint una funció ve donada només per la seva expressió, $f(x)=\dots$, sense dir quins valors pot prendre la $x$. Aleshores cal trobar-los: és el conjunt on l'expressió té sentit.
+
+\begin{definicio}{Definició: domini d'una funció}
+El \textbf{domini} d'una funció $f$, que escriurem $\operatorname{Dom}(f)$, és el conjunt de valors reals $x$ per als quals es pot calcular $f(x)$.
+\end{definicio}
+
+Les restriccions surten sempre de tres operacions: \textbf{dividir} (el denominador no pot ser zero), fer una \textbf{arrel d'índex parell} (el radicand no pot ser negatiu) i fer un \textbf{logaritme} (l'argument ha de ser positiu). La taula recull el domini de les funcions de referència ($p$ i $q$ són polinomis, i la base $a$ compleix $a>0$, $a\neq1$):
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Funció} & \textbf{Domini} \\
+\midrule
+Polinòmica, $p(x)$ & $\mathbb{R}$ \\
+Racional, $\dfrac{p(x)}{q(x)}$ & $\mathbb{R}$ menys les arrels de $q(x)$ \\
+Arrel d'índex parell, $\sqrt[n]{g(x)}$ & on $g(x)\geq0$ \\
+Arrel d'índex senar, $\sqrt[n]{g(x)}$ & el domini de $g(x)$ \\
+Exponencial, $a^{x}$ & $\mathbb{R}$ \\
+Logarítmica, $\log_a g(x)$ & on $g(x)>0$ \\
+Sinus i cosinus & $\mathbb{R}$ \\
+Tangent, $\tan x=\dfrac{\sin x}{\cos x}$ & $\mathbb{R}$ menys $\dfrac{\pi}{2}+k\pi$, $k\in\mathbb{Z}$ \\
+Valor absolut, $\lvert x\rvert$ & $\mathbb{R}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{exemple}{\textbf{Exemple 1:} una funció racional}
+Calcula el domini de $f(x)=\dfrac{x-1}{x^2-4}$.
+
+Hem d'excloure els valors que anul·len el denominador:
+
+\[
+x^2-4=(x-2)(x+2)=0 \;\Longrightarrow\; x=\pm2.
+\]
+
+Per tant, $\operatorname{Dom}(f)=\mathbb{R}\setminus\{-2,\,2\}$.
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 2:} una arrel quadrada}
+Calcula el domini de $f(x)=\sqrt{3x-6}$.
+
+El radicand no pot ser negatiu:
+
+\[
+3x-6\geq0 \;\Longrightarrow\; x\geq2.
+\]
+
+Per tant, $\operatorname{Dom}(f)=[2,+\infty)$.
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 3:} un logaritme}
+Calcula el domini de $f(x)=\log_3(x-1)$.
+
+L'argument del logaritme ha de ser estrictament positiu:
+
+\[
+x-1>0 \;\Longrightarrow\; x>1.
+\]
+
+Per tant, $\operatorname{Dom}(f)=(1,+\infty)$.
+\end{exemple}
+
+\begin{compte}{Compte: arrel i logaritme no tenen la mateixa condició}
+En una arrel d'índex parell el radicand pot ser \textbf{zero} ($\geq0$); en un logaritme, l'argument ha de ser \textbf{estrictament positiu} ($>0$). Per això $[2,+\infty)$ inclou el $2$ i $(1,+\infty)$ no inclou l'$1$.
+\end{compte}
+
+\subsection{Funcions definides a trossos}
+
+Una \textbf{funció definida a trossos} fa servir una expressió diferent a cada interval:
+
+\[
+f(x)=\begin{cases}
+g_1(x), & x\in D_1\\
+g_2(x), & x\in D_2
+\end{cases}
+\]
+
+Per calcular una imatge, primer mirem a quin tros pertany la $x$ i després fem servir l'expressió d'aquell tros. Per trobar el domini, estudiem cada expressió \textbf{només dins del seu interval}: el domini de $f$ és la unió dels trossos on cada expressió té sentit.
+
+\begin{exemple}{\textbf{Exemple 4:} domini d'una funció a trossos}
+Calcula el domini de $f(x)=\begin{cases}\dfrac{1}{x+1}, & x<0\\[6pt] \sqrt{x-2}, & x\geq0\end{cases}$.
+
+\begin{itemize}
+\item Per a $x<0$: l'expressió $\dfrac{1}{x+1}$ no està definida en $x=-1$, que \textbf{sí} que és a l'interval $(-\infty,0)$. L'hem d'excloure.
+\item Per a $x\geq0$: l'expressió $\sqrt{x-2}$ necessita $x\geq2$. Els valors de $[0,2)$ no tenen imatge.
+\end{itemize}
+
+Per tant, $\operatorname{Dom}(f)=(-\infty,-1)\cup(-1,0)\cup[2,+\infty)$.
+\end{exemple}
+
+\subsection{Les funcions de referència}
+
+Ja coneixes la gràfica de les funcions més habituals. Recordem-ne les característiques que farem servir per representar-les ràpidament.
+
+\begin{propietat}{Rectes i paràboles}
+\begin{itemize}
+\item \textbf{Recta} $f(x)=mx+n$: $m$ és el \textbf{pendent} i $n$ l'\textbf{ordenada a l'origen}. Per dibuixar-la n'hi ha prou amb dos punts.
+\item \textbf{Paràbola} $f(x)=ax^2+bx+c$:
+
+\begin{itemize}
+\item Si $a>0$ és \textbf{convexa} ($\cup$); si $a<0$, \textbf{còncava} ($\cap$).
+\item El \textbf{vèrtex} és a $x_v=-\dfrac{b}{2a}$.
+\item Els talls amb l'eix $X$ són les solucions d'$ax^2+bx+c=0$, i el tall amb l'eix $Y$ és el punt $(0,c)$.
+\end{itemize}
+\end{itemize}
+\end{propietat}
+
+\begin{exemple}{\textbf{Exemple 5:} elements d'una paràbola}
+Troba el vèrtex i els punts de tall amb els eixos de $f(x)=-x^2+2x+3$.
+
+\begin{itemize}
+\item Com que $a=-1<0$, la paràbola és còncava ($\cap$).
+\item Vèrtex: $x_v=-\dfrac{2}{2\cdot(-1)}=1$ i $f(1)=-1+2+3=4$. El vèrtex és $V(1,4)$, i és un màxim.
+\item Tall amb l'eix $X$: $-x^2+2x+3=0 \Rightarrow x^2-2x-3=0 \Rightarrow x=-1$ i $x=3$. Els punts són $(-1,0)$ i $(3,0)$.
+\item Tall amb l'eix $Y$: $f(0)=3$, el punt $(0,3)$.
+\end{itemize}
+
+El vèrtex queda just al mig dels dos talls amb l'eix $X$, $x_v=\dfrac{-1+3}{2}=1$, com havia de ser per la simetria de la paràbola.
+\end{exemple}
+
+\begin{propietat}{Exponencials i logaritmes}
+\begin{itemize}
+\item \textbf{Exponencial} $f(x)=a^x$ ($a>0$, $a\neq1$): domini $\mathbb{R}$ i recorregut $(0,+\infty)$. Passa per $(0,1)$ i $(1,a)$, i té l'\textbf{asímptota horitzontal} $y=0$.
+\item \textbf{Logarítmica} $f(x)=\log_a x$: és la inversa de l'exponencial. Domini $(0,+\infty)$, passa per $(1,0)$ i $(a,1)$, i té l'\textbf{asímptota vertical} $x=0$.
+\item Totes dues són \textbf{creixents} si $a>1$ i \textbf{decreixents} si $0<a<1$.
+\end{itemize}
+\end{propietat}
+
+\subsection{Operacions amb funcions i composició}
+
+Les funcions es poden sumar, restar, multiplicar i dividir, i també \textbf{compondre}: aplicar-ne una al resultat de l'altra.
+
+\begin{definicio}{Definició: operacions amb funcions}
+Donades dues funcions $f$ i $g$:
+
+\begin{itemize}
+\item La \textbf{suma}, la \textbf{diferència} i el \textbf{producte} es defineixen en $\operatorname{Dom}(f)\cap\operatorname{Dom}(g)$.
+\item El \textbf{quocient} $\left(\dfrac{f}{g}\right)(x)=\dfrac{f(x)}{g(x)}$ es defineix en $\operatorname{Dom}(f)\cap\operatorname{Dom}(g)$ excepte on $g(x)=0$.
+\item La \textbf{composició} $(g\circ f)(x)=g\big(f(x)\big)$ es defineix per a les $x$ de $\operatorname{Dom}(f)$ tals que $f(x)\in\operatorname{Dom}(g)$.
+\end{itemize}
+\end{definicio}
+
+\begin{compte}{Compte: l'ordre de la composició}
+$g\circ f$ vol dir «primer $f$, després $g$». En general, $g\circ f\neq f\circ g$.
+\end{compte}
+
+\begin{exemple}{\textbf{Exemple 6:} composició en els dos ordres}
+Siguin $f(x)=x^2-4$ i $g(x)=\sqrt{x}$. Calcula $g\circ f$ i $f\circ g$ i els seus dominis.
+
+\begin{itemize}
+\item $(g\circ f)(x)=g\left(x^2-4\right)=\sqrt{x^2-4}$. Cal que $x^2-4\geq0$, és a dir, $\operatorname{Dom}(g\circ f)=(-\infty,-2]\cup[2,+\infty)$.
+\item $(f\circ g)(x)=f\left(\sqrt{x}\right)=\left(\sqrt{x}\right)^2-4=x-4$. Tot i que l'expressió final $x-4$ té sentit per a qualsevol $x$, primer s'ha de poder calcular $\sqrt{x}$. Per tant, $\operatorname{Dom}(f\circ g)=[0,+\infty)$.
+\end{itemize}
+
+Les dues composicions són \textbf{funcions diferents}, i el domini s'ha de mirar abans de simplificar.
+\end{exemple}
+
+\subsection{Taula resum}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{lY}
+\toprule
+\textbf{Si la funció té…} & \textbf{Condició per al domini} \\
+\midrule
+un denominador $q(x)$ & $q(x)\neq0$ \\
+una arrel d'índex parell $\sqrt[n]{g(x)}$ & $g(x)\geq0$ \\
+un logaritme $\log_a g(x)$ & $g(x)>0$ \\
+trossos & cada expressió només dins del seu interval \\
+una composició $g\circ f$ & $x\in\operatorname{Dom}(f)$ i $f(x)\in\operatorname{Dom}(g)$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Amb aquestes eines a punt, a l'apartat següent estudiarem què fa una funció \textbf{a prop} d'un punt, encara que no estigui definida en aquell punt: el concepte de límit.
+
+\section{Concepte de límit}
+
+A l'apartat anterior hem vist que moltes funcions no estan definides en alguns punts: on s'anul·la un denominador, on el radicand d'una arrel és negatiu… Però que no puguem calcular $f(a)$ no vol dir que no puguem dir res de la funció en aquell punt. El \textbf{límit} descriu què fa la funció \textbf{a prop} de $a$, que sovint és el que ens interessa de debò. Ja el vas treballar a 1r; ara el refermem i fixem la notació que farem servir tot el curs.
+
+\subsection{La idea de límit}
+
+Considerem la funció $f(x)=\dfrac{x^2-9}{x-3}$. El denominador s'anul·la en $x=3$, de manera que $\operatorname{Dom}(f)=\mathbb{R}\setminus\{3\}$ i no té sentit calcular $f(3)$. Però sí que podem calcular la funció en valors \textbf{molt propers} a $3$:
+
+| $x<3$ | $f(x)$ | $x>3$ | $f(x)$ | |:-:|:-:|:-:|:-:| | $2{,}9$ | $5{,}9$ | $3{,}1$ | $6{,}1$ | | $2{,}99$ | $5{,}99$ | $3{,}01$ | $6{,}01$ | | $2{,}999$ | $5{,}999$ | $3{,}001$ | $6{,}001$ | | $2{,}9999$ | $5{,}9999$ | $3{,}0001$ | $6{,}0001$ |
+
+Com més a prop de $3$ prenem la $x$, més a prop de $6$ queda $f(x)$, tant si ens hi acostem per l'esquerra com per la dreta. Diem que el límit de $f$ quan $x$ tendeix a $3$ és $6$. Gràficament, la funció és la recta $y=x+3$ amb un \textbf{forat} en el punt $(3,6)$:
+
+\begin{center}
+\input{../../../figures/limits-continuitat/limit_forat.tex}
+\end{center}
+
+\begin{definicio}{Definició: límit d'una funció en un punt}
+Diem que el \textbf{límit} de $f$ quan $x$ tendeix a $a$ és $L$, i escrivim
+
+\[
+\lim_{x\to a}f(x)=L,
+\]
+
+si podem aconseguir que $f(x)$ sigui tan a prop de $L$ com vulguem prenent valors de $x$ prou propers a $a$ (i diferents d'$a$).
+\end{definicio}
+
+\begin{nota}{El límit no depèn del valor en el punt}
+Per calcular el límit en $a$ no fem servir mai $f(a)$: només els valors de la funció \textbf{al voltant} d'$a$. Per això el límit pot existir encara que $f(a)$ no existeixi, com a l'exemple. I si definíssim $f(3)$ amb un valor qualsevol, el límit continuaria essent $6$.
+\end{nota}
+
+\subsection{Càlcul directe en punts del domini}
+
+Per a les funcions elementals (polinòmiques, racionals, irracionals, exponencials, logarítmiques i trigonomètriques i les que s'obtenen combinant-les), el càlcul del límit en un punt del domini és molt senzill: n'hi ha prou de substituir.
+
+\begin{propietat}{Propietat: límit en un punt del domini}
+Si $f$ és una funció elemental i $a\in\operatorname{Dom}(f)$, aleshores
+
+\[
+\lim_{x\to a}f(x)=f(a).
+\]
+\end{propietat}
+
+\begin{exemple}{\textbf{Exemple 1:} límits per substitució directa}
+Calcula $\lim\limits_{x\to2}\left(x^2+3x-1\right)$ i $\lim\limits_{x\to0}\dfrac{x+1}{x-1}$.
+
+\begin{itemize}
+\item El polinomi està definit a tot $\mathbb{R}$:
+
+\[
+\lim_{x\to2}\left(x^2+3x-1\right)=2^2+3\cdot2-1=9.
+\]
+\item La funció racional està definida en $x=0$, perquè el denominador hi val $-1\neq0$:
+
+\[
+\lim_{x\to0}\frac{x+1}{x-1}=\frac{0+1}{0-1}=-1.
+\]
+\end{itemize}
+\end{exemple}
+
+Quan el punt \textbf{no} és del domini, com a l'exemple de la taula, substituir no funciona i cal estudiar la funció amb més cura. Ho aprendrem a fer als apartats següents.
+
+\subsection{Límits laterals}
+
+A un punt de la recta real ens hi podem acostar per dos costats: per l'\textbf{esquerra}, amb valors més petits que $a$, o per la \textbf{dreta}, amb valors més grans. Sovint convé estudiar cada costat per separat.
+
+\begin{nota}{Notació: límits laterals}
+\begin{itemize}
+\item $\lim\limits_{x\to a^-}f(x)$ és el \textbf{límit per l'esquerra}: $x$ s'acosta a $a$ amb valors $x<a$.
+\item $\lim\limits_{x\to a^+}f(x)$ és el \textbf{límit per la dreta}: $x$ s'acosta a $a$ amb valors $x>a$.
+\end{itemize}
+\end{nota}
+
+A la taula del principi hem vist que $\lim\limits_{x\to3^-}f(x)=6$ i que $\lim\limits_{x\to3^+}f(x)=6$. Com que coincideixen, el límit existeix i val $6$. Això és un fet general:
+
+\begin{propietat}{Propietat: existència del límit}
+El límit de $f$ en $a$ existeix si i només si existeixen els dos límits laterals i són iguals:
+
+\[
+\lim_{x\to a}f(x)=L\ \Leftrightarrow\ \lim_{x\to a^-}f(x)=\lim_{x\to a^+}f(x)=L.
+\]
+
+Si els límits laterals són diferents, el límit en $a$ \textbf{no existeix}.
+\end{propietat}
+
+Els límits laterals són imprescindibles en les \textbf{funcions definides a trossos}, on l'expressió de la funció canvia a cada costat del punt de canvi. També quan la funció només està definida a un costat del punt: per exemple, $\ln x$ només està definida per a $x>0$, i en $x=0$ només té sentit el límit per la dreta.
+
+\begin{exemple}{\textbf{Exemple 2:} límits laterals diferents}
+Estudia el límit en $x=0$ de la funció $g(x)=\begin{cases}-x+1, & x<0\\ x, & x\geq0\end{cases}$.
+
+A cada costat de $0$ fem servir l'expressió que hi correspon:
+
+\[
+\begin{gathered}
+\lim_{x\to0^-}g(x)=\lim_{x\to0^-}(-x+1)=1,\\[6pt]
+\lim_{x\to0^+}g(x)=\lim_{x\to0^+}x=0.
+\end{gathered}
+\]
+
+Com que $1\neq0$, \textbf{el límit de $g$ en $x=0$ no existeix}. A la gràfica es veu el salt: per l'esquerra la funció s'acosta a l'altura $1$ i per la dreta, a l'altura $0$.
+
+\begin{center}
+\input{../../../figures/limits-continuitat/limits_laterals_diferents.tex}
+\end{center}
+\end{exemple}
+
+\subsection{Límits infinits}
+
+De vegades, quan $x$ s'acosta a $a$, els valors de $f(x)$ no s'acosten a cap nombre, sinó que \textbf{creixen sense fita}: podem fer-los tan grans com vulguem prenent $x$ prou a prop de $a$. Diem aleshores que el límit és $+\infty$. Si decreixen sense fita (es fan negatius i tan grans en valor absolut com vulguem), el límit és $-\infty$.
+
+\begin{nota}{Notació: límits infinits}
+\begin{itemize}
+\item $\lim\limits_{x\to a}f(x)=+\infty$: $f(x)$ creix sense fita quan $x$ s'acosta a $a$.
+\item $\lim\limits_{x\to a}f(x)=-\infty$: $f(x)$ decreix sense fita quan $x$ s'acosta a $a$.
+\item $\lim\limits_{x\to a}f(x)=\infty$: el valor absolut $\lvert f(x)\rvert$ creix sense fita, sense precisar el signe. S'usa quan els dos límits laterals són infinits però de signe contrari.
+\end{itemize}
+
+Igualment es pot escriure per a cada límit lateral.
+\end{nota}
+
+\begin{exemple}{\textbf{Exemple 3:} la funció $f(x)=\dfrac{1}{x}$ a prop de $0$}
+Quan $x$ és positiu i molt petit, $\dfrac{1}{x}$ és positiu i molt gran: $\dfrac{1}{0{,}01}=100$, $\dfrac{1}{0{,}0001}=10\,000$… Quan $x$ és negatiu i molt a prop de $0$, passa el mateix però amb signe negatiu. Per tant,
+
+\[
+\lim_{x\to0^-}\frac{1}{x}=-\infty,\qquad \lim_{x\to0^+}\frac{1}{x}=+\infty.
+\]
+
+Els límits laterals tenen signe contrari, de manera que escrivim $\lim\limits_{x\to0}\dfrac{1}{x}=\infty$.
+
+\begin{center}
+\input{../../../figures/limits-continuitat/limits_infinits_1x.tex}
+\end{center}
+\end{exemple}
+
+Quan algun límit lateral en $a$ és infinit, la gràfica s'acosta indefinidament a la recta vertical $x=a$: és una \textbf{asímptota vertical}. Les estudiarem a fons a l'apartat d'asímptotes.
+
+\subsection{Límits a l'infinit}
+
+També ens interessa saber què fa una funció quan la $x$ es fa \textbf{molt gran}, positiva ($x\to+\infty$) o negativa ($x\to-\infty$). Ara és la variable la que creix sense fita, i el resultat del límit pot ser un nombre real o bé $\pm\infty$.
+
+\begin{nota}{Notació: límits a l'infinit}
+\begin{itemize}
+\item $\lim\limits_{x\to+\infty}f(x)$ descriu què fa $f(x)$ quan $x$ pren valors positius cada vegada més grans.
+\item $\lim\limits_{x\to-\infty}f(x)$ descriu què fa $f(x)$ quan $x$ pren valors negatius cada vegada més grans en valor absolut.
+\end{itemize}
+\end{nota}
+
+\begin{exemple}{\textbf{Exemple 4:} límits a l'infinit de funcions senzilles}
+\begin{itemize}
+\item $\lim\limits_{x\to+\infty}\dfrac{1}{x}=0$: dividir $1$ entre un nombre cada vegada més gran dona un resultat cada vegada més petit.
+\item $\lim\limits_{x\to+\infty}(-x)=-\infty$: quan $x$ creix, $-x$ decreix sense fita.
+\item $\lim\limits_{x\to-\infty}x^2=+\infty$: el quadrat d'un nombre negatiu molt gran en valor absolut és positiu i molt gran.
+\item $\lim\limits_{x\to-\infty}x^3=-\infty$: l'exponent senar conserva el signe negatiu.
+\end{itemize}
+\end{exemple}
+
+Quan el límit a l'infinit és un nombre real $L$, la gràfica s'acosta a la recta horitzontal $y=L$: és una \textbf{asímptota horitzontal}. A l'exemple, $y=0$ ho és de $\dfrac{1}{x}$.
+
+\subsection{Límits de polinomis a l'infinit}
+
+En un polinomi, quan $x\to\pm\infty$ el terme de grau més alt creix molt més de pressa que tots els altres i acaba decidint el resultat.
+
+\begin{propietat}{Propietat: límit d'un polinomi a l'infinit}
+Si $P(x)=a_nx^n+a_{n-1}x^{n-1}+\dots+a_1x+a_0$ és un polinomi de grau $n\geq1$, el seu límit a l'infinit és el del \textbf{terme dominant} $a_nx^n$:
+
+\[
+\lim_{x\to\pm\infty}P(x)=\lim_{x\to\pm\infty}a_nx^n,
+\]
+
+que sempre és $+\infty$ o $-\infty$. El signe depèn del signe d'$a_n$ i, quan $x\to-\infty$, també de si el grau $n$ és parell o senar:
+
+| | $x\to+\infty$ | $x\to-\infty$, $n$ parell | $x\to-\infty$, $n$ senar | |:-:|:-:|:-:|:-:| | $a_n>0$ | $+\infty$ | $+\infty$ | $-\infty$ | | $a_n<0$ | $-\infty$ | $-\infty$ | $+\infty$ |
+\end{propietat}
+
+No cal memoritzar la taula: n'hi ha prou d'aplicar la regla dels signes. Si $x\to-\infty$, $x^n$ és positiu quan $n$ és parell i negatiu quan $n$ és senar, i després multipliquem pel signe d'$a_n$.
+
+\begin{exemple}{\textbf{Exemple 5:} polinomis quan $x\to-\infty$}
+\begin{itemize}
+\item $\lim\limits_{x\to-\infty}\left(-2x^4+5x^2-1\right)=\lim\limits_{x\to-\infty}\left(-2x^4\right)=-\infty$. El grau és parell, de manera que $x^4\to+\infty$, i en multiplicar per $-2$ el resultat és $-\infty$.
+\item $\lim\limits_{x\to-\infty}\left(3x^3-x+4\right)=\lim\limits_{x\to-\infty}3x^3=-\infty$. El grau és senar, de manera que $x^3\to-\infty$, i el coeficient positiu conserva el signe.
+\end{itemize}
+\end{exemple}
+
+\begin{compte}{Compte: un polinomi no constant no té límit finit a l'infinit}
+En un punt $a$, el límit d'un polinomi és sempre un nombre real, $P(a)$. A l'infinit, en canvi, el límit d'un polinomi de grau $n\geq1$ és \textbf{sempre} $+\infty$ o $-\infty$.
+\end{compte}
+
+\subsection{Taula resum}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{lYY}
+\toprule
+\textbf{Límit} & \textbf{Què vol dir} & \textbf{Exemple} \\
+\midrule
+$\lim\limits_{x\to a}f(x)=L$ & $f(x)$ s'acosta a $L$ quan $x$ s'acosta a $a$ & $\lim\limits_{x\to3}\dfrac{x^2-9}{x-3}=6$ \\
+$\lim\limits_{x\to a^\pm}f(x)$ & el mateix, només per un costat & $\lim\limits_{x\to0^-}g(x)=1$ \\
+$\lim\limits_{x\to a}f(x)=\pm\infty$ & $f(x)$ creix o decreix sense fita & $\lim\limits_{x\to0^+}\dfrac1x=+\infty$ \\
+$\lim\limits_{x\to\pm\infty}f(x)$ & què fa $f(x)$ quan $x$ es fa molt gran & $\lim\limits_{x\to+\infty}\dfrac1x=0$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Recorda: el límit existeix només si els dos límits laterals coincideixen, i en un punt del domini d'una funció elemental n'hi ha prou de substituir. A l'apartat següent veurem com es combinen els límits quan sumem, multipliquem o dividim funcions, i què passa quan les operacions donen \textbf{indeterminacions}.
+
+\section{Operacions amb límits i indeterminacions}
+
+A l'apartat anterior hem calculat límits de funcions senzilles. Però la majoria de funcions es construeixen \textbf{combinant-ne} d'altres: sumant-les, multiplicant-les o dividint-les. Volem poder calcular el límit del conjunt a partir dels límits de cada part. Veurem que gairebé sempre funciona com esperaríem, i que hi ha uns pocs casos, les \textbf{indeterminacions}, en què les regles no ens donen la resposta i cal treballar més.
+
+\subsection{Propietats dels límits}
+
+Quan els límits de $f$ i $g$ són nombres reals, el límit d'una suma, d'un producte o d'un quocient es calcula operant els límits.
+
+\begin{propietat}{Propietat: operacions amb límits finits}
+Si $\lim\limits_{x\to a}f(x)=L$ i $\lim\limits_{x\to a}g(x)=M$, amb $L,M\in\mathbb{R}$, aleshores:
+
+\begin{itemize}
+\item \textbf{Suma i diferència:} $\lim\limits_{x\to a}\big(f(x)\pm g(x)\big)=L\pm M$.
+\item \textbf{Producte:} $\lim\limits_{x\to a}\big(f(x)\cdot g(x)\big)=L\cdot M$.
+\item \textbf{Quocient:} si $M\neq0$, $\lim\limits_{x\to a}\dfrac{f(x)}{g(x)}=\dfrac{L}{M}$.
+\end{itemize}
+
+Les mateixes regles valen per als límits laterals i per als límits quan $x\to\pm\infty$.
+\end{propietat}
+
+\begin{exemple}{\textbf{Exemple 1:} operar amb límits coneguts}
+Sabem que $\lim\limits_{x\to1}f(x)=3$ i $\lim\limits_{x\to1}g(x)=-2$. Calcula $\lim\limits_{x\to1}\big(2f(x)-g(x)\big)$ i $\lim\limits_{x\to1}\dfrac{f(x)\,g(x)}{f(x)+g(x)}$.
+
+\begin{itemize}
+\item $\lim\limits_{x\to1}\big(2f(x)-g(x)\big)=2\cdot3-(-2)=8$.
+\item El denominador tendeix a $3+(-2)=1\neq0$, de manera que podem aplicar la regla del quocient:
+
+\[
+\lim_{x\to1}\frac{f(x)\,g(x)}{f(x)+g(x)}=\frac{3\cdot(-2)}{1}=-6.
+\]
+\end{itemize}
+\end{exemple}
+
+Els límits també respecten les desigualtats, amb un matís important.
+
+\begin{propietat}{Propietat: conservació de l'ordre}
+Si $f(x)<g(x)$ per a tots els $x$ propers a $a$ i existeixen $\lim\limits_{x\to a}f(x)=L$ i $\lim\limits_{x\to a}g(x)=M$, aleshores $L\leq M$.
+\end{propietat}
+
+\begin{compte}{Compte: la desigualtat estricta no es conserva}
+Encara que $f(x)<g(x)$, els límits poden ser iguals. Per exemple, $0<x^2$ per a tot $x\neq0$, però $\lim\limits_{x\to0}0=0=\lim\limits_{x\to0}x^2$. Per això la conclusió és $L\leq M$ i no $L<M$.
+\end{compte}
+
+\subsection{Operacions amb infinits i amb zero}
+
+Quan algun dels límits és $\pm\infty$, o quan un denominador tendeix a $0$, les regles anteriors no serveixen directament. Tot i així, en la majoria de casos el resultat es pot deduir raonant què passa amb nombres molt grans o molt petits. Per abreujar, escrivim les operacions «amb» els límits, entenent per exemple que $L+\infty$ vol dir «una funció que tendeix a $L$ més una que tendeix a $+\infty$».
+
+\begin{propietat}{Suma i diferència}
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+\textbf{Operació} & \textbf{Resultat} \\
+\midrule
+$L+(+\infty)$, $\ L\in\mathbb{R}$ & $+\infty$ \\
+$L+(-\infty)$, $\ L\in\mathbb{R}$ & $-\infty$ \\
+$(+\infty)+(+\infty)$ & $+\infty$ \\
+$(-\infty)+(-\infty)$ & $-\infty$ \\
+$(+\infty)-(+\infty)$ & \textbf{indeterminació} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{propietat}
+
+\begin{propietat}{Producte}
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+\textbf{Operació} & \textbf{Resultat} \\
+\midrule
+$L\cdot(\pm\infty)$, $\ L>0$ & $\pm\infty$ \\
+$L\cdot(\pm\infty)$, $\ L<0$ & $\mp\infty$ \\
+$(\pm\infty)\cdot(\pm\infty)$ & $\pm\infty$, segons la regla dels signes \\
+$0\cdot(\pm\infty)$ & \textbf{indeterminació} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{propietat}
+
+\begin{propietat}{Quocient}
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+\textbf{Operació} & \textbf{Resultat} \\
+\midrule
+$\dfrac{L}{\pm\infty}$, $\ L\in\mathbb{R}$ & $0$ \\
+$\dfrac{\pm\infty}{L}$, $\ L\neq0$ & $\pm\infty$, segons la regla dels signes \\
+$\dfrac{L}{0}$, $\ L\neq0$ & $\pm\infty$, cal estudiar els límits laterals \\
+$\dfrac{0}{0}$ & \textbf{indeterminació} \\
+$\dfrac{\pm\infty}{\pm\infty}$ & \textbf{indeterminació} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{propietat}
+
+Totes aquestes regles es poden entendre pensant en nombres concrets. Per exemple, $\dfrac{L}{\pm\infty}=0$ perquè dividir un nombre fix entre un de molt gran dona un resultat molt petit, i $\dfrac{L}{0}$ és infinit perquè dividir entre un nombre molt petit dona un resultat molt gran. El signe d'aquest darrer cas depèn de si el denominador s'acosta a $0$ per valors positius o negatius; ho estudiarem a l'apartat següent.
+
+\begin{exemple}{\textbf{Exemple 2:} operacions que no són indeterminacions}
+\begin{itemize}
+\item $\lim\limits_{x\to+\infty}\left(x^3+2x^2\right)$: és $(+\infty)+(+\infty)=+\infty$.
+\item $\lim\limits_{x\to0^+}\left(5+\dfrac{1}{x}\right)$: és $5+(+\infty)=+\infty$.
+\item $\lim\limits_{x\to+\infty}\big(-4\left(x^2+1\right)\big)$: és $-4\cdot(+\infty)=-\infty$.
+\item $\lim\limits_{x\to-\infty}\dfrac{7}{2-x^3}$: el denominador tendeix a $2-(-\infty)=+\infty$, de manera que és $\dfrac{7}{+\infty}=0$.
+\end{itemize}
+\end{exemple}
+
+\subsection{Les indeterminacions}
+
+\begin{definicio}{Definició: indeterminació}
+Diem que un límit presenta una \textbf{indeterminació} quan, en aplicar les regles anteriors, obtenim una expressió que no determina el resultat. El límit pot existir i valer qualsevol cosa, o pot no existir: per saber-ho cal \textbf{transformar} primer l'expressió.
+\end{definicio}
+
+Per veure que una indeterminació realment no determina res, n'hi ha prou de comparar tres límits del tipus $\dfrac{0}{0}$ en $x=0$:
+
+\[
+\lim_{x\to0}\frac{x^2}{x}=0,\qquad
+\lim_{x\to0}\frac{2x}{x}=2,\qquad
+\lim_{x\to0}\frac{x}{x^2}=\infty.
+\]
+
+En tots tres casos numerador i denominador tendeixen a $0$, però el resultat és diferent cada vegada: depèn de \textbf{com de ràpid} tendeix a zero cadascun.
+
+Hi ha \textbf{set} tipus d'indeterminació. La taula recull en quina situació sol aparèixer cadascuna i la idea per resoldre-la, que desenvoluparem a l'apartat següent:
+
+| Tipus | On sol aparèixer | Com es resol | |:-:|:--|:--| | $\dfrac{0}{0}$ | quocients en un punt on s'anul·len numerador i denominador | factoritzar i simplificar, o multiplicar pel conjugat | | $\dfrac{\infty}{\infty}$ | quocients quan $x\to\pm\infty$ | comparar els termes dominants | | ${\infty-\infty}$ | diferència de fraccions o d'arrels | reduir a comú denominador, o multiplicar pel conjugat | | ${0\cdot\infty}$ | producte de funcions | escriure-ho com un quocient | | $1^{\infty}$ | potències amb base i exponent variables | fer servir el nombre $e$ | | $0^{0}$, $\ \infty^{0}$ | potències amb base i exponent variables | prendre logaritmes (ho veurem al tema de derivades) |
+
+\begin{compte}{Compte: no tot el que hi sembla és una indeterminació}
+$(+\infty)+(+\infty)$, $\ 0\cdot L$, $\ \dfrac{0}{L}$ amb $L\neq0$, $\ \dfrac{L}{\infty}$ o $\ (+\infty)^{2}$ \textbf{no} són indeterminacions: el resultat queda determinat. Abans de posar-te a transformar, comprova si l'expressió és realment una de les set de la taula.
+\end{compte}
+
+\begin{exemple}{\textbf{Exemple 3:} indeterminació o no?}
+Identifica de quin tipus és cada límit en substituir directament.
+
+\begin{itemize}
+\item $\lim\limits_{x\to2}\dfrac{x^2-4}{x-2}$: numerador i denominador valen $0$. És una \textbf{indeterminació} $\dfrac{0}{0}$.
+\item $\lim\limits_{x\to+\infty}\dfrac{3x^2+1}{x^2-5}$: tots dos tendeixen a $+\infty$. És una \textbf{indeterminació} $\dfrac{\infty}{\infty}$.
+\item $\lim\limits_{x\to+\infty}\left(x^2-x\right)$: és del tipus $\infty-\infty$, una \textbf{indeterminació}. (De fet, amb la propietat dels polinomis de l'apartat anterior sabem que val $+\infty$.)
+\item $\lim\limits_{x\to+\infty}\left(x^2+x\right)$: és $(+\infty)+(+\infty)=+\infty$. \textbf{No} és una indeterminació.
+\item $\lim\limits_{x\to1}\dfrac{x-1}{x+1}$: és $\dfrac{0}{2}=0$. \textbf{No} és una indeterminació.
+\end{itemize}
+\end{exemple}
+
+\subsection{Taula resum}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{lY}
+\toprule
+\textbf{Expressió} & \textbf{Resultat} \\
+\midrule
+$L\pm M$, $\ L\cdot M$, $\ \dfrac{L}{M}$ ($M\neq0$) & s'opera directament \\
+$L\pm\infty$, $\ \infty+\infty$ & $\pm\infty$ \\
+$L\cdot\infty$ ($L\neq0$), $\ \infty\cdot\infty$ & $\pm\infty$, regla dels signes \\
+$\dfrac{L}{\infty}$ & $0$ \\
+$\dfrac{L}{0}$ ($L\neq0$) & $\pm\infty$, estudiant els laterals \\
+$\infty-\infty$, $\ 0\cdot\infty$, $\ \dfrac00$, $\ \dfrac{\infty}{\infty}$, $\ 1^\infty$, $\ 0^0$, $\ \infty^0$ & \textbf{indeterminació} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+A l'apartat següent aprendrem a resoldre els casos $\dfrac{L}{0}$ i les indeterminacions que apareixen més sovint, i ho reunirem tot en un guió general per calcular qualsevol límit.
+
+\section{Càlcul de límits}
+
+A l'apartat anterior hem vist que, en substituir, de vegades obtenim una expressió que no ens dona el resultat: el cas $\dfrac{L}{0}$ o alguna de les \textbf{indeterminacions}. En aquest apartat aprendrem a resoldre els casos que apareixen més sovint. La idea és sempre la mateixa: \textbf{transformar l'expressió} en una altra d'equivalent on la substitució ja funcioni. Al final ho reunirem tot en un guió general.
+
+\subsection{\texorpdfstring{El cas $\dfrac{L}{0}$: límits laterals}{El cas dfracL0: límits laterals}}
+
+Si en substituir obtenim un nombre $L\neq0$ dividit per $0$, el quocient es fa molt gran en valor absolut: el límit és infinit. Per saber-ne el \textbf{signe} hem de mirar si el denominador s'acosta a $0$ per valors positius ($0^+$) o negatius ($0^-$), i això pot ser diferent a cada costat del punt.
+
+\begin{propietat}{Com es resol el cas $\dfrac{L}{0}$ ($L\neq0$)}
+\begin{enumerate}
+\item Calculem els dos límits laterals, mirant el signe del denominador a l'esquerra i a la dreta del punt.
+\item Apliquem la regla dels signes: $\dfrac{L}{0^+}$ i $\dfrac{L}{0^-}$ són $+\infty$ o $-\infty$ segons el signe de $L$.
+\item Si els dos laterals coincideixen, el límit és aquest infinit. Si són diferents, el límit no existeix.
+\end{enumerate}
+\end{propietat}
+
+\begin{exemple}{\textbf{Exemple 1:} límits laterals de signe contrari}
+Calcula $\lim\limits_{x\to1}\dfrac{2x}{x-1}$.
+
+En substituir obtenim $\dfrac{2}{0}$. Estudiem el signe del denominador $x-1$:
+
+\begin{itemize}
+\item Si $x\to1^-$ (per exemple, $x=0{,}99$), $x-1<0$: $\ \lim\limits_{x\to1^-}\dfrac{2x}{x-1}=\dfrac{2}{0^-}=-\infty$.
+\item Si $x\to1^+$ (per exemple, $x=1{,}01$), $x-1>0$: $\ \lim\limits_{x\to1^+}\dfrac{2x}{x-1}=\dfrac{2}{0^+}=+\infty$.
+\end{itemize}
+
+Els límits laterals són diferents, de manera que \textbf{el límit en $x=1$ no existeix}. La gràfica té una asímptota vertical en $x=1$, amb una branca que baixa i una que puja.
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 2:} límits laterals del mateix signe}
+Calcula $\lim\limits_{x\to0}\dfrac{1}{x^2}$.
+
+En substituir obtenim $\dfrac{1}{0}$, però ara el denominador $x^2$ és \textbf{positiu} a tots dos costats de $0$. Per tant,
+
+\[
+\lim_{x\to0^-}\frac{1}{x^2}=\lim_{x\to0^+}\frac{1}{x^2}=\frac{1}{0^+}=+\infty,
+\]
+
+i el límit existeix: $\lim\limits_{x\to0}\dfrac{1}{x^2}=+\infty$.
+\end{exemple}
+
+\subsection{\texorpdfstring{La indeterminació $\dfrac{0}{0}$}{La indeterminació dfrac00}}
+
+\subsubsection{Quocients de polinomis: factoritzar}
+
+Si $P(a)=0$ i $Q(a)=0$, aleshores $a$ és arrel de tots dos polinomis i, pel teorema del factor, tots dos són divisibles per $(x-a)$. Podem factoritzar-los i \textbf{simplificar} el factor comú.
+
+\begin{propietat}{Com es resol $\dfrac{0}{0}$ en un quocient de polinomis}
+Si $\lim\limits_{x\to a}\dfrac{P(x)}{Q(x)}$ dona $\dfrac{0}{0}$, escrivim $P(x)=(x-a)\,P_1(x)$ i $Q(x)=(x-a)\,Q_1(x)$ i simplifiquem:
+
+\[
+\lim_{x\to a}\frac{P(x)}{Q(x)}=\lim_{x\to a}\frac{(x-a)\,P_1(x)}{(x-a)\,Q_1(x)}=\lim_{x\to a}\frac{P_1(x)}{Q_1(x)}.
+\]
+
+Després calculem aquest nou límit. Si torna a donar $\dfrac{0}{0}$, repetim el procés.
+\end{propietat}
+
+Simplificar és legítim perquè, per calcular el límit, $x$ s'acosta a $a$ però \textbf{no hi arriba}: $x-a\neq0$.
+
+\begin{exemple}{\textbf{Exemple 3:} factoritzar i simplificar}
+Calcula $\lim\limits_{x\to2}\dfrac{x^2-4}{x^2-3x+2}$.
+
+En substituir: $\dfrac{4-4}{4-6+2}=\dfrac{0}{0}$. Factoritzem numerador i denominador, que tenen tots dos el factor $(x-2)$:
+
+\[
+\begin{gathered}
+x^2-4=(x-2)(x+2),\\[5pt]
+x^2-3x+2=(x-2)(x-1).
+\end{gathered}
+\]
+
+Simplifiquem i tornem a substituir:
+
+\[
+\begin{aligned}
+\lim_{x\to2}\frac{x^2-4}{x^2-3x+2}&=\lim_{x\to2}\frac{(x-2)(x+2)}{(x-2)(x-1)}\\[5pt]
+&=\lim_{x\to2}\frac{x+2}{x-1}=\frac{4}{1}=4.
+\end{aligned}
+\]
+\end{exemple}
+
+\begin{nota}{I si després de simplificar surt $\dfrac{L}{0}$?}
+Pot passar quan el factor $(x-a)$ apareix més vegades al denominador que al numerador. Aleshores el límit és infinit i acabem estudiant els límits laterals, com a l'exemple 1.
+\end{nota}
+
+\subsubsection{Expressions amb arrels: el conjugat}
+
+Si l'expressió té arrels quadrades, no podem factoritzar directament. Fem servir la identitat $(A-B)(A+B)=A^2-B^2$, que elimina les arrels: multipliquem i dividim pel \textbf{conjugat}, l'expressió que té el signe del mig canviat.
+
+\begin{exemple}{\textbf{Exemple 4:} multiplicar pel conjugat}
+Calcula $\lim\limits_{x\to1}\dfrac{\sqrt{x+3}-2}{x-1}$.
+
+En substituir: $\dfrac{\sqrt4-2}{0}=\dfrac{0}{0}$. El conjugat del numerador és $\sqrt{x+3}+2$:
+
+\[
+\begin{aligned}
+\frac{\sqrt{x+3}-2}{x-1}&=\frac{\left(\sqrt{x+3}-2\right)\left(\sqrt{x+3}+2\right)}{(x-1)\left(\sqrt{x+3}+2\right)}\\[5pt]
+&=\frac{(x+3)-4}{(x-1)\left(\sqrt{x+3}+2\right)}\\[5pt]
+&=\frac{x-1}{(x-1)\left(\sqrt{x+3}+2\right)}.
+\end{aligned}
+\]
+
+Ara ja podem simplificar el factor $(x-1)$:
+
+\[
+\lim_{x\to1}\frac{1}{\sqrt{x+3}+2}=\frac{1}{2+2}=\frac14.
+\]
+\end{exemple}
+
+\subsection{\texorpdfstring{La indeterminació $\dfrac{\infty}{\infty}$}{La indeterminació dfracinftyinfty}}
+
+Apareix sobretot en quocients quan $x\to\pm\infty$. Com hem vist amb els polinomis, a l'infinit cada polinomi es comporta com el seu terme de grau més alt. Per tant, n'hi ha prou de comparar els \textbf{termes dominants} del numerador i del denominador.
+
+\begin{propietat}{Propietat: límit a l'infinit d'un quocient de polinomis}
+Si $P(x)=a_nx^n+\dots+a_0$ i $Q(x)=b_mx^m+\dots+b_0$, aleshores
+
+\[
+\lim_{x\to\pm\infty}\frac{P(x)}{Q(x)}=\lim_{x\to\pm\infty}\frac{a_nx^n}{b_mx^m}=
+\begin{cases}
+0 & \text{si } n<m,\\[4pt]
+\dfrac{a_n}{b_m} & \text{si } n=m,\\[8pt]
+\pm\infty & \text{si } n>m.
+\end{cases}
+\]
+
+Si $n>m$, el signe de l'infinit s'obté simplificant $\dfrac{a_nx^n}{b_mx^m}$ i aplicant la regla dels signes.
+\end{propietat}
+
+\begin{exemple}{\textbf{Exemple 5:} comparar els termes dominants}
+\begin{itemize}
+\item $\lim\limits_{x\to+\infty}\dfrac{3x^2-5x+1}{2x^2+7}=\lim\limits_{x\to+\infty}\dfrac{3x^2}{2x^2}=\dfrac32$. Els graus són iguals.
+\item $\lim\limits_{x\to+\infty}\dfrac{x+4}{2x^3-x}=\lim\limits_{x\to+\infty}\dfrac{x}{2x^3}=\lim\limits_{x\to+\infty}\dfrac{1}{2x^2}=0$. El denominador té grau més alt.
+\item $\lim\limits_{x\to-\infty}\dfrac{-4x^3+2}{x^2+1}=\lim\limits_{x\to-\infty}\dfrac{-4x^3}{x^2}=\lim\limits_{x\to-\infty}(-4x)=+\infty$. El numerador té grau més alt, i $-4\cdot(-\infty)=+\infty$.
+\end{itemize}
+\end{exemple}
+
+La mateixa idea funciona quan hi ha arrels: el terme dominant de $\sqrt{ax^2+\dots}$ és $\sqrt{a\,x^2}=\sqrt{a}\,\lvert x\rvert$, que es comporta com una potència de grau $1$.
+
+\begin{exemple}{\textbf{Exemple 6:} un quocient amb una arrel}
+Calcula $\lim\limits_{x\to+\infty}\dfrac{\sqrt{4x^2+1}}{x+3}$.
+
+Numerador i denominador es comporten com potències de grau $1$. Dividim tots dos per $x$, que per a $x>0$ és $x=\sqrt{x^2}$:
+
+\[
+\lim_{x\to+\infty}\frac{\sqrt{4x^2+1}}{x+3}=\lim_{x\to+\infty}\frac{\sqrt{4+\dfrac{1}{x^2}}}{1+\dfrac{3}{x}}=\frac{\sqrt4}{1}=2.
+\]
+\end{exemple}
+
+\begin{compte}{Compte amb les arrels quan $x\to-\infty$}
+Si $x<0$, aleshores $\sqrt{x^2}=\lvert x\rvert=-x$, no $x$. Per això el mateix límit quan $x\to-\infty$ val $-2$: el numerador és positiu i el denominador, negatiu.
+\end{compte}
+
+\subsection{\texorpdfstring{La indeterminació $\infty-\infty$}{La indeterminació infty-infty}}
+
+\subsubsection{Diferència de fraccions: comú denominador}
+
+Si restem dues fraccions que tendeixen a infinit, \textbf{reduïm a comú denominador}. La resta es converteix en una sola fracció, que sol donar $\dfrac{0}{0}$ o $\dfrac{\infty}{\infty}$, i ja sabem resoldre-la.
+
+\begin{exemple}{\textbf{Exemple 7:} reduir a comú denominador}
+Calcula $\lim\limits_{x\to1}\left(\dfrac{1}{1-x}-\dfrac{3}{1-x^3}\right)$.
+
+Tots dos termes són del tipus $\dfrac{L}{0}$, i en restar-los obtenim $\infty-\infty$. Com que $1-x^3=(1-x)\left(1+x+x^2\right)$, aquest és el comú denominador:
+
+\[
+\begin{aligned}
+\frac{1}{1-x}-\frac{3}{1-x^3}&=\frac{\left(1+x+x^2\right)-3}{(1-x)\left(1+x+x^2\right)}\\[5pt]
+&=\frac{x^2+x-2}{(1-x)\left(1+x+x^2\right)}.
+\end{aligned}
+\]
+
+Ara tenim $\dfrac{0}{0}$. Factoritzem el numerador, $x^2+x-2=(x-1)(x+2)=-(1-x)(x+2)$, i simplifiquem:
+
+\[
+\lim_{x\to1}\frac{-(x+2)}{1+x+x^2}=\frac{-3}{3}=-1.
+\]
+\end{exemple}
+
+\subsubsection{Diferència d'arrels: el conjugat}
+
+Si l'$\infty-\infty$ és una diferència en què apareixen arrels, multipliquem i dividim pel \textbf{conjugat}:
+
+\[
+\begin{aligned}
+\sqrt{f(x)}-g(x)&=\frac{\left(\sqrt{f(x)}-g(x)\right)\left(\sqrt{f(x)}+g(x)\right)}{\sqrt{f(x)}+g(x)}\\[5pt]
+&=\frac{f(x)-g(x)^2}{\sqrt{f(x)}+g(x)}.
+\end{aligned}
+\]
+
+La resta es converteix en un quocient del tipus $\dfrac{\infty}{\infty}$.
+
+\begin{exemple}{\textbf{Exemple 8:} el conjugat a l'infinit}
+Calcula $\lim\limits_{x\to+\infty}\left(\sqrt{x^2+3x}-x\right)$.
+
+En substituir obtenim $\infty-\infty$. Multipliquem i dividim pel conjugat $\sqrt{x^2+3x}+x$:
+
+\[
+\begin{aligned}
+\lim_{x\to+\infty}\left(\sqrt{x^2+3x}-x\right)&=\lim_{x\to+\infty}\frac{\left(x^2+3x\right)-x^2}{\sqrt{x^2+3x}+x}\\[5pt]
+&=\lim_{x\to+\infty}\frac{3x}{\sqrt{x^2+3x}+x}.
+\end{aligned}
+\]
+
+Ara és $\dfrac{\infty}{\infty}$ i tant el numerador com el denominador són de grau $1$. Dividim per $x$:
+
+\[
+\lim_{x\to+\infty}\frac{3}{\sqrt{1+\dfrac{3}{x}}+1}=\frac{3}{1+1}=\frac32.
+\]
+
+El resultat és un nombre finit: les dues expressions creixen sense fita, però la seva diferència s'estabilitza.
+\end{exemple}
+
+\subsection{\texorpdfstring{La indeterminació $0\cdot\infty$}{La indeterminació 0cdotinfty}}
+
+N'hi ha prou d'escriure el producte com un \textbf{quocient}, normalment ajuntant els dos factors en una sola fracció. Obtindrem $\dfrac{0}{0}$ o $\dfrac{\infty}{\infty}$.
+
+\begin{exemple}{\textbf{Exemple 9:} un producte que es converteix en quocient}
+Calcula $\lim\limits_{x\to2}\left((x-2)\cdot\dfrac{1}{x^2-4}\right)$.
+
+El primer factor tendeix a $0$ i el segon és del tipus $\dfrac{1}{0}$: tenim $0\cdot\infty$. Ajuntem-ho en una fracció i factoritzem:
+
+\[
+\lim_{x\to2}\frac{x-2}{x^2-4}=\lim_{x\to2}\frac{x-2}{(x-2)(x+2)}=\lim_{x\to2}\frac{1}{x+2}=\frac14.
+\]
+\end{exemple}
+
+\subsection{\texorpdfstring{La indeterminació $1^\infty$: el nombre $e$}{La indeterminació 1infty: el nombre e}}
+
+Si la base d'una potència tendeix a $1$ i l'exponent a infinit, el resultat no és necessàriament $1$. L'exemple més famós defineix el nombre $e\approx2{,}72$:
+
+\[
+\lim_{x\to+\infty}\left(1+\frac1x\right)^{x}=e.
+\]
+
+A partir d'aquest límit es dedueix una fórmula que resol qualsevol indeterminació d'aquest tipus.
+
+\begin{propietat}{Com es resol la indeterminació $1^\infty$}
+Si $\lim\limits_{x\to a}f(x)=1$ i $\lim\limits_{x\to a}g(x)=\pm\infty$, aleshores
+
+\[
+\lim_{x\to a}f(x)^{g(x)}=e^{\,\lim\limits_{x\to a}\,g(x)\,\big(f(x)-1\big)}.
+\]
+
+El càlcul es redueix al límit de l'exponent, que sol ser del tipus $0\cdot\infty$.
+\end{propietat}
+
+\begin{exemple}{\textbf{Exemple 10:} aplicar la fórmula del nombre $e$}
+Calcula $\lim\limits_{x\to+\infty}\left(\dfrac{2x+1}{2x-3}\right)^{x+2}$.
+
+La base tendeix a $\dfrac22=1$ (mateix grau) i l'exponent a $+\infty$: és $1^\infty$. Calculem el límit de l'exponent de la fórmula:
+
+\[
+\begin{aligned}
+&\lim_{x\to+\infty}(x+2)\left(\frac{2x+1}{2x-3}-1\right)\\[5pt]
+&\quad=\lim_{x\to+\infty}(x+2)\cdot\frac{4}{2x-3}\\[5pt]
+&\quad=\lim_{x\to+\infty}\frac{4x+8}{2x-3}=2.
+\end{aligned}
+\]
+
+Per tant, $\lim\limits_{x\to+\infty}\left(\dfrac{2x+1}{2x-3}\right)^{x+2}=e^2$.
+\end{exemple}
+
+\subsection{Límits de funcions compostes}
+
+Quan una arrel, una exponencial o un logaritme s'apliquen a una expressió $g(x)$, primer calculem el límit de l'\textbf{interior} i després hi apliquem la funció.
+
+\begin{propietat}{Propietat: límit d'una funció composta}
+Si $\lim\limits_{x\to a}g(x)=L$ i $f$ és una funció elemental definida en $L$, aleshores
+
+\[
+\lim_{x\to a}f\big(g(x)\big)=f\left(\lim_{x\to a}g(x)\right)=f(L).
+\]
+\end{propietat}
+
+Quan l'interior tendeix a $\pm\infty$ o a la frontera del domini, fem servir el comportament de cada funció:
+
+| Si $g(x)\to$ | $\sqrt{g(x)}\to$ | $e^{g(x)}\to$ | $\ln g(x)\to$ | |:-:|:-:|:-:|:-:| | $+\infty$ | $+\infty$ | $+\infty$ | $+\infty$ | | $-\infty$ | no existeix | $0$ | no existeix | | $0^+$ | $0$ | $1$ | $-\infty$ |
+
+Per a altres bases, $a^{g(x)}$ i $\log_a g(x)$ es comporten igual que $e^{g(x)}$ i $\ln g(x)$ si $a>1$, i a l'inrevés si $0<a<1$: per exemple, $\left(\frac12\right)^{g(x)}\to0$ quan $g(x)\to+\infty$. Les arrels d'índex senar sí que estan definides per a valors negatius: $\sqrt[3]{g(x)}\to-\infty$ quan $g(x)\to-\infty$.
+
+\begin{exemple}{\textbf{Exemple 11:} límits de funcions compostes}
+\begin{itemize}
+\item $\lim\limits_{x\to3}\sqrt{x^2-5}=\sqrt{\lim\limits_{x\to3}\left(x^2-5\right)}=\sqrt{4}=2$.
+\item $\lim\limits_{x\to+\infty}e^{-x+2}$: l'exponent tendeix a $-\infty$, de manera que el límit és $0$.
+\item $\lim\limits_{x\to1^+}\ln(x-1)$: l'argument tendeix a $0^+$, de manera que el límit és $-\infty$. (Per l'esquerra no té sentit, perquè $x-1<0$ queda fora del domini.)
+\end{itemize}
+\end{exemple}
+
+\subsection{Guió general per calcular límits}
+
+Ara ja podem atacar qualsevol límit de forma ordenada.
+
+\begin{propietat}{Guió per calcular $\lim\limits_{x\to a}f(x)$ ($a$ finit o infinit)}
+\begin{enumerate}
+\item \textbf{Substituïm.} Si obtenim un nombre real, aquest és el límit.
+\item Si apareixen $0$ o $\infty$ però \textbf{no} és una indeterminació, apliquem les regles d'operacions de l'apartat anterior.
+\item Si obtenim $\dfrac{L}{0}$ amb $L\neq0$, estudiem els \textbf{límits laterals}.
+\item Si obtenim una \textbf{indeterminació}, transformem l'expressió amb la tècnica que toca i tornem al pas 1.
+\end{enumerate}
+\end{propietat}
+
+\subsection{Taula resum}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Cas} & \textbf{Tècnica} \\
+\midrule
+$\dfrac{L}{0}$, $\ L\neq0$ & signe del denominador a cada costat \\
+$\dfrac00$ amb polinomis & factoritzar i simplificar \\
+$\dfrac00$ amb arrels & multiplicar pel conjugat \\
+$\dfrac{\infty}{\infty}$ & comparar els termes dominants \\
+$\infty-\infty$ amb fraccions & reduir a comú denominador \\
+$\infty-\infty$ amb arrels & multiplicar pel conjugat \\
+$0\cdot\infty$ & escriure-ho com un quocient \\
+$1^\infty$ & $e^{\lim g\,(f-1)}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Una aplicació immediata del càlcul de límits és trobar les rectes a les quals s'acosta la gràfica d'una funció. És el que farem a l'apartat següent: les \textbf{asímptotes}.
+
+\section{Asímptotes}
+
+A l'apartat de concepte de límit hem vist que, quan un límit és infinit o quan calculem un límit a l'infinit, la gràfica de la funció s'acosta cada vegada més a una recta. Aquestes rectes s'anomenen \textbf{asímptotes} i són una de les primeres coses que mirem per dibuixar una funció: ens diuen cap on va la gràfica lluny de l'origen i a prop dels punts on la funció no està definida. Ja coneixes les verticals i les horitzontals de 1r; ara les repassem i hi afegim les \textbf{obliqües}.
+
+\begin{definicio}{Definició: asímptota}
+Una \textbf{asímptota} d'una funció $f$ és una recta a la qual la gràfica de $f$ s'acosta indefinidament quan ens allunyem cap a l'infinit en algun sentit.
+\end{definicio}
+
+Segons la seva direcció, una asímptota pot ser \textbf{vertical}, \textbf{horitzontal} o \textbf{obliqua}.
+
+\subsection{Asímptotes verticals}
+
+\begin{definicio}{Definició: asímptota vertical}
+La recta $x=a$ és una \textbf{asímptota vertical} de $f$ si almenys un dels límits laterals de $f$ en $a$ és infinit:
+
+\[
+\begin{gathered}
+\lim_{x\to a^-}f(x)=\pm\infty\\[4pt]
+\text{o bé}\\[4pt]
+\lim_{x\to a^+}f(x)=\pm\infty.
+\end{gathered}
+\]
+\end{definicio}
+
+Les asímptotes verticals només poden aparèixer en punts on la funció \textbf{no està definida o canvia d'expressió}: els punts exclosos del domini (on s'anul·la un denominador, on l'argument d'un logaritme s'anul·la…) o els punts de canvi de les funcions a trossos. Per trobar-les, calculem el límit en cadascun d'aquests punts: si surt $\dfrac{L}{0}$ amb $L\neq0$, hi ha asímptota vertical.
+
+\begin{compte}{Compte: no tot zero del denominador és una asímptota}
+Si en el punt surt $\dfrac00$, cal resoldre la indeterminació. Per exemple, $f(x)=\dfrac{x^2-4}{x-2}$ no està definida en $x=2$, però $\lim\limits_{x\to2}f(x)=\lim\limits_{x\to2}(x+2)=4$: el límit és finit i \textbf{no} hi ha asímptota vertical, sinó un forat a la gràfica.
+\end{compte}
+
+Els límits laterals, a més, ens diuen \textbf{com} s'acosta la gràfica a l'asímptota: si puja ($+\infty$) o baixa ($-\infty$) a cada costat.
+
+\subsection{Asímptotes horitzontals}
+
+\begin{definicio}{Definició: asímptota horitzontal}
+La recta $y=L$ és una \textbf{asímptota horitzontal} de $f$ si
+
+\[
+\begin{gathered}
+\lim_{x\to+\infty}f(x)=L\\[4pt]
+\text{o bé}\\[4pt]
+\lim_{x\to-\infty}f(x)=L,
+\end{gathered}
+\]
+
+amb $L\in\mathbb{R}$.
+\end{definicio}
+
+Cal estudiar $x\to+\infty$ i $x\to-\infty$ per separat, perquè la funció es pot comportar diferent a cada banda. Per exemple, $f(x)=e^x$ té l'asímptota horitzontal $y=0$ quan $x\to-\infty$, però no quan $x\to+\infty$. En les funcions racionals, en canvi, els dos límits sempre coincideixen o són infinits tots dos.
+
+\begin{exemple}{\textbf{Exemple 1:} asímptotes verticals i horitzontals}
+Troba les asímptotes verticals i horitzontals de $f(x)=\dfrac{2x+1}{x-3}$.
+
+\begin{itemize}
+\item \textbf{Asímptota vertical.} El denominador s'anul·la en $x=3$, i en substituir obtenim $\dfrac{7}{0}$. Estudiem els laterals:
+
+\[
+\begin{gathered}
+\lim_{x\to3^-}\frac{2x+1}{x-3}=\frac{7}{0^-}=-\infty,\\[6pt]
+\lim_{x\to3^+}\frac{2x+1}{x-3}=\frac{7}{0^+}=+\infty.
+\end{gathered}
+\]
+
+La recta $x=3$ és una asímptota vertical: a l'esquerra la gràfica baixa i a la dreta, puja.
+\item \textbf{Asímptota horitzontal.} Numerador i denominador tenen el mateix grau:
+
+\[
+\lim_{x\to\pm\infty}\frac{2x+1}{x-3}=\frac{2}{1}=2.
+\]
+
+La recta $y=2$ és una asímptota horitzontal, tant a $+\infty$ com a $-\infty$.
+\end{itemize}
+
+\begin{center}
+\input{../../../figures/limits-continuitat/asimptotes_vertical_horitzontal.tex}
+\end{center}
+\end{exemple}
+
+\subsection{Asímptotes obliqües}
+
+Hi ha funcions que, quan $x\to\pm\infty$, creixen sense fita però ho fan «com una recta» inclinada. Per exemple, $f(x)=\dfrac{x^2+1}{x}=x+\dfrac1x$: quan $x$ és molt gran, el terme $\dfrac1x$ és pràcticament zero i la gràfica es confon amb la de $y=x$.
+
+\begin{definicio}{Definició: asímptota obliqua}
+La recta $y=mx+n$, amb $m\neq0$, és una \textbf{asímptota obliqua} de $f$ si
+
+\[
+\begin{gathered}
+\lim_{x\to+\infty}\big(f(x)-(mx+n)\big)=0\\[4pt]
+\text{o bé}\\[4pt]
+\lim_{x\to-\infty}\big(f(x)-(mx+n)\big)=0.
+\end{gathered}
+\]
+\end{definicio}
+
+És a dir, la distància vertical entre la gràfica i la recta tendeix a zero. Per trobar l'asímptota no fem servir la definició directament, sinó dos límits que ens donen el pendent i l'ordenada a l'origen.
+
+\begin{propietat}{Càlcul de l'asímptota obliqua}
+Si $f$ té una asímptota obliqua $y=mx+n$ quan $x\to+\infty$ (o quan $x\to-\infty$), aleshores
+
+\[
+m=\lim_{x\to\pm\infty}\frac{f(x)}{x},\qquad n=\lim_{x\to\pm\infty}\big(f(x)-mx\big).
+\]
+
+Hi ha asímptota obliqua si i només si tots dos límits són \textbf{finits} i $m\neq0$.
+\end{propietat}
+
+\begin{nota}{D'on surten aquestes fórmules?}
+Si $f(x)-(mx+n)\to0$, dividint per $x$ tenim $\dfrac{f(x)}{x}-m-\dfrac{n}{x}\to0$. Com que $\dfrac{n}{x}\to0$, ha de ser $\dfrac{f(x)}{x}\to m$. Un cop coneixem $m$, la mateixa definició diu que $f(x)-mx\to n$.
+\end{nota}
+
+Dues observacions estalvien molta feina:
+
+\begin{itemize}
+\item Si $f$ té una \textbf{asímptota horitzontal} quan $x\to+\infty$, no en pot tenir cap d'obliqua en aquell mateix sentit (i igual quan $x\to-\infty$): la gràfica no pot acostar-se a dues rectes diferents alhora.
+\item En una \textbf{funció racional} $\dfrac{P(x)}{Q(x)}$ hi ha asímptota obliqua si i només si el grau del numerador és \textbf{exactament una unitat més gran} que el del denominador.
+\end{itemize}
+
+\begin{exemple}{\textbf{Exemple 2:} càlcul d'una asímptota obliqua}
+Troba l'asímptota obliqua de $f(x)=\dfrac{x^2+1}{x}$.
+
+El numerador té grau $2$ i el denominador, grau $1$: hi ha asímptota obliqua.
+
+\begin{itemize}
+\item \textbf{Pendent:} $m=\lim\limits_{x\to\pm\infty}\dfrac{f(x)}{x}=\lim\limits_{x\to\pm\infty}\dfrac{x^2+1}{x^2}=1$.
+\item \textbf{Ordenada a l'origen:}
+
+\[
+n=\lim_{x\to\pm\infty}\left(\frac{x^2+1}{x}-x\right)=\lim_{x\to\pm\infty}\frac{1}{x}=0.
+\]
+\end{itemize}
+
+L'asímptota obliqua és la recta $y=x$, tant a $+\infty$ com a $-\infty$, com havíem intuït.
+\end{exemple}
+
+\begin{nota}{Una drecera per a les funcions racionals}
+Si dividim $P(x)$ entre $Q(x)$, obtenim $\dfrac{P(x)}{Q(x)}=C(x)+\dfrac{R(x)}{Q(x)}$, on $C(x)$ és el quocient i $R(x)$ el residu. Com que el grau de $R$ és més petit que el de $Q$, la fracció $\dfrac{R(x)}{Q(x)}$ tendeix a $0$ a l'infinit. Per tant, quan el quocient $C(x)$ és de grau $1$, \textbf{l'asímptota obliqua és $y=C(x)$}.
+\end{nota}
+
+\subsection{Estudi complet de les asímptotes}
+
+Per trobar totes les asímptotes d'una funció ho fem en aquest ordre:
+
+\begin{enumerate}
+\item \textbf{Verticals:} calculem el límit en els punts exclosos del domini (i en els punts de canvi, si és a trossos).
+\item \textbf{Horitzontals:} calculem $\lim\limits_{x\to+\infty}f(x)$ i $\lim\limits_{x\to-\infty}f(x)$.
+\item \textbf{Obliqües:} només en els sentits on no hi ha horitzontal, calculem $m$ i $n$.
+\end{enumerate}
+
+\begin{exemple}{\textbf{Exemple 3:} totes les asímptotes d'una funció racional}
+Estudia les asímptotes de $f(x)=\dfrac{x^2-3}{x-2}$.
+
+\begin{itemize}
+\item \textbf{Verticals.} $\operatorname{Dom}(f)=\mathbb{R}\setminus\{2\}$. En $x=2$ obtenim $\dfrac{1}{0}$:
+
+\[
+\begin{gathered}
+\lim_{x\to2^-}f(x)=\frac{1}{0^-}=-\infty,\\[6pt]
+\lim_{x\to2^+}f(x)=\frac{1}{0^+}=+\infty.
+\end{gathered}
+\]
+
+La recta $x=2$ és una asímptota vertical.
+\item \textbf{Horitzontals.} El numerador té grau més alt, de manera que $\lim\limits_{x\to\pm\infty}f(x)=\pm\infty$. No n'hi ha.
+\item \textbf{Obliqües.} El grau del numerador és una unitat més gran que el del denominador:
+
+\[
+\begin{aligned}
+m&=\lim_{x\to\pm\infty}\frac{x^2-3}{x^2-2x}=1,\\[5pt]
+n&=\lim_{x\to\pm\infty}\left(\frac{x^2-3}{x-2}-x\right)=\lim_{x\to\pm\infty}\frac{2x-3}{x-2}=2.
+\end{aligned}
+\]
+
+La recta $y=x+2$ és una asímptota obliqua a $+\infty$ i a $-\infty$.
+\end{itemize}
+
+\textbf{Comprovació amb la divisió:} $x^2-3=(x-2)(x+2)+1$, de manera que $f(x)=x+2+\dfrac{1}{x-2}$. El quocient és $x+2$, com havia de ser.
+
+\begin{center}
+\input{../../../figures/limits-continuitat/asimptota_obliqua.tex}
+\end{center}
+\end{exemple}
+
+\subsection{Taula resum}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Asímptota} & \textbf{Equació} & \textbf{Condició} \\
+\midrule
+Vertical & $x=a$ & $\lim\limits_{x\to a^\pm}f(x)=\pm\infty$ (almenys un lateral) \\
+Horitzontal & $y=L$ & $\lim\limits_{x\to\pm\infty}f(x)=L\in\mathbb{R}$ \\
+Obliqua & $y=mx+n$ & $m=\lim\limits_{x\to\pm\infty}\dfrac{f(x)}{x}\neq0$ i $n=\lim\limits_{x\to\pm\infty}\big(f(x)-mx\big)$, tots dos finits \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{lY}
+\toprule
+Funció racional $\dfrac{P(x)}{Q(x)}$ & Asímptota a $\pm\infty$ \\
+\midrule
+$\operatorname{grau}P<\operatorname{grau}Q$ & horitzontal $y=0$ \\
+$\operatorname{grau}P=\operatorname{grau}Q$ & horitzontal $y=\dfrac{a_n}{b_m}$ (quocient dels coeficients principals) \\
+$\operatorname{grau}P=\operatorname{grau}Q+1$ & obliqua \\
+$\operatorname{grau}P>\operatorname{grau}Q+1$ & cap \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Hem vist que les asímptotes verticals apareixen en punts on la funció «es trenca». A l'apartat següent estudiarem amb precisió què vol dir que una funció sigui \textbf{contínua} i com es classifiquen els punts on no ho és.
+
+\section{Continuïtat}
+
+Intuïtivament, una funció és \textbf{contínua} si la seva gràfica es pot dibuixar d'un sol traç, sense aixecar el llapis del paper. A les gràfiques dels apartats anteriors ja hem vist els casos en què això no passa: un forat, un salt o una branca que s'escapa cap a l'infinit. Ara farem servir els límits per dir amb precisió què vol dir ser contínua en un punt i per classificar els punts on una funció no ho és.
+
+\subsection{Continuïtat en un punt}
+
+Perquè la gràfica no es trenqui en $x=a$, la funció hi ha d'estar definida i els valors propers a $a$ han d'anar a parar just a $f(a)$. Amb el llenguatge dels límits:
+
+\begin{definicio}{Definició: funció contínua en un punt}
+Una funció $f$ és \textbf{contínua en el punt} $x=a$ si es compleixen les tres condicions següents:
+
+\begin{enumerate}
+\item Existeix $f(a)$, és a dir, $a\in\operatorname{Dom}(f)$.
+\item Existeix el límit $\lim\limits_{x\to a}f(x)$ i és finit.
+\item Tots dos coincideixen: $\lim\limits_{x\to a}f(x)=f(a)$.
+\end{enumerate}
+\end{definicio}
+
+\begin{definicio}{Definició: funció contínua en un interval}
+Una funció és \textbf{contínua en un interval} si és contínua en tots els punts de l'interval.
+\end{definicio}
+
+Per comprovar la condició 2 sovint caldrà calcular els límits laterals, sobretot en les funcions definides a trossos.
+
+\begin{propietat}{Propietat: continuïtat de les funcions elementals}
+Les funcions polinòmiques, racionals, irracionals, exponencials, logarítmiques i trigonomètriques són \textbf{contínues en tot el seu domini}. També ho són les funcions que s'obtenen sumant-les, restant-les, multiplicant-les, dividint-les (on el denominador no s'anul·la) i component-les.
+\end{propietat}
+
+Aquesta propietat ens estalvia molta feina: per estudiar la continuïtat d'una funció elemental n'hi ha prou de mirar els punts que queden \textbf{fora del domini}. En canvi, en una funció definida a trossos també cal mirar els punts on canvia l'expressió, encara que siguin del domini.
+
+\begin{exemple}{\textbf{Exemple 1:} continuïtat en un punt de canvi}
+Estudia la continuïtat de $f(x)=\begin{cases}x+1, & x<0\\ x^2, & x\geq0\end{cases}$ en $x=0$.
+
+Comprovem les tres condicions:
+
+\begin{enumerate}
+\item $f(0)=0^2=0$. Existeix.
+\item Els límits laterals són $\lim\limits_{x\to0^-}(x+1)=1$ i $\lim\limits_{x\to0^+}x^2=0$. Com que són diferents, \textbf{el límit no existeix}.
+\end{enumerate}
+
+No cal mirar la tercera condició: la funció \textbf{no és contínua en $x=0$}.
+\end{exemple}
+
+\subsection{Tipus de discontinuïtats}
+
+Quan una funció no és contínua en un punt, diem que hi té una \textbf{discontinuïtat}. Segons com siguin els límits laterals, en distingim tres tipus. Totes tres ja les hem trobat en els apartats anteriors.
+
+\begin{definicio}{Definició: discontinuïtat evitable}
+$f$ té una \textbf{discontinuïtat evitable} en $x=a$ si el límit $\lim\limits_{x\to a}f(x)$ existeix i és finit, però $f(a)$ no existeix o és diferent del límit.
+\end{definicio}
+
+És el cas de $f(x)=\dfrac{x^2-9}{x-3}$, de l'apartat de concepte de límit: $\lim\limits_{x\to3}f(x)=6$, però $f(3)$ no existeix. La gràfica té un \textbf{forat}. S'anomena evitable perquè es pot «reparar»: si definim $f(3)=6$, la funció passa a ser contínua en $x=3$.
+
+\begin{center}
+\input{../../../figures/limits-continuitat/limit_forat.tex}
+\end{center}
+
+\begin{definicio}{Definició: discontinuïtat de salt finit}
+$f$ té una \textbf{discontinuïtat de salt finit} en $x=a$ si els dos límits laterals existeixen i són finits, però són \textbf{diferents}. La diferència entre tots dos és el \textbf{salt}.
+\end{definicio}
+
+És el cas de la funció $g(x)=\begin{cases}-x+1, & x<0\\ x, & x\geq0\end{cases}$ en $x=0$: els límits laterals valen $1$ i $0$, i la gràfica fa un salt d'una unitat.
+
+\begin{center}
+\input{../../../figures/limits-continuitat/limits_laterals_diferents.tex}
+\end{center}
+
+\begin{definicio}{Definició: discontinuïtat de salt infinit}
+$f$ té una \textbf{discontinuïtat de salt infinit} (o \textbf{asimptòtica}) en $x=a$ si almenys un dels límits laterals és $+\infty$ o $-\infty$. En aquest punt, la recta $x=a$ és una asímptota vertical.
+\end{definicio}
+
+És el cas de $f(x)=\dfrac1x$ en $x=0$: $\lim\limits_{x\to0^-}\dfrac1x=-\infty$ i $\lim\limits_{x\to0^+}\dfrac1x=+\infty$.
+
+\begin{center}
+\input{../../../figures/limits-continuitat/limits_infinits_1x.tex}
+\end{center}
+
+\subsection{Com s'estudia la continuïtat d'una funció}
+
+Estudiar la continuïtat d'una funció vol dir trobar en quins punts és contínua i classificar les discontinuïtats dels altres. Gràcies a la propietat de les funcions elementals, n'hi ha prou de seguir aquests passos:
+
+\begin{propietat}{Guió per estudiar la continuïtat}
+\begin{enumerate}
+\item \textbf{Domini.} Calculem $\operatorname{Dom}(f)$. Si $f$ és elemental, és contínua en tots els punts del domini. Si és a trossos, cada expressió és contínua dins del seu interval.
+\item \textbf{Punts exclosos del domini.} En cada punt aïllat $a$ que no és del domini, calculem el límit (o els laterals):
+
+\begin{itemize}
+\item si és finit, la discontinuïtat és \textbf{evitable};
+\item si algun lateral és infinit, és de \textbf{salt infinit}.
+\end{itemize}
+\item \textbf{Punts de canvi} (funcions a trossos). En cada punt $a$ on canvia l'expressió, calculem $L_1=\lim\limits_{x\to a^-}f(x)$, $L_2=\lim\limits_{x\to a^+}f(x)$ i $f(a)$:
+
+\begin{itemize}
+\item si $L_1=L_2=f(a)$, la funció és \textbf{contínua} en $a$;
+\item si $L_1=L_2$ però $f(a)$ no existeix o és diferent, la discontinuïtat és \textbf{evitable};
+\item si $L_1\neq L_2$ i tots dos són finits, és de \textbf{salt finit};
+\item si $L_1$ o $L_2$ és infinit, és de \textbf{salt infinit}.
+\end{itemize}
+\end{enumerate}
+\end{propietat}
+
+Si el domini acaba en un punt, com $x=0$ per a $\ln x$, només té sentit el límit pel costat del domini. Si aquest límit és infinit, la gràfica hi té una asímptota vertical.
+
+\begin{exemple}{\textbf{Exemple 2:} una funció racional}
+Estudia la continuïtat de $f(x)=\dfrac{x-1}{x^2-1}$.
+
+\begin{itemize}
+\item \textbf{Domini.} $x^2-1=0 \Rightarrow x=\pm1$. Per tant, $\operatorname{Dom}(f)=\mathbb{R}\setminus\{-1,\,1\}$, i $f$ és contínua en tots aquests punts.
+\item \textbf{Punt $x=1$.} En substituir surt $\dfrac00$. Factoritzem:
+
+\[
+\lim_{x\to1}\frac{x-1}{(x-1)(x+1)}=\lim_{x\to1}\frac{1}{x+1}=\frac12.
+\]
+
+El límit és finit: discontinuïtat \textbf{evitable}.
+\item \textbf{Punt $x=-1$.} En substituir surt $\dfrac{-2}{0}$. Mirem els laterals de la forma simplificada $\dfrac{1}{x+1}$:
+
+\[
+\lim_{x\to-1^-}\frac{1}{x+1}=-\infty,\qquad \lim_{x\to-1^+}\frac{1}{x+1}=+\infty.
+\]
+
+Discontinuïtat de \textbf{salt infinit}, amb asímptota vertical $x=-1$.
+\end{itemize}
+
+\textbf{Conclusió:} $f$ és contínua en $\mathbb{R}\setminus\{-1,\,1\}$, amb una discontinuïtat evitable en $x=1$ i una de salt infinit en $x=-1$.
+
+\begin{center}
+\input{../../../figures/limits-continuitat/continuitat_racional.tex}
+\end{center}
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 3:} una funció a trossos}
+Estudia la continuïtat de $f(x)=\begin{cases}2, & x<0\\[4pt] -x+1, & 0\leq x<2\\[4pt] \dfrac{1}{x-2}, & x>2\end{cases}$.
+
+\begin{itemize}
+\item \textbf{Domini.} El tercer tros no inclou $x=2$, i cap altre el cobreix: $\operatorname{Dom}(f)=\mathbb{R}\setminus\{2\}$. Cada expressió és contínua dins del seu interval.
+\item \textbf{Punt exclòs $x=2$.}
+
+\[
+\begin{gathered}
+\lim_{x\to2^-}(-x+1)=-1,\\[5pt]
+\lim_{x\to2^+}\frac{1}{x-2}=\frac{1}{0^+}=+\infty.
+\end{gathered}
+\]
+
+Un dels laterals és infinit: discontinuïtat de \textbf{salt infinit}.
+\item \textbf{Punt de canvi $x=0$.}
+
+\[
+\begin{gathered}
+L_1=\lim_{x\to0^-}2=2,\qquad L_2=\lim_{x\to0^+}(-x+1)=1,\\[5pt]
+f(0)=1.
+\end{gathered}
+\]
+
+Els laterals són finits i diferents: discontinuïtat de \textbf{salt finit}, amb un salt d'una unitat.
+\end{itemize}
+
+\textbf{Conclusió:} $f$ és contínua en $\mathbb{R}\setminus\{0,\,2\}$, amb un salt finit en $x=0$ i un salt infinit en $x=2$.
+
+\begin{center}
+\input{../../../figures/limits-continuitat/continuitat_trossos.tex}
+\end{center}
+\end{exemple}
+
+\subsection{Continuïtat amb paràmetres}
+
+Un tipus d'exercici molt habitual consisteix a trobar el valor d'un \textbf{paràmetre} perquè una funció a trossos sigui contínua. Cada expressió ja és contínua en el seu tros; només cal imposar que els límits laterals i el valor de la funció \textbf{coincideixin} en cada punt de canvi. Cada punt de canvi dona una equació.
+
+\begin{exemple}{\textbf{Exemple 4:} un paràmetre}
+Troba $k$ perquè $f(x)=\begin{cases}kx-1, & x<2\\ x^2+k, & x\geq2\end{cases}$ sigui contínua a tot $\mathbb{R}$.
+
+Totes dues expressions són polinòmiques, de manera que només cal estudiar $x=2$:
+
+\[
+\begin{gathered}
+\lim_{x\to2^-}(kx-1)=2k-1,\\[5pt]
+\lim_{x\to2^+}\left(x^2+k\right)=4+k=f(2).
+\end{gathered}
+\]
+
+Imposem que siguin iguals: $2k-1=4+k \Rightarrow k=5$.
+
+\textbf{Comprovació:} amb $k=5$, tots dos trossos valen $9$ en $x=2$.
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 5:} dos paràmetres}
+Troba $a$ i $b$ perquè $f(x)=\begin{cases}x^2+a, & x<0\\[4pt] bx+1, & 0\leq x<2\\[4pt] \sqrt{x+2}, & x\geq2\end{cases}$ sigui contínua a tot $\mathbb{R}$.
+
+Cada tros és continu en el seu interval (l'arrel està definida, perquè $x+2>0$ si $x\geq2$). Imposem la continuïtat als dos punts de canvi:
+
+\begin{itemize}
+\item \textbf{En $x=0$:} $\lim\limits_{x\to0^-}\left(x^2+a\right)=a$ i $\lim\limits_{x\to0^+}(bx+1)=1=f(0)$. Per tant, $a=1$.
+\item \textbf{En $x=2$:} $\lim\limits_{x\to2^-}(bx+1)=2b+1$ i $\lim\limits_{x\to2^+}\sqrt{x+2}=2=f(2)$. Per tant, $2b+1=2 \Rightarrow b=\dfrac12$.
+\end{itemize}
+
+La funció és contínua a tot $\mathbb{R}$ si i només si $a=1$ i $b=\dfrac12$.
+\end{exemple}
+
+\begin{compte}{Compte: cal mirar també que cada tros sigui continu}
+Abans d'imposar les condicions als punts de canvi, comprova que cada expressió no tingui problemes \textbf{dins} del seu interval (un denominador que s'anul·li, una arrel negativa…). Si en té, la funció no serà contínua sigui quin sigui el paràmetre.
+\end{compte}
+
+\subsection{Taula resum}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{lY}
+\toprule
+Situació en $x=a$ & \textbf{Tipus} \\
+\midrule
+$\lim\limits_{x\to a}f(x)=f(a)$ & contínua \\
+límit finit, però $f(a)$ no existeix o és diferent & discontinuïtat evitable \\
+laterals finits i diferents & salt finit \\
+algun lateral infinit & salt infinit (asímptota vertical) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+La continuïtat no és només una qüestió de gràfiques: té conseqüències molt potents. A l'apartat següent veurem la més important, el \textbf{teorema de Bolzano}, que permet assegurar que una equació té solució sense haver-la de resoldre.
+
+\section{El teorema de Bolzano}
+
+Moltes equacions no es poden resoldre amb les eines algebraiques que coneixem: $x^3-3x-1=0$, $e^x=3-x$ o $\cos x=x$, per exemple. Però sovint no ens cal el valor exacte de la solució: n'hi ha prou de saber que \textbf{existeix} i, si de cas, d'aproximar-la. El \textbf{teorema de Bolzano} fa exactament això, i és la primera gran conseqüència de la continuïtat que hem estudiat a l'apartat anterior.
+
+\subsection{Enunciat}
+
+La idea és molt intuïtiva. Si una funció contínua és negativa en un punt i positiva en un altre, la seva gràfica ha de passar de sota l'eix $X$ a sobre sense fer cap salt: per força ha de tallar l'eix pel camí.
+
+\begin{definicio}{Definició: zero d'una funció}
+Un nombre $c$ és un \textbf{zero} (o una \textbf{arrel}) de la funció $f$ si $f(c)=0$. Gràficament, és un punt on la gràfica talla l'eix $X$.
+\end{definicio}
+
+\begin{propietat}{Teorema de Bolzano}
+Sigui $f$ una funció \textbf{contínua} en l'interval tancat $[a,b]$. Si $f(a)$ i $f(b)$ tenen \textbf{signes diferents}, és a dir, $f(a)\cdot f(b)<0$, aleshores existeix \textbf{almenys un} punt $c\in(a,b)$ tal que
+
+\[
+f(c)=0.
+\]
+\end{propietat}
+
+\begin{center}
+\input{../../../figures/limits-continuitat/bolzano.tex}
+\end{center}
+
+Cal tenir clar què diu i què no diu el teorema:
+
+\begin{itemize}
+\item La \textbf{continuïtat en tot $[a,b]$} és imprescindible. Si la funció fa un salt, pot canviar de signe sense passar per zero.
+\item És un teorema d'\textbf{existència}: garanteix que hi ha almenys un zero, però n'hi pot haver més d'un.
+\item \textbf{No dona el valor} de $c$; només el localitza dins de l'interval $(a,b)$.
+\end{itemize}
+
+\subsection{Com s'aplica}
+
+\begin{propietat}{Guió per aplicar el teorema de Bolzano}
+\begin{enumerate}
+\item \textbf{Continuïtat.} Comprovem que $f$ és contínua en tot l'interval tancat $[a,b]$.
+\item \textbf{Signes.} Calculem $f(a)$ i $f(b)$ i comprovem que tenen signes contraris.
+\item \textbf{Conclusió.} Pel teorema de Bolzano, existeix almenys un $c\in(a,b)$ amb $f(c)=0$.
+\end{enumerate}
+\end{propietat}
+
+\begin{exemple}{\textbf{Exemple 1:} existència d'un zero}
+Demostra que $f(x)=x^3-3x-1$ té almenys un zero a l'interval $[1,2]$.
+
+\begin{itemize}
+\item \textbf{Continuïtat:} $f$ és polinòmica, i per tant contínua a tot $\mathbb{R}$; en particular, a $[1,2]$.
+\item \textbf{Signes:}
+
+\[
+\begin{gathered}
+f(1)=1-3-1=-3<0,\\[5pt]
+f(2)=8-6-1=1>0.
+\end{gathered}
+\]
+\item \textbf{Conclusió:} pel teorema de Bolzano, existeix almenys un $c\in(1,2)$ tal que $f(c)=0$.
+\end{itemize}
+
+És la funció de la figura anterior, amb $a=1$ i $b=2$.
+\end{exemple}
+
+\subsubsection{Solucions d'equacions}
+
+El teorema parla de zeros d'una funció, però el podem fer servir per a qualsevol equació $g(x)=h(x)$. N'hi ha prou de passar-ho tot a un costat i definir la \textbf{funció auxiliar} $f(x)=g(x)-h(x)$: les solucions de l'equació són exactament els zeros de $f$.
+
+\begin{exemple}{\textbf{Exemple 2:} una equació amb una funció auxiliar}
+Comprova que l'equació $x^3=2x+2$ té almenys una solució a l'interval $[1,2]$.
+
+Definim $f(x)=x^3-2x-2$, de manera que $f(x)=0 \Leftrightarrow x^3=2x+2$.
+
+\begin{itemize}
+\item $f$ és polinòmica, i per tant contínua a $[1,2]$.
+\item $f(1)=1-2-2=-3<0$ i $f(2)=8-4-2=2>0$.
+\end{itemize}
+
+Pel teorema de Bolzano, existeix $c\in(1,2)$ amb $f(c)=0$, és a dir, $c^3=2c+2$: \textbf{l'equació té almenys una solució a $(1,2)$}.
+\end{exemple}
+
+Si l'enunciat no dona l'interval, el busquem \textbf{per tempteig}: avaluem la funció en uns quants enters fins que trobem dos valors consecutius amb signe diferent.
+
+\subsubsection{Quan no es pot aplicar}
+
+\begin{exemple}{\textbf{Exemple 3:} la continuïtat és necessària}
+Es pot aplicar el teorema de Bolzano a $h(x)=\dfrac{1}{x}$ a l'interval $[-1,1]$?
+
+Hi ha canvi de signe: $h(-1)=-1<0$ i $h(1)=1>0$. Però $h$ \textbf{no és contínua} a $[-1,1]$, perquè té una discontinuïtat de salt infinit en $x=0$, que és dins de l'interval. Per tant, el teorema \textbf{no es pot aplicar}. I, de fet, la conclusió és falsa: $\dfrac1x$ no s'anul·la mai.
+\end{exemple}
+
+\begin{compte}{Compte: si no es compleixen les hipòtesis, el teorema no diu res}
+Quan falla alguna hipòtesi, no podem concloure ni que hi ha zero ni que no n'hi ha. Per exemple, $f(x)=x^2$ a $[-1,1]$ no canvia de signe als extrems ($f(-1)=f(1)=1>0$) i, tot i així, té un zero en $x=0$.
+\end{compte}
+
+\subsection{Conservació del signe}
+
+Del teorema de Bolzano se'n dedueix una conseqüència molt útil. Si una funció contínua canviés de signe dins d'un interval, hi hauria d'haver un zero. Per tant:
+
+\begin{propietat}{Propietat: conservació del signe}
+Si $f$ és contínua en un interval $I$ i \textbf{no s'anul·la} en cap punt d'$I$, aleshores $f$ té el \textbf{mateix signe} a tot $I$.
+\end{propietat}
+
+A la pràctica, això vol dir que per conèixer el signe d'una funció contínua entre dos zeros consecutius n'hi ha prou d'avaluar-la en \textbf{un sol punt} de l'interval.
+
+\begin{exemple}{\textbf{Exemple 4:} una funció sempre positiva}
+Justifica que $f(x)=x^2+2x+3$ és positiva per a tot $x\in\mathbb{R}$.
+
+\begin{itemize}
+\item $f$ és polinòmica, i per tant contínua a tot $\mathbb{R}$.
+\item $f$ no té zeros: el discriminant de $x^2+2x+3=0$ és $4-12=-8<0$.
+\item Per la conservació del signe, $f$ té el mateix signe a tot $\mathbb{R}$. Com que $f(0)=3>0$, \textbf{$f(x)>0$ per a tot $x$}.
+\end{itemize}
+\end{exemple}
+
+\subsection{Aproximació d'arrels: el mètode de bisecció}
+
+El teorema de Bolzano no calcula l'arrel, però el podem aplicar \textbf{repetidament} per acorralar-la tant com vulguem. És el \textbf{mètode de bisecció}:
+
+\begin{propietat}{Mètode de bisecció}
+Partim d'un interval $[a_0,b_0]$ on $f$ és contínua i $f(a_0)\cdot f(b_0)<0$.
+
+\begin{enumerate}
+\item Calculem el punt mig $m_0=\dfrac{a_0+b_0}{2}$ i avaluem $f(m_0)$.
+\item Si $f(m_0)=0$, ja tenim l'arrel.
+\item Si no, ens quedem amb la meitat, $[a_0,m_0]$ o $[m_0,b_0]$, on hi ha \textbf{canvi de signe}. És el nou interval $[a_1,b_1]$.
+\item Repetim el procés fins que l'interval sigui prou petit.
+\end{enumerate}
+\end{propietat}
+
+Cada pas divideix la longitud de l'interval entre $2$. Després de $k$ passos l'arrel és dins d'un interval de longitud $\dfrac{b_0-a_0}{2^k}$, i si prenem el seu punt mig com a aproximació, l'error és com a molt la meitat:
+
+\[
+\text{error}\leq\frac{b_0-a_0}{2^{k+1}}.
+\]
+
+\begin{exemple}{\textbf{Exemple 5:} aproximar una arrel amb un error menor que $0{,}1$}
+Aproxima l'arrel de $f(x)=x^3-3x-1$ a l'interval $[1,2]$ amb un error menor que $0{,}1$.
+
+\textbf{Nombre de passos.} Volem $\dfrac{1}{2^{k+1}}<0{,}1$, és a dir, $2^{k+1}>10$. Amb $k=3$ passos, $2^4=16>10$.
+
+\textbf{Iteracions.} Sabem que $f(1)<0$ i $f(2)>0$. A cada pas mirem el signe al punt mig:
+
+| $k$ | $[a_k,b_k]$ | $m_k$ | $f(m_k)$ | |:-:|:-:|:-:|:-:| | $0$ | $[1,\,2]$ | $1{,}5$ | $-2{,}125<0$ | | $1$ | $[1{,}5,\,2]$ | $1{,}75$ | $-0{,}89<0$ | | $2$ | $[1{,}75,\,2]$ | $1{,}875$ | $-0{,}03<0$ | | $3$ | $[1{,}875,\,2]$ | $1{,}9375$ | |
+
+Com que $f(m_k)$ ha sortit negatiu cada vegada, l'arrel sempre és a la meitat de la dreta. Després de tres passos l'arrel és dins de $[1{,}875,\,2]$, que té longitud $0{,}125$. Prenem el punt mig com a aproximació:
+
+\[
+\begin{gathered}
+c\approx1{,}94,\\[5pt]
+\text{amb error}\leq\frac{0{,}125}{2}=0{,}0625<0{,}1.
+\end{gathered}
+\]
+
+El valor real és $c\approx1{,}88$, i efectivament la diferència és més petita que $0{,}0625$.
+\end{exemple}
+
+\subsection{Taula resum}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{lY}
+\toprule
+\textbf{Pregunta} & \textbf{Eina} \\
+\midrule
+Té $f$ algun zero a $[a,b]$? & Bolzano: $f$ contínua a $[a,b]$ i $f(a)\cdot f(b)<0$ \\
+Té solució l'equació $g(x)=h(x)$? & Bolzano aplicat a $f(x)=g(x)-h(x)$ \\
+Quin signe té $f$ en un interval sense zeros? & conservació del signe: avaluem en un punt \\
+Quant val, aproximadament, el zero? & mètode de bisecció, amb error $\leq\dfrac{b_0-a_0}{2^{k+1}}$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+El teorema de Bolzano té dos germans que també depenen només de la continuïtat: el teorema dels \textbf{valors intermedis} i el teorema de \textbf{Weierstrass}. Els veurem a l'apartat següent.
+
+\section{Valors intermedis i teorema de Weierstrass}
+
+El teorema de Bolzano diu que una funció contínua que passa de negativa a positiva ha de passar pel valor $0$. Però el valor $0$ no té res d'especial: el mateix raonament val per a \textbf{qualsevol valor} comprès entre $f(a)$ i $f(b)$. Aquest és el \textbf{teorema dels valors intermedis}. En aquest apartat extra el veurem juntament amb el \textbf{teorema de Weierstrass}, que garanteix que una funció contínua en un interval tancat té un valor màxim i un valor mínim.
+
+\subsection{Teorema dels valors intermedis}
+
+\begin{propietat}{Teorema dels valors intermedis}
+Sigui $f$ una funció \textbf{contínua} en l'interval tancat $[a,b]$ amb $f(a)\neq f(b)$. Aleshores $f$ pren \textbf{tots els valors} compresos entre $f(a)$ i $f(b)$: per a cada nombre $k$ entre $f(a)$ i $f(b)$ existeix almenys un $c\in(a,b)$ tal que
+
+\[
+f(c)=k.
+\]
+\end{propietat}
+
+Gràficament: qualsevol recta horitzontal $y=k$ situada entre les altures $f(a)$ i $f(b)$ talla la gràfica de $f$ almenys una vegada entre $a$ i $b$. Com passava amb Bolzano, el teorema garanteix que el punt $c$ existeix, però no diu quant val ni si n'hi ha només un.
+
+\begin{nota}{Demostració}
+Suposem $f(a)<k<f(b)$ (l'altre cas és anàleg) i considerem la funció auxiliar $g(x)=f(x)-k$.
+
+\begin{itemize}
+\item $g$ és contínua a $[a,b]$, perquè és la diferència de dues funcions contínues.
+\item $g(a)=f(a)-k<0$ i $g(b)=f(b)-k>0$.
+\end{itemize}
+
+Pel teorema de Bolzano, existeix $c\in(a,b)$ amb $g(c)=0$, és a dir, $f(c)=k$.
+\end{nota}
+
+\begin{exemple}{\textbf{Exemple 1:} una funció que pren un valor concret}
+Justifica que existeix un $c\in(1,2)$ tal que $c^3+c=5$.
+
+\begin{itemize}
+\item $f(x)=x^3+x$ és polinòmica, i per tant contínua a $[1,2]$.
+\item $f(1)=2$ i $f(2)=10$.
+\end{itemize}
+
+Com que $2<5<10$, pel teorema dels valors intermedis existeix $c\in(1,2)$ amb $f(c)=5$, és a dir, $c^3+c=5$.
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 2:} comprovem el resultat amb una funció que sabem invertir}
+Justifica que $f(x)=2^x$ pren el valor $5$ en algun punt de l'interval $(0,3)$ i troba'l.
+
+\begin{itemize}
+\item $f$ és exponencial, i per tant contínua a tot $\mathbb{R}$.
+\item $f(0)=1$ i $f(3)=8$, i $1<5<8$.
+\end{itemize}
+
+Pel teorema dels valors intermedis, existeix $c\in(0,3)$ amb $2^c=5$. En aquest cas el podem calcular amb logaritmes:
+
+\[
+c=\log_2 5=\frac{\ln 5}{\ln 2}\approx2{,}32,
+\]
+
+que, efectivament, és dins de l'interval $(0,3)$.
+\end{exemple}
+
+\subsection{Teorema de Weierstrass}
+
+Ara ens preguntem una altra cosa: una funció contínua en un interval, arriba a tenir un valor més gran que tots els altres? I un de més petit?
+
+\begin{definicio}{Definició: màxim i mínim absoluts}
+Sigui $f$ una funció definida en un interval $I$.
+
+\begin{itemize}
+\item $f$ té un \textbf{màxim absolut} en $x_1\in I$ si $f(x)\leq f(x_1)$ per a tot $x\in I$. El valor $M=f(x_1)$ és el valor màxim.
+\item $f$ té un \textbf{mínim absolut} en $x_2\in I$ si $f(x)\geq f(x_2)$ per a tot $x\in I$. El valor $m=f(x_2)$ és el valor mínim.
+\end{itemize}
+\end{definicio}
+
+\begin{propietat}{Teorema de Weierstrass}
+Si $f$ és \textbf{contínua} en l'interval \textbf{tancat} $[a,b]$, aleshores $f$ assoleix un \textbf{màxim absolut} i un \textbf{mínim absolut} en $[a,b]$: existeixen $x_1,x_2\in[a,b]$ tals que
+
+\[
+f(x_2)\leq f(x)\leq f(x_1)\quad\text{per a tot }x\in[a,b].
+\]
+\end{propietat}
+
+\begin{center}
+\input{../../../figures/limits-continuitat/weierstrass.tex}
+\end{center}
+
+A la figura, la funció assoleix el màxim $M$ i el mínim $m$ en punts interiors de l'interval, però també els podria assolir als extrems $a$ o $b$. La recta $y=k$ il·lustra el teorema dels valors intermedis: com que $k$ és entre $m$ i $M$, la gràfica la talla (en aquest cas, dues vegades).
+
+El teorema de Weierstrass també és un teorema d'existència: assegura que el màxim i el mínim hi són, però no diu on. Per trobar-los en general necessitarem les \textbf{derivades}, que estudiarem al tema següent.
+
+\begin{exemple}{\textbf{Exemple 3:} màxim i mínim d'una paràbola en un interval tancat}
+Troba el màxim i el mínim absoluts de $f(x)=x^2-2x$ a l'interval $[0,3]$.
+
+\begin{itemize}
+\item $f$ és polinòmica, i per tant contínua a $[0,3]$. Pel teorema de Weierstrass, el màxim i el mínim absoluts existeixen.
+\item La gràfica és una paràbola oberta cap amunt amb el vèrtex en $x=-\dfrac{b}{2a}=1$, que és dins de l'interval: $f(1)=-1$.
+\item Als extrems: $f(0)=0$ i $f(3)=3$.
+\end{itemize}
+
+El \textbf{mínim absolut} és $m=-1$, en $x=1$ (el vèrtex), i el \textbf{màxim absolut} és $M=3$, en $x=3$ (un extrem de l'interval).
+\end{exemple}
+
+Si ajuntem els dos teoremes, obtenim una descripció completa del conjunt de valors que pren una funció contínua en un interval tancat: no hi ha valors per sobre de $M$ ni per sota de $m$, i pel teorema dels valors intermedis es prenen tots els valors entre $m$ i $M$.
+
+\begin{propietat}{Propietat: imatge d'un interval tancat}
+Si $f$ és contínua a $[a,b]$ i $m$ i $M$ són els seus valors mínim i màxim, aleshores la funció pren exactament tots els valors de l'interval $[m,M]$:
+
+\[
+f\big([a,b]\big)=[m,M].
+\]
+\end{propietat}
+
+A l'exemple 3, per tant, $f(x)=x^2-2x$ pren a $[0,3]$ exactament tots els valors de l'interval $[-1,3]$.
+
+\subsubsection{Les hipòtesis són necessàries}
+
+\begin{exemple}{\textbf{Exemple 4:} què passa si l'interval no és tancat o la funció no és contínua}
+\begin{itemize}
+\item $f(x)=\dfrac1x$ és contínua a l'interval $(0,1]$, però \textbf{no té màxim}: quan $x\to0^+$, els valors creixen sense límit. L'interval no és tancat.
+\item $g(x)=x$ és contínua a $(0,1)$ i \textbf{no té ni màxim ni mínim}: s'acosta tant com vulguem a $0$ i a $1$, però no els arriba a prendre.
+\item La funció definida a trossos
+
+\[
+h(x)=\begin{cases} x & \text{si } 0\leq x<1\\ 0 & \text{si } x=1\end{cases}
+\]
+
+està definida a l'interval tancat $[0,1]$, però \textbf{no té màxim}: pren valors tan a prop d'$1$ com vulguem, però mai el valor $1$. Falla la continuïtat en $x=1$.
+\end{itemize}
+\end{exemple}
+
+\begin{compte}{Compte: Weierstrass no diu res si falla alguna hipòtesi}
+Si la funció no és contínua o l'interval no és tancat, el teorema no s'aplica, però això no vol dir que no hi hagi màxim o mínim. Per exemple, $f(x)=x^2$ a l'interval obert $(-1,1)$ té un mínim absolut en $x=0$, tot i que no té màxim.
+\end{compte}
+
+\subsection{Taula resum}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{lYY}
+\toprule
+\textbf{Teorema} & \textbf{Hipòtesis} & \textbf{Conclusió} \\
+\midrule
+Bolzano & $f$ contínua a $[a,b]$ i $f(a)\cdot f(b)<0$ & existeix $c\in(a,b)$ amb $f(c)=0$ \\
+Valors intermedis & $f$ contínua a $[a,b]$ i $k$ entre $f(a)$ i $f(b)$ & existeix $c\in(a,b)$ amb $f(c)=k$ \\
+Weierstrass & $f$ contínua a $[a,b]$ & $f$ té màxim i mínim absoluts a $[a,b]$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Tots tres són teoremes d'\textbf{existència} i tots tres necessiten que $f$ sigui \textbf{contínua en un interval tancat}. Amb això acabem la teoria del tema; a la nota històrica veurem com es va arribar a aquestes idees.
+
+\section{Nota històrica}
+
+La idea de límit és molt més antiga que la seva definició. Al segle V aC, \textbf{Zenó d'Elea} va plantejar les seves famoses paradoxes: per arribar a un lloc, primer cal recórrer la meitat del camí, després la meitat del que queda, i així indefinidament. Com es pot completar un nombre infinit de passos en un temps finit? Avui sabem que la suma $\dfrac12+\dfrac14+\dfrac18+\cdots$ té límit $1$, però als grecs aquella barreja d'infinit i de finit els resultava inquietant.
+
+\textbf{Arquimedes}, al segle III aC, va trobar la manera de treballar-hi sense dir mai la paraula \emph{infinit}. Amb el \textbf{mètode d'exhaustió} aproximava l'àrea d'un cercle amb polígons inscrits i circumscrits de cada vegada més costats, i demostrava que l'àrea no podia ser ni més gran ni més petita que un cert valor. És, en essència, un càlcul de límits: el valor exacte s'obté com a terme final d'una successió d'aproximacions.
+
+Al segle XVII, \textbf{Isaac Newton} i \textbf{Gottfried Wilhelm Leibniz} van crear el càlcul diferencial i integral. Les seves tècniques funcionaven de meravella per calcular velocitats, tangents i àrees, però es basaven en quantitats «infinitament petites», els \textbf{infinitesimals}, que de vegades es tractaven com si fossin diferents de zero i de vegades com si fossin zero. Ningú no sabia explicar exactament què eren.
+
+\begin{nota}{Els fantasmes de les quantitats difuntes}
+El 1734 el filòsof i bisbe irlandès \textbf{George Berkeley} va publicar \emph{The Analyst}, una crítica ferotge als fonaments del càlcul. Es burlava dels infinitesimals dient que no eren ni quantitats finites, ni quantitats infinitament petites, ni res, i els va anomenar els \emph{fantasmes de les quantitats difuntes}. Els matemàtics sabien que el càlcul donava resultats correctes, però Berkeley tenia raó: faltava una base sòlida.
+\end{nota}
+
+Al mateix segle XVIII, \textbf{Leonhard Euler} va fer servir els límits amb una habilitat extraordinària. Va estudiar el nombre que apareix en el càlcul de l'interès compost (que \textbf{Jakob Bernoulli} ja havia trobat en estudiar $\left(1+\dfrac1n\right)^n$) i li va donar el nom amb què el coneixem: $e$. És el nombre que ens ha permès resoldre les indeterminacions $1^\infty$.
+
+La base sòlida va arribar al segle XIX. El 1817 \textbf{Bernard Bolzano}, sacerdot i professor a Praga, va publicar una demostració «purament analítica» del teorema que avui porta el seu nom. La novetat era que no es recolzava en la intuïció geomètrica de la gràfica que talla l'eix, sinó en una definició precisa de funció contínua. El seu treball, publicat en un racó d'Europa i en alemany, va passar gairebé desapercebut durant dècades. Poc després, el 1821, \textbf{Augustin-Louis Cauchy} va publicar el seu \emph{Cours d'analyse}, on definia el límit i la continuïtat de manera molt semblant a la que fem servir avui.
+
+Qui va acabar de polir l'edifici va ser \textbf{Karl Weierstrass}, que va passar gairebé quinze anys fent classes de matemàtiques en escoles de secundària abans d'obtenir, ja quarantí, una plaça de professor a Berlín. Weierstrass va donar la definició de límit totalment rigorosa, sense infinitesimals, i va demostrar resultats com el teorema del màxim i el mínim que hem vist a l'apartat anterior. Amb ell, l'anàlisi matemàtica va deixar de dependre de la intuïció per passar a dependre de definicions i demostracions.
+
+Aquestes idees, que poden semblar molt teòriques, són a dins de qualsevol ordinador. Quan una calculadora gràfica, un full de càlcul o un programa d'enginyeria busquen la solució d'una equació que no es pot resoldre algebraicament, fan servir mètodes com el de \textbf{bisecció}, sovint combinats amb altres de més ràpids. El teorema de Bolzano és el que garanteix que la solució que busquen existeix i que l'algorisme no perseguirà un fantasma.
