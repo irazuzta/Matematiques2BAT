@@ -1,0 +1,9 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-4, xmax=4, ymin=-5, ymax=5, xtick={-3,-2,-1,1,2,3}, ytick={-4,-2,2,4}, restrict y to domain=-7:7]
+  \addplot[vermell, dashed, thick] coordinates {(-1,-5) (-1,5)};
+  \addplot[blau, very thick, domain=-4:-1.15, samples=150] {1/(x+1)};
+  \addplot[blau, very thick, domain=-0.85:4, samples=150] {1/(x+1)};
+  \forat{1}{0.5}
+  \node[vermell, anchor=east, font=\small] at (axis cs:-1.1,4.2) {$x=-1$};
+\end{axis}
+\end{tikzpicture}
