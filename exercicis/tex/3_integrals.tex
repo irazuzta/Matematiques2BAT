@@ -1,0 +1,786 @@
+% Document generat per exercicis/genera.py a partir de docs/integrals/practicar/
+% i exercicis/md/3_integrals-solucions.md. No l'editis a mà: torna'l a generar.
+\documentclass[13pt,a4paper]{extarticle}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{multicol}
+\setlength{\columnsep}{1.2em}
+\linespread{1.04}
+\renewcommand{\arraystretch}{1.28}
+\usepackage{newunicodechar}
+\newunicodechar{·}{\kern-.13em\textperiodcentered\kern-.13em}
+\usepackage{parskip}
+\setlength{\parindent}{0pt}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{patterns}
+\definecolor{blau}{HTML}{1565C0}
+\definecolor{vermell}{HTML}{C62828}
+\pgfplotsset{
+  eixos/.style={axis lines=middle, axis line style={-latex, thick},
+    xlabel={$x$}, ylabel={$y$}, grid=both, grid style={gray!20},
+    tick label style={font=\small}, width=7.5cm, height=6cm, clip mode=individual,
+    xlabel style={anchor=north west}, ylabel style={anchor=south east}},
+}
+\newcommand{\forat}[2]{\addplot[only marks, mark=*, mark size=2.2pt, mark options={fill=white, draw=blau, thick}] coordinates {(#1,#2)};}
+\newcommand{\punt}[2]{\addplot[only marks, mark=*, mark size=2.2pt, color=blau] coordinates {(#1,#2)};}
+
+\begin{document}
+\section*{Primitives i integrals: exercicis i problemes}
+
+\begin{quote}\small Llistat d'exercicis per practicar i consolidar els continguts del tema. Segueix l'ordre dels apunts i, dins de cada bloc, va de menys a més dificultat. Les respostes finals són al final; la resolució pas a pas de cada exercici és al web.\end{quote}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{1. Primitives immediates}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{1.} Calcula les integrals següents aplicant la \textbf{linealitat} i la regla de la potència:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $\displaystyle\int\left(3x^4-5x^2+7x-2\right)dx$ & \textbf{b)} $\displaystyle\int\left(\dfrac{x^3}{2}-4x^2+\dfrac13\right)dx$ \\[8pt]
+\textbf{c)} $\displaystyle\int\left(7x^3-3x^6\right)dx$ & \textbf{d)} $\displaystyle\int\left(\dfrac12x^2+2x+2\right)dx$ \\[8pt]
+\textbf{e)} $\displaystyle\int(2x+1)(x-3)\,dx$ & \textbf{f)} $\displaystyle\int(3x-2)^2\,dx$ \\[2pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{2.} Escriu cada integrand com una \textbf{potència de $x$} i calcula la integral:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $\displaystyle\int\dfrac{1}{x^8}\,dx$ & \textbf{b)} $\displaystyle\int\dfrac{4}{5x^2}\,dx$ \\[8pt]
+\textbf{c)} $\displaystyle\int\left(\dfrac{5}{x^4}-\dfrac{2}{x^2}\right)dx$ & \textbf{d)} $\displaystyle\int\sqrt[3]{x^4}\,dx$ \\[8pt]
+\textbf{e)} $\displaystyle\int\dfrac{2}{\sqrt[3]{x^2}}\,dx$ & \textbf{f)} $\displaystyle\int\left(\sqrt[3]{x^2}+4\sqrt x\right)dx$ \\[8pt]
+\textbf{g)} $\displaystyle\int\dfrac{x\sqrt[3]{x^2}}{\sqrt[6]{x^5}}\,dx$ &  \\[8pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{3.} Fes les \textbf{operacions prèvies} necessàries (dividir terme a terme, desenvolupar) i calcula:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $\displaystyle\int\dfrac{3x^3-2x+5}{x^2}\,dx$ & \textbf{b)} $\displaystyle\int\dfrac{x^2-1}{\sqrt x}\,dx$ \\[8pt]
+\textbf{c)} $\displaystyle\int\left(x+\dfrac1x\right)^2dx$ & \textbf{d)} $\displaystyle\int\dfrac{x^3-x^2+x-1}{x}\,dx$ \\[8pt]
+\textbf{e)} $\displaystyle\int\left(x^2-3\right)\left(x^2+3x-1\right)dx$ &  \\[2pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{4.} Calcula les integrals següents amb la \textbf{taula d'immediates} (exponencials, logaritmes, funcions trigonomètriques i inverses):\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $\displaystyle\int\dfrac{1}{3x}\,dx$
+\item \textbf{b)} $\displaystyle\int\left(4e^x-3\cdot2^x+\dfrac5x\right)dx$
+\item \textbf{c)} $\displaystyle\int\left(3\cos x-2\sin x\right)dx$
+\item \textbf{d)} $\displaystyle\int\left(\dfrac{2}{\cos^2x}-\left(1+\tan^2x\right)\right)dx$
+\item \textbf{e)} $\displaystyle\int\left(\dfrac{3}{1+x^2}-\dfrac{4}{\sqrt{1-x^2}}\right)dx$
+\item \textbf{f)} $\displaystyle\int\left(x^2+5^x\right)dx$
+\item \textbf{g)} $\displaystyle\int\left(\dfrac{1}{x^2}+\dfrac{1}{1+x^2}\right)dx$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{5.} Troba en cada cas la \textbf{primitiva} que compleix la condició donada:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} De totes les primitives de $f(x)=4x^3+6x^2$, la que s'anul·la en $x=1$.
+\item \textbf{b)} La primitiva $G$ de $g(x)=e^x-\dfrac2x$ (per a $x>0$) la gràfica de la qual passa pel punt $(1,\,e+3)$.
+\item \textbf{c)} La primitiva $H$ de $h(x)=3\sin x+2$ tal que $H(0)=4$.
+\item \textbf{d)} La funció $F$ que compleix $F'(x)=\dfrac{1}{\sqrt[4]{x}}$ i $F(1)=3$.
+\item \textbf{e)} La primitiva de $y=\dfrac{x^3-x^2+x-1}{x}$ (per a $x>0$) que s'anul·la en $x=1$.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{6.} Deriva la funció $f(x)=x\ln x-x$ i fes servir el resultat per trobar la família de \textbf{primitives de $g(x)=\ln x$}.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{7.} Troba la funció $f$ que compleix $f''(x)=6x-2$, $f'(1)=3$ i $f(0)=1$.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{2. Quasi immediates i canvi de variable}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{8.} Calcula les integrals següents, de \textbf{tipus potencial} $\displaystyle\int u^n\,u'\,dx=\dfrac{u^{n+1}}{n+1}+C$:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $\displaystyle\int(2x+5)^4\,dx$ & \textbf{b)} $\displaystyle\int3x^2\left(x^3-1\right)^5dx$ \\[2pt]
+\textbf{c)} $\displaystyle\int\left(1+3x^2\right)^3x\,dx$ & \textbf{d)} $\displaystyle\int x\sqrt{x^2+1}\,dx$ \\[2pt]
+\textbf{e)} $\displaystyle\int\sin x\cos^3x\,dx$ & \textbf{f)} $\displaystyle\int\cos x\sin^4x\,dx$ \\[2pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{9.} Calcula les integrals següents, de \textbf{tipus logarítmic} $\displaystyle\int\dfrac{u'}{u}\,dx=\ln|u|+C$:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $\displaystyle\int\dfrac{3}{5x+1}\,dx$ & \textbf{b)} $\displaystyle\int\dfrac{x}{x^2+4}\,dx$ \\[8pt]
+\textbf{c)} $\displaystyle\int\dfrac{e^x}{e^x+2}\,dx$ & \textbf{d)} $\displaystyle\int\dfrac{\cos x}{\sin x}\,dx$ \\[8pt]
+\textbf{e)} $\displaystyle\int\dfrac{7x}{1+5x^2}\,dx$ & \textbf{f)} $\displaystyle\int\dfrac{\sin x}{1+\cos x}\,dx$ \\[8pt]
+\textbf{g)} $\displaystyle\int\dfrac{x^3}{x^4+3}\,dx$ &  \\[8pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{10.} Calcula les integrals següents, de \textbf{tipus exponencial i trigonomètric}:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $\displaystyle\int e^{7x}\,dx$ & \textbf{b)} $\displaystyle\int x\,e^{x^2}\,dx$ \\[2pt]
+\textbf{c)} $\displaystyle\int\cos(3x-2)\,dx$ & \textbf{d)} $\displaystyle\int x\sin\left(5x^2\right)dx$ \\[2pt]
+\textbf{e)} $\displaystyle\int5\sin(4x)\,dx$ & \textbf{f)} $\displaystyle\int2x\cos\left(x^2+3\right)dx$ \\[2pt]
+\textbf{g)} $\displaystyle\int\dfrac{1}{\cos^2(2x)}\,dx$ &  \\[8pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{11.} Calcula les integrals següents, que donen \textbf{arctangents i arcsinus}:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $\displaystyle\int\dfrac{2}{1+4x^2}\,dx$ & \textbf{b)} $\displaystyle\int\dfrac{\cos x}{1+\sin^2x}\,dx$ \\[8pt]
+\textbf{c)} $\displaystyle\int\dfrac{e^x}{1+e^{2x}}\,dx$ & \textbf{d)} $\displaystyle\int\dfrac{1}{\sqrt{1-4x^2}}\,dx$ \\[8pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{12.} Calcula les integrals següents fent el \textbf{canvi de variable} indicat:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $\displaystyle\int\dfrac{1}{x\sqrt{\ln x}}\,dx$, amb $u=\ln x$
+\item \textbf{b)} $\displaystyle\int\dfrac{\ln x}{x}\,dx$, amb $u=\ln x$
+\item \textbf{c)} $\displaystyle\int\dfrac{\arctan x}{1+x^2}\,dx$, amb $u=\arctan x$
+\item \textbf{d)} $\displaystyle\int\dfrac{\tan x}{\cos^2x}\,dx$, amb $u=\tan x$
+\item \textbf{e)} $\displaystyle\int\dfrac{e^{\tan x}}{\cos^2x}\,dx$, amb $u=\tan x$
+\item \textbf{f)} $\displaystyle\int\dfrac{x}{\sqrt{1-x^2}}\,dx$, amb $u=1-x^2$
+\item \textbf{g)} $\displaystyle\int x\sqrt{1+3x^2}\,dx$, amb $u=1+3x^2$
+\item \textbf{h)} $\displaystyle\int\dfrac{\cos(\ln x)}{x}\,dx$, amb $u=\ln x$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{13.} Troba la primitiva que compleix la condició donada en cada cas:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Calcula $\displaystyle\int\dfrac{x}{\sqrt{5x^2-4}}\,dx$ i troba la primitiva $F$ que compleix $F(1)=1$.
+\item \textbf{b)} Per a $f(x)=\dfrac{1}{2x+1}$, definida per a $x>0$, troba la família de primitives i la primitiva la gràfica de la qual passa per $(0,0)$.
+\item \textbf{c)} Donada $f(x)=(2x+1)\,e^{x^2+x}$, troba la funció $g$ tal que $g'(x)=f(x)$ i la gràfica de la qual passa pel punt $(0,2)$.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{3. Integral definida}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{14.} Calcula el valor exacte de les integrals definides següents:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $\displaystyle\int_2^5\left(3x^2+5\right)dx$ & \textbf{b)} $\displaystyle\int_1^7(4x+1)\,dx$ \\[2pt]
+\textbf{c)} $\displaystyle\int_1^3e^{2x}\,dx$ & \textbf{d)} $\displaystyle\int_0^2\dfrac{3}{2x+1}\,dx$ \\[8pt]
+\textbf{e)} $\displaystyle\int_2^5\left(x^3+x+2\right)dx$ &  \\[2pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{15.} Calcula les integrals definides següents. Les primitives són quasi immediates:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $\displaystyle\int_0^2\left(3x^2+\sin(3x)-e^{2x+1}\right)dx$ & \textbf{b)} $\displaystyle\int_{-1}^5\dfrac{5x}{x^2+1}\,dx$ \\[8pt]
+\textbf{c)} $\displaystyle\int_{\pi/3}^{3\pi/5}\cos(4x)\,dx$ & \textbf{d)} $\displaystyle\int_0^{\pi/4}\tan x\,dx$ \\[2pt]
+\textbf{e)} $\displaystyle\int_1^e\dfrac1x\,dx$ &  \\[8pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{16.} Troba el valor de $k>1$ que fa que $\displaystyle\int_{k+1}^{2k}\dfrac{1}{x-k}\,dx=3$.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{17.} Troba els coeficients del polinomi $p(x)=x^2+ax+b$ sabent que \textbf{s'anul·la en $x=2$} i que $\displaystyle\int_0^2p(x)\,dx=4$.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{18.} Considera la funció $F(x)=\displaystyle\int_0^x\left(t^2-4\right)dt$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Calcula $F'(x)$ \textbf{sense calcular la integral}.
+\item \textbf{b)} Troba els extrems relatius de $F$ i classifica'ls.
+\item \textbf{c)} Calcula l'expressió de $F(x)$ i el valor de $F$ en aquests extrems.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{19.} Sabem que $\displaystyle\int_0^3f(x)\,dx=5$ i que $\displaystyle\int_0^7f(x)\,dx=12$. Calcula:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $\displaystyle\int_3^7f(x)\,dx$
+\item \textbf{b)} $\displaystyle\int_7^3f(x)\,dx$
+\item \textbf{c)} $\displaystyle\int_0^3\left(2f(x)+1\right)dx$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{4. Càlcul d'àrees}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{20.} Calcula l'àrea del recinte limitat per la gràfica de cada funció i l'eix $OX$ en l'interval indicat:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $f(x)=x^2-9$ en $[0,4]$
+\item \textbf{b)} $g(x)=-x^2+5x-4$ a la regió on és positiva
+\item \textbf{c)} $h(x)=\cos x$ en $[0,\pi]$
+\item \textbf{d)} $f(x)=-x^2+x+2$ entre $x=1$ i $x=2$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{21.} Calcula l'àrea del recinte tancat entre la gràfica de cada funció i l'eix $OX$:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $f(x)=x^2+6x+8$, a la regió on és negativa
+\item \textbf{b)} $f(x)=x^3+2x^2-x-2$, en l'interval $[-1,1]$
+\item \textbf{c)} $f(x)=x^4-x^2$, tot el recinte tancat que forma amb l'eix
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{22.} Calcula l'àrea del recinte limitat per les gràfiques de les funcions:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $f(x)=3x-x^2$ i $g(x)=x-3$
+\item \textbf{b)} $f(x)=x^2$ i $g(x)=x+6$
+\item \textbf{c)} $f(x)=x^4$ i $g(x)=8x$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{23.} Calcula l'àrea del recinte limitat per les gràfiques de les funcions:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $f(x)=6x-x^2$ i $g(x)=x^2-2x$
+\item \textbf{b)} $f(x)=4x-x^2$ i $g(x)=x^2-6$
+\item \textbf{c)} $f(x)=\sin x$ i $g(x)=\cos x$ en l'interval $\left[\dfrac\pi4,\dfrac{5\pi}{4}\right]$
+\item \textbf{d)} $f(x)=-x^2+7$ i $g(x)=\dfrac6x$, en el primer quadrant
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{24.} Troba el valor del paràmetre en cada cas:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} El valor de $k>0$ perquè l'àrea del recinte limitat per $f(x)=-x^2+k$ i l'eix $OX$ sigui $36\ \text{u}^2$.
+\item \textbf{b)} El valor de $a>0$ perquè l'àrea limitada per $f(x)=x^2+a$, l'eix $OX$ i les rectes $x=0$ i $x=3$ sigui $27\ \text{u}^2$.
+\item \textbf{c)} El valor de $a>0$ perquè l'àrea compresa entre la recta $y=ax+2a$ i la paràbola $y=ax^2$ sigui $18\ \text{u}^2$.
+\item \textbf{d)} El valor de $m\geq0$ perquè l'àrea limitada per $f(x)=x^3+mx^2+1$, l'eix $OX$ i les rectes $x=0$ i $x=2$ sigui $10\ \text{u}^2$.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{25.} Donada la funció $f(x)=e^x-e$:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Calcula els punts de tall de la seva gràfica amb els eixos de coordenades.
+\item \textbf{b)} Calcula l'àrea limitada per la corba i l'eix d'abscisses entre $x=0$ i $x=1$.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{26.} Considera la paràbola $y=4x-x^2$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Calcula l'equació de les rectes tangents a la paràbola en els punts d'abscisses $x=0$ i $x=4$.
+\item \textbf{b)} Calcula l'àrea compresa entre la paràbola i les dues rectes tangents.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{5. Problemes}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{27.} Una molla té constant elàstica $k=150\ \text{N/m}$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Quin treball cal fer per estirar-la $0{,}2\ \text{m}$ des de la posició de repòs?
+\item \textbf{b)} I per estirar-la de $0{,}2\ \text{m}$ a $0{,}4\ \text{m}$?
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{28.} Per mantenir una molla estirada $0{,}1\ \text{m}$ cal una força de $30\ \text{N}$. Quin treball cal fer per estirar-la $0{,}3\ \text{m}$ des de la posició de repòs?\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{29.} Una força variable $F(x)=3x^2+2x$ (en newtons) desplaça un objecte al llarg de l'eix $OX$. Calcula el treball que fa entre les posicions $x=1\ \text{m}$ i $x=3\ \text{m}$.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{30.} Un mòbil es desplaça en línia recta amb velocitat $v(t)=3t^2-12t+9$ (en m/s), per a $t\in[0,4]$ segons.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Calcula el \textbf{desplaçament} entre $t=0$ i $t=4$, és a dir, $\displaystyle\int_0^4v(t)\,dt$.
+\item \textbf{b)} Calcula la \textbf{distància total recorreguda} en aquest interval.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{31.} El \textbf{cost marginal} de fabricar $x$ unitats d'un producte és $C'(x)=6x+20$ euros per unitat, i els costos fixos (el cost de no fabricar-ne cap) són de $500$ euros.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Troba la funció de cost total $C(x)$.
+\item \textbf{b)} Quant costa fabricar $10$ unitats? Quant augmenta el cost si se'n fabriquen $20$ en lloc de $10$?
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{32.} En un dipòsit que conté $50$ litres d'aigua hi entra aigua amb un cabal de $q(t)=20-2t$ litres per minut, durant $10$ minuts. Quanta aigua hi ha al dipòsit al cap dels $10$ minuts?\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{33.} Una finestra té la forma del recinte limitat per la paràbola $y=4-x^2$ i l'eix $OX$ (unitats en metres). Quina superfície de vidre cal? Si el vidre costa $50$ euros el metre quadrat, quant costarà?\par
+\end{minipage}\par\vspace{1.6mm}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{6. Per parts i racionals}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{34.} Calcula les integrals següents \textbf{per parts}:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $\displaystyle\int x\,e^{2x}\,dx$ & \textbf{b)} $\displaystyle\int x\cos x\,dx$ \\[2pt]
+\textbf{c)} $\displaystyle\int(x+1)\,e^x\,dx$ & \textbf{d)} $\displaystyle\int x^2\ln x\,dx$ \\[2pt]
+\textbf{e)} $\displaystyle\int\dfrac{\ln x}{x^2}\,dx$ & \textbf{f)} $\displaystyle\int\arctan x\,dx$ \\[8pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{35.} Calcula les integrals següents. Cal aplicar la integració per parts \textbf{dues vegades}:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $\displaystyle\int x^2\sin x\,dx$
+\item \textbf{b)} $\displaystyle\int e^x\cos x\,dx$
+\item \textbf{c)} $\displaystyle\int(\ln x)^2\,dx$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{36.} Calcula:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $\displaystyle\int_0^\pi x\sin x\,dx$
+\item \textbf{b)} $\displaystyle\int_1^ex\ln x\,dx$
+\item \textbf{c)} L'àrea de la regió limitada per la gràfica de $f(x)=x\,e^x$, per a $x\geq0$, l'eix d'abscisses i la recta $x=1$.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{37.} Calcula les integrals racionals següents:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $\displaystyle\int\dfrac{2x+3}{x^2+3x}\,dx$ & \textbf{b)} $\displaystyle\int\dfrac{1}{x^2-4}\,dx$ \\[8pt]
+\textbf{c)} $\displaystyle\int\dfrac{x+7}{x^2+x-6}\,dx$ & \textbf{d)} $\displaystyle\int\dfrac{x-1}{x+1}\,dx$ \\[8pt]
+\textbf{e)} $\displaystyle\int\dfrac{2x+1}{(x-1)^2}\,dx$ & \textbf{f)} $\displaystyle\int\dfrac{x^2}{x+1}\,dx$ \\[8pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{38.} Calcula les integrals racionals següents:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $\displaystyle\int\dfrac{x^3+x}{x^2-1}\,dx$
+\item \textbf{b)} $\displaystyle\int\dfrac{3x^2+1}{x^2-x}\,dx$
+\item \textbf{c)} $\displaystyle\int\dfrac{1}{x^2+2x+1}\,dx$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{39.} Calcula les integrals definides següents:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $\displaystyle\int_2^4\dfrac{1}{x^2-1}\,dx$
+\item \textbf{b)} $\displaystyle\int_0^1\dfrac{x}{x+1}\,dx$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{7. Exercicis inspirats en les PAU}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{40.} \emph{PAU 2021, juny, sèrie 2, qüestió 4c} \textperiodcentered\ [1 punt]\par
+
+Sigui la funció $f(x)=\dfrac{\ln(x)}{x}$ definida en el domini $x>0$, en què $\ln$ és el logaritme neperià. Calculeu l'àrea de la regió delimitada per la corba $y=f(x)$ i les rectes $x=1$ i $x=e$. Feu un dibuix aproximat de la gràfica de la funció en el domini $0<x<5$, en què quedi representada l'àrea que heu calculat.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{41.} \emph{PAU 2021, juny, sèrie 5, qüestió 2b} \textperiodcentered\ [1,25 punts]\par
+
+Siguin les funcions $f(x)=x^3-9x$ i $g(x)=7x$. Calculeu l'àrea de la regió del semiplà $x\geq0$ compresa entre les gràfiques de $f(x)$ i $g(x)$.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{42.} \emph{PAU 2022, juny, sèrie 2, qüestions 1a i 1c} \textperiodcentered\ [0,75 punts + 1 punt]\par
+
+Sigui $f'(x)=3x^2-12x$ la derivada d'una funció $f(x)$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Si sabem que $f(x)$ talla l'eix de les abscisses en $x=1$, calculeu l'expressió de la funció $f(x)$. [0,75 punts]
+\item \textbf{c)} Sabem que l'àrea del recinte limitat per la corba $y=f''(x)$, l'eix de les abscisses i les rectes $x=0$ i $x=a$, amb $a>2$, és $15\ \text{u}^2$. Calculeu el valor de $a$. [1 punt]
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{43.} \emph{PAU 2022, juny, sèrie 2, qüestió 4b} \textperiodcentered\ [1,5 punts]\par
+
+Comproveu que la funció $f(x)=-x^3+6x^2-16$ té una arrel a $x=2$ i que és estrictament creixent a l'interval $(0,4)$. Utilitzeu aquesta informació per a calcular l'àrea determinada per la funció $f(x)$, l'eix de les abscisses i les rectes $x=0$ i $x=4$.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{44.} \emph{PAU 2022, juny, sèrie 5, qüestió 2} \textperiodcentered\ [2,5 punts]\par
+
+Considereu la funció $f(x)=x^3$ i sigui $a$ un nombre real estrictament positiu.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Calculeu l'equació de la recta $t$ tangent a la gràfica de la funció $f$ en el punt d'abscissa $x=a$. Trobeu el punt de tall de la recta $t$ amb l'eix de les abscisses (en funció de $a$). [1,25 punts]
+\item \textbf{b)} Feu un esbós de la gràfica de la funció $f$ i la recta $t$. Calculeu el valor de $a$ perquè l'àrea en el primer quadrant limitada per la funció $f$, la recta $t$ i l'eix de les abscisses sigui $108\ \text{u}^2$. [1,25 punts]
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{45.} \emph{PAU 2022, setembre, sèrie 3, qüestió 4b} \textperiodcentered\ [1,25 punts]\par
+
+Calculeu la funció $g(x)$ que satisfà $g'(x)=\dfrac{x^3}{9x^4+1}$ i que passa pel punt $(0,-1)$.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{46.} \emph{PAU 2023, juny, sèrie 1, qüestió 3} \textperiodcentered\ [2,5 punts]\par
+
+Sigui $f'(x)=\begin{cases}x-1 & \text{si } x\leq2\\[4pt] \dfrac{1}{x-1} & \text{si } x>2\end{cases}$ la funció derivada d'una funció derivable $f(x)$ que passa pel punt $A=(0,3)$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Calculeu la funció $f(x)$. [1,5 punts]
+\item \textbf{b)} Calculeu l'equació de la recta tangent a la funció $f'(x)$ en el punt d'abscissa $x=3$. [1 punt]
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{47.} \emph{PAU 2023, juny, sèrie 5, qüestió 1a} \textperiodcentered\ [1,25 punts]\par
+
+Considereu les funcions $f(x)=-x^2+x+6$ i $g(x)=-9x+3x^2$. Calculeu l'àrea de la regió delimitada per les dues funcions.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{48.} \emph{PAU 2023, setembre, sèrie 2, qüestió 4b} \textperiodcentered\ [1,25 punts]\par
+
+Sigui la funció $f(x)$ definida per $f(x)=-3x+e^{2x^3-1}$. Sigui la funció $h(x)=-3x^2+e^{2x^3-1}$. Calculeu l'àrea de la regió compresa entre les gràfiques de les funcions $f(x)$ i $h(x)$.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{49.} \emph{PAU 2024, juny, sèrie 1, qüestió 3} \textperiodcentered\ [2,5 punts]\par
+
+En Joan troba entre els papers del seu avi un esbós com el de la figura adjunta, on es descriu un terreny de regadiu que ha deixat en herència al seu pare.\par
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[eixos, grid=none, xmin=-1, xmax=7.6, ymin=-7, ymax=33, xtick=\empty, ytick={5}, height=6cm]
+  \addplot[name path=f, black, thick, domain=-0.55:6.45, samples=120] {-x^3+7*x^2-6*x+5};
+  \addplot[name path=r, draw=none, domain=1:6] {-x+6};
+  \addplot[gray, opacity=0.5] fill between[of=f and r, soft clip={domain=1:6}];
+  \addplot[black, thin, domain=0:7.4] {5};
+  \addplot[vermell, thick] coordinates {(1,5) (6,0) (6,5)};
+  \addplot[only marks, mark=*, mark size=1.8pt] coordinates {(0,5) (1,5) (6,5) (6,0)};
+  \node[anchor=south east, font=\small] at (axis cs:1,5.5) {$P$};
+  \node[anchor=south west, font=\small] at (axis cs:6.1,5.5) {$Q$};
+  \node[anchor=north west, font=\small] at (axis cs:6.05,-0.3) {$R$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+La corba de la gràfica és $y=f(x)$, amb $f(x)=-x^3+7x^2-6x+5$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} A partir de l'expressió de $f(x)$, calculeu les coordenades dels punts $P$, $Q$ i $R$ indicats a la figura. Calculeu també l'equació de la recta $PR$. [1,25 punts]
+\item \textbf{b)} Calculeu la superfície del terreny. [1,25 punts]
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{50.} \emph{PAU 2024, juny, sèrie 5, qüestions 3b i 3c} \textperiodcentered\ [0,5 punts + 1 punt]\par
+
+Considereu les paràboles $y=f_a(x)$, amb $f_a(x)=ax^2+2x+5-a$, on $a$ és un paràmetre real.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{b)} Calculeu els punts de tall de les paràboles $y=f_1(x)$ i $y=f_3(x)$. [0,5 punts]
+\item \textbf{c)} Calculeu l'àrea de la regió situada entre les dues paràboles $y=f_1(x)$ i $y=f_3(x)$. [1 punt]
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{51.} \emph{PAU 2024, setembre, sèrie 3, qüestió 3} \textperiodcentered\ [2,5 punts]\par
+
+La classe de l'Èlia ha dissenyat el logotip següent per a pintar-lo a la paret de l'institut:\par
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[eixos, grid=none, xmin=-0.6, xmax=6, ymin=-0.6, ymax=4.6, xtick=\empty, ytick=\empty, axis equal image, width=7.5cm, height=6cm]
+  \addplot[name path=f, blau, thick, domain=0:3, samples=80] {x^3-4*x^2+4*x};
+  \addplot[name path=g, vermell, thick, domain=0:5, samples=80] {-((x-1)/2)^2+4};
+  \addplot[pattern=dots, pattern color=blau, draw=none] fill between[of=g and f, soft clip={domain=0:3}];
+  \addplot[pattern=north east lines, pattern color=vermell, draw=none, domain=0:3, samples=80] {x^3-4*x^2+4*x} \closedcycle;
+  \addplot[pattern=north east lines, pattern color=vermell, draw=none, domain=3:5, samples=60] {-((x-1)/2)^2+4} \closedcycle;
+  \addplot[only marks, mark=*, mark size=1.8pt] coordinates {(0,3.75) (2,0) (3,3) (5,0)};
+  \node[anchor=east, font=\small] at (axis cs:-0.05,3.75) {$B$};
+  \node[anchor=north, font=\small] at (axis cs:2,-0.05) {$A$};
+  \node[anchor=south west, font=\small] at (axis cs:3.05,3.05) {$C=(3,3)$};
+  \node[anchor=north, font=\small] at (axis cs:5,-0.05) {$D$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+La corba que passa pel punt $A$ és $y=f(x)$, amb $f(x)=x^3-4x^2+4x$, i la que passa pels punts $B$, $C=(3,3)$ i $D$ és $y=g(x)$, amb $g(x)=-\left(\dfrac{x-1}{2}\right)^2+4$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Calculeu les coordenades dels punts $A$, $B$ i $D$. [0,75 punts]
+\item \textbf{b)} Calculeu l'àrea de la zona puntejada. [1,25 punts]
+\item \textbf{c)} Els alumnes volen pintar la part puntejada de color blau i la part ratllada de color vermell. Sabent que l'àrea total del logotip és $\dfrac{175}{12}\ \text{m}^2$, de quin color necessitaran més pintura? [0,5 punts]
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{52.} \emph{PAU 2025, juny, sèrie 4, exercici 3c} \textperiodcentered\ [1 punt]\par
+
+En un servidor de correu electrònic determinat, la probabilitat de rebre com a mínim dos correus en menys de $t$ minuts ve donada per la funció $F(t)=\displaystyle\int_0^tAe^{-0{,}5x}\,dx$, on $A$ és una constant real. Sabent que la probabilitat de rebre com a mínim dos correus en menys de dos minuts és $1-e^{-1}$, trobeu el valor de $A$.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{53.} \emph{PAU 2026, juny, sèrie 1, exercici 1.2} \textperiodcentered\ [1 punt]\par
+
+Considereu la funció definida a trossos següent:\par
+
+\[
+f(x)=\begin{cases}5e^{2x} & x\leq0\\ (x+m)^2+1 & 0<x<2\\ 1 & 2\leq x\end{cases}
+\]
+
+on $m$ és un paràmetre real. Feu un esbós de la gràfica de $y=f(x)$ per al cas $m=-2$, i calculeu l'àrea delimitada per aquesta gràfica, l'eix $OX$ i les rectes $x=-1$ i $x=3$.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{54.} \emph{PAU 2026, juny, sèrie 5, exercicis 1.1 i 1.2} \textperiodcentered\ [0,75 punts + 1 punt]\par
+
+Considereu la paràbola $y=f(x)$, amb $f(x)=-x^2+5x$, i la hipèrbola $y=g(x)$, amb $g(x)=8-\dfrac{8}{x+1}$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{1.1.} En quants punts es tallen les gràfiques d'aquestes dues funcions? Calculeu-los tots. [0,75 punts]
+\item \textbf{1.2.} Calculeu l'àrea de la regió situada entre les dues corbes des de $x=1$ fins a $x=3$. [1 punt]
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{55.} \emph{PAU 2026, setembre, sèrie 2, exercici 3.3} \textperiodcentered\ [1 punt]\par
+
+Es vol construir un parc eòlic al Solsonès format per 10 aerogeneradors. L'empresa que els construirà està dissenyant les pales segons l'esquema següent, on $x$ i $f(x)$ estan mesurats en metres (el dibuix no està a escala):\par
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[eixos, grid=none, xmin=-2.8, xmax=2.8, ymin=-21, ymax=21, xtick=\empty, ytick=\empty, width=6cm, height=7cm]
+  \addplot[name path=f, blau, thick, domain=-2.17:2.17, samples=80] {2*x^3};
+  \addplot[name path=g, vermell, thick, domain=-2.5:2.5] {8*x};
+  \addplot[gray, opacity=0.45] fill between[of=f and g, soft clip={domain=-2:2}];
+  \node[blau, anchor=north west, font=\small] at (axis cs:-1.7,-14) {$f(x)=2x^3$};
+  \node[vermell, anchor=south east, font=\small] at (axis cs:1.6,15) {$g(x)=8x$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+Calculeu l'àrea de les pales d'un d'aquests aerogeneradors (part ombrejada al gràfic).\par
+\end{minipage}\par\vspace{1.6mm}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{Solucions}
+\small\begin{multicols}{2}
+\textbf{Bloc 1.}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{1.} a) $\dfrac{3x^5}{5}-\dfrac{5x^3}{3}+\dfrac{7x^2}{2}-2x$ \textperiodcentered\ b) $\dfrac{x^4}{8}-\dfrac{4x^3}{3}+\dfrac x3$ \textperiodcentered\ c) $\dfrac{7x^4}{4}-\dfrac{3x^7}{7}$ \textperiodcentered\ d) $\dfrac{x^3}{6}+x^2+2x$ \textperiodcentered\ e) $\dfrac{2x^3}{3}-\dfrac{5x^2}{2}-3x$ \textperiodcentered\ f) $3x^3-6x^2+4x$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{2.} a) $-\dfrac{1}{7x^7}$ \textperiodcentered\ b) $-\dfrac{4}{5x}$ \textperiodcentered\ c) $-\dfrac{5}{3x^3}+\dfrac2x$ \textperiodcentered\ d) $\dfrac37\sqrt[3]{x^7}$ \textperiodcentered\ e) $6\sqrt[3]{x}$ \textperiodcentered\ f) $\dfrac35\sqrt[3]{x^5}+\dfrac83\sqrt{x^3}$ \textperiodcentered\ g) $\dfrac{6}{11}\sqrt[6]{x^{11}}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{3.} a) $\dfrac{3x^2}{2}-2\ln|x|-\dfrac5x$ \textperiodcentered\ b) $\dfrac25\sqrt{x^5}-2\sqrt x$ \textperiodcentered\ c) $\dfrac{x^3}{3}+2x-\dfrac1x$ \textperiodcentered\ d) $\dfrac{x^3}{3}-\dfrac{x^2}{2}+x-\ln|x|$ \textperiodcentered\ e) $\dfrac{x^5}{5}+\dfrac{3x^4}{4}-\dfrac{4x^3}{3}-\dfrac{9x^2}{2}+3x$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{4.} a) $\dfrac13\ln|x|$ \textperiodcentered\ b) $4e^x-\dfrac{3\cdot2^x}{\ln2}+5\ln|x|$ \textperiodcentered\ c) $3\sin x+2\cos x$ \textperiodcentered\ d) $\tan x$ \textperiodcentered\ e) $3\arctan x-4\arcsin x$ \textperiodcentered\ f) $\dfrac{x^3}{3}+\dfrac{5^x}{\ln5}$ \textperiodcentered\ g) $-\dfrac1x+\arctan x$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{5.} a) $x^4+2x^3-3$ \textperiodcentered\ b) $e^x-2\ln x+3$ \textperiodcentered\ c) $-3\cos x+2x+7$ \textperiodcentered\ d) $\dfrac43\sqrt[4]{x^3}+\dfrac53$ \textperiodcentered\ e) $\dfrac{x^3}{3}-\dfrac{x^2}{2}+x-\ln x-\dfrac56$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{6.} $f'(x)=\ln x$; $\displaystyle\int\ln x\,dx=x\ln x-x+C$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{7.} $f(x)=x^3-x^2+2x+1$.
+\end{minipage}\par\vspace{1.6mm}
+\textbf{Bloc 2.}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{8.} a) $\dfrac{(2x+5)^5}{10}$ \textperiodcentered\ b) $\dfrac{\left(x^3-1\right)^6}{6}$ \textperiodcentered\ c) $\dfrac{\left(1+3x^2\right)^4}{24}$ \textperiodcentered\ d) $\dfrac13\sqrt{\left(x^2+1\right)^3}$ \textperiodcentered\ e) $-\dfrac{\cos^4x}{4}$ \textperiodcentered\ f) $\dfrac{\sin^5x}{5}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{9.} a) $\dfrac35\ln|5x+1|$ \textperiodcentered\ b) $\dfrac12\ln\left(x^2+4\right)$ \textperiodcentered\ c) $\ln\left(e^x+2\right)$ \textperiodcentered\ d) $\ln|\sin x|$ \textperiodcentered\ e) $\dfrac{7}{10}\ln\left(1+5x^2\right)$ \textperiodcentered\ f) $-\ln(1+\cos x)$ \textperiodcentered\ g) $\dfrac14\ln\left(x^4+3\right)$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{10.} a) $\dfrac{e^{7x}}{7}$ \textperiodcentered\ b) $\dfrac{e^{x^2}}{2}$ \textperiodcentered\ c) $\dfrac{\sin(3x-2)}{3}$ \textperiodcentered\ d) $-\dfrac{\cos\left(5x^2\right)}{10}$ \textperiodcentered\ e) $-\dfrac{5\cos(4x)}{4}$ \textperiodcentered\ f) $\sin\left(x^2+3\right)$ \textperiodcentered\ g) $\dfrac{\tan(2x)}{2}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{11.} a) $\arctan(2x)$ \textperiodcentered\ b) $\arctan(\sin x)$ \textperiodcentered\ c) $\arctan\left(e^x\right)$ \textperiodcentered\ d) $\dfrac12\arcsin(2x)$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{12.} a) $2\sqrt{\ln x}$ \textperiodcentered\ b) $\dfrac{(\ln x)^2}{2}$ \textperiodcentered\ c) $\dfrac{(\arctan x)^2}{2}$ \textperiodcentered\ d) $\dfrac{\tan^2x}{2}$ \textperiodcentered\ e) $e^{\tan x}$ \textperiodcentered\ f) $-\sqrt{1-x^2}$ \textperiodcentered\ g) $\dfrac19\sqrt{\left(1+3x^2\right)^3}$ \textperiodcentered\ h) $\sin(\ln x)$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{13.} a) $F(x)=\dfrac{\sqrt{5x^2-4}}{5}+\dfrac45$ \textperiodcentered\ b) $\dfrac12\ln(2x+1)+C$; $F(x)=\dfrac12\ln(2x+1)$ \textperiodcentered\ c) $g(x)=e^{x^2+x}+1$.
+\end{minipage}\par\vspace{1.6mm}
+\textbf{Bloc 3.}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{14.} a) $132$ \textperiodcentered\ b) $102$ \textperiodcentered\ c) $\dfrac{e^6-e^2}{2}\approx198{,}02$ \textperiodcentered\ d) $\dfrac32\ln5\approx2{,}41$ \textperiodcentered\ e) $\dfrac{675}{4}=168{,}75$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{15.} a) $8+\dfrac{1-\cos6}{3}-\dfrac{e^5-e}{2}\approx-64{,}83$ \textperiodcentered\ b) $\dfrac52\ln13\approx6{,}41$ \textperiodcentered\ c) $\approx0{,}45$ \textperiodcentered\ d) $\dfrac{\ln2}{2}\approx0{,}35$ \textperiodcentered\ e) $1$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{16.} $k=e^3\approx20{,}09$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{17.} $a=-\dfrac{14}{3}$, $b=\dfrac{16}{3}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{18.} a) $F'(x)=x^2-4$ \textperiodcentered\ b) màxim en $x=-2$, mínim en $x=2$ \textperiodcentered\ c) $F(x)=\dfrac{x^3}{3}-4x$; $F(-2)=\dfrac{16}{3}$, $F(2)=-\dfrac{16}{3}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{19.} a) $7$ \textperiodcentered\ b) $-7$ \textperiodcentered\ c) $13$.
+\end{minipage}\par\vspace{1.6mm}
+\textbf{Bloc 4.}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{20.} a) $\dfrac{64}{3}$ \textperiodcentered\ b) $\dfrac92$ \textperiodcentered\ c) $2$ \textperiodcentered\ d) $\dfrac76$ (en $\text{u}^2$).
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{21.} a) $\dfrac43$ \textperiodcentered\ b) $\dfrac83$ \textperiodcentered\ c) $\dfrac{4}{15}$ (en $\text{u}^2$).
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{22.} a) $\dfrac{32}{3}$ \textperiodcentered\ b) $\dfrac{125}{6}$ \textperiodcentered\ c) $\dfrac{48}{5}$ (en $\text{u}^2$).
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{23.} a) $\dfrac{64}{3}$ \textperiodcentered\ b) $\dfrac{64}{3}$ \textperiodcentered\ c) $2\sqrt2\approx2{,}83$ \textperiodcentered\ d) $\dfrac{14}{3}-6\ln2\approx0{,}51$ (en $\text{u}^2$).
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{24.} a) $k=9$ \textperiodcentered\ b) $a=6$ \textperiodcentered\ c) $a=4$ \textperiodcentered\ d) $m=\dfrac32$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{25.} a) $(1,0)$ i $(0,\,1-e)$ \textperiodcentered\ b) $1\ \text{u}^2$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{26.} a) $y=4x$ i $y=-4x+16$ \textperiodcentered\ b) $\dfrac{16}{3}\ \text{u}^2$.
+\end{minipage}\par\vspace{1.6mm}
+\textbf{Bloc 5.}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{27.} a) $3\ \text{J}$ \textperiodcentered\ b) $9\ \text{J}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{28.} $k=300\ \text{N/m}$; $13{,}5\ \text{J}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{29.} $34\ \text{J}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{30.} a) $4\ \text{m}$ \textperiodcentered\ b) $12\ \text{m}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{31.} a) $C(x)=3x^2+20x+500$ \textperiodcentered\ b) $1\,000$ euros; augmenta $1\,100$ euros.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{32.} $150$ litres.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{33.} $\dfrac{32}{3}\approx10{,}67\ \text{m}^2$; $533{,}33$ euros.
+\end{minipage}\par\vspace{1.6mm}
+\textbf{Bloc 6.}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{34.} a) $\dfrac{x\,e^{2x}}{2}-\dfrac{e^{2x}}{4}$ \textperiodcentered\ b) $x\sin x+\cos x$ \textperiodcentered\ c) $x\,e^x$ \textperiodcentered\ d) $\dfrac{x^3\ln x}{3}-\dfrac{x^3}{9}$ \textperiodcentered\ e) $-\dfrac{\ln x}{x}-\dfrac1x$ \textperiodcentered\ f) $x\arctan x-\dfrac12\ln\left(1+x^2\right)$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{35.} a) $-x^2\cos x+2x\sin x+2\cos x$ \textperiodcentered\ b) $\dfrac{e^x(\sin x+\cos x)}{2}$ \textperiodcentered\ c) $x(\ln x)^2-2x\ln x+2x$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{36.} a) $\pi$ \textperiodcentered\ b) $\dfrac{e^2+1}{4}\approx2{,}10$ \textperiodcentered\ c) $1\ \text{u}^2$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{37.} a) $\ln\left|x^2+3x\right|$ \textperiodcentered\ b) $\dfrac14\ln|x-2|-\dfrac14\ln|x+2|$ \textperiodcentered\ c) $\dfrac95\ln|x-2|-\dfrac45\ln|x+3|$ \textperiodcentered\ d) $x-2\ln|x+1|$ \textperiodcentered\ e) $2\ln|x-1|-\dfrac{3}{x-1}$ \textperiodcentered\ f) $\dfrac{x^2}{2}-x+\ln|x+1|$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{38.} a) $\dfrac{x^2}{2}+\ln\left|x^2-1\right|$ \textperiodcentered\ b) $3x-\ln|x|+4\ln|x-1|$ \textperiodcentered\ c) $-\dfrac{1}{x+1}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{39.} a) $\dfrac12\ln\dfrac95\approx0{,}29$ \textperiodcentered\ b) $1-\ln2\approx0{,}31$.
+\end{minipage}\par\vspace{1.6mm}
+\textbf{Bloc 7.}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{40.} $\dfrac12\ \text{u}^2$; màxim en $\left(e,\dfrac1e\right)$, asímptotes $x=0$ i $y=0$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{41.} $64\ \text{u}^2$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{42.} a) $f(x)=x^3-6x^2+5$ \textperiodcentered\ c) $a=3$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{43.} $40\ \text{u}^2$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{44.} a) $y=3a^2x-2a^3$; tall en $\left(\dfrac{2a}{3},0\right)$ \textperiodcentered\ b) $a=6$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{45.} $g(x)=\dfrac{1}{36}\ln\left(9x^4+1\right)-1$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{46.} a) $f(x)=\dfrac{x^2}{2}-x+3$ si $x\leq2$; $f(x)=\ln(x-1)+3$ si $x>2$ \textperiodcentered\ b) $y=-\dfrac x4+\dfrac54$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{47.} $\dfrac{343}{12}\approx28{,}58\ \text{u}^2$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{48.} $\dfrac12\ \text{u}^2$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{49.} a) $P=(1,5)$, $Q=(6,5)$, $R=(6,0)$; $PR$: $y=-x+6$ \textperiodcentered\ b) $\dfrac{1\,025}{12}\approx85{,}42\ \text{u}^2$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{50.} b) $(-1,3)$ i $(1,7)$ \textperiodcentered\ c) $\dfrac83\ \text{u}^2$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{51.} a) $A=(2,0)$, $B=\left(0,\dfrac{15}{4}\right)$, $D=(5,0)$ \textperiodcentered\ b) $9\ \text{m}^2$ \textperiodcentered\ c) ratllada $\dfrac{67}{12}\approx5{,}58\ \text{m}^2$: més pintura blava.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{52.} $A=\dfrac12$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{53.} $\dfrac{49}{6}-\dfrac{5}{2e^2}\approx7{,}83\ \text{u}^2$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{54.} 1.1. Tres punts: $(0,0)$, $(1,4)$ i $(3,6)$ \textperiodcentered\ 1.2. $8\ln2-\dfrac{14}{3}\approx0{,}88\ \text{u}^2$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{55.} $16\ \text{m}^2$.
+\end{minipage}\par\vspace{1.6mm}
+\end{multicols}
+\end{document}

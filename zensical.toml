@@ -18,6 +18,7 @@ nav = [
   { "Primitives i integrals" = [
     { "Introducció" = "integrals/index.md" },
     { "Teoria" = [{ "Primitives i integral indefinida" = "integrals/01_primitives.md" }, { "Quasi immediates i canvi de variable" = "integrals/02_quasi_immediates.md" }, { "La integral definida" = "integrals/03_integral_definida.md" }, { "Càlcul d'àrees" = "integrals/04_calcul_arees.md" }, { "Aplicació: el treball d'una força" = "integrals/05_aplicacio_treball.md" }, { "Integració per parts" = "integrals/06_integracio_parts.md" }, { "Integrals racionals" = "integrals/07_integrals_racionals.md" }, { "Nota històrica" = "integrals/08_nota_historica.md" }] },
+    { "Per practicar" = ["integrals/practicar/index.md", { "Primitives immediates" = "integrals/practicar/01_immediates.md" }, { "Quasi immediates i canvi de variable" = "integrals/practicar/02_quasi_immediates.md" }, { "Integral definida" = "integrals/practicar/03_integral_definida.md" }, { "Càlcul d'àrees" = "integrals/practicar/04_arees.md" }, { "Problemes" = "integrals/practicar/05_problemes.md" }, { "Per parts i racionals" = "integrals/practicar/06_parts_racionals.md" }, { "Exercicis inspirats en les PAU" = "integrals/practicar/07_pau.md" }] },
   ] },
 ]
 

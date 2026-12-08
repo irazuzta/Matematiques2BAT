@@ -1,0 +1,9 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-0.3, xmax=5.3, ymin=-1.3, ymax=0.7, xtick={1,2.718,4}, xticklabels={$1$,$e$,$4$}, ytick={-1,-0.5,0.5}, yticklabels={$-1$,$-\frac12$,$\frac12$}, height=6cm]
+  \addplot[fill=blau!20, draw=none, domain=1:2.718, samples=60] {ln(x)/x} \closedcycle;
+  \addplot[blau, very thick, domain=0.47:5, samples=100] {ln(x)/x};
+  \addplot[black, dashed] coordinates {(2.718,0) (2.718,0.368)};
+  \punt{2.718}{0.368}
+  \node[blau, anchor=south, font=\small] at (axis cs:4.3,0.33) {$y=\frac{\ln x}{x}$};
+\end{axis}
+\end{tikzpicture}

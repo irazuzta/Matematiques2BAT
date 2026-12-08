@@ -1,0 +1,9 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, grid=none, xmin=-2.8, xmax=2.8, ymin=-21, ymax=21, xtick=\empty, ytick=\empty, width=6cm, height=7cm]
+  \addplot[name path=f, blau, thick, domain=-2.17:2.17, samples=80] {2*x^3};
+  \addplot[name path=g, vermell, thick, domain=-2.5:2.5] {8*x};
+  \addplot[gray, opacity=0.45] fill between[of=f and g, soft clip={domain=-2:2}];
+  \node[blau, anchor=north west, font=\small] at (axis cs:-1.7,-14) {$f(x)=2x^3$};
+  \node[vermell, anchor=south east, font=\small] at (axis cs:1.6,15) {$g(x)=8x$};
+\end{axis}
+\end{tikzpicture}

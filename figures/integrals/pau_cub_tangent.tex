@@ -1,0 +1,13 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, grid=none, xmin=-0.3, xmax=1.35, ymin=-0.3, ymax=1.6, xtick={0.6667,1}, xticklabels={$\frac{2a}{3}$,$a$}, ytick={1}, yticklabels={$a^3$}, height=6cm]
+  \addplot[name path=f, blau, very thick, domain=-0.3:1.16, samples=80] {x^3};
+  \addplot[name path=h, draw=none, domain=0:1, samples=80] {max(3*x-2,0)};
+  \addplot[blau, opacity=0.2] fill between[of=f and h, soft clip={domain=0:1}];
+  \addplot[vermell, thick, domain=0.55:1.2] {3*x-2};
+  \addplot[black, dashed] coordinates {(1,0) (1,1)};
+  \addplot[black, dashed] coordinates {(0,1) (1,1)};
+  \punt{1}{1}
+  \node[blau, anchor=east, font=\small] at (axis cs:1.12,1.5) {$f(x)=x^3$};
+  \node[vermell, anchor=west, font=\small] at (axis cs:1.2,1.5) {$t$};
+\end{axis}
+\end{tikzpicture}
