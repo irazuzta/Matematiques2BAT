@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-2.5, xmax=2.5, ymin=-3, ymax=3, xtick={-2,-1,1,2}, ytick={-2,-1,1,2}]
+  \addplot[vermell, dashed, thick, domain=-1.8:-0.2, samples=2] {2};
+  \addplot[vermell, dashed, thick, domain=0.2:1.8, samples=2] {-2};
+  \addplot[blau, very thick, domain=-2.2:2.2, samples=150] {x^3-3*x};
+  \punt{-1}{2}
+  \punt{1}{-2}
+  \node[anchor=south] at (axis cs:-1,2.1) {màxim};
+  \node[anchor=north] at (axis cs:1,-2.1) {mínim};
+\end{axis}
+\end{tikzpicture}

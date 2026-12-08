@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-4, xmax=4, ymin=-4, ymax=5, xtick={-3,-2,-1,1,2,3}, ytick={-3,-2,-1,1,2,3,4}, restrict y to domain=-6:7]
+  \addplot[vermell, dashed, thick] coordinates {(-1,-4) (-1,5)};
+  \addplot[vermell, dashed, thick] coordinates {(1,-4) (1,5)};
+  \addplot[vermell, dashed, thick, domain=-4:4, samples=2] {1};
+  \addplot[blau, very thick, domain=-4:-1.1, samples=150] {x^2/(x^2-1)};
+  \addplot[blau, very thick, domain=-0.89:0.89, samples=150] {x^2/(x^2-1)};
+  \addplot[blau, very thick, domain=1.1:4, samples=150] {x^2/(x^2-1)};
+  \punt{0}{0}
+\end{axis}
+\end{tikzpicture}

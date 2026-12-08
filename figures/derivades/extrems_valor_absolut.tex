@@ -1,0 +1,8 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-3.5, xmax=3.5, ymin=-1, ymax=6, xtick={-3,-2,-1,1,2,3}, ytick={1,2,3,4,5}]
+  \addplot[blau, very thick, domain=-3.2:3.2, samples=201] {abs(x^2-4)};
+  \punt{-2}{0}
+  \punt{2}{0}
+  \punt{0}{4}
+\end{axis}
+\end{tikzpicture}
