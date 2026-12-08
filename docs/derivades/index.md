@@ -11,3 +11,4 @@ En aquest tema repassem el **concepte de derivada** i estudiem la **derivabilita
 - [Recta tangent i recta normal](03_recta_tangent.md) — equació de la tangent, pendent i angle, tangents horitzontals, tangent paral·lela a una recta, recta normal, aproximació lineal.
 - [Monotonia i extrems relatius](04_monotonia_extrems.md) — creixement i decreixement, signe de la derivada, extrems relatius, punts crítics, problemes amb paràmetres, extrems absoluts en un interval tancat.
 - [Curvatura i punts d'inflexió](05_curvatura_inflexio.md) — funcions còncaves i convexes, derivada segona, punts d'inflexió, criteri de la derivada segona per als extrems, problemes amb paràmetres.
+- [Estudi complet d'una funció](06_estudi_complet.md) — guió de l'estudi, simetries, taula resum, exemples polinòmic, racional i logarítmic.

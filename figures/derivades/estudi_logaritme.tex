@@ -1,0 +1,10 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-0.2, xmax=2.2, ymin=-0.75, ymax=1.6, xtick={0.5,1,1.5,2}, ytick={0.5,1,1.5},
+  xticklabel style={/pgf/number format/use comma}, yticklabel style={/pgf/number format/use comma}]
+  \addplot[blau, very thick, domain=0.001:2.1, samples=200] {x*ln(x)};
+  \forat{0}{0}
+  \punt{0.36788}{-0.36788}
+  \punt{1}{0}
+  \node[anchor=north, font=\small] at (axis cs:0.37,-0.4) {mínim $\left(\frac1e,-\frac1e\right)$};
+\end{axis}
+\end{tikzpicture}

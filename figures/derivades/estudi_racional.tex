@@ -1,0 +1,14 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-6, xmax=6, ymin=-5, ymax=6, xtick={-4,-2,2,4}, ytick={-4,-2,2,4}, restrict y to domain=-7:8]
+  \addplot[vermell, dashed, thick] coordinates {(-2,-5) (-2,6)};
+  \addplot[vermell, dashed, thick] coordinates {(2,-5) (2,6)};
+  \addplot[vermell, dashed, thick, domain=-6:6, samples=2] {1};
+  \addplot[blau, very thick, domain=-6:-2.08, samples=150] {(x^2-1)/(x^2-4)};
+  \addplot[blau, very thick, domain=-1.92:1.92, samples=150] {(x^2-1)/(x^2-4)};
+  \addplot[blau, very thick, domain=2.08:6, samples=150] {(x^2-1)/(x^2-4)};
+  \punt{0}{0.25}
+  \punt{-1}{0}
+  \punt{1}{0}
+  \node[vermell, anchor=south west, font=\small] at (axis cs:3.5,1) {$y=1$};
+\end{axis}
+\end{tikzpicture}
