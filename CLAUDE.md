@@ -245,6 +245,8 @@ Macros pròpies del LaTeX d'origen: substitueix-les per la seva expansió (KaTeX
 - **Mòbil primer**: cap fórmula destacada ha de fer scroll horitzontal. Talla les expressions llargues amb `\begin{aligned}` o `\begin{gathered}` i `\\[5pt]`/`\\[6pt]` entre línies. Compte amb matrius grans i sistemes: prova-les a amplada de mòbil.
 - KaTeX **no** suporta `@{…}` a `\begin{array}`; fes servir `{rcl}`, `{cc|c}`, etc. Per a matrius: `pmatrix`, `vmatrix` (determinants), `array` amb `|` per a la matriu ampliada.
 - Cap `\label`, `\eqref`, `\newcommand` dins del Markdown.
+- Cap fórmula als títols de secció (`##`): la taula de continguts lateral les perd.
+- Taules de signes (monotonia, curvatura): una fila per interval, `| Interval | Signe de $f'$ | $f$ |`. Taula resum de l'estudi complet: `| $x$ | $f'$ | $f''$ | $f$ |`, amb una fila per interval i per punt notable. Mai els intervals en columnes: no caben al mòbil.
 
 ### 6.5 Figures i interactius
 
