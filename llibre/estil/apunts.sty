@@ -89,7 +89,8 @@
 \RequirePackage{array}
 \RequirePackage{tabularx}
 \renewcommand{\arraystretch}{1.35}
-\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+% (amb aire entre línies perquè una fracció no toqui la línia de sota)
+\newcolumntype{Y}{>{\raggedright\arraybackslash\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{3pt}}X}
 
 % ---------- Caixes ----------
 \RequirePackage[most]{tcolorbox}

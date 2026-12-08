@@ -222,7 +222,10 @@ def table(lines):
         out.append(" & ".join("\\textbf{%s}" % inline(c) if c and "$" not in c else inline(c) for c in head) + " \\\\")
         out.append("\\midrule")
     for r in rows:
-        out.append(" & ".join(inline(c) for c in r) + " \\\\")
+        line = " & ".join(inline(c) for c in r) + " \\\\"
+        if any("frac" in c for c in r):  # les fraccions no han de tocar les files veïnes
+            line = "\\rule[-2.2ex]{0pt}{6.4ex}" + line
+        out.append(line)
     out += ["\\bottomrule", end, "\\end{center}"]
     return "\n".join(out)
 

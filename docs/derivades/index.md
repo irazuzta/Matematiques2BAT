@@ -4,6 +4,12 @@ La **derivada** mesura amb quina rapidesa canvia una magnitud quan en canvia una
 
 En aquest tema repassem el **concepte de derivada** i estudiem la **derivabilitat** de les funcions definides a trossos. Després repassem el **càlcul de derivades** i les fem servir per trobar **rectes tangents**, per estudiar la **monotonia**, els **extrems relatius** i la **curvatura**, i per fer l'**estudi complet** d'una funció. Acabarem amb els **problemes d'optimització** i, com a apartat extra, amb la **regla de L'Hôpital** per calcular límits indeterminats.
 
+<div class="no-print" markdown="1">
+
+**Apunts en PDF:** [descarrega la teoria de tot el tema en format de llibre](../assets/llibre/2_derivades.pdf).
+
+</div>
+
 ## Apartats
 
 - [Concepte de derivada](01_concepte_derivada.md) — taxa de variació mitjana, derivada en un punt, funció derivada, interpretació geomètrica i física, derivades laterals, derivabilitat i continuïtat, funcions a trossos.
