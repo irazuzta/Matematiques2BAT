@@ -116,7 +116,7 @@ def enunciat(lines, carpeta):
             while i < len(lines) and lines[i].strip().startswith("- "):
                 items.append(lines[i].strip()[2:])
                 i += 1
-            if all(re.match(r"\*\*[a-z]\)\*\*", it) for it in items):
+            if all(re.match(r"\*\*([a-z]\)|\d+\.\d+\.)\*\*", it) for it in items):
                 out.append(LLISTA + "\n" + "\n".join("\\item " + inline(it) for it in items) + "\n\\end{itemize}")
             else:
                 out.append("\\begin{itemize}[itemsep=2pt,topsep=3pt]\n"

@@ -13,6 +13,7 @@ nav = [
   { "Derivades i aplicacions" = [
     { "Introducció" = "derivades/index.md" },
     { "Teoria" = [{ "Concepte de derivada" = "derivades/01_concepte_derivada.md" }, { "Càlcul de derivades" = "derivades/02_calcul_derivades.md" }, { "Recta tangent i recta normal" = "derivades/03_recta_tangent.md" }, { "Monotonia i extrems relatius" = "derivades/04_monotonia_extrems.md" }, { "Curvatura i punts d'inflexió" = "derivades/05_curvatura_inflexio.md" }, { "Estudi complet d'una funció" = "derivades/06_estudi_complet.md" }, { "Problemes d'optimització" = "derivades/07_optimitzacio.md" }, { "Regla de L'Hôpital" = "derivades/08_regla_lhopital.md" }, { "Nota històrica" = "derivades/09_nota_historica.md" }] },
+    { "Per practicar" = ["derivades/practicar/index.md", { "Càlcul de derivades" = "derivades/practicar/01_calcul_derivades.md" }, { "Recta tangent" = "derivades/practicar/02_recta_tangent.md" }, { "Derivabilitat" = "derivades/practicar/03_derivabilitat.md" }, { "Monotonia i extrems" = "derivades/practicar/04_monotonia_extrems.md" }, { "Curvatura i punts d'inflexió" = "derivades/practicar/05_curvatura.md" }, { "Estudi de funcions" = "derivades/practicar/06_estudi_funcions.md" }, { "Optimització" = "derivades/practicar/07_optimitzacio.md" }, { "Regla de L'Hôpital" = "derivades/practicar/08_lhopital.md" }, { "Exercicis inspirats en les PAU" = "derivades/practicar/09_pau.md" }] },
   ] },
 ]
 

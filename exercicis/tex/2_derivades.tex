@@ -1,0 +1,885 @@
+% Document generat per exercicis/genera.py a partir de docs/derivades/practicar/
+% i exercicis/md/2_derivades-solucions.md. No l'editis a mà: torna'l a generar.
+\documentclass[13pt,a4paper]{extarticle}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{multicol}
+\setlength{\columnsep}{1.2em}
+\linespread{1.04}
+\renewcommand{\arraystretch}{1.28}
+\usepackage{newunicodechar}
+\newunicodechar{·}{\kern-.13em\textperiodcentered\kern-.13em}
+\usepackage{parskip}
+\setlength{\parindent}{0pt}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{blau}{HTML}{1565C0}
+\definecolor{vermell}{HTML}{C62828}
+\pgfplotsset{
+  eixos/.style={axis lines=middle, axis line style={-latex, thick},
+    xlabel={$x$}, ylabel={$y$}, grid=both, grid style={gray!20},
+    tick label style={font=\small}, width=7.5cm, height=6cm, clip mode=individual,
+    xlabel style={anchor=north west}, ylabel style={anchor=south east}},
+}
+\newcommand{\forat}[2]{\addplot[only marks, mark=*, mark size=2.2pt, mark options={fill=white, draw=blau, thick}] coordinates {(#1,#2)};}
+\newcommand{\punt}[2]{\addplot[only marks, mark=*, mark size=2.2pt, color=blau] coordinates {(#1,#2)};}
+
+\begin{document}
+\section*{Derivades i aplicacions: exercicis i problemes}
+
+\begin{quote}\small Llistat d'exercicis per practicar i consolidar els continguts del tema. Segueix l'ordre dels apunts i, dins de cada bloc, va de menys a més dificultat. Les respostes finals són al final; la resolució pas a pas de cada exercici és al web.\end{quote}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{1. Càlcul de derivades}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{1.} Calcula, \textbf{amb la definició de derivada}, la derivada de cada funció en el punt indicat:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $f(x)=x^2-3x$ en $a=2$
+\item \textbf{b)} $g(x)=\sqrt x$ en $a=4$
+\item \textbf{c)} $h(x)=\dfrac{1}{x+1}$ en $a=1$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{2.} Deriva les funcions següents i simplifica el resultat:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $f(x)=5x^4-2x^3+8x-6$ & \textbf{b)} $f(x)=4\sqrt x+2e^x-5\ln x$ \\[2pt]
+\textbf{c)} $f(x)=3\sin x-2\cos x+\tan x$ & \textbf{d)} $f(x)=\dfrac{2}{x^3}$ \\[8pt]
+\textbf{e)} $f(x)=x\sqrt x$ & \textbf{f)} $f(x)=3^x+\log x$ \\[2pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{3.} Aplica les regles del \textbf{producte} i del \textbf{quocient} per derivar:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $f(x)=x^3e^x$ & \textbf{b)} $f(x)=x^2\cos x$ \\[2pt]
+\textbf{c)} $f(x)=\dfrac{3x-1}{x^2+2}$ & \textbf{d)} $f(x)=\dfrac{\sin x}{x}$ \\[8pt]
+\textbf{e)} $f(x)=\dfrac{x-1}{x+1}$ & \textbf{f)} $f(x)=\dfrac{\ln x}{x}$ \\[8pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{4.} Per a cada funció, identifica la \textbf{funció interior} $u(x)$ i deriva amb la \textbf{regla de la cadena}:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $\left(2x^2+1\right)^5$ & \textbf{b)} $\ln(3x-1)$ \\[2pt]
+\textbf{c)} $e^{x^2}$ & \textbf{d)} $\tan\left(e^x\right)$ \\[2pt]
+\textbf{e)} $\sqrt{5x^2-3x+2}$ & \textbf{f)} $\dfrac{1}{3x^2+2}$ \\[8pt]
+\textbf{g)} $e^{x^2-5x}$ & \textbf{h)} $\log_5(1-4x)$ \\[2pt]
+\textbf{i)} $\sin\left(x^3\right)$ & \textbf{j)} $\cos(3x-2)$ \\[2pt]
+\textbf{k)} $2^{x^2}$ & \textbf{l)} $\tan\sqrt x$ \\[2pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{5.} Deriva combinant la regla de la cadena amb les del producte i del quocient. Simplifica el resultat.\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $f(x)=x^2e^{3x}$ & \textbf{b)} $f(x)=\dfrac{\ln\left(x^2+1\right)}{x}$ \\[8pt]
+\textbf{c)} $f(x)=\sqrt x\,\left(x^2+1\right)$ & \textbf{d)} $f(x)=\ln\dfrac{1+x}{1-x}$ \\[8pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{6.} Considera les funcions $f(x)=\ln\left(x^2-4\right)$ i $g(x)=\ln(x-2)+\ln(x+2)$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Calcula el domini de cada funció. Són iguals?
+\item \textbf{b)} Calcula $f'(x)$ i $g'(x)$. Què observes?
+\item \textbf{c)} Quin és el domini de $f'$ i el de $g'$? Per què no coincideixen?
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{7.} \begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} La posició d'un mòbil és $s(t)=t^3-6t^2+9t$ (en metres, amb $t$ en segons). Calcula la velocitat i l'acceleració en l'instant $t=2$. En quins instants el mòbil està aturat?
+\item \textbf{b)} Calcula les tres primeres derivades de $f(x)=e^{2x}$ i dedueix una fórmula per a la derivada $n$-èsima.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{2. Recta tangent}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{8.} Calcula l'equació de la \textbf{recta tangent} en el punt d'abscissa indicat. En els apartats \textbf{a)} i \textbf{f)}, calcula també l'angle que forma la tangent amb l'eix $OX$.\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $f(x)=x^2$ en $x=6$ & \textbf{b)} $f(x)=\sin x$ en $x=\pi$ \\[2pt]
+\textbf{c)} $f(x)=x^2-5x+6$ en $x=1$ & \textbf{d)} $f(x)=\dfrac1x$ en $x=2$ \\[8pt]
+\textbf{e)} $f(x)=\ln(3x-1)$ en $x=1$ & \textbf{f)} $f(x)=e^{2x}$ en $x=0$ \\[2pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{9.} Troba el punt de la corba amb l'\textbf{ordenada} indicada i l'equació de la tangent en aquest punt:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $f(x)=x\sqrt x$, en el punt d'ordenada $y=27$
+\item \textbf{b)} $f(x)=\sqrt{x+2}$, en el punt d'ordenada $y=3$
+\item \textbf{c)} $f(x)=\dfrac{x-1}{x+1}$, en el punt d'ordenada $y=\dfrac12$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{10.} \begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Troba els punts de la gràfica de $f(x)=x^4-2x^2$ en què la tangent és \textbf{horitzontal}.
+\item \textbf{b)} Comprova, amb la definició de derivada, que la gràfica de $g(x)=\sqrt[3]{x}$ té una tangent \textbf{vertical} en $x=0$.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{11.} \begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Troba la recta tangent a $f(x)=x^2-5x+6$ que és \textbf{paral·lela} a la recta $y=x$.
+\item \textbf{b)} Troba la recta tangent a $g(x)=x^3-x^2$ que és \textbf{paral·lela} a la recta $x+3y=0$.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{12.} Troba els punts de la gràfica de $f(x)=\dfrac{x-1}{x+1}$ en què la tangent és \textbf{perpendicular} a la recta $y=-2x-3$, i escriu l'equació de cada tangent.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{13.} Calcula la recta tangent i la recta \textbf{normal} a la corba en el punt indicat:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $f(x)=\sin x+\cos x$ en $x=0$
+\item \textbf{b)} $g(x)=x^2+2x$ en $x=-1$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{14.} \begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Troba les rectes tangents a $f(x)=x^3-3x$ que \textbf{passen pel punt} $P(0,2)$.
+\item \textbf{b)} Troba les rectes tangents a $g(x)=x^2$ que passen pel punt $Q(0,-1)$.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{15.} Fes servir la recta tangent per aproximar:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $\sqrt{1{,}08}$, a partir de la tangent a $f(x)=\sqrt x$ en $x=1$.
+\item \textbf{b)} $e^{0{,}05}$, a partir de la tangent a $g(x)=e^x$ en $x=0$.
+\end{itemize}
+
+Compara-ho amb el valor de la calculadora.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{16.} \begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Troba $k$ perquè la tangent a $f(x)=x^3-5x^2+kx-1$ en $x=1$ sigui horitzontal, i escriu-ne l'equació.
+\item \textbf{b)} La funció $g(x)=x^4+bx^2+c$ és tangent a l'eix $OX$ a l'origen, i les seves tangents en $x=\pm1$ són paral·leles a l'eix $OX$. Troba $b$ i $c$.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{3. Derivabilitat}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{17.} Considera la funció $f(x)=\begin{cases}x+1, & x\le1\\[4pt] x+2, & x>1\end{cases}$\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Estudia la continuïtat de $f$ en $x=1$.
+\item \textbf{b)} És derivable en $x=1$? Justifica-ho.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{18.} Determina si $f(x)=\begin{cases}x^2+1, & x\le1\\[4pt] 3x-1, & x>1\end{cases}$ és derivable en $x=1$. Si no ho és, de quin tipus de punt es tracta?\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{19.} Estudia la continuïtat i la derivabilitat de cada funció en el punt on canvia la fórmula:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $f(x)=\begin{cases}x^2, & x\le1\\[4pt] 2x+1, & x>1\end{cases}$
+\item \textbf{b)} $f(x)=\begin{cases}\sin x, & x<0\\[4pt] x, & x\ge0\end{cases}$
+\item \textbf{c)} $f(x)=\begin{cases}x^2-1, & x<-1\\[4pt] \sqrt{x+1}, & x\ge-1\end{cases}$
+\item \textbf{d)} $f(x)=\begin{cases}e^{2x}, & x\le0\\[4pt] \ln(1+x), & x>0\end{cases}$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{20.} La funció $f(x)=\sqrt x$ existeix en $x=0$, però la fórmula de la seva derivada no. Comprova amb la definició (amb el límit lateral per la dreta) si $f$ és derivable en $x=0$. Què passa amb la tangent?\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{21.} Troba $a$ i $b$ perquè la funció següent sigui \textbf{contínua i derivable} a tot $\mathbb{R}$:\par
+
+\[
+f(x)=\begin{cases}x^2+ax+b, & x\le2\\[4pt] x-a, & x>2\end{cases}
+\]
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{22.} Troba els valors dels paràmetres perquè cada funció sigui derivable en $x=1$:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $f(x)=\begin{cases}x^2+ax+3, & x<1\\[4pt] 2x+b, & x\ge1\end{cases}$
+\item \textbf{b)} $f(x)=\begin{cases}x^3+ax^2, & x<1\\[4pt] bx+\ln x, & x\ge1\end{cases}$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{23.} Considera la funció $f(x)=\begin{cases}e^{x-1}, & x<1\\[4pt] (x+a)^2, & x\ge1\end{cases}$\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Calcula els valors de $a$ perquè $f$ sigui contínua en $x=1$.
+\item \textbf{b)} Per a cada valor obtingut, estudia si $f$ és derivable en $x=1$.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{4. Monotonia i extrems}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{24.} Estudia els intervals de creixement i de decreixement i els extrems relatius de les funcions següents:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $f(x)=x^3-12x+6$ & \textbf{b)} $f(x)=x^4-2x^2$ \\[2pt]
+\textbf{c)} $f(x)=\dfrac{x}{x-1}$ & \textbf{d)} $f(x)=\dfrac{2x}{x^2+1}$ \\[8pt]
+\textbf{e)} $f(x)=e^x-x$ & \textbf{f)} $f(x)=\dfrac x2-\ln x$ \\[8pt]
+\textbf{g)} $f(x)=x\,e^x$ & \textbf{h)} $f(x)=\sqrt x-x$ \\[2pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{25.} Estudia la monotonia de la funció següent, amb atenció especial al punt $x=1$:\par
+
+\[
+f(x)=\begin{cases}x^2-4x+5, & x\le1\\[4pt] \dfrac2x, & x>1\end{cases}
+\]
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Estudia la monotonia per a $x<1$ i per a $x>1$.
+\item \textbf{b)} Estudia la continuïtat i la derivabilitat en $x=1$.
+\item \textbf{c)} Té algun extrem relatiu? Resumeix els intervals de creixement i de decreixement.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{26.} Considera la funció $f(x)=2x^3+x-5$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Demostra que és creixent a tot $\mathbb{R}$.
+\item \textbf{b)} Justifica que totes les rectes tangents a la gràfica formen amb l'eix $OX$ un angle de $45^\circ$ o més.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{27.} Demostra que l'equació $x^5+2x+1=0$ té \textbf{exactament una} solució real, i troba un interval de longitud $1$ que la contingui.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{28.} Troba $a$ i $b$ perquè $f(x)=x^3+ax+b$ tingui un extrem relatiu en el punt $(1,0)$. És un màxim o un mínim?\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{29.} Troba el valor de $k$ perquè la funció $f(x)=\dfrac{e^x}{x+k}$ tingui un punt crític en $x=2$. Classifica'l.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{30.} Troba el màxim i el mínim \textbf{absoluts} de $f(x)=x^3-3x^2+1$ a l'interval $[-1,4]$.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{5. Curvatura i punts d'inflexió}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{31.} Estudia la curvatura i els punts d'inflexió de les funcions següents:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $f(x)=x^3-6x^2+5$ & \textbf{b)} $f(x)=x^4-2x^2$ \\[2pt]
+\textbf{c)} $f(x)=\dfrac1x$ & \textbf{d)} $f(x)=x\,e^x$ \\[8pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{32.} Considera la funció $f(x)=x^4-4x^3+10$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Troba els candidats a extrem relatiu ($f'(x)=0$) i a punt d'inflexió ($f''(x)=0$).
+\item \textbf{b)} Estudia el punt $x=0$. És un extrem? És un punt d'inflexió? Què té d'especial la tangent en aquest punt?
+\item \textbf{c)} Classifica la resta de punts trobats.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{33.} Estudia la curvatura de $f(x)=x^3$ i de $g(x)=x^6$ al voltant de $x=0$. En tots dos casos la derivada segona s'anul·la en $0$. Hi ha punt d'inflexió?\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{34.} Troba $a$ i $b$ perquè $f(x)=x^4+ax^3+b$ tingui un punt d'inflexió en $x=1$ i la seva gràfica passi pel punt $(1,2)$.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{35.} Estudia la curvatura de la funció\par
+
+\[
+f(x)=\begin{cases}x^3, & x\le1\\[4pt] (x-1)^2+1, & x>1\end{cases}
+\]
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Estudia la continuïtat i la derivabilitat en $x=1$.
+\item \textbf{b)} Estudia la curvatura per a $x<1$ i per a $x>1$.
+\item \textbf{c)} Indica els punts d'inflexió. És $x=1$ un punt d'inflexió?
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{36.} Fes servir el \textbf{criteri de la derivada segona} per trobar i classificar l'extrem relatiu de $g(x)=x\,e^{-x}$.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{37.} Considera la funció $f(x)=3x^{13}+5x^3+2$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Estudia'n la monotonia i els extrems. Quants punts de tall té la gràfica amb l'eix $OX$? Justifica-ho.
+\item \textbf{b)} Estudia'n la curvatura i els punts d'inflexió. Té tangent horitzontal en algun d'aquests punts?
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{6. Estudi de funcions}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{38.} Fes l'estudi complet de la funció $f(x)=x^3-6x^2+9x+1$ i dibuixa'n la gràfica. Justifica que l'equació $f(x)=0$ té una única solució real i troba un interval de longitud $1$ que la contingui.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{39.} Fes l'estudi complet de la funció $f(x)=\dfrac{x^2}{x-1}$ i dibuixa'n la gràfica.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{40.} Considera la funció $f(x)=\dfrac{x^2+4}{x}$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Troba'n el domini, les simetries i les asímptotes.
+\item \textbf{b)} Estudia'n la monotonia i els extrems relatius.
+\item \textbf{c)} Estudia'n la curvatura i fes un esbós de la gràfica.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{41.} Fes l'estudi complet de la funció $f(x)=x^2e^{-x}$ i dibuixa'n la gràfica.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{42.} Considera la funció $f(x)=\dfrac{x^3}{x^2-1}$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Troba'n el domini, les simetries i les asímptotes.
+\item \textbf{b)} Comprova que $f'(x)=\dfrac{x^2\left(x^2-3\right)}{\left(x^2-1\right)^2}$ i estudia'n la monotonia i els extrems relatius.
+\item \textbf{c)} Què passa en $x=0$? Fes un esbós de la gràfica.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{7. Optimització}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{43.} Troba dos nombres positius el producte dels quals sigui $25$ i la suma, \textbf{mínima}.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{44.} D'entre tots els rectangles de perímetre $12\ \text{cm}$, troba el que té la \textbf{diagonal més curta}.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{45.} El nombre d'usuaris connectats a una plataforma en línia entre les $0$ h i les $10$ h del matí ve donat per\par
+
+\[
+Q(t)=-t^3+12t^2+60,\qquad t\in[0,10]
+\]
+
+on $t$ són les hores i $Q$, els usuaris en milers. A quina hora hi ha més usuaris connectats? I menys? Quants?\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{46.} Amb una planxa quadrada de cartró de $20\ \text{cm}$ de costat volem fer una capsa sense tapa. Per fer-ho, retallem un quadrat de costat $x$ a cada cantonada i pleguem les vores. Quin ha de ser el costat $x$ perquè el \textbf{volum} de la capsa sigui màxim? Quin és aquest volum?\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{47.} Volem fabricar una llauna cilíndrica tancada de $100\pi\ \text{cm}^3$ de volum. Quines dimensions ha de tenir perquè gasti el \textbf{mínim de material}?\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{48.} Dues cases són als punts $A(0,5)$ i $B(6,3)$, i l'eix $OX$ representa una carretera (unitats en hectòmetres). Volem connectar les dues cases amb un cable que passi per un punt $P(x,0)$ de la carretera, on hi ha la presa de corrent. On ha d'anar $P$ perquè el cable sigui el \textbf{més curt} possible?\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{49.} La generatriu d'un con mesura $9\ \text{cm}$. Quina altura ha de tenir el con perquè el seu \textbf{volum} sigui màxim? Recorda que el volum d'un con és $V=\dfrac13\pi r^2h$.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{50.} Considera la funció $f(x)=\dfrac{2x^2}{x^2-1}$ per a $x>1$. Per a cada punt $P\big(x,f(x)\big)$ de la gràfica, formem el rectangle que té dos costats sobre els eixos de coordenades i un vèrtex en $P$. Troba el punt $P$ que fa que l'àrea del rectangle sigui \textbf{mínima}.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{8. Regla de L'Hôpital}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{51.} Calcula els límits següents:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $\lim\limits_{x\to0}\dfrac{e^x-1}{x}$ & \textbf{b)} $\lim\limits_{x\to0}\dfrac{\sin 3x}{x}$ \\[8pt]
+\textbf{c)} $\lim\limits_{x\to1}\dfrac{\ln x}{x-1}$ & \textbf{d)} $\lim\limits_{x\to0}\dfrac{1-\cos x}{x^2}$ \\[8pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{52.} Calcula els límits següents quan $x\to+\infty$ i interpreta'ls en termes de comparació d'infinits:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $\lim\limits_{x\to+\infty}\dfrac{\ln x}{\sqrt x}$ & \textbf{b)} $\lim\limits_{x\to+\infty}\dfrac{e^x}{x^3}$ \\[8pt]
+\textbf{c)} $\lim\limits_{x\to+\infty}\dfrac{(\ln x)^2}{x}$ &  \\[8pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{53.} Calcula els límits següents, que són indeterminacions del tipus $0\cdot\infty$:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $\lim\limits_{x\to0^+}x^2\ln x$
+\item \textbf{b)} $\lim\limits_{x\to+\infty}x\,e^{-x}$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{54.} Un alumne ha calculat aquest límit així:\par
+
+\[
+\lim_{x\to0}\frac{x+\sin x}{x+\cos x}=\lim_{x\to0}\frac{1+\cos x}{1-\sin x}=\frac{2}{1}=2
+\]
+
+On és l'error? Quin és el valor correcte del límit?\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{55.} Troba les asímptotes horitzontals de la funció $f(x)=(x+1)\,e^{-x}$.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{9. Exercicis inspirats en les PAU}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{56.} \emph{PAU 2021, juny, sèrie 5, qüestió 2a} \textperiodcentered\ [1,25 punts]\par
+
+Siguin les funcions $f(x)=x^3-9x$ i $g(x)=7x$. Estudieu els intervals de creixement i decreixement de $f(x)$.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{57.} \emph{PAU 2026, setembre, sèrie 2, exercicis 1.1 i 1.3} \textperiodcentered\ [1 punt + 0,75 punts]\par
+
+Considereu la funció $f(x)=\dfrac{5x}{x^2+1}$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{1.1.} Estudieu-ne el domini i els intervals de creixement i decreixement, així com els possibles màxims i mínims locals.
+\item \textbf{1.3.} Calculeu l'equació de la recta normal (és a dir, la recta perpendicular a la tangent) a la corba $y=f(x)$ en el punt d'abscissa $x=2$.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{58.} \emph{PAU 2025, juny, sèrie 1, exercicis 1b i 1c} \textperiodcentered\ [1 punt + 0,5 punts]\par
+
+Considereu la funció $f(x)=\dfrac{x^2-2x}{x-1}$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{b)} Calculeu les equacions de les rectes tangents a la corba $y=f(x)$ en els punts $x=0$ i $x=2$. Aquestes dues rectes són paral·leles? Justifiqueu la resposta.
+\item \textbf{c)} Hi ha algun punt on la recta tangent a $f(x)$ tingui pendent $1$? En cas afirmatiu, trobeu-lo.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{59.} \emph{PAU 2022, setembre, sèrie 3, qüestió 4a} \textperiodcentered\ [1,25 punts]\par
+
+Considereu la funció\par
+
+\[
+f(x)=\begin{cases}\ln(x), & \text{si } x\in(0,e)\\[4pt] ax+b, & \text{si } x\in[e,4)\end{cases}
+\]
+
+on $a$ i $b$ són nombres reals. Trobeu el valor de $a$ i de $b$ per tal que la funció sigui contínua i derivable a l'interval $(0,4)$.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{60.} \emph{PAU 2021, juny, sèrie 5, qüestió 6a} \textperiodcentered\ [1,25 punts]\par
+
+Sigui $f(x)=2x^3+mx^2+nx+p$ una funció que té dos extrems relatius en $x=-3$ i en $x=1$ i que passa pel punt $(3,4)$. Calculeu els valors de $m$, $n$ i $p$.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{61.} \emph{PAU 2022, juny, sèrie 2, qüestió 1b} \textperiodcentered\ [0,75 punts]\par
+
+Sigui $f'(x)=3x^2-12x$ la derivada d'una funció $f(x)$. Calculeu l'abscissa del punt d'inflexió de $f(x)$ i estudieu la concavitat de la funció.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{62.} \emph{PAU 2022, juny, sèrie 2, qüestió 4a} \textperiodcentered\ [1 punt]\par
+
+Trobeu una funció polinòmica $y=g(x)$ de grau $3$ tal que talli l'eix de les ordenades en el punt $(0,5)$, que la recta tangent a $y=g(x)$ en el punt d'abscissa $x=1$ sigui horitzontal i que $g''(x)=2x+1$.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{63.} \emph{PAU 2023, juny, sèrie 1, qüestió 1} \textperiodcentered\ [2,5 punts]\par
+
+Calculeu els coeficients $a$, $b$, $c$ i $d$ de la funció $f(x)=ax^3+bx^2+cx+d$ si sabem que l'equació de la recta tangent a la gràfica de la funció $f$ en el punt d'inflexió $(1,0)$ és $y=-3x+3$ i que la funció té un extrem relatiu en el punt de la gràfica d'abscissa $x=0$.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{64.} \emph{PAU 2025, setembre, sèrie 3, exercici 3c} \textperiodcentered\ [1 punt]\par
+
+Una empresa de calçat esportiu ha creat una sabatilla amb amortiment per a minimitzar les lesions per sesamoïditis. Els beneficis generats per la venda d'aquest producte, en milers d'euros, segueixen una funció de la forma $f(x)=ax^3+bx^2+cx$, on $x$ són els anys transcorreguts des que la sabatilla va sortir a la venda i $a$, $b$ i $c$ són constants reals.\par
+
+Calculeu els valors de $a$, $b$ i $c$ sabent que el primer any es van obtenir el màxim de beneficis, amb un valor de $8\,000$ euros, i que el segon any va haver-hi un punt d'inflexió en els beneficis.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{65.} \emph{PAU 2021, juny, sèrie 2, qüestió 6} \textperiodcentered\ [2,5 punts]\par
+
+Considereu la funció $f(x)=e^{x-1}-x-1$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Estudieu-ne la continuïtat, els extrems relatius i els intervals de creixement i decreixement. [1,25 punts]
+\item \textbf{b)} Demostreu que l'equació $f(x)=0$ té exactament dues solucions entre $x=-1$ i $x=3$. [1,25 punts]
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{66.} \emph{PAU 2021, setembre, sèrie 1, qüestió 6a} \textperiodcentered\ [1,5 punts]\par
+
+Considereu la funció $f(x)=\dfrac{x^3}{x-2}$. Estudieu si té punts crítics i, en cas que en tingui, justifiqueu de quin tipus són. Determineu també quins són els intervals de creixement i decreixement de la funció.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{67.} \emph{PAU 2022, setembre, sèrie 3, qüestió 2} \textperiodcentered\ [2,5 punts]\par
+
+Considereu la funció $f(x)=\dfrac{9}{x^2+x-2}$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Determineu el domini, les possibles asímptotes, els extrems relatius i els intervals de creixement i decreixement de la funció. [1,25 punts]
+\item \textbf{b)} Calculeu l'equació general de la recta tangent a la funció $f(x)$ en el punt d'abscissa $x=4$. Representeu en un mateix gràfic la funció $f(x)$ i la recta tangent. [1,25 punts]
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{68.} \emph{PAU 2024, juny, sèrie 1, qüestió 1} \textperiodcentered\ [2,5 punts]\par
+
+Considereu la funció $f(x)=2\,\dfrac{\ln x}{x}$, definida per a $x>0$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Estudieu-ne els màxims i els mínims, i les zones de creixement i de decreixement. [1 punt]
+\item \textbf{b)} Aquesta funció té asímptotes? Feu un esbós de la seva gràfica. [1 punt]
+\item \textbf{c)} Calculeu l'equació de la recta tangent a la gràfica de $y=f(x)$ en el punt d'abscissa $x=1$. [0,5 punts]
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{69.} \emph{PAU 2026, juny, sèrie 5, exercici 3.3} \textperiodcentered\ [1 punt]\par
+
+L'Alba és una estudiant de batxillerat que ha anat anotant durant tot el curs quantes hores dedicava a la setmana a llegir i quantes a fer esport. Per a cada setmana té apuntat un nombre real $x$ que correspon a la quantitat d'hores de lectura i que oscil·la entre $1$ i $6$, i un nombre real $y$ que correspon a la quantitat d'hores de pràctica esportiva. Ha observat que la relació $y=7-x+\ln(2x-1)$ s'ajusta força bé a les dades que ha anotat.\par
+
+Calculeu, segons aquest model, quin és el màxim i el mínim d'hores per setmana que l'Alba ha dedicat a practicar esport.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{70.} \emph{PAU 2022, juny, sèrie 5, qüestió 4} \textperiodcentered\ [2,5 punts]\par
+
+A $\mathbb{R}^2$, considereu els triangles rectangles que tenen els vèrtexs en els punts $O=(0,0)$, $A=(x,0)$ i $B=(0,y)$, amb $x>0$ i $y>0$, i en què la suma dels catets és $10$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Expresseu l'àrea del triangle $AOB$ en funció de $x$. Per a quin valor de $x$ l'àrea del triangle $AOB$ és la més gran possible? Quin valor té aquesta àrea màxima? [1,25 punts]
+\item \textbf{b)} Expresseu la hipotenusa del triangle $AOB$ en funció de $x$. Per a quin valor de $x$ la hipotenusa del triangle $AOB$ és la més petita possible? Quin és aquest valor mínim? [1,25 punts]
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{71.} \emph{PAU 2024, setembre, sèrie 3, qüestió 5} \textperiodcentered\ [2,5 punts]\par
+
+Per a cada punt $(x,y)$ de la corba $y=e^{-2x}$, amb $x>0$ i $y>0$, considereu el rectangle amb vèrtexs als punts $(0,0)$, $(x,0)$, $(0,y)$ i $(x,y)$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Comproveu que, d'entre tots aquests rectangles, el que té $x=\dfrac12$ és el d'àrea màxima. Quin és el valor d'aquesta àrea? [1,5 punts]
+\item \textbf{b)} Calculeu l'equació de la recta tangent a la funció $y=e^{-2x}$ en el punt d'abscissa $x=0$, i el seu punt de tall amb l'eix de les abscisses. [1 punt]
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{72.} \emph{PAU 2021, juny, sèrie 2, qüestió 1} \textperiodcentered\ [2,5 punts]\par
+
+Considereu la paràbola $y=4-x^2$ i un valor $a>0$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Comproveu que l'equació de la recta tangent a la gràfica de la paràbola en el punt d'abscissa $x=a$ és $y=-2ax+a^2+4$ i calculeu els punts de tall d'aquesta recta tangent amb els eixos de coordenades. [1,25 punts]
+\item \textbf{b)} Calculeu el valor de $a>0$ perquè l'àrea del triangle determinat per aquesta recta tangent i els eixos de coordenades sigui mínima. [1,25 punts]
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{73.} \emph{PAU 2023, juny, sèrie 5, qüestió 4} \textperiodcentered\ [2,5 punts]\par
+
+En una carretera principal hi trobem el poble $A$. A $12\ \text{km}$ del poble $A$, hi ha un encreuament $O$ amb una carretera secundària que talla perpendicularment la carretera principal. A $9\ \text{km}$ de l'encreuament, a la carretera secundària, hi trobem el poble $B$. Es vol construir una torre de comunicacions $T$ en un punt de la carretera principal situat entre el poble $A$ i l'encreuament $O$. Aquesta torre ha d'estar connectada amb cadascun dels dos pobles en línia recta per cable. Sabem que instal·lar el cable entre la torre $T$ i el poble $B$ té un preu de $250$ €/km i, en canvi, instal·lar el cable entre la torre $T$ i el poble $A$ té un preu de $125$ €/km. Determineu a quina distància de l'encreuament $O$ a la carretera principal cal situar la torre $T$ perquè el preu del cablejat sigui mínim i quin serà el valor d'aquest preu mínim.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{74.} \emph{PAU 2026, juny, sèrie 1, exercici 4, opció A} \textperiodcentered\ [2,5 punts]\par
+
+L'alcalde d'un poble de Catalunya encarrega a l'arquitecte municipal el disseny d'un parc infantil que es construirà en un terreny públic. Per a complir la normativa vigent, en el parc hi ha d'haver dos espais ben delimitats: un per a una boca de reg —el qual, segons l'arquitecte, ha de tenir forma circular—, i un altre per a una caseta on es guardin les eines de manteniment —el qual ha de tenir forma quadrada. Per motius estètics, l'arquitecte vol delimitar cadascun d'aquests dos espais amb una barana de forja. Sabent que les dues baranes mesuren exactament $10\ \text{m}$ de longitud en total, quina mida ha de tenir la barana de cada espai per tal que la suma de les superfícies dels dos espais sigui la més petita possible? Quina és aquesta superfície mínima?\par
+\end{minipage}\par\vspace{1.6mm}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{Solucions}
+\small\begin{multicols}{2}
+\textbf{Bloc 1.}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{1.} a) $1$ \textperiodcentered\ b) $\dfrac14$ \textperiodcentered\ c) $-\dfrac14$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{2.} a) $20x^3-6x^2+8$ \textperiodcentered\ b) $\dfrac{2}{\sqrt x}+2e^x-\dfrac5x$ \textperiodcentered\ c) $3\cos x+2\sin x+\dfrac{1}{\cos^2x}$ \textperiodcentered\ d) $-\dfrac{6}{x^4}$ \textperiodcentered\ e) $\dfrac32\sqrt x$ \textperiodcentered\ f) $3^x\ln3+\dfrac{1}{x\ln10}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{3.} a) $x^2e^x(x+3)$ \textperiodcentered\ b) $2x\cos x-x^2\sin x$ \textperiodcentered\ c) $\dfrac{-3x^2+2x+6}{\left(x^2+2\right)^2}$ \textperiodcentered\ d) $\dfrac{x\cos x-\sin x}{x^2}$ \textperiodcentered\ e) $\dfrac{2}{(x+1)^2}$ \textperiodcentered\ f) $\dfrac{1-\ln x}{x^2}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{4.} a) $20x\left(2x^2+1\right)^4$ \textperiodcentered\ b) $\dfrac{3}{3x-1}$ \textperiodcentered\ c) $2x\,e^{x^2}$ \textperiodcentered\ d) $\left(1+\tan^2e^x\right)e^x$ \textperiodcentered\ e) $\dfrac{10x-3}{2\sqrt{5x^2-3x+2}}$ \textperiodcentered\ f) $-\dfrac{6x}{\left(3x^2+2\right)^2}$ \textperiodcentered\ g) $(2x-5)\,e^{x^2-5x}$ \textperiodcentered\ h) $\dfrac{-4}{(1-4x)\ln5}$ \textperiodcentered\ i) $3x^2\cos x^3$ \textperiodcentered\ j) $-3\sin(3x-2)$ \textperiodcentered\ k) $2x\,2^{x^2}\ln2$ \textperiodcentered\ l) $\dfrac{1+\tan^2\sqrt x}{2\sqrt x}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{5.} a) $x\,e^{3x}(3x+2)$ \textperiodcentered\ b) $\dfrac{2x^2-\left(x^2+1\right)\ln\left(x^2+1\right)}{x^2\left(x^2+1\right)}$ \textperiodcentered\ c) $\dfrac{5x^2+1}{2\sqrt x}$ \textperiodcentered\ d) $\dfrac{2}{1-x^2}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{6.} a) $(-\infty,-2)\cup(2,+\infty)$ i $(2,+\infty)$: no són iguals \textperiodcentered\ b) les dues valen $\dfrac{2x}{x^2-4}$ \textperiodcentered\ c) els dominis de $f$ i de $g$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{7.} a) $v(2)=-3$ m/s, $a(2)=0$ m/s$^2$; aturat en $t=1$ s i $t=3$ s \textperiodcentered\ b) $f^{(n)}(x)=2^ne^{2x}$.
+\end{minipage}\par\vspace{1.6mm}
+\textbf{Bloc 2.}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{8.} a) $y=12x-36$; $85{,}24^\circ$ \textperiodcentered\ b) $y=-x+\pi$ \textperiodcentered\ c) $y=-3x+5$ \textperiodcentered\ d) $y=-\dfrac x4+1$ \textperiodcentered\ e) $y=\dfrac32(x-1)+\ln2$ \textperiodcentered\ f) $y=2x+1$; $63{,}43^\circ$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{9.} a) $y=\dfrac92x-\dfrac{27}{2}$ \textperiodcentered\ b) $y=\dfrac x6+\dfrac{11}{6}$ \textperiodcentered\ c) $y=\dfrac x8+\dfrac18$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{10.} a) $(0,0)$, $(1,-1)$ i $(-1,-1)$ \textperiodcentered\ b) el quocient incremental tendeix a $+\infty$: tangent vertical $x=0$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{11.} a) $y=x-3$ \textperiodcentered\ b) $y=-\dfrac x3+\dfrac{1}{27}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{12.} En $x=1$: $y=\dfrac{x-1}{2}$ \textperiodcentered\ en $x=-3$: $y=\dfrac x2+\dfrac72$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{13.} a) tangent $y=x+1$, normal $y=-x+1$ \textperiodcentered\ b) tangent $y=-1$, normal $x=-1$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{14.} a) $y=2$ \textperiodcentered\ b) $y=2x-1$ i $y=-2x-1$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{15.} a) $1{,}04$ \textperiodcentered\ b) $1{,}05$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{16.} a) $k=7$; $y=2$ \textperiodcentered\ b) $b=-2$, $c=0$.
+\end{minipage}\par\vspace{1.6mm}
+\textbf{Bloc 3.}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{17.} a) Salt en $x=1$ \textperiodcentered\ b) no és derivable.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{18.} Contínua, però $f'(1^-)=2\neq f'(1^+)=3$: punt angulós.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{19.} a) No (no és contínua) \textperiodcentered\ b) sí, $f'(0)=1$ \textperiodcentered\ c) no: tangent vertical per la dreta \textperiodcentered\ d) no (no és contínua).
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{20.} No és derivable: tangent vertical $x=0$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{21.} $a=-3$, $b=7$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{22.} a) $a=0$, $b=2$ \textperiodcentered\ b) $a=-1$, $b=0$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{23.} a) $a=0$ o $a=-2$ \textperiodcentered\ b) no és derivable en cap dels dos casos.
+\end{minipage}\par\vspace{1.6mm}
+\textbf{Bloc 4.}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{24.} a) Màx. $(-2,22)$, mín. $(2,-10)$ \textperiodcentered\ b) mín. $(\pm1,-1)$, màx. $(0,0)$ \textperiodcentered\ c) decreixent, sense extrems \textperiodcentered\ d) mín. $(-1,-1)$, màx. $(1,1)$ \textperiodcentered\ e) mín. $(0,1)$ \textperiodcentered\ f) mín. $(2,\,1-\ln2)$ \textperiodcentered\ g) mín. $\left(-1,-\dfrac1e\right)$ \textperiodcentered\ h) màx. $\left(\dfrac14,\dfrac14\right)$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{25.} a) Decreixent als dos trossos \textperiodcentered\ b) contínua i derivable, $f'(1)=-2$ \textperiodcentered\ c) decreixent a tot $\mathbb{R}$, sense extrems.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{26.} a) $f'(x)=6x^2+1>0$ \textperiodcentered\ b) $f'(x)\ge1=\tan45^\circ$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{27.} Bolzano en $(-1,0)$ i $f'(x)=5x^4+2>0$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{28.} $a=-3$, $b=2$: mínim.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{29.} $k=-1$: mínim $\left(2,e^2\right)$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{30.} Màxim absolut $17$ en $x=4$; mínim absolut $-3$ en $x=-1$ i $x=2$.
+\end{minipage}\par\vspace{1.6mm}
+\textbf{Bloc 5.}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{31.} a) Inflexió $(2,-11)$ \textperiodcentered\ b) inflexions $\left(\pm\dfrac{\sqrt3}{3},-\dfrac59\right)$ \textperiodcentered\ c) cap \textperiodcentered\ d) inflexió $\left(-2,-\dfrac{2}{e^2}\right)$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{32.} a) $x=0$, $x=3$; $x=0$, $x=2$ \textperiodcentered\ b) inflexió $(0,10)$ amb tangent horitzontal \textperiodcentered\ c) inflexió $(2,-6)$, mínim $(3,-17)$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{33.} $x^3$ té inflexió en $0$; $x^6$ no (hi té un mínim).
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{34.} $a=-2$, $b=3$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{35.} a) Contínua, no derivable \textperiodcentered\ b) $\frown$ en $(-\infty,0)$, $\smile$ en $(0,1)$ i en $(1,+\infty)$ \textperiodcentered\ c) inflexió $(0,0)$; $x=1$ no ho és.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{36.} Màxim $\left(1,\dfrac1e\right)$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{37.} a) Creixent; un sol tall, a $(-1,0)$ \textperiodcentered\ b) $\frown$ en $(-\infty,0)$, $\smile$ en $(0,+\infty)$; inflexió $(0,2)$ amb tangent horitzontal.
+\end{minipage}\par\vspace{1.6mm}
+\textbf{Bloc 6.}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{38.} Màx. $(1,5)$, mín. $(3,1)$, inflexió $(2,3)$; una arrel, a $(-1,0)$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{39.} AV $x=1$, AO $y=x+1$; màx. $(0,0)$, mín. $(2,4)$; $\frown$ en $(-\infty,1)$, $\smile$ en $(1,+\infty)$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{40.} a) Senar; AV $x=0$, AO $y=x$ \textperiodcentered\ b) màx. $(-2,-4)$, mín. $(2,4)$ \textperiodcentered\ c) $\frown$ en $(-\infty,0)$, $\smile$ en $(0,+\infty)$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{41.} AH $y=0$ a $+\infty$; mín. $(0,0)$, màx. $\left(2,\dfrac{4}{e^2}\right)$; inflexions en $x=2\pm\sqrt2$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{42.} a) Senar; AV $x=\pm1$, AO $y=x$ \textperiodcentered\ b) màx. $\left(-\sqrt3,-\dfrac{3\sqrt3}{2}\right)$, mín. $\left(\sqrt3,\dfrac{3\sqrt3}{2}\right)$ \textperiodcentered\ c) inflexió amb tangent horitzontal.
+\end{minipage}\par\vspace{1.6mm}
+\textbf{Bloc 7.}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{43.} $5$ i $5$; suma $10$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{44.} Quadrat de costat $3$ cm; diagonal $3\sqrt2\approx4{,}24$ cm.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{45.} Màxim a les $8$ h ($316\,000$); mínim a les $0$ h ($60\,000$).
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{46.} $x=\dfrac{10}{3}\approx3{,}33$ cm; $V\approx592{,}59$ cm$^3$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{47.} $r=\sqrt[3]{50}\approx3{,}68$ cm, $h=2r\approx7{,}37$ cm.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{48.} $P(3{,}75;\;0)$; $10$ hm.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{49.} $h=3\sqrt3\approx5{,}20$ cm; $V=54\sqrt3\,\pi\approx293{,}84$ cm$^3$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{50.} $P\left(\sqrt3,3\right)$; àrea $3\sqrt3$.
+\end{minipage}\par\vspace{1.6mm}
+\textbf{Bloc 8.}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{51.} a) $1$ \textperiodcentered\ b) $3$ \textperiodcentered\ c) $1$ \textperiodcentered\ d) $\dfrac12$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{52.} a) $0$ \textperiodcentered\ b) $+\infty$ \textperiodcentered\ c) $0$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{53.} a) $0$ \textperiodcentered\ b) $0$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{54.} No és indeterminat: el límit val $0$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{55.} $y=0$ a $+\infty$; cap a $-\infty$.
+\end{minipage}\par\vspace{1.6mm}
+\textbf{Bloc 9.}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{56.} Creixent en $\left(-\infty,-\sqrt3\right)\cup\left(\sqrt3,+\infty\right)$, decreixent en $\left(-\sqrt3,\sqrt3\right)$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{57.} 1.1) $\mathbb{R}$; mín. $\left(-1,-\dfrac52\right)$, màx. $\left(1,\dfrac52\right)$ \textperiodcentered\ 1.3) $y=\dfrac53x-\dfrac43$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{58.} b) $y=2x$ i $y=2x-4$: paral·leles \textperiodcentered\ c) no n'hi ha cap.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{59.} $a=\dfrac1e$, $b=0$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{60.} $m=6$, $n=-18$, $p=-50$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{61.} $x=2$; $\frown$ en $(-\infty,2)$, $\smile$ en $(2,+\infty)$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{62.} $g(x)=\dfrac{x^3}{3}+\dfrac{x^2}{2}-2x+5$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{63.} $a=1$, $b=-3$, $c=0$, $d=2$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{64.} $a=2$, $b=-12$, $c=18$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{65.} a) Contínua; decreixent en $(-\infty,1)$, creixent en $(1,+\infty)$; mín. $(1,-1)$ \textperiodcentered\ b) Bolzano en $(-1,1)$ i en $(1,3)$, i monotonia.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{66.} Mín. $(3,27)$; $x=0$ no és extrem; decreixent en $(-\infty,2)\cup(2,3)$, creixent en $(3,+\infty)$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{67.} a) AV $x=-2$, $x=1$, AH $y=0$; màx. $\left(-\dfrac12,-4\right)$ \textperiodcentered\ b) $x+4y-6=0$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{68.} a) Màx. $\left(e,\dfrac2e\right)$ \textperiodcentered\ b) AV $x=0$, AH $y=0$ \textperiodcentered\ c) $y=2x-2$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{69.} Màxim $\dfrac{11}{2}+\ln2\approx6{,}19$ h; mínim $1+\ln11\approx3{,}40$ h.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{70.} a) $x=5$; àrea $12{,}5$ \textperiodcentered\ b) $x=5$; hipotenusa $5\sqrt2$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{71.} a) Àrea $\dfrac{1}{2e}\approx0{,}18$ \textperiodcentered\ b) $y=1-2x$; tall $\left(\dfrac12,0\right)$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{72.} a) Talls $\left(0,a^2+4\right)$ i $\left(\dfrac{a^2+4}{2a},0\right)$ \textperiodcentered\ b) $a=\dfrac{2\sqrt3}{3}$; àrea $\dfrac{32\sqrt3}{9}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{73.} A $3\sqrt3\approx5{,}20$ km de $O$; $\approx3\,448{,}56$ €.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{74.} Cercle $\approx4{,}40$ m, quadrat $\approx5{,}60$ m; superfície $\dfrac{25}{4+\pi}\approx3{,}50$ m$^2$.
+\end{minipage}\par\vspace{1.6mm}
+\end{multicols}
+\end{document}

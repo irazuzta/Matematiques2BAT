@@ -15,3 +15,7 @@ En aquest tema repassem el **concepte de derivada** i estudiem la **derivabilita
 - [Problemes d'optimització](07_optimitzacio.md) — funció objectiu, optimització en un interval tancat, guió de resolució, distàncies, intervals oberts.
 - [Regla de L'Hôpital](08_regla_lhopital.md) — apartat extra: indeterminacions del tipus zero entre zero i infinit entre infinit, aplicació repetida, comparació d'infinits, indeterminació $0\cdot\infty$.
 - [Nota històrica](09_nota_historica.md) — de les tangents de Fermat a Newton, Leibniz, L'Hôpital i Bernoulli, i de la definició de Cauchy a l'optimització actual.
+
+## Per practicar
+
+- [Exercicis i problemes](practicar/index.md) — relació d'exercicis de tot el bloc, ordenada com els apartats i de menys a més dificultat. Cada exercici té la solució pas a pas plegada.
