@@ -7,3 +7,4 @@ En aquest tema repassem el **concepte de derivada** i estudiem la **derivabilita
 ## Apartats
 
 - [Concepte de derivada](01_concepte_derivada.md) — taxa de variació mitjana, derivada en un punt, funció derivada, interpretació geomètrica i física, derivades laterals, derivabilitat i continuïtat, funcions a trossos.
+- [Càlcul de derivades](02_calcul_derivades.md) — derivades de les funcions elementals, regles d'operació, regla de la cadena, funcions compostes, domini de la derivada, derivades successives.
