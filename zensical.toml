@@ -15,6 +15,10 @@ nav = [
     { "Teoria" = [{ "Concepte de derivada" = "derivades/01_concepte_derivada.md" }, { "Càlcul de derivades" = "derivades/02_calcul_derivades.md" }, { "Recta tangent i recta normal" = "derivades/03_recta_tangent.md" }, { "Monotonia i extrems relatius" = "derivades/04_monotonia_extrems.md" }, { "Curvatura i punts d'inflexió" = "derivades/05_curvatura_inflexio.md" }, { "Estudi complet d'una funció" = "derivades/06_estudi_complet.md" }, { "Problemes d'optimització" = "derivades/07_optimitzacio.md" }, { "Regla de L'Hôpital" = "derivades/08_regla_lhopital.md" }, { "Nota històrica" = "derivades/09_nota_historica.md" }] },
     { "Per practicar" = ["derivades/practicar/index.md", { "Càlcul de derivades" = "derivades/practicar/01_calcul_derivades.md" }, { "Recta tangent" = "derivades/practicar/02_recta_tangent.md" }, { "Derivabilitat" = "derivades/practicar/03_derivabilitat.md" }, { "Monotonia i extrems" = "derivades/practicar/04_monotonia_extrems.md" }, { "Curvatura i punts d'inflexió" = "derivades/practicar/05_curvatura.md" }, { "Estudi de funcions" = "derivades/practicar/06_estudi_funcions.md" }, { "Optimització" = "derivades/practicar/07_optimitzacio.md" }, { "Regla de L'Hôpital" = "derivades/practicar/08_lhopital.md" }, { "Exercicis inspirats en les PAU" = "derivades/practicar/09_pau.md" }] },
   ] },
+  { "Primitives i integrals" = [
+    { "Introducció" = "integrals/index.md" },
+    { "Teoria" = [{ "Primitives i integral indefinida" = "integrals/01_primitives.md" }, { "Quasi immediates i canvi de variable" = "integrals/02_quasi_immediates.md" }, { "La integral definida" = "integrals/03_integral_definida.md" }, { "Càlcul d'àrees" = "integrals/04_calcul_arees.md" }, { "Aplicació: el treball d'una força" = "integrals/05_aplicacio_treball.md" }, { "Integració per parts" = "integrals/06_integracio_parts.md" }, { "Integrals racionals" = "integrals/07_integrals_racionals.md" }, { "Nota històrica" = "integrals/08_nota_historica.md" }] },
+  ] },
 ]
 
 extra_javascript = [
