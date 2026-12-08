@@ -1,0 +1,8 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-0.8, xmax=10.5, ymin=-3.2, ymax=1.5, xtick={2,4,6,8,10}, ytick={-3,-2,-1,1}]
+  \addplot[blau, very thick, domain=0.42:10.3, samples=250] {2*ln(x)/x};
+  \punt{2.71828}{0.73576}
+  \punt{1}{0}
+  \node[anchor=south, font=\small] at (axis cs:2.72,0.78) {màxim};
+\end{axis}
+\end{tikzpicture}
