@@ -151,7 +151,7 @@ La propietat s'utilitza sobretot al revés: **si una funció no és contínua en
 
     obtenim $2x$ a tots dos costats, i podríem pensar que $f'(0)=0$. És **fals**: els límits laterals en $x=0$ valen $0$ i $1$, la funció té un salt i, per tant, **no és derivable** en $x=0$. Si fem el càlcul amb la definició (amb $f(0)=0$), la derivada per la dreta és
 
-    $$f'(0^+)=\lim_{h\to0^+}\frac{(h^2+1)-0}{h}=\lim_{h\to0^+}\left(h+\frac1h\right)=+\infty$$
+    $$\begin{aligned}f'(0^+)&=\lim_{h\to0^+}\frac{(h^2+1)-0}{h}\\[6pt]&=\lim_{h\to0^+}\left(h+\frac1h\right)=+\infty\end{aligned}$$
 
 ## Derivabilitat de les funcions a trossos
 

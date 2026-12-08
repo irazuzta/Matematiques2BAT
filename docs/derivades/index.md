@@ -14,3 +14,4 @@ En aquest tema repassem el **concepte de derivada** i estudiem la **derivabilita
 - [Estudi complet d'una funció](06_estudi_complet.md) — guió de l'estudi, simetries, taula resum, exemples polinòmic, racional i logarítmic.
 - [Problemes d'optimització](07_optimitzacio.md) — funció objectiu, optimització en un interval tancat, guió de resolució, distàncies, intervals oberts.
 - [Regla de L'Hôpital](08_regla_lhopital.md) — apartat extra: indeterminacions del tipus zero entre zero i infinit entre infinit, aplicació repetida, comparació d'infinits, indeterminació $0\cdot\infty$.
+- [Nota històrica](09_nota_historica.md) — de les tangents de Fermat a Newton, Leibniz, L'Hôpital i Bernoulli, i de la definició de Cauchy a l'optimització actual.

@@ -12,7 +12,7 @@ nav = [
   ] },
   { "Derivades i aplicacions" = [
     { "Introducció" = "derivades/index.md" },
-    { "Teoria" = [{ "Concepte de derivada" = "derivades/01_concepte_derivada.md" }, { "Càlcul de derivades" = "derivades/02_calcul_derivades.md" }, { "Recta tangent i recta normal" = "derivades/03_recta_tangent.md" }, { "Monotonia i extrems relatius" = "derivades/04_monotonia_extrems.md" }, { "Curvatura i punts d'inflexió" = "derivades/05_curvatura_inflexio.md" }, { "Estudi complet d'una funció" = "derivades/06_estudi_complet.md" }, { "Problemes d'optimització" = "derivades/07_optimitzacio.md" }, { "Regla de L'Hôpital" = "derivades/08_regla_lhopital.md" }] },
+    { "Teoria" = [{ "Concepte de derivada" = "derivades/01_concepte_derivada.md" }, { "Càlcul de derivades" = "derivades/02_calcul_derivades.md" }, { "Recta tangent i recta normal" = "derivades/03_recta_tangent.md" }, { "Monotonia i extrems relatius" = "derivades/04_monotonia_extrems.md" }, { "Curvatura i punts d'inflexió" = "derivades/05_curvatura_inflexio.md" }, { "Estudi complet d'una funció" = "derivades/06_estudi_complet.md" }, { "Problemes d'optimització" = "derivades/07_optimitzacio.md" }, { "Regla de L'Hôpital" = "derivades/08_regla_lhopital.md" }, { "Nota històrica" = "derivades/09_nota_historica.md" }] },
   ] },
 ]
 
