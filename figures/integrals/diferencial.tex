@@ -1,0 +1,21 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-0.3, xmax=4.1, ymin=-0.3, ymax=3.4, xtick=\empty, ytick=\empty, ylabel={$u$}]
+  \addplot[blau, very thick, domain=0:3.15, samples=80] {0.3*x^2+0.5};
+  \addplot[vermell, thick, domain=0.4:3.3, samples=2] {0.9*x-0.175};
+  \addplot[black, dashed] coordinates {(1.5,1.175) (3.5,1.175)};
+  \addplot[black, dashed] coordinates {(2.8,1.175) (2.8,2.852)};
+  \addplot[blau, dashed] coordinates {(2.8,2.852) (3.5,2.852)};
+  \draw[vermell, very thick, <->] (axis cs:3.05,1.175) -- (axis cs:3.05,2.345);
+  \draw[blau, very thick, <->] (axis cs:3.45,1.175) -- (axis cs:3.45,2.852);
+  \addplot[vermell, dashed] coordinates {(2.8,2.345) (3.05,2.345)};
+  \punt{1.5}{1.175}
+  \punt{2.8}{2.852}
+  \addplot[only marks, mark=*, mark size=2pt, color=vermell] coordinates {(2.8,2.345)};
+  \node[anchor=north, font=\small] at (axis cs:2.15,1.175) {$dx=\Delta x$};
+  \node[vermell, anchor=east, font=\small] at (axis cs:3.07,1.75) {$du$};
+  \node[blau, anchor=west, font=\small] at (axis cs:3.45,2.0) {$\Delta u$};
+  \node[anchor=south east, font=\small] at (axis cs:1.5,1.2) {$P$};
+  \node[vermell, anchor=north west, font=\small] at (axis cs:0.8,0.5) {tangent};
+  \node[blau, anchor=east, font=\small] at (axis cs:2.7,3.1) {$u(x)$};
+\end{axis}
+\end{tikzpicture}
