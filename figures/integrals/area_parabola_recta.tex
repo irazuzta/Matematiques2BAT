@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-0.6, xmax=4.6, ymin=-0.8, ymax=4.8, xtick={1,2,3,4}, ytick={1,2,3,4}, axis equal image]
+  \addplot[name path=f, blau, very thick, domain=-0.2:4.15, samples=80] {-x^2+4*x};
+  \addplot[name path=g, vermell, very thick, domain=-0.5:4.4, samples=2] {x};
+  \addplot[green!50!black, opacity=0.3] fill between[of=f and g, soft clip={domain=0:3}];
+  \punt{0}{0}
+  \punt{3}{3}
+  \node[blau, anchor=south, font=\small] at (axis cs:2,4) {$f(x)=-x^2+4x$};
+  \node[vermell, anchor=north west, font=\small] at (axis cs:1.2,0.9) {$g(x)=x$};
+\end{axis}
+\end{tikzpicture}

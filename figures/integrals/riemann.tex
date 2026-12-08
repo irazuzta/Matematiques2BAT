@@ -1,0 +1,8 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-0.3, xmax=5.6, ymin=-5.5, ymax=23, xtick={1,2,3,4,5}, ytick={-4,5,10,15,20}, height=6.5cm]
+  \addplot[ybar interval, fill=vermell!25, draw=vermell!70!black, samples=5, domain=1:2] {(x+0.125)^2-4};
+  \addplot[ybar interval, fill=blau!25, draw=blau!70!black, samples=13, domain=2:5] {(x+0.125)^2-4};
+  \addplot[black, very thick, domain=0.8:5.15, samples=100] {x^2-4};
+  \node[anchor=west, font=\small] at (axis cs:0.3,17) {$f(x)=x^2-4$};
+\end{axis}
+\end{tikzpicture}

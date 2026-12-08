@@ -1,0 +1,8 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-0.3, xmax=4.2, ymin=-0.3, ymax=4, xtick=\empty, ytick=\empty, xlabel={$x$}, ylabel={$F$}, height=5cm]
+  \addplot[ybar interval, fill=blau!20, draw=blau!60, samples=6, domain=0.5:3] {3.5-0.15*(x+0.25)^2};
+  \addplot[blau, very thick, domain=0:3.6, samples=60] {3.5-0.15*x^2};
+  \node[font=\small] at (axis cs:1.75,1.2) {$W\approx\sum F_i\,\Delta x$};
+  \node[blau, anchor=west, font=\small] at (axis cs:3.6,1.6) {$F(x)$};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,9 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-0.3, xmax=4.3, ymin=-0.3, ymax=3.2, xtick={3}, xticklabels={$d$}, ytick={2.4}, yticklabels={$kd$}, xlabel={$x$}, ylabel={$F$}, height=5cm]
+  \addplot[fill=vermell!20, draw=none, domain=0:3] {0.8*x} \closedcycle;
+  \addplot[vermell, very thick, domain=0:3.6, samples=2] {0.8*x};
+  \addplot[black, dashed] coordinates {(3,0) (3,2.4) (0,2.4)};
+  \node[font=\small] at (axis cs:2.2,0.65) {$W=\frac12kd^2$};
+  \node[vermell, anchor=west, font=\small] at (axis cs:3.6,2.88) {$F(x)=kx$};
+\end{axis}
+\end{tikzpicture}

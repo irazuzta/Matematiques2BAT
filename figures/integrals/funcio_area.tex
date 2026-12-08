@@ -1,0 +1,9 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-0.3, xmax=4.4, ymin=-0.3, ymax=3.2, xtick={0.6,2.4,2.9}, xticklabels={$a$,$x$,$x+h$}, ytick=\empty, height=5.5cm]
+  \addplot[fill=blau!20, draw=none, domain=0.6:2.4, samples=40] {0.8+0.25*x^2-0.03*x^3} \closedcycle;
+  \addplot[fill=vermell!30, draw=none, domain=2.4:2.9, samples=20] {0.8+0.25*x^2-0.03*x^3} \closedcycle;
+  \addplot[blau, very thick, domain=0.2:4.1, samples=80] {0.8+0.25*x^2-0.03*x^3};
+  \node[font=\small] at (axis cs:1.5,0.6) {$A(x)$};
+  \node[blau, anchor=north west, font=\small] at (axis cs:3.3,2.0) {$y=f(t)$};
+\end{axis}
+\end{tikzpicture}

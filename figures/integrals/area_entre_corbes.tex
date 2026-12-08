@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-0.3, xmax=4.3, ymin=-0.3, ymax=3.1, xtick={0.5,3.5}, xticklabels={$a$,$b$}, ytick=\empty, height=5cm]
+  \addplot[name path=f, blau, very thick, domain=0:3.9, samples=60] {2.5-0.2*(x-2)^2};
+  \addplot[name path=g, vermell, very thick, domain=0:3.9, samples=60] {0.5+0.1*(x-1.5)^2};
+  \addplot[green!50!black, opacity=0.25] fill between[of=f and g, soft clip={domain=0.5:3.5}];
+  \addplot[black, dashed] coordinates {(0.5,0) (0.5,2.05)};
+  \addplot[black, dashed] coordinates {(3.5,0) (3.5,2.05)};
+  \node[blau, anchor=west, font=\small] at (axis cs:3.9,1.85) {$f(x)$};
+  \node[vermell, anchor=west, font=\small] at (axis cs:3.9,1.1) {$g(x)$};
+\end{axis}
+\end{tikzpicture}
