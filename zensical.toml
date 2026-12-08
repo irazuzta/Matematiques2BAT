@@ -10,6 +10,10 @@ nav = [
     { "Teoria" = [{ "Repàs de funcions" = "limits-continuitat/01_funcions.md" }, { "Concepte de límit" = "limits-continuitat/02_concepte_limit.md" }, { "Operacions amb límits i indeterminacions" = "limits-continuitat/03_operacions_limits.md" }, { "Càlcul de límits" = "limits-continuitat/04_calcul_limits.md" }, { "Asímptotes" = "limits-continuitat/05_asimptotes.md" }, { "Continuïtat" = "limits-continuitat/06_continuitat.md" }, { "Teorema de Bolzano" = "limits-continuitat/07_teorema_bolzano.md" }, { "Valors intermedis i Weierstrass" = "limits-continuitat/08_valors_intermedis_weierstrass.md" }, { "Nota històrica" = "limits-continuitat/09_nota_historica.md" }] },
     { "Per practicar" = ["limits-continuitat/practicar/index.md", { "Funcions" = "limits-continuitat/practicar/01_funcions.md" }, { "Concepte de límit" = "limits-continuitat/practicar/02_concepte_limit.md" }, { "Càlcul de límits" = "limits-continuitat/practicar/03_calcul_limits.md" }, { "Asímptotes" = "limits-continuitat/practicar/04_asimptotes.md" }, { "Continuïtat" = "limits-continuitat/practicar/05_continuitat.md" }, { "Teorema de Bolzano" = "limits-continuitat/practicar/06_bolzano.md" }, { "Problemes" = "limits-continuitat/practicar/07_problemes.md" }, { "Exercicis inspirats en les PAU" = "limits-continuitat/practicar/08_pau.md" }] },
   ] },
+  { "Derivades i aplicacions" = [
+    { "Introducció" = "derivades/index.md" },
+    { "Teoria" = [{ "Concepte de derivada" = "derivades/01_concepte_derivada.md" }] },
+  ] },
 ]
 
 extra_javascript = [

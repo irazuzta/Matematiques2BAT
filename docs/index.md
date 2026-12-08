@@ -7,6 +7,7 @@ Aquest lloc recull, tema per tema, el contingut treballat a classe, amb explicac
 ## Temes disponibles
 
 - [Límits i continuïtat](limits-continuitat/index.md) — repàs de funcions, concepte i càlcul de límits, indeterminacions, asímptotes, continuïtat i teorema de Bolzano.
+- [Derivades i aplicacions](derivades/index.md) — concepte de derivada i derivabilitat, càlcul de derivades, recta tangent, monotonia, extrems, curvatura, estudi de funcions, optimització i regla de L'Hôpital.
 
 Els altres temes s'aniran publicant a mesura que estiguin enllestits.
 

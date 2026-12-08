@@ -1,0 +1,14 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-0.5, xmax=4.5, ymin=-0.5, ymax=5.5, xtick={1}, xticklabels={$a$}, ytick=\empty, grid=none]
+  \addplot[blau, very thick, domain=-0.3:4.2, samples=100] {0.25*x^2+1};
+  \foreach \b in {3.5,2.5,1.8} {
+    \addplot[vermell!45, thick, dashed, domain=-0.3:4.5, samples=2] {1.25+0.25*(1+\b)*(x-1)};
+    \addplot[only marks, mark=*, mark size=1.8pt, color=vermell!60] coordinates {(\b,{0.25*\b^2+1})};
+  }
+  \addplot[vermell, very thick, domain=-0.3:4.5, samples=2] {1.25+0.5*(x-1)};
+  \punt{1}{1.25}
+  \node[anchor=north west] at (axis cs:1,1.2) {$A$};
+  \node[vermell, anchor=west] at (axis cs:3.1,2.15) {tangent};
+  \node[blau, anchor=east] at (axis cs:3.8,5.2) {$y=f(x)$};
+\end{axis}
+\end{tikzpicture}

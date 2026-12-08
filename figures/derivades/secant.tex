@@ -1,0 +1,17 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-0.5, xmax=4.5, ymin=-0.5, ymax=5.5, xtick={1,3}, xticklabels={$a$,$b$}, ytick={1.25,3.25}, yticklabels={$f(a)$,$f(b)$}, grid=none]
+  \addplot[blau, very thick, domain=-0.3:4.2, samples=100] {0.25*x^2+1};
+  \addplot[vermell, thick, domain=-0.3:4.5, samples=2] {1.25+(x-1)};
+  \addplot[gray, dashed] coordinates {(1,0) (1,1.25) (0,1.25)};
+  \addplot[gray, dashed] coordinates {(3,0) (3,3.25) (0,3.25)};
+  \addplot[black, thick] coordinates {(1,1.25) (3,1.25) (3,3.25)};
+  \punt{1}{1.25}
+  \punt{3}{3.25}
+  \node[anchor=north] at (axis cs:2,1.25) {$b-a$};
+  \node[anchor=west] at (axis cs:3,2.25) {$f(b)-f(a)$};
+  \node[anchor=south east] at (axis cs:1,1.25) {$A$};
+  \node[anchor=south east] at (axis cs:3,3.25) {$B$};
+  \node[vermell, anchor=west] at (axis cs:3.6,4.6) {secant};
+  \node[blau, anchor=west] at (axis cs:3.5,3.7) {$y=f(x)$};
+\end{axis}
+\end{tikzpicture}

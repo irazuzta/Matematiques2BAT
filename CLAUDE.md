@@ -80,12 +80,18 @@ Noms de fitxer: minúscules, sense accents, paraules separades per `_`, prefix n
 L'ordre i la divisió exactes surten dels apunts LaTeX de `font/`. Decidit fins ara:
 
 1. `limits-continuitat` — Límits i continuïtat (**tema 1 oficial**, font: `font/20260818_BATX2_Limits_continuitat/`)
+2. `derivades` — Derivades i aplicacions (font: `font/20261004_BATX2_Aplicacions_de_la_derivada/`)
+3. `integrals` — Primitives i integrals (font: `font/20261110_BATX2_Primitives_i_Integrals/`)
 
 La resta s'anirà numerant a mesura que en Jordi deixi els `.tex` a `font/`. Proposta orientativa: derivades i aplicacions, integrals, matrius, determinants, sistemes, geometria de l'espai i, si cal, probabilitat.
 
 Esquema aprovat del tema 1 (teoria): `01_funcions` (repàs), `02_concepte_limit`, `03_operacions_limits`, `04_calcul_limits`, `05_asimptotes`, `06_continuitat`, `07_teorema_bolzano`, `08_valors_intermedis_weierstrass` (apartat extra), `09_nota_historica`. Practicar: funcions, concepte de límit, càlcul de límits, asímptotes, continuïtat, Bolzano, problemes, PAU.
 
 Exercicis del tema 1 (decidit): les activitats surten de les «Activitats de consolidació» de cada `.tex` i de `Activitats_finals.tex`. De la «Miscel·lània» de límits només s'agafen els apartats que no repeteixen exercicis anteriors. L'activitat «$\frac{e^x-1}{x}$ en $x=0$» es guarda per al tema de derivades (L'Hôpital). El bloc PAU s'espera fins que hi hagi exàmens a `PAU/`. De l'activitat de lectura de gràfiques es treu la funció $h(x)$ oscil·lant (discontinuïtat de 2a espècie) i es deixen $f$ i $g$.
+
+Esquema aprovat del tema 2 (teoria): `01_concepte_derivada` (definició, interpretacions, derivades laterals, derivabilitat i continuïtat, funcions a trossos: a la font és als «Requisits previs» de l'estudi general), `02_calcul_derivades`, `03_recta_tangent` (tangent, normal, paral·lela, aproximació lineal), `04_monotonia_extrems`, `05_curvatura_inflexio`, `06_estudi_complet`, `07_optimitzacio`, `08_regla_lhopital` (**apartat extra, al final**: no és a la font), `09_nota_historica`. El límit $x\ln x$ de l'exemple logarítmic de l'estudi complet es dona amb una referència endavant a L'Hôpital, i es resol com a exemple a l'apartat 8. Convenció de curvatura de la font: **còncava** $\smile$ ($f''>0$) i **convexa** $\frown$ ($f''<0$), sempre amb el símbol al costat. Practicar: càlcul de derivades, recta tangent, derivabilitat, monotonia i extrems, curvatura, estudi de funcions, optimització, L'Hôpital, PAU. Els «Exercicis de selectivitat» de la font són fragments o variacions: van als blocs normals; el bloc PAU es fa des de `PAU/`.
+
+Esquema aprovat del tema 3 (teoria): `01_primitives` (els dos problemes, integral indefinida, família $F+C$, linealitat, taula d'immediates), `02_quasi_immediates` (cadena inversa, canvi de variable), `03_integral_definida` (sumes de Riemann, àrea amb signe, «per què la primitiva dona l'àrea», teorema fonamental, Barrow), `04_calcul_arees` (àrea geomètrica, entre dues corbes), `05_aplicacio_treball` (treball, llei de Hooke: de la introducció i l'annex), `06_integracio_parts` i `07_integrals_racionals` (**apartats extra, al final**: no són a la font ni a les PAU 2021–2026; racionals amb denominador de grau ≤ 2 i arrels reals, simples o dobles, i divisió prèvia si cal), `08_nota_historica`. Practicar: primitives immediates, quasi immediates i canvi de variable, integral definida, àrees, problemes, per parts i racionals, PAU.
 
 El número de tema (1, 2, 3…) segueix l'ordre del menú i s'usa als noms dels PDF (`3_sistemes.pdf`) i al diccionari `TEMES` de `llibre/llibre.py`.
 

@@ -1,0 +1,9 @@
+# Derivades i aplicacions
+
+La **derivada** mesura amb quina rapidesa canvia una magnitud quan en canvia una altra: la velocitat d'un mòbil, el ritme de creixement d'una població o el cost de produir una unitat més d'un producte. Geomètricament, és el pendent de la recta tangent a una gràfica. Gràcies a la derivada podem saber on creix i on decreix una funció, on assoleix els valors més grans i més petits i com es corba, i això permet resoldre **problemes d'optimització**: trobar les dimensions que fan mínim el material d'un envàs o màxim el benefici d'una empresa.
+
+En aquest tema repassem el **concepte de derivada** i estudiem la **derivabilitat** de les funcions definides a trossos. Després repassem el **càlcul de derivades** i les fem servir per trobar **rectes tangents**, per estudiar la **monotonia**, els **extrems relatius** i la **curvatura**, i per fer l'**estudi complet** d'una funció. Acabarem amb els **problemes d'optimització** i, com a apartat extra, amb la **regla de L'Hôpital** per calcular límits indeterminats.
+
+## Apartats
+
+- [Concepte de derivada](01_concepte_derivada.md) — taxa de variació mitjana, derivada en un punt, funció derivada, interpretació geomètrica i física, derivades laterals, derivabilitat i continuïtat, funcions a trossos.
