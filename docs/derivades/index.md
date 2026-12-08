@@ -13,3 +13,4 @@ En aquest tema repassem el **concepte de derivada** i estudiem la **derivabilita
 - [Curvatura i punts d'inflexió](05_curvatura_inflexio.md) — funcions còncaves i convexes, derivada segona, punts d'inflexió, criteri de la derivada segona per als extrems, problemes amb paràmetres.
 - [Estudi complet d'una funció](06_estudi_complet.md) — guió de l'estudi, simetries, taula resum, exemples polinòmic, racional i logarítmic.
 - [Problemes d'optimització](07_optimitzacio.md) — funció objectiu, optimització en un interval tancat, guió de resolució, distàncies, intervals oberts.
+- [Regla de L'Hôpital](08_regla_lhopital.md) — apartat extra: indeterminacions del tipus zero entre zero i infinit entre infinit, aplicació repetida, comparació d'infinits, indeterminació $0\cdot\infty$.

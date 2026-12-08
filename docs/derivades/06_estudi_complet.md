@@ -118,7 +118,7 @@ Fixa't que les branques exteriors s'acosten a l'asímptota $y=1$ **per sobre**: 
 
     **4. Asímptotes.**
 
-    * Quan $x\to0^+$ tenim una indeterminació del tipus $0\cdot(-\infty)$. Es pot demostrar que $\lim\limits_{x\to0^+}x\ln x=0$: el factor $x$ guanya. Ho veurem a l'apartat de la regla de L'Hôpital; de moment, comprova-ho amb la calculadora: $f(0{,}001)\approx-0{,}0069$. Per tant, **no hi ha asímptota vertical**: la gràfica neix a prop de l'origen.
+    * Quan $x\to0^+$ tenim una indeterminació del tipus $0\cdot(-\infty)$. Es pot demostrar que $\lim\limits_{x\to0^+}x\ln x=0$: el factor $x$ guanya. Ho veurem a l'[apartat de la regla de L'Hôpital](08_regla_lhopital.md); de moment, comprova-ho amb la calculadora: $f(0{,}001)\approx-0{,}0069$. Per tant, **no hi ha asímptota vertical**: la gràfica neix a prop de l'origen.
     * Quan $x\to+\infty$, $f(x)\to+\infty$ i $\dfrac{f(x)}{x}=\ln x\to+\infty$: no hi ha asímptota horitzontal ni obliqua.
 
     **5. Monotonia.** $f'(x)=\ln x+1=0\ \Leftrightarrow\ \ln x=-1\ \Leftrightarrow\ x=\dfrac1e\approx0{,}37$.
