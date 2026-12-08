@@ -10,3 +10,4 @@ En aquest tema repassem el **concepte de derivada** i estudiem la **derivabilita
 - [Càlcul de derivades](02_calcul_derivades.md) — derivades de les funcions elementals, regles d'operació, regla de la cadena, funcions compostes, domini de la derivada, derivades successives.
 - [Recta tangent i recta normal](03_recta_tangent.md) — equació de la tangent, pendent i angle, tangents horitzontals, tangent paral·lela a una recta, recta normal, aproximació lineal.
 - [Monotonia i extrems relatius](04_monotonia_extrems.md) — creixement i decreixement, signe de la derivada, extrems relatius, punts crítics, problemes amb paràmetres, extrems absoluts en un interval tancat.
+- [Curvatura i punts d'inflexió](05_curvatura_inflexio.md) — funcions còncaves i convexes, derivada segona, punts d'inflexió, criteri de la derivada segona per als extrems, problemes amb paràmetres.

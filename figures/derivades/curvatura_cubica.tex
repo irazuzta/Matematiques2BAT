@@ -1,0 +1,13 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-2, xmax=2, ymin=-4, ymax=4, xtick={-1,1}, ytick={-3,-2,-1,1,2,3}]
+  \addplot[vermell, thick, domain=0.3:1.8, samples=2] {3*x-2};
+  \addplot[vermell, thick, domain=-1.8:-0.3, samples=2] {3*x+2};
+  \addplot[vermell, thick, dashed, domain=-0.8:0.8, samples=2] {0};
+  \addplot[blau, very thick, domain=-1.6:1.6, samples=150] {x^3};
+  \punt{1}{1}
+  \punt{-1}{-1}
+  \punt{0}{0}
+  \node[anchor=north] at (axis cs:1.3,-1.6) {còncava $\smile$};
+  \node[anchor=south] at (axis cs:-1.3,1.6) {convexa $\frown$};
+\end{axis}
+\end{tikzpicture}
