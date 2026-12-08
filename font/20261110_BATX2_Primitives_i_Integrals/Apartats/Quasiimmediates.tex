@@ -1,0 +1,303 @@
+\section{Integrals quasi-immediates}
+
+Fins ara hem après a integrar funcions on la variable era simplement $x$. Tanmateix, la majoria de funcions que trobarem són compostes. Per resoldre-les, només cal recordar la \textbf{regla de la cadena} de la derivació:
+\[ [F(u(x))]' = F'(u(x)) \cdot u'(x) \]
+
+Si llegim aquesta igualtat de dreta a esquerra, obtenim la regla fonamental per a les integrals quasi-immediates.
+
+\caixa{prop}{Regla de la cadena inversa}{
+Si $F(x)$ és una primitiva de $f(x)$, aleshores:
+\[ \int f(u(x)) \cdot u'(x) \, dx = F(u(x)) + C \]
+}
+
+\subsection{Taula de funcions compostes}
+
+\begin{center}
+\begin{NiceTabular}{X[c,m]X[c,m]}[width=\linewidth, hvlines, cell-space-limits=4pt]
+    \CodeBefore \rowcolor{LiniaDefinicio!15}{1} \Body
+    \textbf{Tipus} & \textbf{Estructura quasi-immediata} \\
+    Potencial & $\displaystyle \int u^n \cdot u' \, dx = \frac{u^{n+1}}{n+1} + C \quad (n \neq -1)$ \\
+    Logarítmic & $\displaystyle \int \frac{u'}{u} \, dx = \ln{|u|} + C$ \\
+    Exponencial & $\displaystyle \int \e^u \cdot u' \, dx = \e^u + C$ \\
+    Trigonomètric & $\displaystyle \int u' \cdot \cosinus[u]  \, dx = \sinus[u] + C$ \\
+    Trigonomètric & $\displaystyle \int u' \cdot \sinus[u] \, dx = -\cosinus[u] + C$ \\
+\end{NiceTabular}
+\end{center}
+
+\subsection{Exemples d'aplicació}
+
+Reprenguem l'exemple \ref{ex:int_binomi} del binomi de la pàgina \pageref{ex:int_binomi} que havíem resolt anteriorment desenvolupant el producte notable. Ara veurem com la regla de la cadena inversa ens estalvia feina algebraica.
+
+\caixa{ex}{El binomi revisitat}{
+Calcular la integral $\int (x+3)^2 \, dx$ sense desenvolupar el quadrat.
+\solucio{
+\begin{enumerate}
+    \item Identifiquem la funció interna: $u(x) = x+3$.
+    \item La seva derivada és $u'(x) = 1$.
+    \item Com que el factor $1$ ja hi és (encara que no es vegi), tenim l'estructura $\int u^2 \cdot u' \, dx$:
+\[ \int (x+3)^2 \, dx = \int \underbrace{(x+3)^2}_{u(x)^2} \cdot \underbrace{1}_{u'(x)} \, dx = \mathbf{\frac{(x+3)^3}{3} + C} \]
+\end{enumerate}
+}
+}
+
+\notaLateral[6]{Són iguals?}{Si desenvolupéssim $\frac{(x+3)^3}{3}$, obtindríem 
+\[ \frac{x^3}{3} + 3x^2 + 9x + 9 \] 
+El resultat de l'exemple \ref{ex:int_binomi} era $\frac{x^3}{3} + 3x^2 + 9x$. Observeu que només es diferencien en el nombre $9$, que queda absorbit per la constant $C$.}
+
+\caixa{ex}{Ajust de constants}{
+Calcular la integral $\int \e^{5x} \, dx$.
+\solucio{
+\begin{enumerate}
+    \item Identifiquem la funció interna (l'exponent): $u(x) = 5x$.
+    \item La seva derivada és $u'(x) = 5$.
+    \item Com que ens falta aquest $5$ multiplicant, l'introduïm a dins i el compensem a fora amb el seu invers ($1/5$):
+\[ \int \e^{5x} \, dx = \frac{1}{5} \int \underbrace{\e^{5x}}_{\e^{u(x)}} \cdot \underbrace{5}_{u'(x)} \, dx = \mathbf{\frac{1}{5} \e^{5x} + C} \]
+\end{enumerate}
+}
+}
+
+\begin{center}
+\begin{tikzpicture}[scale=1, >=stealth]
+    % Definim el mateix estil per als blocs
+    \tikzset{bloc/.style={
+        draw, 
+        rounded corners, 
+        align=center, 
+        text width=2.4cm, 
+        inner sep=5pt, 
+        font=\footnotesize
+    }}
+
+    % Nodes principals
+    \node[bloc, fill=Grey1!10] (A) at (0,0) {Identificar la\\funció interna $u$};
+    \node[bloc, fill=Blue1!10] (B) at (4,0) {Buscar o ajustar\\la derivada $u'$};
+    \node[bloc, fill=Green1!10] (C) at (8,0) {Aplicar fórmula\\de la taula};
+    
+    % Fletxes de flux superiors
+    \draw[->, thick] (A) -- (B) node[midway, above, font=\tiny, align=center] {Derivar $u$};
+    \draw[->, thick] (B) -- (C) node[midway, above, font=\tiny, align=center] {Integrar};
+    
+    % Exemple 1: El binomi
+    \node[font=\tiny] at (0,-1.2) {$\displaystyle (x+3)^2$};
+    \draw[|->] (1.2,-1.2) -- (2.8,-1.2) 
+        node[midway, above, font=\tiny] {$u(x)=x+3$} 
+        node[midway, below, font=\tiny] {$u'(x)=1$};
+    \node[font=\tiny] at (4,-1.2) {$\displaystyle \mathbf{\frac{1}{1}} \int (x+3)^2 \cdot \mathbf{1} \, dx$};
+    \draw[|->] (5.2,-1.2) -- (6.8,-1.2);
+    \node[font=\tiny] at (8,-1.2) {$\displaystyle \frac{(x+3)^3}{3} + C$};
+
+    % Exemple 2: L'exponencial
+    \node[font=\tiny] at (0,-2.6) {$\displaystyle \e^{5x}$};
+    \draw[|->] (1.2,-2.6) -- (2.8,-2.6) 
+        node[midway, above, font=\tiny] {$u(x)=5x$} 
+        node[midway, below, font=\tiny] {$u'(x)=5$};
+    \node[font=\tiny] at (4,-2.6) {$\displaystyle \mathbf{\frac{1}{5}} \int \e^{5x} \cdot \mathbf{5} \, dx$};
+    \draw[|->] (5.2,-2.6) -- (6.8,-2.6);
+    \node[font=\tiny] at (8,-2.6) {$\displaystyle \frac{1}{5} \e^{5x} + C$};
+
+    % Exemple 3: El logaritme
+    \node[font=\tiny] at (0,-4) {$\displaystyle \frac{x^2}{x^3-1}$};
+    \draw[|->] (1.2,-4) -- (2.8,-4) 
+        node[midway, above, font=\tiny] {$u(x)=x^3-1$} 
+        node[midway, below, font=\tiny] {$u'(x)=3x^2$};
+    \node[font=\tiny] at (4,-4) {$\displaystyle \mathbf{\frac{1}{3}} \int \frac{\mathbf{3} x^2}{x^3-1} \, dx$};
+    \draw[|->] (5.2,-4) -- (6.8,-4);
+    \node[font=\tiny] at (8,-4) {$\displaystyle \frac{1}{3} \ln{|x^3-1|} + C$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Canvis de variable per a quasi-immediates}
+
+En aquesta subsecció donarem una alternativa a la metodologia exposada anteriorment i que tindrà com a avantatge que no caldrà «compensar» constants. Aquesta és una alternativa més sistemàtica: fer un canvi de variable formal per aïllar el diferencial $dx$.
+
+\subsubsection{El fonament geomètric dels diferencials}
+
+Abans d'aplicar el mètode de canvi de variable, és fonamental entendre per què podem tractar els símbols $dx$ i $du$ com si fossin quantitats algebraiques i no només «etiquetes» de la integral.
+
+\caixa{prop}{La proporcionalitat de la tangent}{
+Si observem l'equació de la \textbf{recta tangent} $r(x)$ a la gràfica d'una funció $u(x)$ en un punt $a$:
+\[ r(x) - u(a) = u'(a) \cdot (x - a) \]
+Podem aïllar la derivada per observar que és la constant de proporcionalitat entre l'ascens de la recta i l'avanç horitzontal:
+\[ u'(a) = \frac{r(x) - u(a)}{x - a} \]
+El que ens diu aquesta expressió és que, sobre la recta, la proporció entre el creixement vertical i l'horitzontal és \textbf{sempre la mateixa}, independentment de la distància que ens separem de $a$. Anomenem \textbf{diferencials} a aquestes diferències sobre la tangent:
+\begin{itemize}
+    \item $dx = x - a$ (increment horitzontal)
+    \item $du = r(x) - u(a)$ (increment vertical sobre la tangent)
+\end{itemize}
+Com que $du$ i $dx$ representen longituds de segments del triangle de proporcionalitat de la tangent, es poden manipular com a nombres reals:
+\[ u'(a) = \frac{du}{dx} \implies \mathbf{du = u'(a) \cdot dx} \quad \text{o bé} \quad \mathbf{dx = \frac{du}{u'(a)}} \]
+}
+
+\notaLateral[7.15]{Rigor enfront pràctica}{Com es veu al gràfic, l'increment real de la funció ($\Delta u$) i el diferencial ($du$) no són iguals. Tanmateix, el càlcul integral treballa en el \textbf{límit} quan l'amplada de l'interval es fa infinitament petita ($dx \to 0$). En aquest instant, la corba i la tangent es fonen, l'error desapareix i podem considerar que $\Delta u = du$.}
+
+Mirem-ho gràficament per entendre la diferència entre l'increment real i el diferencial:
+
+\begin{center}
+\begin{tabular}{cc}
+\textbf{Cas 1: Pendent constant (funció lineal)} & \textbf{Cas 2: Pendent variable (corba)} \\
+\begin{tikzpicture}[scale=1.2, >=stealth, font=\footnotesize]
+    % Eixos
+    \draw[->] (-0.5,0) -- (3.5,0) node[right] {$x$};
+    \draw[->] (0,-0.5) -- (0,3) node[above] {$y$};
+    
+    % Funció lineal y = 0.8x + 0.5
+    \draw[thick, Blue1] (-0.5, 0.1) -- (3.2, 3.06) node[right] {$u(x) \text{ (recta)}$};
+    
+    % Punts P i Q
+    \coordinate (P) at (1, 1.3);
+    \coordinate (Q) at (2.5, 2.5);
+    \coordinate (R) at (2.5, 1.3); % Vèrtex del triangle
+    
+    % Triangle de diferencials
+    \draw[dashed] (P) -- (R) node[midway, below] {$dx = \Delta x$};
+    \draw[dashed] (Q) -- (R) node[midway, right] {$dy = \Delta y$};
+    
+    % Punts
+    \filldraw (P) circle (1.5pt) node[above left] {$P$};
+    \filldraw (Q) circle (1.5pt) node[above right] {$Q$};
+    
+    % Angle
+    \draw (1.4, 1.3) arc (0:38.6:0.4);
+    \node at (1.6, 1.5) {$\alpha$};
+    \node[below, text width=6cm, align=center, font=\tiny] at (1.5,-0.5) {En una recta, l'increment real ($\Delta y$) coincideix amb el diferencial ($dy$).\\ $u' = \tan(\alpha) = \frac{dy}{dx}$};
+\end{tikzpicture}
+&
+\begin{tikzpicture}[scale=1.2, >=stealth, font=\footnotesize]
+    % Eixos
+    \draw[->] (-0.5,0) -- (3.5,0) node[right] {$x$};
+    \draw[->] (0,-0.5) -- (0,4) node[above] {$y$};
+    
+    % Funció corba (paràbola) y = 0.3x^2 + 0.5
+    \draw[thick, Blue1, domain=0:3.3] plot (\x, {0.3*\x*\x + 0.5}) node[right] {$u(x)$};
+    
+    % Coordenades clau
+    \coordinate (P) at (1.5, {0.3*1.5*1.5 + 0.5});
+    \coordinate (Q_real) at (2.8, {0.3*2.8*2.8 + 0.5});
+    \coordinate (Q_tan) at (2.8, {0.9*2.8 - 0.175});
+    \coordinate (R) at (2.8, 1.175);
+    
+    % Recta tangent en P
+    \draw[thick, Red1] (0.5, 0.275) -- (3.4, 2.885) node[right] {Tangent};
+    
+    % 1. Pas horitzontal dx
+    \draw[dashed] (P) -- (R) node[midway, below] {$dx = \Delta x$};
+    
+    % 2. Increment REAL (Delta u)
+    \coordinate (P_Delta_top) at (1.5, 2.852); 
+    \draw[<->, Blue1, thick] (P) -- (P_Delta_top) node[midway, left] {$\Delta u \text{ (real)}$};
+    \draw[dashed, Blue1] (P_Delta_top) -- (Q_real);
+
+    % 3. Increment DIFERENCIAL (du)
+    \draw[dashed] (R) -- (Q_tan);
+    \draw[<->, Red1, thick] ($(R)+(0.15,0)$) -- ($(Q_tan)+(0.15,0)$) node[midway, right] {$\mathbf{du} \text{ (tangent)}$};
+
+    % Punts
+    \filldraw (P) circle (1.2pt) node[above left, xshift=-2pt] {$P$};
+    \filldraw[Blue1] (Q_real) circle (1.2pt) node[above right] {$Q$};
+    \filldraw[Red1] (Q_tan) circle (1.2pt);
+    
+    % Nota inferior
+    \node[below, text width=6cm, align=center, font=\tiny] at (1.5,-0.7) {
+        $\Delta u$ és l'ascens real de la corba des de P. \\
+        $du$ és l'ascens aproximat seguint la tangent.
+    };
+\end{tikzpicture}
+\end{tabular}
+\end{center}
+
+Quan fem una integral, estem sumant trossos infinitament petits. En aquest límit microscòpic, la corba i la tangent són indistingibles, i per això podem substituir l'increment real $\Delta u$ pel diferencial $du$ sense cometre error.
+
+\subsubsection{Aplicació del mètode}
+
+Ara que sabem que $dx = \frac{du}{u'}$ és una relació geomètrica vàlida en el límit, podem aplicar el mètode mecànicament.
+
+\caixa{prop}{Pas a pas del canvi de variable}{
+\begin{enumerate}
+    \item \textbf{Triar:} S'anomena $u$ a la funció interna.
+    \item \textbf{Diferenciar:} Calculem la derivada $u'$ i aïllem $dx$ fent servir la relació de la tangent:
+    \[ dx = \frac{du}{u'} \]
+    \item \textbf{Substituir:} Canviem la funció i el diferencial a la integral. Les constants se simplificaran.
+    \item \textbf{Desfer:} Un cop integrat en $u$, tornem a posar la variable original $x$.
+\end{enumerate}
+}
+
+\caixa{ex}{El binomi amb canvi de variable}{
+Calcular $\int (x+3)^2 \, dx$ fent el canvi $u = x+3$.
+\solucio{
+\begin{itemize}
+    \item Fem el canvi: $u = x+3$.
+    \item Derivem: $\frac{du}{dx} = 1 \implies \mathbf{dx = du}$.
+    \item Substituïm: $\int (x+3)^2 \, dx = \int u^2 \, du$.
+    \item Integrem i desfem el canvi: $\frac{u^3}{3} + C = \mathbf{\frac{(x+3)^3}{3} + C}$.
+\end{itemize}
+}
+}
+
+\notaLateral[-.5]{Autogestió}{Fixa't que amb el canvi de variable, la fracció $\frac{1}{5}$ apareix automàticament en substituir $dx$, sense haver de pensar a compensar res.}
+
+\caixa{ex}{L'exponencial amb canvi de variable}{
+Calcular $\int \e^{5x} \, dx$ fent el canvi $u = 5x$.
+\solucio{
+\begin{itemize}
+    \item Canvi: $u = 5x$.
+    \item Diferencial: $\frac{du}{dx} = 5 \implies \mathbf{dx = \frac{du}{5}}$.
+    \item Substituïm: $\int \e^{5x} \, dx = \int \e^u \cdot \mathbf{\frac{du}{5}} = \frac{1}{5} \int \e^u \, du$.
+    \item Resultat: $\frac{1}{5} \e^u + C = \mathbf{\frac{1}{5} \e^{5x} + C}$.
+\end{itemize}
+}
+}
+
+En integrals més complexes, no només hem d'ajustar constants, sinó que la pròpia estructura de la integral ja conté part de la derivada que necessitem. El mètode del canvi de variable brilla aquí, ja que el diferencial s'encarrega d'«absorbir» les variables que semblen sobrar.
+
+\caixa{ex}{Integració de $x \e^{x^2+1}$}{
+Calcular la integral $\displaystyle \int x \e^{x^2+1} \, dx$ mitjançant el tractament formal dels diferencials (canvi de variable).
+\solucio{
+\begin{enumerate}
+    \item \textbf{Triem la funció interna:} Anomenem $u$ a l'exponent, $u = x^2 + 1$.
+    \item \textbf{Calculem la relació entre diferencials:} 
+    \[ \frac{du}{dx} = 2x \implies du = 2x \, dx \]
+    \item \textbf{Ajustem la integral:} Fixa't que a la nostra integral tenim els elements $x$ i $dx$. Els podem agrupar i veure què valen en funció de $du$:
+    \[ \mathbf{x \, dx = \frac{1}{2} du} \]
+    \item \textbf{Substituïm a la integral original:}
+    \[ \int \e^{\mathbf{x^2+1}} \cdot \mathbf{x \, dx} = \int \e^u \cdot \mathbf{\frac{1}{2} du} \]
+    \item \textbf{Integrem i desfem el canvi:} Traiem la constant fora i apliquem la integral immediata de l'exponencial:
+    \[ \frac{1}{2} \int \e^u \, du = \frac{1}{2} \e^u + C \implies \mathbf{\frac{1}{2} \e^{x^2+1} + C} \]
+\end{enumerate}
+}
+}
+
+\subsection{Activitats de consolidació}
+
+\begin{questions}[resume]
+    \item Identifiqueu la funció interna $u(x)$, la seva derivada $u'(x)$ i ajusteu la constant quan sigui necessari per calcular les integrals quasi-immediates de tipus potencial:
+    \begin{questions}
+        \item $\displaystyle \int (2x+5)^4 \, dx$
+        \item $\displaystyle \int 3x^2 (x^3 - 1)^5 \, dx$
+        \item $\displaystyle \int x \sqrt{x^2+1} \, dx$
+        \item $\displaystyle \int \sinus[x] \cosinus[x][3] \, dx$
+    \end{questions}
+
+    \item Calculeu les integrals quasi-immediates següents de tipus logarítmic ($\int \frac{u'}{u} \, dx = \ln{|u|} + C$):
+    \begin{questions}
+        \item $\displaystyle \int \frac{3}{5x+1} \, dx$
+        \item $\displaystyle \int \frac{x}{x^2+4} \, dx$
+        \item $\displaystyle \int \frac{\e^x}{\e^x+2} \, dx$
+        \item $\displaystyle \int \frac{\cosinus[x]}{\sinus[x]} \, dx$
+    \end{questions}
+
+    \item Apliqueu la regla de la cadena inversa per calcular integrals de tipus exponencial i trigonomètric:
+    \begin{questions}
+        \item $\displaystyle \int \e^{7x} \, dx$
+        \item $\displaystyle \int x \e^{x^2} \, dx$
+        \item $\displaystyle \int \cosinus[3x-2] \, dx$
+        \item $\displaystyle \int x \sinus[5x^2] \, dx$
+    \end{questions}
+
+    \item Utilitzeu el mètode de canvi de variable de manera formal (definint $u$ i aïllant el diferencial $dx$) per resoldre les integrals següents:
+    \begin{questions}
+        \item $\displaystyle \int \frac{1}{x \sqrt{\ln x}} \, dx \quad \text{amb } u = \ln x$
+        \item $\displaystyle \int \frac{\e^{\tangent[x]}}{\cosinus[x][2]} \, dx \quad \text{amb } u = \tangent[x]$
+        \item $\displaystyle \int \frac{x}{\sqrt{1-x^2}} \, dx \quad \text{amb } u = 1-x^2$
+    \end{questions}
+\end{questions}
+

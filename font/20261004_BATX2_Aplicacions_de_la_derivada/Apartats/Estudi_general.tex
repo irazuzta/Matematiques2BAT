@@ -1,0 +1,591 @@
+\section{Estudi general d'una funció}
+
+\subsection{Requisits previs: Domini i Continuïtat}\label{sec:requisits_derivabilitat}
+
+Abans de començar l'estudi general d'una funció, és crucial establir els fonaments. L'estudi del \textbf{domini} i la \textbf{continuïtat} és el pas 0, ja que la derivabilitat (i, per tant, la monotonia i la curvatura) depèn completament d'aquests dos conceptes. En aquesta secció, desmuntarem dos dels errors més comuns en l'anàlisi de funcions.
+
+Tal com vàrem veure el curs passat, tota funció derivable en un punt és contínua. La conseqüència més important d'aquest teorema és el seu contrarecíproc:
+\begin{center}
+    \textit{Si una funció \textbf{no} és contínua en $x=a$, aleshores \textbf{no} és derivable en $x=a$.}
+\end{center}
+
+Cal tenir aquest fet present ja que, molts cops, es tendeix a aplicar les taules i regles de derivació "a cegues" sense tenir en compte que tenen restriccions que es donen per suposat. Això pot portar, en alguns casos, a fets aparentment paradoxals.
+
+És important tenir present sempre que les regles de derivació (taules de derivades immediates, quasi-immediates, etc.) són només dreceres que deriven directament de la definició de derivada, la qual depèn intrínsecament de l'existència d'un límit.
+
+\caixa{exemple}{Anàlisi en un punt de trencament (Discontinuïtat)}{\label{ex:derivada_discontinua}
+    Considerem la funció $f(x) = \begin{cases} x^2 & \text{si } x \le 0 \\ x^2+1 & \text{si } x > 0 \end{cases}$
+    
+    Si mirem les regles de derivació a cegues, podríem pensar que $f'(x)=2x$ per a tot $x \in \mathbb{R}$, incloent $x=0$, ja que les derivades dels trossos coincideixen.
+    
+    Això és \textbf{FALS}. L'error és ignorar la continuïtat.
+    \begin{itemize}
+        \item $\lim_{x\to 0^-} f(x) = 0^2 = 0$.
+        \item $\lim_{x\to 0^+} f(x) = 0^2+1 = 1$.
+    \end{itemize}
+    Com que la funció té una discontinuïtat de salt en $x=0$, el teorema ens assegura que \textbf{no és derivable en $x=0$}.
+    
+    Si apliquem la definició de derivada (amb $f(0)=0$), ho corroborem:
+    \begin{itemize}
+        \item $f'(0^-) = \lim_{h\to 0^-}\frac{f(0+h)-f(0)}{h} = \lim_{h\to 0^-}\frac{h^2-0}{h} = \lim_{h\to 0^-} h = 0$.
+        \item $f'(0^+) = \lim_{h\to 0^+}\frac{f(0+h)-f(0)}{h} = \lim_{h\to 0^+}\frac{(h^2+1)-0}{h} = \lim_{h\to 0^+}\left(h+\frac{1}{h}\right) = +\infty$.
+    \end{itemize}
+    Com que els límits no coincideixen (un és 0 i l'altre és infinit), la funció no és derivable.
+}
+
+\caixa{prop}{Test de derivabilitat en un punt de contacte $a$}{\label{test:derivabilitat_trossos}
+    Per comprovar si una funció a trossos és derivable en un punt de contacte $x=a$, cal seguir dos passos:
+    \begin{enumerate}
+        \item \textbf{Continuïtat:} Comprovar que $f$ és contínua en $a$. 
+        (\textit{Si no és contínua, parem: \textbf{no} és derivable.})
+
+        \item \textbf{Derivades laterals:} Només si $f$ és contínua, calculem els límits laterals de la derivada i veiem si coincideixen:
+        \[
+            f'(a^-) = \lim_{x \to a^-} f'(x) \qquad \text{i} \qquad f'(a^+) = \lim_{x \to a^+} f'(x)
+        \]
+        Si $f'(a^-) = f'(a^+)$, la funció és derivable en $a$. Si són diferents, té un punt angulós.
+    \end{enumerate}
+}
+\notaLateral[0]{Exemple de punt angulós}{
+    La funció $f(x)=|x|$ és contínua en $x=0$.
+    Però $f'(0^-) = -1$ i $f'(0^+) = 1$. Com que no coincideixen, no és derivable en $x=0$.
+}
+
+L'altre fet clau és que el domini de $f'$ serà sempre, com a molt, tan gran com el domini de $f$.
+\[ D(f') \subseteq D(f) \]
+
+\caixa{exemple}{Domini de $f$ vs. Domini de $f'$}{\label{ex:domini_ln}
+    Cal evitar caure en errors en calcular el domini de la derivada mirant només la seva fórmula final.
+    
+    \textbf{Cas 1: $f(x) = \ln{x}$}
+    \begin{itemize}
+        \item \textbf{Domini $D(f)$:} La funció $f$ només existeix si $x>0$. $D(f) = (0, +\infty)$.
+        \item \textbf{Derivada $f'(x)$:} $f'(x) = \frac{1}{x}$.
+        \item \textbf{Domini $D(f')$:} Tot i que la fórmula $\frac{1}{x}$ existeix per a $x<0$, la funció $f$ no. Per tant, la derivada només pot existir on existeix $f$.
+        $D(f') = (0, +\infty)$.
+    \end{itemize}
+
+    \textbf{Cas 2: $g(x) = \ln{|x|}$}
+    \begin{itemize}
+        \item \textbf{Domini $D(g)$:} La funció $g$ existeix sempre que $|x|>0$, és a dir, $x \ne 0$. $D(g) = \mathbb{R} - \{0\}$.
+        \item \textbf{Derivada $g'(x)$:} $g'(x) = \frac{1}{x}$.
+        \item \textbf{Domini $D(g')$:} Com que $g$ existeix a $\mathbb{R} - \{0\}$, la seva derivada $\frac{1}{x}$ també pot existir-hi.
+        $D(g') = \mathbb{R} - \{0\}$.
+    \end{itemize}
+}
+
+\notaLateral[5]{Derivada de $\ln{|x|}$}{
+    Per derivar $g(x)=\ln{|x|}$, la definim a trossos:
+    $g(x) = \begin{cases} \ln(-x) & \text{si } x < 0 \\ \ln{x} & \text{si } x > 0 \end{cases}$
+    
+    Derivant (amb regla de la cadena):
+    $g'(x) = \begin{cases} \frac{1}{-x}\cdot(-1) = \frac{1}{x} & \text{si } x < 0 \\ \frac{1}{x} & \text{si } x > 0 \end{cases}$
+    
+    Per tant, $g'(x)=\frac{1}{x}$ per a tot $x \ne 0$. Això serà clau en el tema d'integrals.
+}
+
+Observem que en aquests dos casos, els punts on $f$ o $g$ no són derivables (tot $x \le 0$ per a $f$, i $x=0$ per a $g$) són punts on la funció original tampoc no era contínua. Això impossibilita la derivabilitat. De fet, no té sentit, en el cas de $f(x)=\ln{x}$, ni considerar la funció en $a \le 0$; no és que els límits de la derivada fallin, sinó que la pròpia definició de derivada no es pot ni aplicar.
+
+\subsection{Resum dels resultats presentats anteriorment}
+
+\caixa{resultat}{Resum d'interpretació de les derivades}{\label{caixa:resum_derivades}
+    Abans de fer l'estudi complet, és útil tenir un resum del significat de cada nivell d'informació:
+    
+    \textbf{Nivell $f(x)$ (La Funció: Posició)}
+    \begin{itemize}
+        \item $f(a) = k \implies$ La funció passa pel punt $(a, k)$.
+        \item $f(0) \implies$ Tall amb l'eix Y.
+        \item $f(x) = 0 \implies$ Talls amb l'eix X.
+    \end{itemize}
+
+    \textbf{Nivell $f'(x)$ (La 1a Derivada: Monotonia i Pendent)}
+    \begin{itemize}
+        \item $f'(a) = m \implies$ El pendent de la tangent en $x=a$ és $m$.
+        \item $f'(x) > 0 \implies$ $f$ és Creixent ($\nearrow$) en aquell interval.
+        \item $f'(x) < 0 \implies$ $f$ és Decreixent ($\searrow$) en aquell interval.
+        \item $f'(a) = 0 \implies$ Punt crític. La tangent és horitzontal. \textbf{Candidat} a màxim o mínim.
+    \end{itemize}
+
+    \textbf{Nivell $f''(x)$ (La 2a Derivada: Curvatura)}
+    \begin{itemize}
+        \item $f''(x) > 0 \implies$ $f$ és Còncava ($\smile$) en aquell interval.
+        \item $f''(x) < 0 \implies$ $f$ és Convexa ($\frown$) en aquell interval.
+        \item $f''(a) = 0 \implies$ \textbf{Candidat} a punt d'inflexió.
+    \end{itemize}
+
+    \textbf{Combinacions Clau (Criteris)}
+    \begin{itemize}
+        \item \textbf{Extrem (Criteri 2a Derivada):}
+        Si $f'(a) = 0$ i $f''(a) > 0 \implies$ Hi ha un \textbf{Mínim} en $a$ (és $\smile$).
+        
+        \item \textbf{Extrem (Criteri 2a Derivada):}
+        Si $f'(a) = 0$ i $f''(a) < 0 \implies$ Hi ha un \textbf{Màxim} en $a$ (és $\frown$).
+        
+        \item \textbf{Punt d'Inflexió (PI):}
+        Si $f''(a) = 0$ \textbf{i} $f''$ canvia de signe a banda i banda de $a$.
+        
+        \item \textbf{Inflexió amb Tangent Horitzontal (PIH):}
+        Si $f'(a) = 0$ \textbf{i} $f''(a) = 0$ \textbf{i} $f''$ canvia de signe a $a$.
+    \end{itemize}
+}
+
+Com a eina de consulta ràpida, la taula següent resumeix les condicions locals en un punt $a$ (on $f$ és derivable tants cops com calgui).
+
+\begin{landscape}
+\begin{center}
+\captionof{table}{Taula resum de l'anàlisi local en un punt $a$.}
+\label{tab:resum_analisi_local}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.5}
+\begin{adjustbox}{max width=\linewidth}
+\begin{NiceTabular}
+    [code-before = {\arrayrulecolor{TaulaPropRule}}, rules/width=0.8pt]
+    {>{\centering\arraybackslash}m{7cm} >{\centering\arraybackslash}m{10cm} >{\centering\arraybackslash}m{10cm} >{\centering\arraybackslash}m{3cm}}
+\toprule
+\rowcolor{TaulaPropHdr} \textbf{Concepte} & \textbf{Condició(ns) en $a$} & \textbf{Conclusió} & \textbf{Símbol} \\
+\midrule
+
+% --- Bloc f(x) ---
+\rowcolor{TaulaPropBandPos}
+Tall Eix Y & $a=0$ & Passa per $(0, f(0))$ & -- \\
+\rowcolor{TaulaPropBandNeg}
+Tall Eix X & $f(a)=0$ & Passa per $(a, 0)$ & -- \\
+\midrule
+
+% --- Bloc f'(x) ---
+\rowcolor{TaulaPropBandPos}
+Monotonia & $f'(a) > 0$ & $f$ és creixent en $a$ & $\nearrow$ \\
+\rowcolor{TaulaPropBandNeg}
+Monotonia & $f'(a) < 0$ & $f$ és decreixent en $a$ & $\searrow$ \\
+\midrule
+
+% --- Bloc f''(x) ---
+\rowcolor{TaulaPropBandPos}
+Curvatura & $f''(a) > 0$ & $f$ és Còncava en $a$ & $\smile$ \\
+\rowcolor{TaulaPropBandNeg}
+Curvatura & $f''(a) < 0$ & $f$ és Convexa en $a$ & $\frown$ \\
+\midrule
+
+% --- Bloc Combinat (Extrems) ---
+\rowcolor{TaulaPropBandPos}
+\Block{2-1}{Extrems Relatius \\ (Criteri 2a Derivada)}
+& $f'(a) = 0$ \textbf{i} $f''(a) > 0$ & \textbf{Mínim Relatiu} en $(a, f(a))$ & $\simbMin$ \\
+\rowcolor{TaulaPropBandPos}
+& $f'(a) = 0$ \textbf{i} $f''(a) < 0$ & \textbf{Màxim Relatiu} en $(a, f(a))$ & $\simbMax$ \\
+\rowcolor{TaulaPropBandNeg}
+\Block{2-1}{Extrems Relatius \\ (Criteri 1a Derivada)}
+& $f'(a) = 0$ \textbf{i} $f'$ canvia de $(-)$ a $(+)$ a $a$ & \textbf{Mínim Relatiu} en $(a, f(a))$ & $\simbMin$ \\
+\rowcolor{TaulaPropBandNeg}
+& $f'(a) = 0$ \textbf{i} $f'$ canvia de $(+)$ a $(-)$ a $a$ & \textbf{Màxim Relatiu} en $(a, f(a))$ & $\simbMax$ \\
+\midrule
+
+% --- Bloc Combinat (Inflexions) ---
+\rowcolor{TaulaPropBandPos}
+Punt d'Inflexió (PI)
+& $f''(a) = 0$ \textbf{i} $f''$ canvia de signe a $a$
+& \textbf{Punt d'Inflexió} en $(a, f(a))$
+& $\simbInfCreix$ o $\simbInfDec$ \\ 
+\rowcolor{TaulaPropBandNeg}
+Punt d'Inflexió de Tangent Horitzontal (PIH)
+& $f'(a) = 0$ \textbf{i} $f''(a) = 0$ \textbf{i} $f''$ canvia de signe a $a$
+& \textbf{PIH} en $(a, f(a))$ & $\simbInfHorC$ o $\simbInfHorD$ \\
+\bottomrule
+
+\end{NiceTabular}
+\end{adjustbox}
+\end{center}
+\end{landscape}
+
+\subsection{Exemple d'estudi complet (Funció Polinòmica)}
+
+Analitzem i representem gràficament la funció $f(x) = x^4 - x^3$.
+
+\begin{enumerate}
+    \item \textbf{Domini i Continuïtat:}
+    És una funció polinòmica, per tant:
+    $D(f) = \mathbb{R}$.
+    La funció és contínua a tot $\mathbb{R}$.
+    
+    \item \textbf{Talls amb els eixos:}
+    \begin{itemize}
+        \item \textbf{Eix $OY$} ($x=0$): $f(0) = 0^4 - 0^3 = 0$. Punt $\mathbf{(0, 0)}$.
+        \item \textbf{Eix $OX$} ($f(x)=0$): $x^4 - x^3 = 0 \implies x^3(x-1) = 0$.
+        Solucions: $x=0$ (multiplicitat 3) i $x=1$ (simple).
+        Punts $\mathbf{(0, 0)}$ i $\mathbf{(1, 0)}$.
+    \end{itemize}
+    
+    \item \textbf{Simetries i Periodicitat:}
+    $f(-x) = (-x)^4 - (-x)^3 = x^4 + x^3$.
+    Com que $f(-x) \neq f(x)$ i $f(-x) \neq -f(x)$, la funció \textbf{no és parella ni senar}. No és periòdica.
+    
+    \item \textbf{Comportament asimptòtic:}
+    És un polinomi. No té cap tipus d'asímptota (Vertical, Horitzontal ni Obliqua).
+    Estudiem els límits a l'infinit:
+    \[ \lim_{x \to +\infty} (x^4 - x^3) = \lim_{x \to +\infty} x^4 = +\infty \]
+    \[ \lim_{x \to -\infty} (x^4 - x^3) = \lim_{x \to -\infty} x^4 = +\infty \]
+    (La gràfica comença a dalt a l'esquerra i acaba a dalt a la dreta).
+    
+    \item \textbf{Monotonia (Estudi $f'(x)$):}
+    \[ f'(x) = 4x^3 - 3x^2 \]
+    Busquem punts crítics ($f'(x)=0$):
+    \[ 4x^3 - 3x^2 = 0 \implies x^2(4x - 3) = 0 \]
+    Solucions: $x=0$ (doble) i $x = 3/4 = 0.75$.
+    
+    Estudiem el signe de $f'$:
+    \begin{itemize}
+        \item $(-\infty, 0)$: $f'(-1) = -4 - 3 = -7 \implies \searrow$ (Decreixent)
+        \item $(0, 0.75)$: $f'(0.5) = 4(0.125) - 3(0.25) = 0.5 - 0.75 = -0.25 \implies \searrow$ (Decreixent)
+        \item $(0.75, +\infty)$: $f'(1) = 4 - 3 = 1 \implies \nearrow$ (Creixent)
+    \end{itemize}
+    Classificació:
+    \begin{itemize}
+        \item En $x=0$, la funció decreix a banda i banda. No és un extrem relatiu.
+        \item En $x=0.75$, $f'$ canvia de $(-)$ a $(+)$. Hi ha un \textbf{Mínim Relatiu}.
+        Punt Mínim: $M = (0.75, f(0.75)) = (0.75, -0.1054...)$
+        (Valor exacte: $f(3/4) = (3/4)^4 - (3/4)^3 = \frac{81}{256} - \frac{64}{256} = -\frac{27}{256}$)
+    \end{itemize}
+    
+    \item \textbf{Curvatura (Estudi $f''(x)$):}
+    \[ f''(x) = 12x^2 - 6x \]
+    Busquem candidats a inflexió ($f''(x)=0$):
+    \[ 12x^2 - 6x = 0 \implies 6x(2x - 1) = 0 \]
+    Solucions: $x=0$ i $x = 1/2 = 0.5$.
+    
+    Estudiem el signe de $f''$ (paràbola que obre cap amunt $\smile$):
+    \begin{itemize}
+        \item $(-\infty, 0)$: $f''(-1) = 12+6 = 18 \implies \smile$ (Còncava)
+        \item $(0, 0.5)$: $f''(0.1) = 0.12 - 0.6 = -0.48 \implies \frown$ (Convexa)
+        \item $(0.5, +\infty)$: $f''(1) = 12-6 = 6 \implies \smile$ (Còncava)
+    \end{itemize}
+    Classificació:
+    Hi ha canvi de curvatura en ambdós punts.
+    \begin{itemize}
+        \item \textbf{Punt d'Inflexió} en $x=0$.
+        Punt $I_1 = (0, f(0)) = \mathbf{(0, 0)}$.
+        (Com que $f'(0)=0$ i és inflexió, és un \textbf{PIH}).
+        \item \textbf{Punt d'Inflexió} en $x=0.5$.
+        Punt $I_2 = (0.5, f(0.5)) = (0.5, -0.0625)$.
+        (Valor exacte: $f(1/2) = 1/16 - 1/8 = -1/16$)
+    \end{itemize}
+    
+    \item \textbf{Taula Resum i Esbós:}
+    Recollim tots els punts clau ($0, 0.5, 0.75$) i els talls ($1$) en una taula.
+\end{enumerate}
+
+Quadre resum d'estudi per a $f(x)=x^4-x^3$:
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.5}
+\begin{NiceTabular}
+    [width=\textwidth, code-before = {\arrayrulecolor{TaulaPropRule}}, rules/width=0.8pt]
+    {X[c, 1.5] X[c, 1.8] X[c, 1] X[c, 1.8] X[c, 1.5] X[c, 1.8] X[c, 1.5] X[c, 1.8]}
+\toprule
+\rowcolor{TaulaPropHdr}
+\textbf{$x$} & $(-\infty, 0)$ & $\mathbf{0}$ & $(0, 0.5)$ & $\mathbf{0.5}$ & $(0.5, 0.75)$ & $\mathbf{0.75}$ & $(0.75, +\infty)$ \\
+\midrule
+\rowcolor{TaulaPropBandPos}
+\textbf{Signe $f'(x)$} & $-$ & $0$ & $-$ & $-$ & $-$ & $0$ & $+$ \\
+\rowcolor{TaulaPropBandNeg}
+\textbf{Signe $f''(x)$} & $+$ & $0$ & $-$ & $0$ & $+$ & $+$ & $+$ \\
+\midrule \midrule
+\rowcolor{TaulaPropBandPos}
+\Block{2-1}{\textbf{Comp. $f(x)$}}
+& $\searrow$ & \simbInfHorD & $\searrow$ & \simbInfDec & $\searrow$ & \simbMin & $\nearrow$ \\
+\rowcolor{TaulaPropBandNeg}
+& $ \smile$ & $(0, 0)$ & $\frown$ & $(0.5, -0.06)$ & $\smile$ & $(0.75, -0.11)$ & $\smile$ \\
+\bottomrule
+\end{NiceTabular}
+\end{center}
+
+Esbós de la gràfica:
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines=middle, xlabel=$x$, ylabel=$y$,
+    xmin=-0.5, xmax=1.5, ymin=-0.2, ymax=0.5,
+    width=14cm, height=12cm,
+    legend style={at={(0.98,0.98)},anchor=north east,font=\small},
+]
+\addplot [blue, thick, domain=-0.5:1.5, samples=100] {x^4 - x^3};
+
+\addplot [only marks, mark=*, red] coordinates {
+    (0, 0)
+    (1, 0)
+    (0.5, -0.0625)
+    (0.75, -0.1054)
+};
+
+\node [above right, font=\small] at (axis cs:0,0) {(0,0)};
+\node [above right, font=\small] at (axis cs:1.01,0) {(1,0)};
+\node [left, font=\small] at (axis cs:0.5,-0.0725) {(0.5, -0.06)};
+\node [below right, font=\small] at (axis cs:0.75,-0.1054) {(0.75, -0.11)};
+
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\subsection{Exemple d'estudi complet (Funció Racional)}
+
+Analitzem i representem gràficament la funció $f(x) = \dfrac{x^2-1}{x^2-4}$.
+
+\begin{enumerate}
+    \item \textbf{Domini i Continuïtat:}
+    És una funció racional. El domini exclou els zeros del denominador.
+    $x^2-4 = 0 \implies x = \pm 2$.
+    $D(f) = \mathbb{R} - \{-2, 2\}$.
+    La funció és contínua a tot el seu domini. Té discontinuïtats infinites (Asímptotes Verticals) en $x=-2$ i $x=2$.
+    
+    \item \textbf{Talls amb els eixos:}
+    \begin{itemize}
+        \item \textbf{Eix $OY$} ($x=0$): $f(0) = \dfrac{0-1}{0-4} = \dfrac{1}{4}$. Punt $\mathbf{(0, 0.25)}$.
+        \item \textbf{Eix $OX$} ($f(x)=0$): $\dfrac{x^2-1}{x^2-4} = 0 \implies x^2-1 = 0 \implies x = \pm 1$.
+        Punts $\mathbf{(-1, 0)}$ i $\mathbf{(1, 0)}$.
+    \end{itemize}
+    
+    \item \textbf{Simetries i Periodicitat:}
+    \[ f(-x) = \dfrac{(-x)^2-1}{(-x)^2-4} = \dfrac{x^2-1}{x^2-4} = f(x) \]
+    Com que $f(-x) = f(x)$, la funció és \textbf{parella} (simètrica respecte l'eix $Y$).
+    No és periòdica.
+    
+    \item \textbf{Comportament asimptòtic:}
+    \begin{itemize}
+        \item \textbf{Asímptotes Verticals (AV):} Es troben en els punts que anul·len el denominador: $\mathbf{AV \text{ en } x=-2 \text{ i } x=2}$.
+        Límits laterals en $x=2$:
+        \[ \lim_{x \to 2^+} \dfrac{x^2-1}{x^2-4} = \dfrac{3}{0^+} = +\infty, \qquad \lim_{x \to 2^-} \dfrac{x^2-1}{x^2-4} = \dfrac{3}{0^-} = -\infty \]
+        Per simetria, en $x=-2$ tenim $\lim_{x \to -2^+} = -\infty$ i $\lim_{x \to -2^-} = +\infty$.
+        
+        \item \textbf{Asímptotes Horitzontals (AH):}
+        \[ \lim_{x \to \pm\infty} \dfrac{x^2-1}{x^2-4} = \lim_{x \to \pm\infty} \dfrac{x^2}{x^2} = 1 \]
+        Hi ha una $\mathbf{AH \text{ en } y=1}$.
+        
+        \item \textbf{Asímptotes Obliqües (AO):} No n'hi ha, ja que hi ha AH.
+    \end{itemize}
+    
+    \item \textbf{Monotonia (Estudi $f'(x)$):}
+    \[ f'(x) = \dfrac{(2x)(x^2-4) - (x^2-1)(2x)}{(x^2-4)^2} = \dfrac{-6x}{(x^2-4)^2} \]
+    Punts crítics ($f'(x)=0$): $-6x = 0 \implies x=0$.
+    
+    Signe de $f'$:
+    \begin{itemize}
+        \item $(-\infty, -2)$: $f'(-3) > 0 \implies \nearrow$ (Creixent)
+        \item $(-2, 0)$: $f'(-1) > 0 \implies \nearrow$ (Creixent)
+        \item $(0, 2)$: $f'(1) < 0 \implies \searrow$ (Decreixent)
+        \item $(2, +\infty)$: $f'(3) < 0 \implies \searrow$ (Decreixent)
+    \end{itemize}
+    Classificació: En $x=0$, $f'$ canvia de $(+)$ a $(-)$. Hi ha un \textbf{Màxim Relatiu} en $(0, f(0)) = \mathbf{(0, 0.25)}$.
+    
+    \item \textbf{Curvatura (Estudi $f''(x)$):}
+    \[ f''(x) = \dfrac{6(3x^2+4)}{(x^2-4)^3} \]
+    El numerador $6(3x^2+4) > 0$ sempre, per tant \textbf{no hi ha Punts d'Inflexió}.
+    
+    Signe de $f''$:
+    \begin{itemize}
+        \item $(-\infty, -2)$: $f'' > 0 \implies \smile$ (Còncava)
+        \item $(-2, 2)$: $f'' < 0 \implies \frown$ (Convexa)
+        \item $(2, +\infty)$: $f'' > 0 \implies \smile$ (Còncava)
+    \end{itemize}
+    
+    \item \textbf{Taula Resum i Esbós:}
+\end{enumerate}
+
+Quadre resum d'estudi per a $f(x)=\dfrac{x^2-1}{x^2-4}$:
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.5}
+\begin{NiceTabular}
+    [width=\textwidth, code-before = {\arrayrulecolor{TaulaPropRule}}, rules/width=0.8pt]
+    {X[c, 1.7] X[c, 2] X[c, 1.8] X[c, 2] X[c, 1] X[c, 2] X[c, 1.5] X[c, 2]}
+\toprule
+\rowcolor{TaulaPropHdr}
+\textbf{$x$} & $(-\infty, -2)$ & $\mathbf{-2}$ & $(-2, 0)$ & $\mathbf{0}$ & $(0, 2)$ & $\mathbf{2}$ & $(2, +\infty)$ \\
+\midrule
+\rowcolor{TaulaPropBandPos}
+\textbf{Signe $f'(x)$} & $+$ & \Block{1-1}{{$\nexists$}} & $+$ & $0$ & $-$ & \Block{1-1}{{$\nexists$}} & $-$ \\
+\rowcolor{TaulaPropBandNeg}
+\textbf{Signe $f''(x)$} & $+$ & \Block{1-1}{{$\nexists$}} & $-$ & $-$ & $-$ & \Block{1-1}{{$\nexists$}} & $+$ \\
+\midrule \midrule
+\rowcolor{TaulaPropBandPos}
+\Block{2-1}{\textbf{Comp. $f(x)$}}
+& $\nearrow$ & \simbAVpm & $\nearrow$ & \simbMax & $\searrow$ & \simbAVmp & $\searrow$ \\
+\rowcolor{TaulaPropBandNeg}
+& $ \smile$ & $x=-2$ & $\frown$ & $(0, 0.25)$ & $\frown$ & $x=2$ & $ \smile$ \\
+\bottomrule
+\end{NiceTabular}
+\end{center}
+
+Esbós de la gràfica:
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines=middle, xlabel=$x$, ylabel=$y$,
+    xmin=-6, xmax=6, ymin=-8, ymax=8,
+    width=14cm, height=12cm,
+    legend style={at={(0.98,0.98)},anchor=north east,font=\small},
+    ytick={-6, -4, -2, 0, 2, 4, 6},
+]
+\addplot [blue, thick, domain=-6:-2, samples=100] {(x^2-1)/(x^2-4)};
+\addplot [blue, thick, domain=-1.99:1.99, samples=100] {(x^2-1)/(x^2-4)};
+\addplot [blue, thick, domain=2.1:6, samples=100] {(x^2-1)/(x^2-4)};
+
+\addplot [dashed, red, domain=-6:6, legend image post style={dashed}] {1};
+\addplot [dashed, red, forget plot] coordinates {(-2, -8) (-2, 8)};
+\addplot [dashed, red, forget plot] coordinates {(2, -8) (2, 8)};
+
+\addplot [only marks, mark=*, blue, fill=blue] coordinates {
+    (0, 0.25)
+    (1, 0)
+    (-1, 0)
+};
+
+\node [above, font=\small] at (axis cs:0, 0.25) {(0, 0.25)};
+\node [below right, font=\small] at (axis cs:1, 0.8) {(1,0)};
+\node [below left, font=\small] at (axis cs:-1, 0.8) {(-1,0)};
+\node [right, font=\small, red] at (axis cs: 4, 0.7) {$y=1$};
+\node [above, font=\small, red] at (axis cs: 1.5, 7) {$x=2$};
+\node [above, font=\small, red] at (axis cs: -1.4, 7) {$x=-2$};
+
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\subsection{Exemple d'estudi complet (Funció Logarítmica)}
+
+Analitzem i representem gràficament la funció $f(x) = x \ln{x}$.
+
+\begin{enumerate}
+    \item \textbf{Domini i Continuïtat:}
+    La funció $\ln{x}$ només està definida per a $x > 0$. Per tant, $D(f) = (0, +\infty)$.
+    La funció és contínua a tot el seu domini.
+    
+    \item \textbf{Talls amb els eixos:}
+    \begin{itemize}
+        \item \textbf{Eix $OY$} ($x=0$): $x=0 \notin D(f)$. No hi ha tall amb l'eix $OY$.
+        \item \textbf{Eix $OX$} ($f(x)=0$): $x \ln{x} = 0 \implies \ln{x} = 0 \implies x = 1$. Punt $\mathbf{(1, 0)}$.
+    \end{itemize}
+    
+    \item \textbf{Simetries i Periodicitat:}
+    El domini $D(f) = (0, +\infty)$ no és simètric respecte de l'origen, per tant no té simetria. Tampoc és periòdica.
+    
+    \item \textbf{Comportament asimptòtic:}
+    \begin{itemize}
+        \item \textbf{Límit en la frontera $x \to 0^+$:}
+        \[ \lim_{x \to 0^+} x \ln{x} = \lim_{x \to 0^+} \frac{\ln{x}}{1/x} \overset{L'H}{=} \lim_{x \to 0^+} \frac{1/x}{-1/x^2} = \lim_{x \to 0^+} (-x) = 0 \]
+        \textbf{No hi ha AV}. La funció s'acosta al punt $(0, 0)$.
+        
+        \item \textbf{Asímptotes Horitzontals i Obliqües:}
+        $\lim_{x \to +\infty} x \ln{x} = +\infty$ i $m = \lim_{x \to +\infty} \frac{x \ln{x}}{x} = +\infty$. No hi ha AH ni AO.
+    \end{itemize}
+    
+    \item \textbf{Monotonia (Estudi $f'(x)$):}
+    \[ f'(x) = \ln{x} + 1 \]
+    Punts crítics ($f'(x)=0$): $\ln{x} + 1 = 0 \implies x = e^{-1} = \dfrac{1}{e} \approx 0.368$.
+    
+    Signe de $f'$:
+    \begin{itemize}
+        \item $(0, 1/e)$: $f' < 0 \implies \searrow$ (Decreixent)
+        \item $(1/e, +\infty)$: $f' > 0 \implies \nearrow$ (Creixent)
+    \end{itemize}
+    Mínim Relatiu en $M\left(\dfrac{1}{e}, -\dfrac{1}{e}\right) \approx \mathbf{(0.368, -0.368)}$.
+    
+    \item \textbf{Curvatura (Estudi $f''(x)$):}
+    \[ f''(x) = \frac{1}{x} \]
+    Per a tot $x \in (0, +\infty)$, $f''(x) > 0$. La funció és sempre \textbf{Còncava ($\smile$)} i no té punts d'inflexió.
+    
+    \item \textbf{Taula Resum i Esbós:}
+\end{enumerate}
+
+Quadre resum d'estudi per a $f(x)=x \ln{x}$:
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.5}
+\begin{NiceTabular}
+    [width=\textwidth, code-before = {\arrayrulecolor{TaulaPropRule}}, rules/width=0.8pt]
+    {X[c, 1.7] X[c, 1.8] X[c, 1.5] X[c, 1.8] X[c, 1.5] X[c, 1.8]}
+\toprule
+\rowcolor{TaulaPropHdr}
+\textbf{$x$} & $(0, 1/e)$ & $\mathbf{1/e}$ & $(1/e, 1)$ & $\mathbf{1}$ & $(1, +\infty)$ \\
+\midrule
+\rowcolor{TaulaPropBandPos}
+\textbf{Signe $f'(x)$} & $-$ & $0$ & $+$ & $+$ & $+$ \\
+\rowcolor{TaulaPropBandNeg}
+\textbf{Signe $f''(x)$} & $+$ & $+$ & $+$ & $+$ & $+$ \\
+\midrule \midrule
+\rowcolor{TaulaPropBandPos}
+\Block{2-1}{\textbf{Comp. $f(x)$}}
+& $\searrow$ & \simbMin & $\nearrow$ & Tall Eix OX & $\nearrow$ \\
+\rowcolor{TaulaPropBandNeg}
+& $ \smile$ & $(-1/e, -1/e)$ & $ \smile$ & $(1, 0)$ & $\smile$ \\
+\bottomrule
+\end{NiceTabular}
+\end{center}
+
+Esbós de la gràfica:
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines=middle, xlabel=$x$, ylabel=$y$,
+    xmin=-0.2, xmax=2, ymin=-0.6, ymax=1,
+    width=14cm, height=9cm,
+    ytick={-0.6, -0.386, -0.2, 0, 0.2, 0.4, 0.6, 0.8, 1},
+    xtick={0, 0.368, 1, 1.5, 2},
+    xticklabels={0, $1/e$, 1, 1.5, 2},
+    yticklabels={-0.6, $-1/e$, -0.2, 0, 0.2, 0.4, 0.6, 0.8, 1}
+]
+\addplot [blue, thick, domain=0.001:2, samples=100] {x*ln(x)};
+
+\addplot [only marks, mark=o, blue, fill=white, mark size=2pt] coordinates {(0,0)};
+\addplot [only marks, mark=*, blue, fill=blue] coordinates {
+    (0.368, -0.368)
+    (1, 0)
+};
+
+\node [below, font=\small] at (axis cs:0.368, -0.368) {$(1/e, -1/e)$};
+\node [above right, font=\small] at (axis cs:0.85, 0) {$(1,0)$};
+\node [above left, font=\small] at (axis cs:0, 0) {$(0,0)$};
+
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\subsection{Activitats de consolidació}
+
+\begin{questions}[resume]
+
+\item \dificultatNormal \textitem{Estudi complet d'una funció racional}
+    Considereu la funció racional $f(x) = \dfrac{x^2}{x-1}$.
+    \begin{questions}
+        \item Indiqueu el domini, els punts de tall amb els eixos i les asímptotes (verticals, horitzontals i/o obliqües).
+        \item Estudieu els intervals de monotonia i trobeu els extrems relatius.
+        \item Estudieu la curvatura i els punts d'inflexió.
+        \item Construïu la taula resum de la funció i realitzeu-ne un esbós gràfic.
+    \end{questions}
+
+\item \dificultatNormal \textitem{Estudi complet d'una funció exponencial}
+    Considereu la funció $f(x) = x^2 \cdot e^{-x}$.
+    \begin{questions}
+        \item Determineu el domini, els talls amb els eixos i el comportament quan $x \to +\infty$ i $x \to -\infty$.
+        \item Trobeu els extrems relatius i els intervals de creixement i decreixement.
+        \item Determineu els punts d'inflexió i la curvatura de la funció.
+        \item Dibuixeu un esbós aproximat de la seva gràfica.
+    \end{questions}
+
+\item \dificultatDificil \textitem{Estudi complet d'una funció logarítmica}
+    Considereu la funció $f(x) = \dfrac{\ln{x}}{x}$.
+    \begin{questions}
+        \item Trobeu el domini $D(f)$, els punts de tall amb l'eix $OX$ i les asímptotes.
+        \item Demostreu que la funció té un únic màxim absolut en $x=e$. Quin és el valor d'aquest màxim?
+        \item Calculeu les coordenades del punt d'inflexió de la gràfica.
+        \item Esboceu la gràfica de la funció.
+    \end{questions}
+
+\item \dificultatNormal Considereu la funció $f(x) = \dfrac{x^3}{x^2-1}$.
+    \begin{questions}
+        \item Comproveu que la funció és senar ($f(-x) = -f(x)$). Quina simetria presenta la seva gràfica?
+        \item Calculeu les equacions de totes les seves asímptotes.
+        \item Trobeu els intervals de monotonia i classifiqueu els seus punts crítics.
+    \end{questions}
+
+\end{questions}

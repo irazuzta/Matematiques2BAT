@@ -1,0 +1,373 @@
+\section{Resolució de Problemes d'Optimització}\label{sec:optimitzacio}
+
+En els diferents àmbits del saber es plantegen sovint problemes que representen el càlcul de valors numèrics que \textbf{optimitzen} magnituds que els modelen. Aquesta optimització implica trobar el valor \textbf{màxim} o \textbf{mínim} que pot assolir una funció, coneguda com a \textbf{funció objectiu}, subjecta a unes determinades condicions (restriccions).
+
+Per exemple, en un problema d'economia on tenim una funció que representa el benefici $\mathcal{B}(p)$ en funció del preu $p$ al qual posem a la venda un producte, és lògic preguntar-se quin és el valor de venda que fa que el benefici sigui màxim. Aquesta casuística es troba en l'enginyeria, la física, la biologia i la gestió de recursos.
+
+\subsection{Delimitació i definició del problema}
+
+El ventall de problemes d'optimització és molt ampli (nombre de variables, naturalesa de la funció, domini de definició, etc.). En el nostre cas, ens restringirem a la casuística més senzilla, però fonamental, on les funcions depenen d'una \textbf{sola variable} i estan definides sobre un \textbf{interval tancat i fitat}. Concretament:
+\[
+    f: [a,b] \to \mathbb{R}, \quad x \mapsto f(x)
+\]
+A més, pressuposem que la funció $f$ és \textbf{diferenciable} (derivable) en tot l'interval $[a,b]$.
+
+\notaLateral[2]{Teorema de Weierstrass (Existència)}{
+    Si una funció $f$ és \textbf{contínua} en un interval tancat i fitat $I=[a,b]$, aleshores $f$ assoleix el seu valor màxim i el seu valor mínim absolut en algun punt d'aquest interval.
+
+    \textit{(Això ens assegura que el problema d'optimització sempre tindrà solució en aquest context.)}
+}
+
+Amb aquesta delimitació, qualsevol problema d'optimització d'una funció contínua sobre un interval tancat sempre tindrà una solució garantida, és a dir, un valor màxim i un valor mínim \textbf{absoluts} (o \textbf{globals}).
+
+\caixa{def}{Extrems absoluts (Globals)}{
+    Sigui $f$ una funció definida en un interval $I=[a,b]$.
+    \begin{itemize}
+        \item El valor $\mathbf{f(c_1)}$ és el \textbf{màxim absolut} de $f$ en $I$ si $f(x)\le f(c_1)$ per a tot $x\in I$.
+        \item El valor $\mathbf{f(c_2)}$ és el \textbf{mínim absolut} de $f$ en $I$ si $f(x)\ge f(c_2)$ per a tot $x\in I$.
+    \end{itemize}
+    Els punts $c_1$ i $c_2$ s'anomenen els \textbf{punts extrems absoluts}.
+}
+
+\caixa{prop}{Localització dels Extrems Absoluts}{
+    Si una funció $f$ és contínua i derivable a l'interval tancat $I=[a,b]$, els seus extrems absoluts (màxim i mínim) s'assoleixen en algun dels punts següents:
+    \begin{itemize}
+        \item Els \textbf{extrems de l'interval} ($a$ i $b$).
+        \item Els \textbf{punts crítics} (o singulars) de $f$ a l'interior de l'interval $(a,b)$, és a dir, els punts $x\in(a,b)$ tals que $f'(x)=0$.
+    \end{itemize}
+}
+
+Aquesta propietat és la base del mètode de resolució, ja que ens permet reduir la cerca de l'òptim a un nombre finit de candidats.
+
+\caixa{exemple}{Extrems absoluts d'una funció quadràtica}{
+    Un club de futbol analitza el nombre d'entrades que ven ($N(p)$) en funció del preu d'aquestes ($p$, en euros). El model de demanda mostra un comportament quadràtic, amb un òptim de venda. El preu ha d'estar fitat a l'interval $I=[20, 100]$.\\
+
+    Sigui la funció de venda (simplificada):
+    \[
+        N(p) = -\frac{1}{20}p^2 + 8p - 100, \quad \text{amb } p \in [20, 100].
+    \]
+    Volem trobar el preu que maximitza i el que minimitza el nombre d'entrades venudes en l'interval.
+
+    \begin{enumerate}
+        \item \textbf{Càlcul dels punts crítics}:
+        Calculem la derivada de $N(p)$ i la igualem a zero:
+        \[
+            N'(p) = -\frac{1}{10}p + 8.
+        \]
+        Resolem $N'(p)=0$:
+        \[
+            -\frac{1}{10}p + 8 = 0 \quad \Longleftrightarrow \quad p = 80.
+        \]
+        El punt crític $p=80$ es troba dins de l'interval $[20, 100]$.
+
+        \item \textbf{Avaluació dels punts candidats}:
+        Els punts candidats a extrems absoluts són els extrems de l'interval i el punt crític: $p=20$, $p=100$, i $p=80$. Avaluem la funció en aquests punts:
+        \begin{itemize}
+            \item En l'extrem esquerre ($p=20$):
+            $N(20) = -\frac{1}{20}(20)^2 + 8(20) - 100 = -20 + 160 - 100 = \mathbf{40}$.
+            \item En el punt crític ($p=80$):
+            $N(80) = -\frac{1}{20}(80)^2 + 8(80) - 100 = -320 + 640 - 100 = \mathbf{220}$.
+            \item En l'extrem dret ($p=100$):
+            $N(100) = -\frac{1}{20}(100)^2 + 8(100) - 100 = -500 + 800 - 100 = \mathbf{200}$.
+        \end{itemize}
+
+        \item \textbf{Determinació dels extrems absoluts}:
+        \begin{itemize}
+            \item El valor màxim absolut és $\mathbf{220}$, assolit al punt crític $p=80$ \textit{(vèrtex de la paràbola)}.
+            \item El valor mínim absolut és $\mathbf{40}$, assolit a l'extrem de l'interval $p=20$.
+        \end{itemize}
+    \end{enumerate}
+}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines=middle,
+    xlabel={$p$ (preu)},
+    ylabel={$N(p)$ (entrades)},
+    xmin=10, xmax=110,
+    ymin=-10, ymax=250,
+    width=13cm, height=8cm,
+    xtick={20, 40, 60, 80, 100},
+    ytick={40, 100, 200, 220},
+    legend style={at={(0.98,0.98)}, anchor=north east, font=\small}
+]
+    \addplot [blue, thick, domain=20:100, samples=100] {-1/20*x^2 + 8*x - 100};
+
+    % Mínim Absolut
+    \addplot [dashed, black] coordinates {(20, 0) (20, 40) (10, 40)};
+    \addplot [only marks, mark=*, mark size=2.5pt, black] coordinates {(20, 40)};
+    \node [below right, font=\small] at (axis cs:20, 40) {Mín. Abs.};
+
+    % Màxim Absolut
+    \addplot [dashed, red] coordinates {(80, 0) (80, 220) (10, 220)};
+    \addplot [only marks, mark=*, mark size=2.5pt, red] coordinates {(80, 220)};
+    \node [above, font=\small, red] at (axis cs:80, 220) {Màx. Abs.};
+
+    % Extrem dret
+    \addplot [dashed, black] coordinates {(100, 0) (100, 200) (10, 200)};
+    \addplot [only marks, mark=*, mark size=2.5pt, black] coordinates {(100, 200)};
+    \node [above right, font=\small] at (axis cs:100, 200) {$p=100$};
+\end{axis}
+\end{tikzpicture}
+\caption{Representació de la funció de venda $N(p)$ en el domini $[20, 100]$, mostrant els extrems absoluts.}
+\end{figure}
+
+\clearpage
+
+\subsection{Guió per a problemes contextualitzats}
+
+Moltes vegades ens trobarem amb problemes on la funció de la qual volem calcular els valors òptims no està explícitament indicada a l'enunciat, sinó que caldrà fer prèviament la \textbf{modelització} del problema. Això suposa enunciar quines són les variables que hi intervenen, les dependències que hi ha entre aquestes i la funció a modelitzar. Aquest punt és crític en la resolució del problema i pot resultar la part més complexa, ja que l'optimització abraça àmbits molt diversos: geometria, física, arquitectura, economia...
+
+\caixa{prop}{Mètode per a la Resolució de Problemes d'Optimització en $[a,b]$}{
+    Per determinar els valors màxim i mínim absoluts d'una funció $f(x)$ contínua i derivable en un interval tancat $I=[a,b]$, cal seguir els passos següents:
+
+    \begin{enumerate}
+        \item \textbf{Modelització (identificació del problema)}:
+        \begin{itemize}
+            \item Identificar la \textbf{funció objectiu} $f(x)$ que es vol optimitzar (maximitzar o minimitzar).
+            \item Identificar el \textbf{domini} de la funció, que ha de ser un interval tancat $\mathbf{I=[a,b]}$ d'acord amb les restriccions del problema.
+        \end{itemize}
+
+        \item \textbf{Càlcul dels punts crítics}:
+        \begin{itemize}
+            \item Calcular la \textbf{derivada primera} $f'(x)$.
+            \item Resoldre l'equació $f'(x)=0$ per trobar els \textbf{punts crítics} (o singulars) de $f$.
+            \item Descartar aquells punts crítics que es trobin \textbf{fora de l'interval} $(a,b)$ i fer una llista dels candidats.
+            \item Caracteritzar els punts crítics trobats (màxims o mínims relatius, i punts d'inflexió amb tangent horitzontal).
+        \end{itemize}
+
+        \item \textbf{Avaluació dels punts candidats (crítics i frontera)}:
+        \begin{itemize}
+            \item Avaluar la funció objectiu $f(x)$ en tots els \textbf{punts crítics} trobats en el pas anterior.
+            \item Avaluar la funció objectiu $f(x)$ en els \textbf{extrems de l'interval} ($a$ i $b$).
+        \end{itemize}
+
+        \item \textbf{Determinació dels extrems absoluts}:
+        \begin{itemize}
+            \item Comparar tots els valors de la funció $f(x)$ obtinguts en el pas 3.
+            \item El valor més gran serà el \textbf{màxim absolut} de $f$ en $[a,b]$.
+            \item El valor més petit serà el \textbf{mínim absolut} de $f$ en $[a,b]$.
+            \item Donar la solució amb el seu corresponent context.
+        \end{itemize}
+    \end{enumerate}
+}
+
+Cal fer notar que en la majoria d'exercicis que resoldrem, aquests estaran prou acotats perquè els extrems absoluts coincideixin amb els extrems relatius i no calgui identificar i avaluar els extrems del domini, ja que aquest punt pot resultar, en molts casos, molt complex.
+
+És per aquest motiu que la major part dels cops caracteritzarem els punts singulars tot i que per a la resolució general no sigui estrictament necessari.
+
+\subsection{Exemple: longitud mínima}
+
+Es construeix un triangle amb vèrtexs $O(0,0)$, $A(1,0)$ i $B$ sobre la recta $y=2x$. La coordenada $x$ del punt $B$ es restringeix a l'interval $\mathbf{I=[0, 1]}$. Volem trobar el triangle on el costat $\mathbf{AB}$ tingui la longitud mínima.
+
+\begin{enumerate}
+    \item \textbf{Modelització (Identificació del Problema)}:
+    \begin{itemize}
+        \item El punt $B$ es parametritza com $\mathbf{B(x, 2x)}$ ja que es troba sobre la recta $y=2x$. El punt $A$ és $\mathbf{A(1, 0)}$.
+        \item La funció de distància al quadrat $f(x)$ a minimitzar és:
+        \[
+            f(x) = \overline{AB}^2 = (x-1)^2 + (2x-0)^2 = 5x^2 - 2x + 1
+        \]
+        \item El \textbf{domini tancat} del problema és $\mathbf{I=[0, 1]}$.
+    \end{itemize}
+
+    \notaLateral[2.5]{Simplificació amb l'arrel quadrada}{
+        En funcions del tipus $\mathbf{d(x) = \sqrt{f(x)}}$, on $f(x)>0$ (com passa amb les distàncies), el valor de $x$ que minimitza $f(x)$ és exactament el mateix que minimitza $d(x)$. Això és perquè l'arrel quadrada és una funció creixent. Així, ens podem estalviar derivar l'arrel i treballar només amb $f(x)$.
+    }
+    
+    \item \textbf{Càlcul dels Punts Crítics}:
+    \begin{itemize}
+        \item Calculem la derivada: $f'(x) = 10x - 2$.
+        \item Resolem $f'(x)=0$: $10x - 2 = 0 \quad \Longrightarrow \quad x = \mathbf{0.2}$.
+        \item El punt crític $x=0.2$ és interior a l'interval $[0, 1]$.
+        \item \textit{Caracterització}: $f''(x)=10 > 0$. Per tant, $x=0.2$ és un mínim relatiu.
+    \end{itemize}
+
+    \item \textbf{Avaluació dels Punts Candidats}:
+    Els candidats són els extrems de l'interval ($x=0, x=1$) i el punt crític ($x=0.2$).
+    \begin{itemize}
+        \item Candidat $x=0$ (Frontera): $f(0) = 5(0)^2 - 2(0) + 1 = \mathbf{1}$. ($\sqrt{1}=1$)
+        \item Candidat $x=1$ (Frontera): $f(1) = 5(1)^2 - 2(1) + 1 = \mathbf{4}$. ($\sqrt{4}=2$)
+        \item Candidat $x=0.2$ (Crític): $f(0.2) = 5(0.2)^2 - 2(0.2) + 1 = \mathbf{0.8}$. ($\sqrt{0.8}\approx 0.894$)
+    \end{itemize}
+
+    \item \textbf{Determinació dels Extrems Absoluts}:
+    El valor mínim absolut és $\mathbf{0.8}$. S'assoleix quan $x=0.2$.
+    \begin{itemize}
+        \item El punt $B$ de distància mínima és $\mathbf{B(0.2, 0.4)}$.
+        \item La longitud mínima del costat $\overline{AB}$ és $\mathbf{\sqrt{0.8}}$.
+    \end{itemize}
+\end{enumerate}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines=middle,
+    xlabel={$x$},
+    ylabel={$f(x)$},
+    xmin=-0.1, xmax=1.1,
+    ymin=-0.2, ymax=4.5,
+    width=12cm, height=8cm,
+    xtick={0, 0.2, 1},
+    ytick={0.8, 1, 4},
+    title={Funció objectiu $f(x)=5x^2 - 2x + 1$ en $[0, 1]$}
+]
+    \addplot [blue, ultra thick, domain=0:1, samples=100] {5*x^2 - 2*x + 1};
+
+    % Mínim Absolut
+    \addplot [dashed, red] coordinates {(0.2, 0) (0.2, 0.8) (0, 0.8)};
+    \addplot [only marks, mark=*, mark size=2.5pt, red] coordinates {(0.2, 0.8)};
+    \node [above, font=\small, red] at (axis cs:0.2, 0.8) {Mín. Abs.};
+
+    % Extrem x=0
+    \addplot [only marks, mark=*, mark size=2.5pt, black] coordinates {(0, 1)};
+
+    % Extrem x=1 (Màxim Absolut)
+    \addplot [dashed, black] coordinates {(1, 0) (1, 4) (0, 4)};
+    \addplot [only marks, mark=*, mark size=2.5pt, black] coordinates {(1, 4)};
+    \node [above right, font=\small] at (axis cs:1, 4) {Màx. Abs.};
+\end{axis}
+\end{tikzpicture}
+\caption{Representació de la funció objectiu $f(x) = 5x^2 - 2x + 1$ en el domini tancat $[0, 1]$. El mínim absolut s'assoleix en el punt crític $x=0.2$.}
+\end{figure}
+
+\clearpage 
+
+\subsection{Activitats de consolidació}
+
+Aquests exercicis estan dissenyats per consolidar tant la capacitat de \textbf{modelització} de problemes contextualitzats com l'aplicació rigorosa del \textbf{mètode dels extrems absoluts} en un interval tancat.
+
+\subsubsection{1. Modelització i determinació del domini}
+
+Aquests problemes se centren exclusivament en la \textbf{Fase 1} del mètode: establir la funció objectiu d'una sola variable i definir-ne el domini d'acord amb les restriccions geomètriques o físiques.
+
+\begin{questions}[resume]
+    \item \textbf{Longitud mínima de cable.} Es vol connectar un punt $A(0, 5)$ a un punt $B(6, 3)$ mitjançant un cable que ha de passar per un punt $P(x, 0)$ situat a l'eix d'abscisses.
+    \begin{questions}
+        \item Definiu l'interval de definició raonable per a $x$ (el domini).
+        \item Expresseu la longitud total del cable $L(x)$ com a funció d'una sola variable $x$.
+        \item Indiqueu si $L(x)$ s'haurà de maximitzar o minimitzar.
+    \end{questions}
+
+    \item \textbf{Volum màxim d'una caixa.} Es vol construir una caixa sense tapa a partir d'una làmina quadrada de cartró de $20\text{ cm} \times 20\text{ cm}$. Per fer-ho, es tallen quatre quadrats idèntics de costat $x$ de cada cantonada i es dobleguen les solapes.
+    \begin{questions}
+        \item Determineu l'interval de definició de la variable $x$ (el costat del quadrat tallat).
+        \item Expresseu el volum de la caixa $V(x)$ com a funció d'una sola variable $x$.
+    \end{questions}
+
+    \item \textbf{Superfície mínima d'un cilindre.} Es vol dissenyar un cilindre amb un volum constant de $V = 100 \pi \text{ cm}^3$.
+    \begin{questions}
+        \item Expresseu l'altura $h$ en funció del radi $r$.
+        \item Expresseu la superfície total del cilindre $S(r)$ com a funció del radi $r$.
+        \item Determineu l'interval de definició raonable per al radi $r$ (l'interval no serà tancat; per a la resolució pràctica es considera $[r_{\text{mín}}, r_{\text{màx}}]$).
+    \end{questions}
+\end{questions}
+
+\hrule
+
+\subsubsection{2. Resolució d'extrems absoluts i problemes d'optimització}
+
+Aquests problemes requereixen aplicar el \textbf{mètode complet}: modelització, càlcul de punts crítics, avaluació de candidats (crítics i frontera) i determinació dels extrems absoluts.
+
+\begin{questions}[resume]
+    \item \textbf{Optimització Econòmica.} Una companyia ven $Q(t)$ unitats d'un producte, on $t$ és el nombre de mesos des de l'inici de la campanya:
+    \[
+        Q(t) = -t^3 + 12t^2 + 60, \quad \text{amb } t \in [0, 10]
+    \]
+    Determineu:
+    \begin{questions}
+        \item El mes en què es va vendre el màxim nombre d'unitats.
+        \item El nombre mínim d'unitats venudes en aquest període de 10 mesos.
+    \end{questions}
+
+    \item \textbf{Problema d'Àrea Màxima amb Més d'una Restricció.} Un granger té $500$ metres de malla per tancar un camp rectangular. Si vol que l'àrea sigui màxima i una de les dimensions (costat $y$) ha de ser com a mínim la meitat de l'altra (costat $x$), quines són les dimensions òptimes?
+    \begin{questions}
+        \item Definiu l'àrea $A(x)$ en funció d'una sola variable $x$.
+        \item Determineu el domini tancat $[a,b]$ imposat per la restricció de perímetre i la restricció addicional ($y \ge x/2$).
+        \item Trobeu les dimensions $x$ i $y$ que maximitzen l'àrea.
+    \end{questions}
+    
+    \notaLateral[5]{Restriccions addicionals}{
+        Les desigualtats addicionals, com $y \ge x/2$, esdevenen restriccions que \textbf{redueixen l'interval de definició} de la funció objectiu.
+    }
+\end{questions}
+
+\clearpage
+\subsection{Optimització: cas general}
+
+El cas anterior, on la funció objectiu es defineix en un interval \textbf{tancat i fitat} ($I=[a,b]$), garanteix l'existència de la solució gràcies al Teorema de Weierstrass. Tot i això, en molts problemes de la vida real (economia, geometria, física), el domini natural de la variable és un interval obert (p. ex., $(0, 50)$) o no fitat (p. ex., $(0, \infty)$ o $(-\infty, \infty)$).
+
+\caixa{prop}{Existència no garantida d'extrems absoluts}{
+    Si la funció $f(x)$ és contínua en un interval obert o no fitat, $\mathbf{\text{NO podem assegurar l'existència}}$ de màxim o mínim absoluts. 
+    \begin{itemize}
+        \item \textbf{Conseqüència}: Un problema d'optimització plantejat en un domini obert $\mathbf{(a, b)}$ podria no tenir solució (ni màxim ni mínim absolut).
+        \item Com a \textbf{exemple}, la funció $f(x)=x$ en $(0, 5)$ no té ni màxim ni mínim absolut en aquest interval.
+    \end{itemize}
+}
+
+\begin{figure}[h!]
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        axis lines=middle,
+        xlabel={$x$},
+        ylabel={$f(x)$},
+        xmin=-0.5, xmax=5.5,
+        ymin=-0.5, ymax=5.5,
+        width=10cm, height=8cm,
+        xtick={1, 2, 3, 4, 5},
+        ytick={1, 2, 3, 4, 5}
+    ]
+        \addplot [blue, very thick, domain=0.05:4.95] {x};
+        \node [above left] at (axis cs:2.5, 2.5) {$\mathbf{f(x)=x}$};
+
+        % Cercles oberts a les fronteres
+        \addplot [only marks, mark=o, mark size=3pt, thick, blue, fill=white] coordinates {(0, 0) (5, 5)};
+    \end{axis}
+    \end{tikzpicture}
+    \caption{Representació gràfica de la funció $f(x)=x$ en l'interval obert $(0, 5)$. Malgrat que la funció s'acosta a $0$ i a $5$, aquests valors no s'assoleixen i, per tant, no existeixen extrems absoluts.}
+\end{figure}
+
+No obstant això, en els problemes contextualitzats que resoldrem, les funcions objectiu solen tenir una \textbf{forma parabòlica o convexa} que ens assegura, pràcticament sempre, que la solució existeix i que coincidirà amb un extrem relatiu (local).
+
+Per a la resolució d'aquests problemes, caldrà \textbf{caracteritzar l'extrem relatiu} mitjançant el criteri de la segona derivada, per exemple, ja que no tenim els extrems de l'interval per a comparar-los.
+
+\notaLateral[6.5]{Necessitat de la caracterització}{
+    En intervals oberts, el valor obtingut en el punt crític $x_0$ només és un extrem relatiu (local) fins que no provem que és l'únic. Per assegurar que és l'extrem \textbf{absolut} (global), cal verificar que:
+    \begin{enumLat}
+        \item És l'únic extrem relatiu de la funció en l'interval.
+        \item O bé utilitzem el criteri de la segona derivada i demostrem que la funció és còncava o convexa en tot l'interval.
+    \end{enumLat}
+}
+
+\clearpage
+
+\subsubsection{Guió per a problemes d'optimització en dominis oberts}
+
+El mètode es basa a trobar l'únic punt crític que garanteixi ser l'extrem absolut sense necessitat d'avaluar les fronteres, ja que aquestes no formen part del domini.
+
+\caixa{prop}{Mètode per a problemes d'optimització en dominis oberts}{
+    Per determinar l'extrem absolut d'una funció $f(x)$ en un domini obert $I=(a,b)$ o no fitat, cal seguir els passos següents:
+
+    \begin{enumerate}
+        \item \textbf{Modelització}:
+        \begin{itemize}
+            \item Identificar la \textbf{funció objectiu} $f(x)$ i el seu \textbf{domini obert} $I$.
+        \end{itemize}
+
+        \item \textbf{Càlcul i caracterització del punt crític}:
+        \begin{itemize}
+            \item Calcular $f'(x)$ i resoldre $f'(x)=0$ per trobar el punt crític $x_0$.
+            \item \textbf{Caracteritzar l'extrem}: utilitzar algun dels mètodes estudiats per a determinar el caràcter de l'extrem, per exemple, el criteri de la segona derivada $f''(x_0)$ per verificar que $x_0$ és, efectivament, un màxim relatiu (si $f''(x_0)<0$) o un mínim relatiu (si $f''(x_0)>0$).
+        \end{itemize}
+
+        \item \textbf{Determinació de l'extrem absolut}:
+        \begin{itemize}
+            \item En problemes reals, si la funció només té \textbf{un únic extrem relatiu} en el domini obert, aquest serà l'extrem absolut.
+            \item Donar la solució amb el seu corresponent context.
+        \end{itemize}
+    \end{enumerate}
+}

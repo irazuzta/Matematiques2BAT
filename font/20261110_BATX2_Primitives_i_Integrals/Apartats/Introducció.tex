@@ -1,0 +1,163 @@
+\section{Introducció: un pont entre dos mons}
+
+El càlcul infinitesimal, tal com el coneixem avui, no va néixer com un bloc unitari. De fet, va sorgir de la necessitat de resoldre dos problemes d'aparença i naturalesa molt diferents:
+
+\begin{enumerate}
+    \item \textbf{El problema de l'antiderivada (càlcul diferencial):} trobar una funció coneguda la seva raó de canvi. Molt vinculat a la física de \textbf{Newton}, com trobar la posició a partir de la velocitat.
+    \item \textbf{El problema de l'àrea (càlcul integral):} calcular la superfície de figures amb contorns corbs, un repte que ja obsessionava els grecs i que \textbf{Leibniz} va formalitzar des de la geometria.
+\end{enumerate}
+
+\notaLateral{L'origen del símbol}{Gottfried Leibniz va triar el símbol $\int$ com una "S" estilitzada de la paraula llatina \textit{Summa}. Per a ell, la integral era una suma de rectangles d'altura $f(x)$ i base infinitament petita $dx$.}
+
+Aquests dos camins es troben gràcies al \textbf{teorema fonamental del càlcul}, que ens diu que la derivació i la integració són, en essència, processos inversos. Per representar aquest nou concepte, adoptem la notació universal:
+
+\caixa{not}{la integral indefinida}{
+S'anomena integral indefinida de la funció $f(x)$ al conjunt de totes les seves primitives, i es representa per:
+\[ \int f(x) \, dx\]
+}
+
+\subsection{Per què la primitiva dona l'àrea?}
+
+Abans d'entrar en mètodes de càlcul complexos, podem comprovar intuïtivament que la "funció àrea" (la superfície que es va generant sota una corba) coincideix amb la primitiva de la funció.
+
+\caixa{ex}{Àrea sota una funció constant}{\label{ex:int_constant}
+Considerem la funció $f(t) = 1$. L'àrea delimitada per aquesta funció i l'eix d'abscisses des de $0$ fins a un punt genèric $x$ forma un rectangle.
+\begin{itemize}
+    \item \textbf{Càlcul geomètric:} l'àrea d'un rectangle és base per altura. Si la base va de $0$ a $x$, la base és $x$. L'altura és $1$.
+    \[ A(x) = x \cdot 1 = \mathbf{x} \]
+    \item \textbf{Càlcul mitjançant primitives:} una primitiva de $f(t)=1$ és $F(t)=t$.
+\end{itemize}
+Observem que la funció que descriu l'àrea és precisament una primitiva.
+\begin{center}
+\begin{tikzpicture}[scale=1.5, >=stealth]
+    % Omplert de l'àrea
+    \fill[Blue1!20] (0,0) rectangle (2,1);
+    
+    % Eixos
+    \draw[->] (-0.2,0) -- (3,0) node[right] {\footnotesize$t$};
+    \draw[->] (0,-0.2) -- (0,1.5) node[above] {\footnotesize$f(t)$};
+    
+    % Funció f(t)=1
+    \draw[very thick, Blue1] (-0.2,1) -- (2.5,1) node[right] {\footnotesize$f(t)=1$};
+    
+    % Indicadors x i 1
+    \draw[dashed] (2,0) -- (2,1);
+    
+    % Etiqueta de l'àrea
+    \node at (0.4,0.8) {\footnotesize\textbf{$A(x) = x$}};
+
+    % Longituds
+    \draw[<->] (0,-0.3) -- (2,-0.3) node[below] at (1,-0.3) {\footnotesize $x$};
+    \draw[<->] (-0.3,0) -- (-.3,1) node[left] at (-.3,.5) {\footnotesize $1$};
+\end{tikzpicture}
+\end{center}
+}
+
+\caixa{ex}{Àrea sota una funció lineal}{\label{ex:int_lineal}
+Considerem ara la funció $f(t) = 2t$. L'àrea des de $0$ fins a $x$ forma un triangle de base $x$ i altura $f(x) = 2x$.
+\begin{itemize}
+    \item \textbf{Càlcul geomètric:} l'àrea d'un triangle és $\displaystyle \frac{1}{2} \cdot \text{base} \cdot \text{altura}$.
+    \[ A(x) = \frac{1}{2}\cdot x \cdot 2x = \frac{\cancel{2}x^2}{\cancel{2}} = \mathbf{x^2} \]
+    \item \textbf{Càlcul mitjançant primitives:} una primitiva de $f(t)=2t$ és $F(t)=t^2$.
+\end{itemize}
+Un cop més, el càlcul de la superfície ens condueix directament a una primitiva de la funció.
+\begin{center}
+\begin{tikzpicture}[scale=1, >=stealth]
+    % Omplert de l'àrea (Triangle)
+    \fill[Blue1!20] (0,0) -- (2,4) -- (2,0) -- cycle;
+    
+    % Eixos
+    \draw[->] (-0.5,0) -- (3,0) node[right] {\footnotesize$t$};
+    \draw[->] (0,-0.5) -- (0,4.5) node[above] {\footnotesize$f(t)$};
+    
+    % Funció f(t)=2t
+    \draw[very thick, Blue1] (0,0) -- (2.2,4.4) node[right] {\footnotesize$f(t)=2t$};
+    
+    % Indicadors x i altura 2x
+    \draw[dashed] (2,0) -- (2,4) -- (0,4);
+    
+    % Etiqueta de l'àrea (lleugerament desplaçada per millor visibilitat)
+    \node at (0.25,1.2) {\footnotesize \textbf{$A(x) = x^2$}};
+
+    % Longituds
+    \draw[<->] (0,-0.3) -- (2,-0.3) node[below] at (1,-0.3) {\footnotesize $x$};
+    \draw[<->] (-0.3,0) -- (-.3,4) node[left] at (-.3,2) {\footnotesize $2x$};
+    
+\end{tikzpicture}
+\end{center}
+}
+
+\paragraph{}{En aquest capítol veurem que la integració i la derivació són cares de la mateixa moneda. Trobar l'àrea sota una corba $f(x)$ és equivalent a trobar una funció $F(x)$ tal que la seva derivada sigui $f(x)$. Aquest resultat ens estalvia haver de fer sumes geomètriques infinites.}
+
+\subsection{Una aplicació física: el treball d'una força}
+
+Aquesta relació entre l'àrea i la primitiva no és només un joc geomètric; té una interpretació física fonamental. Pensem en el concepte de \textbf{treball} ($W$).
+
+\begin{itemize}
+    \item Si una força $F$ és constant, el treball fet per moure un objecte una distància $x$ és senzillament $W = F \cdot x$ (l'àrea d'un rectangle).
+    \item Però, què passa si la força varia a mesura que movem l'objecte (com en una molla que s'estira)? 
+\end{itemize}
+
+Observem en el següent dibuix que podem aproximar-ho, treballant de manera anàloga a la força constant, amb petits rectangles que sumats entre ells donen una àrea aproximadament semblant a la delimitada per la gràfica de la funció amb l'eix d'abscisses en un determinat interval.
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, scale=0.8]
+
+% --- GRÀFICA 1: FORÇA CONSTANT ---
+\begin{scope}[shift={(0,0)}]
+    % Àrea (Rectangle)
+    \fill[Blue1!20] (0.5,0) rectangle (2.5,3);
+    
+    % Eixos
+    \draw[->] (-0.2,0) -- (3.5,0) node[right] {\footnotesize$x$};
+    \draw[->] (0,-0.2) -- (0,4) node[above] {\footnotesize$F$};
+    
+    % Funció constant
+    \draw[very thick, Blue1] (-0.2,3) -- (3,3) node[right] {\footnotesize$F(x) = C$};
+    
+    % Límits i etiqueta
+    \draw[dashed] (0.5,0) -- (0.5,3);
+    \draw[dashed] (2.5,0) -- (2.5,3);
+    \node[below] at (1.5,0) {\small $\Delta x$};
+    \node at (1.5,1.5) {\footnotesize \textbf{$W = F \cdot \Delta x$}};
+    \node[below] at (0,-0.5) {\small (a) Treball amb força constant};
+\end{scope}
+
+% --- GRÀFICA 2: FORÇA VARIABLE (RIEMANN) ---
+\begin{scope}[shift={(6,0)}]
+    % Paràbola de referència (f(x) = -0.2x^2 + 3.5)
+    \def\func{3.5 - 0.15*\x*\x}
+    
+    % Dibuix dels rectangles de Riemann (Suma inferior/mitja)
+    \foreach \x in {0.5, 1.0, 1.5, 2.0, 2.5} {
+        \fill[Blue1!20, draw=Blue1!50] (\x, 0) rectangle ({\x+0.5}, {3.5 - 0.15*(\x+0.25)*(\x+0.25)});
+    }
+    
+    % Eixos
+    \draw[->] (-0.2,0) -- (4,0) node[right] {\footnotesize$x$};
+    \draw[->] (0,-0.2) -- (0,4) node[above] {\footnotesize$F$};
+    
+    % Funció variable (Paràbola)
+    \draw[very thick, Blue1, samples=50, domain=0:3.2] plot (\x, {\func});
+    \node[right, Blue1] at (3.2, 2) {\footnotesize$F(x)$};
+    
+    % Etiqueta
+    \node at (1.7, 1.2) {\footnotesize $W \approx \sum F_i \cdot \Delta x_i$};
+    \node[below] at (1.8,-0.5) {\small (b) Treball amb força variable};
+\end{scope}
+
+\end{tikzpicture}
+\end{center}
+
+\notaLateral[-0.8]{Llei de Hooke}{La força d'una molla és 
+$$F(x) = k \cdot x$$
+El treball necessari per estirar-la és l'àrea del triangle que es forma sota la recta, és a dir, 
+$$W = \frac{1}{2}kx^2$$
+}
+
+\paragraph{}{Quan calculem l'àrea sota la gràfica d'una força, el que estem fent és sumar tots els petits esforços realitzats en cada instant. Així, el treball es defineix com la integral de la força respecte al desplaçament:
+\[ W = \int F(x) \, dx \]
+D'aquesta manera, la primitiva de la força ens dóna l'energia acumulada en forma de treball.}
+
+En l'annex \ref{an:A} de la pàgina \pageref{an:A} s'exposa amb més detall tot el procés.
+

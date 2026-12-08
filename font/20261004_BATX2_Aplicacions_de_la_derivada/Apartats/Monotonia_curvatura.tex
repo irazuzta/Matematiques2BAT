@@ -1,0 +1,1092 @@
+\section{Estudi local de funcions}\label{sec:estudi_local}
+
+\subsection{Monotonia i extrems relatius}\label{sec:monotonia_extrems}
+
+\subsubsection{Definicions i resultats}
+
+\paragraph{}{Comencem definint formalment el concepte de creixement i decreixement d'una funció en un interval.}
+
+\caixa{def}{Monotonia (creixement i decreixement)}{\label{def:monotonia_interval}
+    Sigui $f$ una funció definida en un interval $I$. Siguin $x_1, x_2 \in I$ tals que $x_1 < x_2$.
+    \begin{itemize}
+        \item $f$ és \textbf{estrictament creixent} en $I$ si $f(x_1) < f(x_2)$.
+        \item $f$ és \textbf{estrictament decreixent} en $I$ si $f(x_1) > f(x_2)$.
+        \item $f$ és \textbf{creixent} (o no decreixent) en $I$ si $f(x_1) \le f(x_2)$.
+        \item $f$ és \textbf{decreixent} (o no creixent) en $I$ si $f(x_1) \ge f(x_2)$.
+    \end{itemize}
+    Una funció que és creixent o decreixent s'anomena \textit{monòtona}.
+}
+
+\paragraph{}{Aquestes condicions es poden reescriure usant el quocient incremental (o taxa de variació mitjana):
+\[
+    \text{$f$ és estrict. creixent en $I$} \iff \frac{f(x_2)-f(x_1)}{x_2-x_1} > 0 \quad \forall x_1 \neq x_2 \in I.
+\]
+\[
+    \text{$f$ és estrict. decreixent en $I$} \iff \frac{f(x_2)-f(x_1)}{x_2-x_1} < 0 \quad \forall x_1 \neq x_2 \in I.
+\]
+(I s'utilitza $\ge 0$ o $\le 0$ per a les definicions no estrictes.)
+}
+
+% -------- Figura: Funció estrictament creixent --------
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+    % Eixos
+    \draw[->] (-0.2,0) -- (4.2,0) node[right] {$x$};
+    \draw[->] (0,-0.2) -- (0,3.5) node[above] {$y$};
+
+    % Corba creixent (p.ex. 0.5*sqrt(x)+0.5*x)
+    \draw[domain=0.5:3.5,smooth,variable=\x,Blue3,thick]
+      plot ({\x},{0.5*sqrt(\x)+0.5*\x}) node[right] {$y=f(x)$};
+
+    % Punts x1, x2
+    \def\xone{1}
+    \def\xtwo{3}
+    \pgfmathsetmacro{\yone}{0.5*sqrt(\xone)+0.5*\xone} % 1.0
+    \pgfmathsetmacro{\ytwo}{0.5*sqrt(\xtwo)+0.5*\xtwo} % 2.366
+
+    % Marcadors eixos
+    \draw (\xone,0) node[below] {$x_1$};
+    \draw (\xtwo,0) node[below] {$x_2$};
+    \draw (0,\yone) node[left] {$f(x_1)$};
+    \draw (0,\ytwo) node[left] {$f(x_2)$};
+
+    % Punts A i B
+    \coordinate (A) at (\xone,\yone);
+    \coordinate (B) at (\xtwo,\ytwo);
+    \filldraw[black] (A) circle (1.5pt);
+    \filldraw[black] (B) circle (1.5pt);
+
+    % Línies puntejades
+    \draw[dashed,gray] (\xone,0) -- (\xone,\yone) -- (0,\yone);
+    \draw[dashed,gray] (\xtwo,0) -- (\xtwo,\ytwo) -- (0,\ytwo);
+
+    % Text
+    \node at (2,-0.6) {\small Si $x_1 < x_2$, llavors $f(x_1) < f(x_2)$};
+\end{tikzpicture}
+\end{center}
+
+\notaLateral[5]{Important}{La definició de monotonia \textbf{no} depèn que la funció sigui derivable. De fet, ni tan sols cal que sigui contínua.}
+
+\caixa{exemple}{Funció exponencial}{\label{ex:monotonia_exp}
+    La funció $f(x)=e^x$ és estrictament creixent en tot $\mathbb{R}$.
+    Si prenem $x_1 < x_2$, en aplicar l'exponencial (que conserva l'ordre) tenim
+    \[
+        e^{x_1} < e^{x_2} \quad \text{és a dir} \quad f(x_1) < f(x_2).
+    \]
+    Això és cert per a qualsevol parell de punts $x_1, x_2$, per tant és creixent en $\mathbb{R}$.
+}
+
+\paragraph{}{També podem parlar de creixement o decreixement \textit{en un punt}. Direm que $f$ és creixent (o decreixent) en $x=a$ si és creixent (o decreixent) en un \textit{entorn} d'aquest punt, és a dir, en un interval obert $(a-\delta, a+\delta)$ prou petit.}
+\paragraph{}{Per exemple, com $e^x$ és creixent en $\mathbb{R}$, podem agafar l'interval $[0,1]$ (que és un entorn de $x=0.5$) i veure que és creixent en $x=0.5$. L'argument es pot aplicar a qualsevol punt.}
+
+\caixa{def}{Extrems relatius (màxim i mínim)}{\label{def:extrems_relatius}
+    Sigui $f$ una funció definida en un domini $D$.
+    \begin{itemize}
+        \item $f$ té un \textbf{màxim relatiu} (o local) en $x=a$ si existeix un entorn $(a-\delta, a+\delta)$ tal que $f(x) \le f(a)$ per a tot $x$ d'aquest entorn. El valor $f(a)$ és el màxim relatiu.
+        \item $f$ té un \textbf{mínim relatiu} (o local) en $x=a$ si existeix un entorn $(a-\delta, a+\delta)$ tal que $f(x) \ge f(a)$ per a tot $x$ d'aquest entorn. El valor $f(a)$ és el mínim relatiu.
+    \end{itemize}
+    Col·lectivament, s'anomenen \textbf{extrems relatius}.
+}
+
+% -------- Figura: Extrems relatius (màxim i mínim) --------
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+    % Eixos
+    \draw[->] (-0.2,0) -- (6.2,0) node[right] {$x$};
+    \draw[->] (0,-0.2) -- (0,6.0) node[above] {$y$};
+
+    % Corba: f(x) = x^3/3 - 2.75x^2 + 6x + 1
+    % f'(x) = x^2 - 5.5x + 6 = (x-1.5)(x-4)
+    % Extrems en x=1.5 (Max) i x=4 (Min)
+    \draw[domain=0.5:5.0,smooth,variable=\x,Blue3,thick]
+      plot ({\x},{\x*\x*\x/3 - 2.75*\x*\x + 6*\x + 1}) node[right] {$y=f(x)$};
+
+    % Punt Max (a=1.5)
+    \def\xa{1.5}
+    \pgfmathsetmacro{\ya}{\xa*\xa*\xa/3 - 2.75*\xa*\xa + 6*\xa + 1} % 4.9375
+    \coordinate (A) at (\xa,\ya);
+    \filldraw[Red2] (A) circle (1.8pt);
+    \draw (\xa,0) node[below] {$a$};
+    \node[above, Red2, yshift=2pt] at (A) {Màxim relatiu}; 
+
+    % Entorn del mínim A
+    \def\delta{0.7} % Amplada de l'entorn
+    \draw[<->, Red2!80!black, thick] (\xa-\delta, \ya-0.8) -- (\xa+\delta, \ya-0.8) node[midway, below, yshift=-2pt] {\small Entorn de $a$};
+    \draw[dashed, Red2!50!black] (\xa-\delta, \ya-0.8) -- (\xa-\delta, 0);
+    \draw[dashed, Red2!50!black] (\xa+\delta, \ya-0.8) -- (\xa+\delta, 0);
+
+    % Nota a l'entorn
+    \node at (\xa, \ya-1.5) {\tiny $f(x) \le f(a)$};
+    
+    % Punt Min (b=4)
+    \def\xb{4}
+    \pgfmathsetmacro{\yb}{\xb*\xb*\xb/3 - 2.75*\xb*\xb + 6*\xb + 1} % 2.333
+    \coordinate (B) at (\xb,\yb);
+    \filldraw[Red2] (B) circle (1.8pt);
+    \draw (\xb,0) node[below] {$b$};
+    \node[below, Red2, yshift=-2pt] at (B) {Mínim relatiu};
+
+    % Entorn del mínim B
+    \def\delta{0.7} % Amplada de l'entorn
+    \draw[<->, Red2!80!black, thick] (\xb-\delta, \yb-0.5) -- (\xb+\delta, \yb-0.5) node[midway, below, yshift=-2pt] {\small Entorn de $b$};
+    \draw[dashed, Red2!50!black] (\xb-\delta, \yb-0.5) -- (\xb-\delta, 0);
+    \draw[dashed, Red2!50!black] (\xb+\delta, \yb-0.5) -- (\xb+\delta, 0);
+    
+    % Nota a l'entorn
+    \node at (\xb, \yb-1.2) {\tiny $f(x) \ge f(b)$};
+\end{tikzpicture}
+\end{center}
+
+\paragraph{}{La derivada ens dona una eina molt potent per estudiar la monotonia.}
+
+\caixa{prop}{Condició suficient de creixement en un punt}{\label{prop:cond_suf_creix}
+    Si $f$ és derivable en $x=a$:
+    \begin{itemize}
+        \item Si $f'(a) > 0$, aleshores $f$ és \textbf{estrictament creixent} en $x=a$.
+        \item Si $f'(a) < 0$, aleshores $f$ és \textbf{estrictament decreixent} en $x=a$.
+    \end{itemize}
+    Això és així perquè $f'(a)$, el pendent de la tangent, indica la tendència de la funció en un entorn molt petit d'$a$.
+}
+
+\caixa{exemple}{Funció exponencial (derivada)}{\label{ex:monotonia_exp_deriv}
+    Reprenem $f(x)=e^x$. La seva derivada és $f'(x)=e^x$.
+    Com que $e^x > 0$ per a tot $x \in \mathbb{R}$, la funció $f(x)$ és estrictament creixent en tots els seus punts, és a dir, en tot el seu domini.
+}
+
+\caixa{prop}{Condició necessària d'extrem relatiu}{\label{prop:cond_nec_extrem}
+    Si $f$ té un màxim o mínim relatiu en $x=a$ i, a més, $f$ és \textbf{derivable} en $x=a$, aleshores
+    \[
+        f'(a) = 0.
+    \]
+}
+
+\notaLateral[-1.5]{Candidats a extrems}{
+    Aquest resultat, conegut com a \textbf{Teorema de Fermat} (sobre extrems locals), és clau: ens diu que els extrems (derivables) \textit{només} poden estar en punts on la derivada és zero.
+}
+
+\paragraph{}{Això ens porta a una de les definicions més importants de l'anàlisi de funcions.}
+
+\caixa{def}{Punts crítics}{\label{def:punts_critics}
+    S'anomenen \textbf{punts crítics} (o estacionaris) d'una funció $f$ aquells punts $a$ del domini on $f'(a)=0$ o bé $f$ no és derivable en $a$.
+    \begin{itemize}
+        \item El resultat anterior ens diu que: \textbf{si hi ha un extrem relatiu, ha de ser en un punt crític}.
+        \item \textit{Compte:} No tot punt crític és un extrem (ho veurem aviat).
+    \end{itemize}
+}
+
+\caixa{exemple}{Mínim d'una paràbola}{\label{ex:minim_parabola}
+    Considerem la paràbola $f(x)=x^2-2x$. És una funció derivable en tot $\mathbb{R}$.
+    Per trobar els seus punts crítics, derivem i igualem a zero:
+    \[
+        f'(x) = 2x-2
+    \]
+    \[
+        f'(x) = 0 \quad\Longleftrightarrow\quad 2x-2=0 \quad\Longleftrightarrow\quad x=1.
+    \]
+    L'únic punt crític (i, per tant, l'únic candidat a extrem) és $x=1$. Sabem (per ser una paràbola) que aquest punt és el vèrtex, que és un mínim relatiu (i absolut). El punt és $(1, f(1)) = (1, -1)$.
+}
+
+\caixa{exemple}{Absència d'extrems}{\label{ex:absencia_extrems_exp}
+    La funció $f(x)=e^x$ té derivada $f'(x)=e^x$. Com que $e^x$ no s'anul·la mai ($e^x=0$ no té solució), la funció no té cap punt crític.
+    Com que els extrems només poden ser en punts crítics, $f(x)=e^x$ \textbf{no té cap màxim ni mínim relatiu}.
+}
+
+\paragraph{}{Geomètricament, que $f'(a)=0$ significa que la recta tangent en $x=a$ és horitzontal, ja que el seu pendent $m=f'(a)$ és nul.
+\[
+    y = f(a) + f'(a)(x-a) \quad\xrightarrow{f'(a)=0}\quad y = f(a).
+\]}
+
+\paragraph{}{El resultat següent és el que connecta tot i el que farem servir a la pràctica per estudiar intervals de creixement.}
+
+\caixa{prop}{Criteri de monotonia en un interval}{\label{prop:criteri_monotonia_interval}
+    Sigui $f$ una funció contínua en $[a,b]$ i derivable en $(a,b)$.
+    \begin{itemize}
+        \item $f$ és \textbf{creixent} en $[a,b]$ $\iff$ $f'(x) \ge 0$ per a tot $x \in (a,b)$.
+        \item $f$ és \textbf{decreixent} en $[a,b]$ $\iff$ $f'(x) \le 0$ per a tot $x \in (a,b)$.
+        \item Si $f'(x) > 0$ en $(a,b)$, $f$ és \textit{estrictament} creixent.
+        \item Si $f'(x) < 0$ en $(a,b)$, $f$ és \textit{estrictament} decreixent.
+    \end{itemize}
+}
+
+\paragraph{}{Finalment, vegem un exemple clau que demostra que $f'(a)=0$ \textbf{no} és condició suficient per a un extrem.}
+
+\caixa{exemple}{Punt d'inflexió amb tangent horitzontal}{\label{ex:inflexio_x_cub}
+    Considerem la funció $f(x)=x^3+3x^2+3x+2$.
+    Calculem la seva derivada:
+    \[
+        f'(x) = 3x^2 + 6x + 3
+    \]
+    Busquem els punts crítics ($f'(x)=0$):
+    \[
+        3x^2 + 6x + 3 = 0 \quad\Longleftrightarrow\quad 3(x^2 + 2x + 1) = 0 \quad\Longleftrightarrow\quad 3(x+1)^2 = 0
+    \]
+    L'únic punt crític és $x = -1$.
+    
+    Ara estudiem el signe de $f'(x)$ als intervals que defineix $x=-1$:
+    \begin{itemize}
+        \item Interval $(-\infty, -1)$: Prenem $x=-2 \implies f'(-2) = 3(-2+1)^2 = 3(-1)^2 = 3 > 0$.
+        \item Interval $(-1, +\infty)$: Prenem $x=0 \implies f'(0) = 3(0+1)^2 = 3(1)^2 = 3 > 0$.
+    \end{itemize}
+    La funció és \textbf{creixent} $\nearrow$ a l'esquerra de $x=-1$ i \textbf{creixent} $\nearrow$ a la dreta.
+    
+    \textbf{Conclusió:} En $x=-1$ la funció \textit{no} té un extrem relatiu. Té un punt de tangent horitzontal ($f'(-1)=0$), però la funció travessa la tangent. Això s'anomena un \textbf{punt d'inflexió}.
+}
+
+% -------- Figura: f(x)=x^3 (inflexió) --------
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+    % Eixos
+    \draw[->] (-2.5,0) -- (1.5,0) node[right] {$x$};
+    \draw[->] (0,-1.5) -- (0,3.5) node[above] {$y$};
+
+    % Funció y = (x+1)^3 + 1 (desplaçada per centrar)
+    % f(x) = x^3+3x^2+3x+2 = (x+1)^3 + 1
+    \draw[domain=-2.3:0.3,smooth,variable=\x,Blue3,thick]
+      plot ({\x},{(\x+1)*(\x+1)*(\x+1)+1}) node[right] {$f(x)$};
+
+    % Punt d'inflexió (-1, 1)
+    \coordinate (P) at (-1, 1);
+    \filldraw[Red2] (P) circle (1.8pt);
+    \draw (-1,0) node[below] {$x=-1$};
+
+    % Tangent horitzontal y=1
+    \draw[Red2,thick,dashed] (-2.2, 1) -- (0.2, 1) node[right] {\small Tangent $y=1$};
+    
+    % Línia vertical puntejada des del punt a l'eix x
+    \draw[dashed, gray] (P) -- (-1,0);
+
+    % Nodes de signe reubicats (sota l'eix x)
+    \node at (-2, -0.5) {\tiny $f'(x) > 0$};
+    \node at (0, -0.5) {\tiny $f'(x) > 0$};
+    
+    % Nota de la derivada zero
+    \node[Red2] at (-1, 0.5) {\scriptsize $f'(-1) = 0$};
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Guió per a l'estudi de la monotonia i els extrems}\label{sec:guio_monotonia}
+
+\paragraph{}{A la secció anterior hem vist els resultats teòrics que connecten la derivada amb el creixement d'una funció. Ara, organitzarem aquests conceptes en un mètode pas a pas. Aquest guió és la principal eina per determinar els intervals de creixement/decreixement i trobar els extrems relatius d'una funció.}
+
+\paragraph{Guió d'estudi de la monotonia}
+Per estudiar la monotonia i els extrems relatius de $y=f(x)$, seguirem els passos:
+\begin{enumerate}
+    \item \textbf{Estudiar el domini}: Determinar el domini $D(f)$. Els punts que no pertanyen al domini (p.ex., asímptotes verticals) són crucials i han de marcar-se.
+    
+    \item \textbf{Calcular la derivada}: Obtenir la funció derivada $f'(x)$.
+    
+    \item \textbf{Trobar punts crítics}: Identificar \textit{tots} els punts crítics, que són:
+    \begin{itemize}
+        \item Punts on $f'(x)=0$ (candidats a extrems amb tangent horitzontal).
+        \item Punts del domini on $f(x)$ \textbf{no és derivable} (p.ex., punts "punxeguts" o punts de contacte en funcions a trossos).
+    \end{itemize}
+    
+    \item \textbf{Representar a la recta real}: Dibuixar una recta real i marcar-hi:
+    \begin{itemize}
+        \item Els punts que \textbf{no} són del domini (amb un cercle obert $\circ$).
+        \item Els punts crítics trobats al pas 3 (amb un cercle tancat $\bullet$).
+        \item En funcions a trossos, els punts de contacte.
+    \end{itemize}
+    
+    \item \textbf{Estudiar el signe de $f'(x)$}: Els punts marcats divideixen la recta en intervals. Escollim un punt de prova \textit{dins} de cada interval i n'estudiem el signe de la derivada $f'(x)$:
+    \begin{itemize}
+        \item Si $f'(x) > 0 \implies f$ és \textbf{creixent} ($\nearrow$) en l'interval.
+        \item Si $f'(x) < 0 \implies f$ és \textbf{decreixent} ($\searrow$) en l'interval.
+    \end{itemize}
+    
+    \item \textbf{Classificar els punts crítics}: Analitzar el comportament de la funció al voltant de cada punt crític (marcat amb $\bullet$):
+    \begin{itemize}
+        \item Si $f$ passa de $\nearrow$ a $\searrow$: Hi ha un \textbf{Màxim Relatiu} ($\simbMax$).
+        \item Si $f$ passa de $\searrow$ a $\nearrow$: Hi ha un \textbf{Mínim Relatiu} ($\simbMin$).
+        \item Si $f$ \textit{no} canvia de monotonia ($\nearrow \to \nearrow$ o $\searrow \to \searrow$): No hi ha extrem. Si $f'(a)=0$, és un \textbf{Punt d'Inflexió de Tangent Horitzontal} ($\simbInfHorC$ o $\simbInfHorD$).
+    \end{itemize}
+    
+    \item \textbf{Donar la resposta}: Resumir clarament els intervals de creixement, intervals de decreixement, i les coordenades $(a, f(a))$ dels màxims i mínims relatius.
+\end{enumerate}
+
+\paragraph{}{L'eina visual clau d'aquest mètode és la recta real (passos 4, 5 i 6), que sovint es resumeix en una "taula de signes" gràfica. A sota de la recta s'indica el signe de $f'(x)$ i a sobre s'indiquen la monotonia ($\nearrow, \searrow$) i la classificació dels punts crítics.}
+
+% --- Exemple 1: Polinomi ---
+\caixa{exemple}{Estudi d'una funció polinòmica}{\label{ex:estudi_polinomi}
+    Estudiem la monotonia i els extrems de $f(x) = x^3 - 3x$.
+
+    \setlength{\columnsep}{6pt}      % Reduïm l'espai (de 10pt a 6pt, p. ex.)
+    \setlength{\columnseprule}{0.4pt}  % Afegim una línia de gruix 0.4pt
+    \begin{multicols}{2}
+    \small % <-- AFEGIDA LA MIDA DE FONT
+    \begin{enumerate}
+        \item \textbf{Domini}: $D(f) = \mathbb{R}$.
+        
+        \item \textbf{Derivada}: $f'(x) = 3x^2 - 3$.
+        
+        \item \textbf{Punts crítics}: $f'(x) = 0 \implies 3x^2 - 3 = 0 \implies x^2 = 1 \implies x = \pm 1$.
+    
+    \end{enumerate}
+    \end{multicols}
+
+    % --- Taula de signes (TikZ) ---
+    \begin{center}
+    \begin{tikzpicture}[scale=1.2]
+        % Eix x
+        \draw[->] (-3.5,0) -- (3.5,0) node[right] {\scriptsize$+\infty$};
+        \draw[<-] (-3.5,0) node[left] {\scriptsize$-\infty$} -- (3.5,0);
+        % Punts crítics
+        \filldraw (-1,0) circle (1.5pt) node[below] {\scriptsize$x=-1$};
+        \filldraw (1,0) circle (1.5pt) node[below] {\scriptsize$x=1$};
+        % Intervals que queden definits (a sota)
+        \node at (-3, -0.3) {\scriptsize$(-\infty,-1)$};
+        \node at (-0.7, -0.3) {\scriptsize$(-1,1)$};
+        \node at (1.5, -0.3) {\scriptsize$(1,+\infty)$};
+        
+    \end{tikzpicture}
+    \end{center}
+
+    
+    \begin{multicols}{2}
+    \begin{enumerate}
+        \setcounter{enumi}{3}
+         \item \textbf{Signe de $f'(x)$}:
+        \begin{itemize}
+            \item $(-\infty, -1)$: $x=-2 \to f'(-2) = 9 > 0$ ($\nearrow$).
+            \item $(-1, 1)$: $x=0 \to f'(0) = -3 < 0$ ($\searrow$).
+            \item $(1, +\infty)$: $x=2 \to f'(2) = 9 > 0$ ($\nearrow$).
+        \end{itemize}
+        \item \textbf{Classificació dels punts crítics}.
+        Decidim a partir del comportament a dreta i esquerra del punt:
+        \begin{itemize}
+            \item $x=-1$: \textbf{Màxim Relatiu} ($\simbMax$).
+            \item $x=1$: \textbf{Mínim Relatiu} ($\simbMin$).
+        \end{itemize}
+        
+        \item \textbf{Resposta}:
+        \begin{itemize}
+            \item \textbf{Creix}: $(-\infty, -1) \cup (1, +\infty)$.
+            \item \textbf{Decreix}: $(-1, 1)$.
+            \item \textbf{Màxim}: $(-1, f(-1)) = (-1, 2)$.
+            \item \textbf{Mínim}: $(1, f(1)) = (1, -2)$.
+        \end{itemize}
+    \end{enumerate}
+    \end{multicols}
+
+    % --- Taula de signes (TikZ) ---
+    \begin{center}
+    \begin{tikzpicture}[scale=1.2]
+        % Eix x
+        \draw[->] (-3.5,0) -- (3.5,0) node[right] {\scriptsize$+\infty$};
+        \draw[<-] (-3.5,0) node[left] {\scriptsize$-\infty$} -- (3.5,0);
+        
+        % Punts crítics
+        \filldraw (-1,0) circle (1.5pt) node[below] {\scriptsize$f'(-1)=0$};
+        \filldraw (1,0) circle (1.5pt) node[below] {\scriptsize$f'(1)=0$};
+        
+        % Intervals que queden definits (a sota)
+        \node at (-3, -0.3) {\scriptsize$f'(-2)>0$};
+        \node at (-0.7, -0.3) {\scriptsize$f'(0)<0$};
+        \node at (1.5, -0.3) {\scriptsize$f'(2)>0$};
+
+        % Monotonia (a sobre)
+        \node at (-2.5, 0.7)  {$\nearrow$};
+        \node at (-0.3, 0.7)   {$\searrow$};
+        \node at (2, 0.7)   {$\nearrow$};
+        
+        % Símbols Max/Min (amb 'pic')
+        \pic[Red2] at (-1, 0.7) {picMax}; 
+        \pic[Blue3] at (1, 0.7) {picMin};
+    \end{tikzpicture}
+    \end{center}
+} % --- Fi de la caixa d'exemple ---
+
+Vegem-ne la respresentació gràfica per comprovar els resultats obtinguts:
+
+% --- Gràfic de la funció (Fora de la caixa) ---
+\begin{center}
+\begin{tikzpicture}[scale=2]
+    \draw[->] (-2,0) -- (2,0) node[right] {$x$};
+    \draw[->] (0,-2) -- (0,2) node[above] {$y$};
+    \draw[domain=-2:2,smooth,variable=\x,Blue3,thick]
+      plot ({\x},{\x*\x*\x - 3*\x});
+    % Extrems
+    \filldraw[Red2] (-1,2) circle (1.5pt) node[above left] {\scriptsize Màx $(-1,2)$};
+    \filldraw[Red2] (1,-2) circle (1.5pt) node[below right] {\scriptsize Mín $(1,-2)$};
+\end{tikzpicture}
+\end{center}
+\newpage
+
+% --- Exemple 2: Racional ---
+\notaLateral[-0.7]{Asímptotes}{Tot i que no forma part d'aquest apartat més endavant veurem que per fer l'estudi general d'una funció cal estudiar-ne les asímptotes.\\
+
+En aquest exemple $x=-1$ i $x=1$ són asímptotes verticals ja que els límits quan $x \to \pm 1$ són $\infty$.}
+\caixa{exemple}{Estudi d'una funció racional}{\label{ex:estudi_racional}
+    Estudiem la monotonia i els extrems de $f(x) = \dfrac{x^2}{x^2-1}$.
+
+    \setlength{\columnsep}{6pt}      % Reduïm l'espai
+    \setlength{\columnseprule}{0.4pt}  % Afegim una línia
+    \begin{multicols}{2}
+    \small
+    \begin{enumerate}
+        \item \textbf{Domini}: $x^2-1 = 0 \implies x=\pm 1$. $D(f) = \mathbb{R} - \{-1, 1\}$ (Asímptotes Verticals).
+        
+        \item \textbf{Derivada}: $f'(x) = \dfrac{-2x}{(x^2-1)^2}$.
+        
+        \item \textbf{Punts crítics}: 
+        \begin{itemize}
+            \item $f'(x)=0 \implies -2x = 0 \implies x=0$.
+            \item No-Domini: $x=\pm 1$.
+        \end{itemize}
+        L'únic punt crític és $x=0$. Els punts $x=\pm 1$ s'han de marcar pel domini.
+    \end{enumerate}
+    \end{multicols}
+
+    % --- Taula de signes 1: Intervals (TikZ) ---
+    \begin{center}
+    \begin{tikzpicture}[scale=2]
+        % Eix x
+        \draw[->] (-2,0) -- (2,0) node[right] {\scriptsize$+\infty$};
+        \draw[<-] (-2,0) node[left] {\scriptsize$-\infty$} -- (2,0);
+        
+        % Punts (crític i domini)
+        \draw (-1,0) circle (1pt) node[below] {\scriptsize $x=-1$}; % Cercle obert (No Domini)
+        \filldraw (0,0) circle (1pt) node[below] {\scriptsize $x=0$}; % Punt ple (Crític)
+        \draw (1,0) circle (1pt) node[below] {\scriptsize $x=1$}; % Cercle obert (No Domini)
+
+        % Intervals (a sota)
+        \node at (-2, -0.3) {\scriptsize$(-\infty, -1)$};
+        \node at (-0.9, -0.3) {\scriptsize$(-1, 0)$};
+        \node at (0.2, -0.3) {\scriptsize$(0, 1)$};
+        \node at (1.3, -0.3) {\scriptsize$(1, +\infty)$};
+    \end{tikzpicture}
+    \end{center}
+    
+    \begin{multicols}{2}
+    \small
+    \begin{enumerate}
+        \setcounter{enumi}{3}
+        \item \textbf{Signe de $f'(x)$}: El signe depèn només del numerador ($-2x$), ja que $(x^2-1)^2 > 0$.
+        \begin{itemize}
+            \item $(-\infty, -1)$: $x=-2 \to f' > 0$ ($\nearrow$).
+            \item $(-1, 0)$: $x=-0.5 \to f' > 0$ ($\nearrow$).
+            \item $(0, 1)$: $x=0.5 \to f' < 0$ ($\searrow$).
+            \item $(1, +\infty)$: $x=2 \to f' < 0$ ($\searrow$).
+        \end{itemize}
+        
+        \item \textbf{Classificació dels punts crítics}.
+        Decidim a partir del comportament a dreta i esquerra del punt:
+        \begin{itemize}
+            \item $x=0$: \textbf{Màxim Relatiu} ($\simbMax$).
+            \item $x=\pm 1$: Són Asímptotes Verticals, no extrems.
+        \end{itemize}
+        
+        \item \textbf{Resposta}:
+        \begin{itemize}
+            \item \textbf{Creix}: $(-\infty, -1) \cup (-1, 0)$.
+            \item \textbf{Decreix}: $(0, 1) \cup (1, +\infty)$.
+            \item \textbf{Màxim}: $(0, f(0)) = (0, 0)$.
+            \item \textbf{Mínim}: No n'hi ha.
+        \end{itemize}
+    \end{enumerate}
+    \end{multicols}
+
+    % --- Taula de signes 2: Resultats (TikZ) ---
+    \begin{center}
+    \begin{tikzpicture}[scale=2]
+        % Eix x
+        \draw[->] (-2,0) -- (2,0) node[right] {\scriptsize$+\infty$};
+        \draw[<-] (-2,0) node[left] {\scriptsize$-\infty$} -- (2,0);
+        
+        % Punts (crític i domini)
+        \draw (-1,0) circle (1pt) ;
+        \filldraw (0,0) circle (1pt) node[below] {\scriptsize $f'(0)=0$};
+        \draw (1,0) circle (1pt) ;
+
+        \draw[dashed] (-1,0.3) -- (-1,-0.3); %Dibuix de l'asímptota x=-1
+        \draw[dashed] (1,0.3) -- (1,-0.3); %Dibuix de l'asímptota x=1
+        
+        % Signes de f'(x) (a sota)
+        \node at (-2, -0.3) {\scriptsize $f'(-2)>0$};
+        \node at (-1, -0.3) {\scriptsize $f'(-0.5)>0$};
+        \node at (0, -0.3) {\scriptsize $f'(0.5)<0$};
+        \node at (1.1, -0.3) {\scriptsize $f'(2)<0$};
+        \node[Red2] at (0.7, -0.5) {\scriptsize $\nexists\;f'(1)$};
+        \node[Red2] at (-1.3, -0.5) {\scriptsize $\nexists\;f'(-1)$};
+
+        % Monotonia (a sobre)
+        \node at (-1.7, 0.4) {$\nearrow$};
+        \node at (-0.7, 0.4) {$\nearrow$};
+        \node at (0.3, 0.4) {$\searrow$};
+        \node at (1.3, 0.4) {$\searrow$};
+        
+        % Símbol Max (amb 'pic')
+        \pic[Red2] at (0, 0.4) {picMax};
+    \end{tikzpicture}
+    \end{center}
+} % --- Fi de la caixa d'exemple ---
+
+Vegem-ne la respresentació gràfica per comprovar els resultats obtinguts:
+
+% --- Gràfic de la funció (Fora de la caixa) ---
+\begin{center}
+\begin{tikzpicture}[scale=2.0]
+    \draw[->] (-4,0) -- (4,0) node[right] {$x$};
+    \draw[->] (0,-4.3) -- (0,5.6) node[above] {$y$};
+    % Asímptotes
+    \draw[dashed, gray] (-1,-4.3) -- (-1,5.6);
+    \draw[dashed, gray] (1,-4.3) -- (1,5.6);
+    % Branques
+    \draw[domain=-3.9:-1.1,smooth,variable=\x,Blue3,thick] plot ({\x},{\x*\x/(\x*\x-1)});
+    \draw[domain=-0.9:0.9,smooth,variable=\x,Blue3,thick] plot ({\x},{\x*\x/(\x*\x-1)});
+    \draw[domain=1.1:3.9,smooth,variable=\x,Blue3,thick] plot ({\x},{\x*\x/(\x*\x-1)});
+    % Extrems
+    \filldraw[Red2] (0,0) circle (1.5pt) node[above right] {\scriptsize Màx $(0,0)$};
+\end{tikzpicture}
+\end{center}
+\newpage
+
+% --- Exemple 3: A trossos ---
+\caixa{exemple}{Estudi d'una funció a trossos}{\label{ex:estudi_trossos}
+    Estudiem $f(x) = \begin{cases} (x+1)^3 + 2 & \text{, } x < 1 \\ \ln{x} & \text{, } x \ge 1 \end{cases}$
+    
+    \setlength{\columnsep}{6pt}      % Reduïm l'espai
+    \setlength{\columnseprule}{0.4pt}  % Afegim una línia
+    \begin{multicols}{2}
+    \small
+    \begin{enumerate}
+        \item \textbf{Domini}: El tros 1 és un polinomi (definit $\forall x$). El tros 2, $\ln{x}$, està definit per $x>0$. Com que només el fem servir per $x \ge 1$, està ben definit. Per tant, $D(f) = \mathbb{R}$.
+        
+        \item \textbf{Derivada}: Es deriva cada tros per separat:
+        \[
+            f'(x) = \begin{cases} 3(x+1)^2 & \text{, } x < 1 \\ 1/x & \text{, } x > 1 \end{cases}
+        \]
+        
+        \item \textbf{Punts crítics}:
+        \begin{itemize}
+            \item $f'(x)=0$ (Tros 1, $x<1$): $3(x+1)^2 = 0 \implies x = -1$.
+            \item $f'(x)=0$ (Tros 2, $x>1$): $1/x = 0$ (Sense solució).
+            \item No derivabilitat: $x=1$ (per la discontinuïtat).
+        \end{itemize}
+        Punts a marcar: $x=-1$ (crític) i $x=1$ (discontinuïtat).
+    \end{enumerate}
+    \end{multicols}
+
+    % --- Taula de signes 1: Intervals (TikZ) ---
+    \begin{center}
+    \begin{tikzpicture}[scale=2]
+        % Eix x
+        \draw[->] (-2,0) -- (2,0) node[right] {\scriptsize$+\infty$};
+        \draw[<-] (-2,0) node[left] {\scriptsize$-\infty$} -- (2,0);
+        
+        % Punts (crític i domini)
+        \filldraw (-1,0) circle (1pt) node[below] {\scriptsize $x=-1$}; % Punt ple (Crític)
+        \draw (1,0) circle (1pt) node[below] {\scriptsize $x=1$}; % Cercle obert (Discontinuïtat)
+
+        % Intervals (a sota)
+        \node at (-2, -0.3) {\scriptsize$(-\infty, -1)$};
+        \node at (-0.3, -0.3) {\scriptsize$(-1, 1)$};
+        \node at (1.3, -0.3) {\scriptsize$(1, +\infty)$};
+    \end{tikzpicture}
+    \end{center}
+
+    \begin{multicols}{2}
+    \small
+    \begin{enumerate}
+        \setcounter{enumi}{3}
+        \item \textbf{Signe de $f'(x)$}:
+        \begin{itemize}
+            \item $(-\infty, -1)$: $x=-2 \to f' > 0$ ($\nearrow$).
+            \item $(-1, 1)$: $x=0 \to f' > 0$ ($\nearrow$).
+            \item $(1, +\infty)$: $x=2 \to f' > 0$ ($\nearrow$).
+        \end{itemize}
+        
+        \item \textbf{Classificació dels punts crítics}.
+        Decidim a partir del comportament a dreta i esquerra del punt:
+        \begin{itemize}
+            \item $x=-1$: No és extrem. Com $f'(-1)=0$, és un \textbf{Punt d'Inflexió de Tangent Horitzontal} (PIH) ($\simbInfHorC$).
+            \item $x=1$: Discontinuïtat de salt.
+        \end{itemize}
+        
+        \item \textbf{Resposta}:
+        \begin{itemize}
+            \item \textbf{Creix}: $(-\infty, 1) \cup (1, +\infty)$.
+            \item \textbf{Decreix}: No n'hi ha.
+            \item \textbf{PIH}: $(-1, f(-1)) = (-1, 2)$.
+            \item \textbf{Extrems}: No n'hi ha.
+        \end{itemize}
+    \end{enumerate}
+    \end{multicols}
+
+    % --- Taula de signes 2: Resultats (TikZ) ---
+    \begin{center}
+    \begin{tikzpicture}[scale=2]
+        % Eix x
+        \draw[->] (-2,0) -- (2,0) node[right] {\scriptsize$+\infty$};
+        \draw[<-] (-2,0) node[left] {\scriptsize$-\infty$} -- (2,0);
+        
+        % Punts (crític i domini)
+        \filldraw (-1,0) circle (1pt) node[below] {\scriptsize $f'(-1)=0$};
+        \draw (1,0) circle (1pt) ;
+
+        % Signes de f'(x) (a sota)
+        \node at (-2, -0.3) {\scriptsize $f'(-2)>0$};
+        \node at (-0.7, -0.3) {\scriptsize $f'(0)>0$};
+        \node at (1.3, -0.3) {\scriptsize $f'(2)>0$};
+        \node[Red2] at (0.7, 0) {\scriptsize $\nexists\;f'(1)$};
+
+        % Monotonia (a sobre)
+        \node at (-1.7, 0.4) {$\nearrow$};
+        \node at (-0.7, 0.4) {$\nearrow$};
+        \node at (1.3, 0.4) {$\nearrow$};
+        
+        % Símbol Inflexió (amb 'pic')
+        \pic[Blue3] at (-1, 0.2) {picInfC};
+    \end{tikzpicture}
+    \end{center}
+} % --- Fi de la caixa d'exemple ---
+\notaLateral[18]{Discontinuïtat}{En $x=1$ la funció té una discontinuïtat de salt, ja que els límits laterals no coincideixen ($10 \neq 0$). Per tant, $f$ no és derivable en $x=1$.}
+
+Vegem-ne la respresentació gràfica per comprovar els resultats obtinguts:
+
+% --- Gràfic de la funció (Fora de la caixa) ---
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \draw[->] (-2.5,0) -- (4,0) node[right] {$x$};
+    \draw[->] (0,-1.375) -- (0,10) node[above] {$y$};
+    % Tros 1 (Polinomi)
+    \draw[domain=-2.5:1,smooth,variable=\x,Blue3,thick] plot ({\x},{(\x+1)*(\x+1)*(\x+1)+2});
+    \draw[fill=white, stroke=Blue3] (1,10) circle (2.5pt); % Punt obert
+    % Tros 2 (Logaritme)
+    \draw[domain=1:3.9,smooth,variable=\x,Blue3,thick] plot ({\x},{ln(\x)});
+    \filldraw[Blue3] (1,0) circle (2.5pt); % Punt tancat
+    
+    % Punt Inflexió
+    \filldraw[Red2] (-1,2) circle (2pt) node[above left] {\scriptsize PIH $(-1,2)$};
+    \draw[Red2, dashed] (-2.5, 2) -- (4, 2); % Tangent horitzontal
+\end{tikzpicture}
+\end{center}
+
+\subsection{Curvatura i punts d'inflexió}\label{sec:curvatura}
+
+\subsubsection{Definicions i propietats}
+
+\paragraph{}{Ja hem vist que el signe de la primera derivada $f'(x)$ dóna informació sobre la monotonia (creixement) de la funció $f(x)$. Ara veurem que el signe de la segona derivada $f''(x)$ ens dóna informació sobre la \textit{curvatura} de $f(x)$.}
+
+\paragraph{}{Com que l'estudi de la monotonia de $f'(x)$ es fa amb la seva derivada, $(f')' = f''(x)$, el signe de la segona derivada determinarà la curvatura.}
+
+\caixa{def}{Concavitat ($\smile$)}{\label{def:concava}
+    Direm que una funció $f$ derivable en $x=a$ és \textbf{còncava} en aquest punt si, en un entorn d'$a$, el gràfic de la funció $f(x)$ està \textbf{per sobre} de la seva recta tangent $r(x)$ en $a$.
+    \[
+        r(x) = f(a) + f'(a)(x-a)
+    \]
+    És a dir, $f(x) \ge r(x)$ en un entorn d'$a$.
+}
+
+\caixa{def}{Convexitat ($\frown$)}{\label{def:convexa}
+    Direm que una funció $f$ derivable en $x=a$ és \textbf{convexa} en aquest punt si, en un entorn d'$a$, el gràfic de la funció $f(x)$ està \textbf{per sota} de la seva recta tangent $r(x)$ en $a$.
+    \[
+        f(x) \le r(x) \quad \text{en un entorn d'$a$.}
+    \]
+}
+
+\caixa{def}{Punt d'inflexió}{\label{def:inflexio}
+    Un \textbf{punt d'inflexió} és un punt $x=a$ del domini on la funció canvia de curvatura: passa de còncava a convexa, o de convexa a còncava.
+    
+    En un punt d'inflexió, el gràfic de la funció \textbf{travessa} la recta tangent.
+}
+
+
+
+% --- Gràfics de Curvatura (minimalistes) ---
+\begin{center}
+    % Minipage per posar-los costat a costat (Còncava / Convexa)
+    \begin{minipage}[b]{0.45\linewidth}
+    \centering
+    \begin{tikzpicture}[scale=5]
+        % Corba (x^2) i Tangent (en a=0.3)
+        \draw[domain=-0.1:0.7,smooth,variable=\x,Blue3,thick]
+          plot ({\x},{\x*\x}) node[right, yshift=5pt] {\scriptsize$y=f(x)$};
+        \draw[domain=-0.1:0.7, Red2, thick]
+          plot ({\x},{0.09 + 0.6*(\x-0.3)}) node[right, yshift=-5pt] {\scriptsize$y=r(x)$};
+        % Punt de tangència
+        \filldraw (0.3, 0.09) circle (0.2pt) node[below right] {\scriptsize $(a,f(a))$};
+        \node at (0.3, -0.25) {\scriptsize Còncava ($\smile$): $f(x) \ge r(x)$};
+    \end{tikzpicture}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.45\linewidth}
+    \centering
+    \begin{tikzpicture}[scale=4]
+        % Corba (-x^2) i Tangent (en a=0.3)
+        \draw[domain=-0.1:0.7,smooth,variable=\x,Blue3,thick]
+          plot ({\x},{-\x*\x}) node[right, yshift=-5pt] {\scriptsize$y=f(x)$};
+        \draw[domain=-0.1:0.7, Red2, thick]
+          plot ({\x},{-0.09 - 0.6*(\x-0.3)}) node[right, yshift=5pt] {\scriptsize$y=r(x)$};
+        % Punt de tangència
+        \filldraw (0.3, -0.09) circle (0.2pt) node[above right] {\scriptsize $(a,f(a))$};
+        \node at (0.3, -0.65) {\scriptsize Convexa ($\frown$): $f(x) \le r(x)$};
+    \end{tikzpicture}
+    \end{minipage}
+\end{center}
+
+% --- Gràfics d'inflexió (a sota, costat a costat) ---
+\begin{center}
+    \begin{minipage}[b]{0.45\linewidth}
+    \centering
+    % Gràfic 1: Inflexió (Convexa -> Còncava)
+    \begin{tikzpicture}[scale=1.8]
+        % Corba (x^3-x) i Tangent (en a=0, no horitzontal)
+        \draw[domain=-1.2:1.2,smooth,variable=\x,Blue3,thick]
+          plot ({\x},{\x*\x*\x - \x}) node[right] {\scriptsize$y=f(x)$};
+        \draw[domain=-1.2:1.2, Red2, thick]
+          plot ({\x},{-\x}) node[above right] {\scriptsize$y=r(x)$};
+        % Punt d'inflexió
+        \filldraw (0, 0) circle (1.0pt) node[below left, xshift=-2pt] {\scriptsize $(a,f(a))$};
+        \node at (0, -1.3) {\scriptsize Inflexió: $f$ passa de $\frown$ a $\smile$};
+        \node at (0, -1.6) {\scriptsize (la corba travessa la tangent)};
+    \end{tikzpicture}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.45\linewidth}
+    \centering
+    % Gràfic 2: Inflexió (Còncava -> Convexa)
+    \begin{tikzpicture}[scale=1.8]
+        % Corba (-x^3+x) i Tangent (en a=0)
+        \draw[domain=-1.2:1.2,smooth,variable=\x,Blue3,thick]
+          plot ({\x},{-\x*\x*\x + \x}) node[right] {\scriptsize$y=f(x)$};
+        \draw[domain=-1.2:1.2, Red2, thick]
+          plot ({\x},{\x}) node[above right] {\scriptsize$y=r(x)$};
+        % Punt d'inflexió
+        \filldraw (0, 0) circle (1.0pt) node[below left, xshift=-2pt] {\scriptsize $(a,f(a))$};
+        \node at (0, -1.3) {\scriptsize Inflexió: $f$ passa de $\smile$ a $\frown$};
+        \node at (0, -1.6) {\scriptsize (la corba travessa la tangent)};
+    \end{tikzpicture}
+    \end{minipage}
+\end{center}
+
+
+\paragraph{}{El càlcul de la segona derivada ens permet establir un criteri directe.}
+
+\caixa{prop}{Test de la segona derivada per a curvatura}{\label{prop:test_segona_derivada}
+    Sigui $f$ una funció dues vegades derivable en un entorn d'$a$ ($f''$ existeix).
+    \begin{itemize}
+        \item Si $f''(a) > 0$, aleshores $f$ és \textbf{còncava} ($\smile$) en $a$.
+        \item Si $f''(a) < 0$, aleshores $f$ és \textbf{convexa} ($\frown$) en $a$.
+        \item Si $f$ té un \textbf{punt d'inflexió} en $a$, aleshores $f''(a) = 0$.
+    \end{itemize}
+}
+
+\notaLateral[4.8]{Condició necessari, no suficient!}{
+    Que $f''(a)=0$ és una \textbf{condició necessària} per a la inflexió, però \textbf{no suficient}. \\
+    $f(x)=x^4$ té $f''(0)=0$, però és còncava ($\smile$) en $x=0$, no una inflexió, tal com veurem en un exemple més endavant. \\
+    Cal comprovar que $f''(x)$ \textit{canvia de signe} a banda i banda d'$a$.
+}
+
+\paragraph{}{La definició de curvatura també es pot estendre a intervals. Tot i que la definició formal fa servir la posició de la corba respecte a la \textit{recta secant} que uneix els extrems de l'interval, el resultat pràctic és una generalització de l'anterior.}
+
+% --- PARÀGRAF REINTRODUÏT (LLIGAM AMB MONOTONIA) ---
+\paragraph{}{Aquí és on retrobem la connexió amb la primera derivada. De la mateixa manera que $f'(x) \ge 0$ en un interval feia que $f$ fos creixent, ara estudiarem el signe de $f''(x)$ per veure la monotonia de $f'(x)$.
+\begin{itemize}
+    \item Si $f'(x)$ és \textbf{creixent} ($f''(x) \ge 0$), el pendent de la tangent augmenta. Això crea una forma còncava ($\smile$).
+    \item Si $f'(x)$ és \textbf{decreixent} ($f''(x) \le 0$), el pendent de la tangent disminueix. Això crea una forma convexa ($\frown$).
+\end{itemize}
+Això justifica la propietat següent:
+}
+% --- FI DEL PARÀGRAF ---
+
+\caixa{prop}{Curvatura en un interval}{\label{prop:curvatura_interval}
+    Sigui $f$ dues vegades derivable en un interval obert $I$.
+    \begin{itemize}
+        \item $f$ és \textbf{còncava} ($\smile$) en $I \iff f''(x) \ge 0$ per a tot $x \in I$. (Equivalentment, $f'(x)$ és creixent en $I$).
+        \item $f$ és \textbf{convexa} ($\frown$) en $I \iff f''(x) \le 0$ per a tot $x \in I$. (Equivalentment, $f'(x)$ és decreixent en $I$).
+    \end{itemize}
+}
+
+
+\caixa{exemple}{Punt d'inflexió (tangent no horitzontal)}{\label{ex:inflexio_no_horitzontal}
+    Estudiem la curvatura de $f(x) = x^3 + 3x$.
+    \begin{itemize}
+        \item $f'(x) = 3x^2 + 3$. (Tangents sempre positives, sempre creixent).
+        \item $f''(x) = 6x$.
+    \end{itemize}
+    Busquem els "punts crítics" de la segona derivada: $f''(x) = 0 \implies 6x=0 \implies x=0$.
+    
+    Estudiem el signe de $f''(x)$ a banda i banda de $x=0$:
+    \begin{itemize}
+        \item Interval $(-\infty, 0)$: $x=-1 \implies f''(-1) = -6 < 0$. $f$ és \textbf{convexa} ($\frown$).
+        \item Interval $(0, +\infty)$: $x=1 \implies f''(1) = 6 > 0$. $f$ és \textbf{còncava} ($\smile$).
+    \end{itemize}
+    En $x=0$, la curvatura canvia ($\frown \to \smile$), per tant és un \textbf{punt d'inflexió}. La tangent en aquest punt, $f'(0)=3$, no és horitzontal.
+}
+
+\caixa{exemple}{$f''(a)=0$ no implica inflexió}{\label{ex:contraexemple_x4}
+    Estudiem la curvatura de $f(x) = x^4$.
+    \begin{itemize}
+        \item $f'(x) = 4x^3$.
+        \item $f''(x) = 12x^2$.
+    \end{itemize}
+    Busquem $f''(x) = 0 \implies 12x^2=0 \implies x=0$. Aquest és l'únic candidat a punt d'inflexió.
+    
+    Estudiem el signe de $f''(x)$ a banda i banda de $x=0$:
+    \begin{itemize}
+        \item Interval $(-\infty, 0)$: $x=-1 \implies f''(-1) = 12(-1)^2 = 12 > 0$. $f$ és \textbf{còncava} ($\smile$).
+        \item Interval $(0, +\infty)$: $x=1 \implies f''(1) = 12(1)^2 = 12 > 0$. $f$ és \textbf{còncava} ($\smile$).
+    \end{itemize}
+    Com que $f(x)$ és còncava a tots dos costats de $x=0$, la curvatura \textbf{no canvia}. Per tant, $x=0$ \textbf{no} és un punt d'inflexió (de fet, és el mínim absolut de la funció).
+}
+
+\subsubsection{Guió per a l'estudi de la curvatura i els punts d'inflexió}\label{sec:guio_curvatura}
+
+\paragraph{}{Per determinar els intervals de curvatura i els punts d'inflexió d'una funció $f(x)$, no cal aprendre un mètode nou. El procés és exactament el mateix que el que hem fet servir per estudiar la monotonia, però aplicat a la funció derivada $f'(x)$.}
+
+\paragraph{}{Recordem que la curvatura de $f(x)$ depèn del signe de $f''(x)$, de la mateixa manera que la monotonia de $f(x)$ depenia del signe de $f'(x)$. Per tant, estudiar la curvatura de $f$ és equivalent a estudiar la \textbf{monotonia de $f'$}.}
+
+\caixa{important}{Analogia: Monotonia vs. Curvatura}{\label{analogia:monotonia_curvatura}
+    El guió d'estudi és el mateix, simplement "pujant un ordre de derivació":
+    
+    \begin{center}
+    \setlength{\tabcolsep}{6pt}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{l l}
+        \toprule
+        \rowcolor{TaulaPropHdr} \textbf{Estudi de Monotonia (de $f$)} & \textbf{Estudi de Curvatura (de $f$)} \\
+        \midrule
+        \rowcolor{TaulaPropBandPos}
+        Es calcula $f'(x)$ & Es calcula $f''(x)$ \\
+        \rowcolor{TaulaPropBandNeg}
+        Es busquen punts crítics ($f'=0$) & 
+        \begin{tabular}[t]{l} 
+            Es busquen candidats a inflexió: \\ $f''=0$ 
+        \end{tabular} \\
+        \rowcolor{TaulaPropBandPos}
+        S'estudia el \textbf{signe de $f'$} & S'estudia el \textbf{signe de $f''$} \\
+        \rowcolor{TaulaPropBandNeg}
+        $f'>0 \implies f$ creixent ($\nearrow$) & 
+        \begin{tabular}[t]{l} 
+            $f''>0 \implies f'$ creixent \\ $\implies f$ còncava ($\smile$) 
+        \end{tabular}\\
+        \rowcolor{TaulaPropBandPos}
+        $f'<0 \implies f$ decreixent ($\searrow$) & 
+        \begin{tabular}[t]{l} 
+            $f''<0 \implies f'$ decreixent \\ $\implies f$ convexa ($\frown$) 
+        \end{tabular}\\
+        \rowcolor{TaulaPropBandNeg}
+        Canvi de signe $\implies$ Extrem ($\simbMin, \simbMax$) & 
+        \begin{tabular}[t]{l}
+            Canvi de signe \\ $\implies$ Inflexió ($\simbInfHorC, \simbInfHorD$) \\
+        \end{tabular}\\
+        \bottomrule
+    \end{tabular}
+\end{center}
+}
+
+\paragraph{}{El millor és veure-ho amb un exemple complet, seguint el format que ja coneixem.}
+
+% --- Exemple: Curvatura ---
+\caixa{exemple}{Estudi de la curvatura d'una funció}{\label{ex:estudi_curvatura_ex}
+    Estudiem la curvatura i els punts d'inflexió de $f(x) = e^x - \frac{1}{2}x^2$.
+
+    \setlength{\columnsep}{6pt}      % Reduïm l'espai
+    \setlength{\columnseprule}{0.4pt}  % Afegim una línia
+    \begin{multicols}{2}
+    \small
+    \begin{enumerate}
+        \item \textbf{Domini}: $D(f) = \mathbb{R}$.
+        
+        \item \textbf{Primera Derivada} (per informació): $f'(x) = e^x - x$.
+        
+        \item \textbf{Segona Derivada} (objecte d'estudi): $f''(x) = e^x - 1$.
+        
+        \item \textbf{Candidats a inflexió}: Busquem on $f''(x)=0$.
+        \[
+            e^x - 1 = 0 \implies e^x = 1 \implies x = 0.
+        \]
+        L'únic candidat és $x=0$.
+    \end{enumerate}
+    \end{multicols}
+
+    % --- Taula de signes 1: Intervals (TikZ) ---
+    \begin{center}
+    \begin{tikzpicture}[scale=2]
+        % Eix x
+        \draw[->] (-2,0) -- (2,0) node[right] {\scriptsize$+\infty$};
+        \draw[<-] (-2,0) node[left] {\scriptsize$-\infty$} -- (2,0);
+        
+        % Punts (candidat)
+        \filldraw (0,0) circle (1pt) node[below] {\scriptsize $x=0$}; % Punt ple
+
+        % Intervals (a sota)
+        \node at (-1.5, -0.3) {\scriptsize$(-\infty, 0)$};
+        \node at (0.8, -0.3) {\scriptsize$(0, +\infty)$};
+    \end{tikzpicture}
+    \end{center}
+    
+    \begin{multicols}{2}
+    \small
+    \begin{enumerate}
+        \setcounter{enumi}{4} % Continuem la numeració
+        \item \textbf{Signe de $f''(x)$}:
+        \begin{itemize}
+            \item $(-\infty, 0)$: $x=-1 \to f''(-1) = e^{-1}-1 = \frac{1}{e}-1 < 0$ ($\frown$).
+            \item $(0, +\infty)$: $x=1 \to f''(1) = e^{1}-1 > 0$ ($\smile$).
+        \end{itemize}
+        
+        \item \textbf{Classificació del punt $x=0$}.
+        Com que $f''$ canvia de signe (de $-$ a $+$), la curvatura canvia de $\frown$ a $\smile$.
+        \begin{itemize}
+            \item $x=0$: És un \textbf{Punt d'Inflexió}.
+        \end{itemize}
+        
+        \item \textbf{Resposta}:
+        \begin{itemize}
+            \item \textbf{Convexa} ($\frown$): $(-\infty, 0)$.
+            \item \textbf{Còncava} ($\smile$): $(0, +\infty)$.
+            \item \textbf{Inflexió}: $x=0$. Coordenades: $(0, f(0)) = (0, e^0 - \frac{1}{2}0^2) = (0, 1)$.
+        \end{itemize}
+    \end{enumerate}
+    \end{multicols}
+
+    % --- Taula de signes 2: Resultats (TikZ) ---
+    \begin{center}
+    \begin{tikzpicture}[scale=2]
+        % Eix x
+        \draw[->] (-2,0) -- (2,0) node[right] {\scriptsize$+\infty$};
+        \draw[<-] (-2,0) node[left] {\scriptsize$-\infty$} -- (2,0);
+        
+        % Punts (candidat)
+        \filldraw (0,0) circle (1pt) node[below] {\scriptsize $f''(0)=0$};
+
+        % Signes de f''(x) (a sota)
+        \node at (-1.5, -0.3) {\scriptsize $f''(-1)<0$};
+        \node at (0.7, -0.3) {\scriptsize $f''(1)>0$};
+
+        % Curvatura (a sobre)
+        \pic[Red2] at (-1, 0.4) {picMax}; % Símbol de convexa
+        \pic[Blue3] at (1, 0.4) {picMin}; % Símbol de còncava
+    \end{tikzpicture}
+    \end{center}
+} % --- Fi de la caixa d'exemple ---
+
+Vegem-ne la respresentació gràfica per comprovar els resultats obtinguts:
+
+% --- Gràfic de la funció (Fora de la caixa) ---
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+    \draw[->] (-2.5,0) -- (2.5,0) node[right] {$x$};
+    \draw[->] (0,-2) -- (0,6) node[above] {$y$};
+    
+    % Corba
+    \draw[domain=-2.5:2.2,smooth,variable=\x,Blue3,thick] 
+      plot ({\x},{exp(\x) - 0.5*\x*\x});
+      
+    % Punt d'inflexió i tangent
+    \filldraw[Red2] (0,1) circle (1.5pt) node[right] {\scriptsize Inflexió $(0,1)$};
+    % Tangent en x=0 (pendent f'(0)=e^0-0=1) -> y = 1 + 1(x-0) = x+1
+    \draw[Red2, dashed] (-2.5, -1.5) -- (2.5, 3.5);
+    
+    % Mostrem visualment la curvatura
+    \node at (-1.5, 5.2) {\scriptsize $\longleftarrow$};
+    \node at (-1.5, 5) {\scriptsize Convexa $\frown$};
+    \node at (-1.5, 4.6) {\scriptsize ($f''<0$)};
+    
+    \node at (1.15, 5.2) {\scriptsize $\longrightarrow$};
+    \node at (1.15, 5) {\scriptsize Còncava $\smile$};
+    \node at (1.15, 4.6) {\scriptsize ($f''>0$)};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Activitats de consolidació}\label{sec:activitats_monotonia_curvatura}
+
+\subsubsection{Monotonia i extrems relatius}
+
+\begin{questions}[resume]
+    \item \textbf{Estudi complet (Polinomi).} Per a la funció $f(x) = x^3 - 6x^2 + 9x + 1$:
+    \begin{questions}
+        \item Calculeu-ne el domini, la derivada i els punts crítics.
+        \item Fent ús de la "taula de signes" de la derivada, determineu els intervals de creixement i decreixement.
+        \item Classifiqueu els extrems relatius (indicant les coordenades $x$ i $y$).
+    \end{questions}
+
+    \item \textbf{Estudi complet (Racional).} Repetiu l'estudi complet per a la funció $g(x) = \dfrac{x^2+4}{x}$.
+    \notaLateral[0.5]{Compte amb el domini!}{
+        Recordeu que $x=0$ no és un punt crític (perquè no és del domini), però és un punt que \textbf{ha} de marcar-se a la recta real, ja que hi ha una asímptota vertical i el signe de $g'(x)$ pot canviar.
+    }
+    \begin{questions}
+        \item Determineu el domini, $g'(x)$ i els punts crítics.
+        \item Estudieu la monotonia.
+        \item Classifiqueu els extrems relatius.
+    \end{questions}
+
+    \item \textbf{Punt d'inflexió (Tangent horitzontal).} Analitzeu la funció $h(x) = (x-2)^3 + 5$.
+    \begin{questions}
+        \item Trobeu el seu únic punt crític.
+        \item Justifiqueu, estudiant el signe de $h'(x)$ a banda i banda del punt crític, per què no és un extrem relatiu.
+        \item De quin tipus de punt es tracta? (Recordeu la secció \ref{sec:monotonia_extrems}).
+    \end{questions}
+
+    \item \textbf{Domini i logaritmes.} Considereu la funció $q(x) = x \ln{x}$.
+    \begin{questions}
+        \item Quin és el seu domini? (Recordeu que $\ln{x}$ només existeix si $x>0$).
+        \item Trobeu-ne els punts crítics (usant la regla del producte).
+        \item Estudieu la monotonia i classifiqueu l'extrem que trobareu.
+    \end{questions}
+
+    \item \textbf{Justificació teòrica.} Justifiqueu raonadament per què la funció $p(x) = x^5 + 2x + 1$ és sempre creixent en tot $\mathbb{R}$ i, per tant, no té cap extrem relatiu.
+
+\end{questions}
+
+\subsubsection{Curvatura i punts d'inflexió}
+
+\begin{questions}[resume]
+    \item \textbf{Estudi de curvatura.} Reprenem la funció $f(x) = x^3 - 6x^2 + 9x + 1$ de l'exercici 1.
+    \begin{questions}
+        \item Calculeu la segona derivada, $f''(x)$.
+        \item Trobeu els candidats a punts d'inflexió (on $f''(x)=0$).
+        \item Estudieu el signe de $f''(x)$ per determinar els intervals de curvatura (concavitat $\smile$ i convexitat $\frown$).
+        \item Determineu les coordenades del punt d'inflexió.
+    \end{questions}
+
+    \item \textbf{Un cas d'estudi: $f''(a)=0$.} Analitzeu la curvatura de $h_3(x) = x^3$ i $h_6(x)=x^6$.
+    \begin{questions}
+        \item Calculeu $h''(x)$ i trobeu el punt on s'anul·la.
+        \item Estudieu el signe de $h''(x)$ a l'esquerra i a la dreta d'aquest punt.
+        \item És $x=0$ un punt d'inflexió? Justifiqueu per què (o per què no), recordant la nota lateral de la secció \ref{prop:test_segona_derivada}.
+    \end{questions}
+
+    \item \textbf{Criteri de la segona derivada.} Aquest criteri permet classificar extrems mirant la curvatura.
+    \notaLateral[0.6]{Criteri de la segona derivada}{
+        Si $f'(a)=0$ (tangent horitzontal):
+        \begin{itemize}
+            \item Si $f''(a) > 0$ ($\smile$) $\implies$ Mínim relatiu.
+            \item Si $f''(a) < 0$ ($\frown$) $\implies$ Màxim relatiu.
+            \item Si $f''(a) = 0$ $\implies$ El criteri no decideix (cal estudiar el signe de $f'$).
+        \end{itemize}
+    }
+    Per a la funció $g(x) = x e^{-x}$:
+    \begin{questions}
+        \item Calculeu $g'(x)$ i trobeu l'únic punt $a$ on la tangent és horitzontal ($g'(a)=0$).
+        \item Calculeu $g''(x)$.
+        \item Avalueu el signe de $g''(a)$ en el punt $a$ trobat. Fent servir la nota lateral, determineu si $a$ és un màxim o un mínim relatiu.
+    \end{questions}
+
+\end{questions}
+
+\subsubsection{Continuïtat i Derivabilitat}
+
+\begin{questions}[resume]
+    \item \textbf{Derivabilitat i paràmetres.} Considereu la funció següent, que depèn dels paràmetres $a$ i $b$:
+    \[
+        f(x) = \begin{cases} 
+            x^2 + ax + b & \text{si } x \le 2 \\ 
+            x - a & \text{si } x > 2 
+        \end{cases}
+    \]
+    Trobeu els valors de $a$ i $b$ per als quals la funció $f(x)$ és contínua i derivable en tot el seu domini.
+    
+    \notaLateral[-5.5]{Passos a seguir}{
+        Recordeu el test de la secció \ref{test:derivabilitat_trossos}:
+        \begin{enumerate}
+            \item Imposeu la \textbf{continuïtat} en $x=2$. Igualeu els límits laterals ($\lim_{x\to 2^-} f(x) = \lim_{x\to 2^+} f(x)$). Això us donarà una primera equació amb $a$ i $b$.
+            \item Imposeu la \textbf{derivabilitat}. Calculeu $f'(x)$ per a $x<2$ i $x>2$.
+            \item Igualeu els límits laterals de la derivada en $x=2$ ($f'(2^-) = f'(2^+)$). Això us donarà una segona equació.
+            \item Resoleu el sistema de dues equacions.
+        \end{enumerate}
+    }
+
+\end{questions}

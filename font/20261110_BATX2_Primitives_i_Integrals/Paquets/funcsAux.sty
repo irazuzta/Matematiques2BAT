@@ -1,0 +1,56 @@
+% ================= funcsAux.sty (versió robusta, sense \IfStrEq) =================
+\ProvidesPackage{Paquets/funcsAux}[2026/08/18 v1.4 Funcions auxiliars per a caixes]
+
+% --- Dependències necessàries ---
+\RequirePackage{xstring}   % \StrLeft, \StrGobbleLeft, ...
+\RequirePackage{textcase}  % \MakeUppercase, \MakeLowercase
+
+
+% Test de buit sense paquets addicionals
+\newcommand{\caixa@ifemptyTF}[3]{%
+  \if\relax\detokenize{#1}\relax
+    #2%
+  \else
+    #3%
+  \fi
+}
+
+% --- Capitalitza tota la frase: 1a lletra MAJÚSCULA i resta minúscules ---
+\newcommand{\MakeCapital}[1]{%
+  \begingroup
+    \edef\caixaTmp{#1}%
+    \caixa@ifemptyTF{\caixaTmp}{}{%
+      \StrLeft{\caixaTmp}{1}[\caixaFirst]%
+      \StrGobbleLeft{\caixaTmp}{1}[\caixaRest]%
+      \MakeUppercase{\caixaFirst}\MakeLowercase{\caixaRest}%
+    }%
+  \endgroup
+}
+
+% --- Només força la 1a lletra a MAJÚSCULA (resta intacta) ---
+\newcommand{\MakeFirstUpper}[1]{%
+  \begingroup
+    \edef\caixaTmp{#1}%
+    \caixa@ifemptyTF{\caixaTmp}{}{%
+      \StrLeft{\caixaTmp}{1}[\caixaFirst]%
+      \StrGobbleLeft{\caixaTmp}{1}[\caixaRest]%
+      \MakeUppercase{\caixaFirst}\caixaRest
+    }%
+  \endgroup
+}
+
+% --- Només força la 1a lletra a minúscula (resta intacta) ---
+\newcommand{\MakeFirstLower}[1]{%
+  \begingroup
+    \edef\caixaTmp{#1}%
+    \caixa@ifemptyTF{\caixaTmp}{}{%
+      \StrLeft{\caixaTmp}{1}[\caixaFirst]%
+      \StrGobbleLeft{\caixaTmp}{1}[\caixaRest]%
+      \MakeLowercase{\caixaFirst}\caixaRest
+    }%
+  \endgroup
+}
+
+% --- Política per defecte per al títol de \caixa (#2) ---
+% Recomanat en català formal: minúscula després dels dos punts
+\newcommand{\NormalizeCaixaTitle}[1]{\MakeFirstLower{#1}}

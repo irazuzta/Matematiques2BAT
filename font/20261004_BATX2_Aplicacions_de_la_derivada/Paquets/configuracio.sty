@@ -1,0 +1,555 @@
+\ProvidesPackage{Paquets/configuracio}[2026/08/18 Configuració general de la pàgina (v1.0)]
+
+\usepackage{geometry}               %   AJUSTA MARGES
+\usepackage{fancyhdr}               %   PER PERSONALITZAR PEUS I CAPÇALERA
+\usepackage{xparse}                 %   DEFINICIONS AVANÇADES DE MACROS
+\usepackage{xstring}                %   TRACTAMENT DE CADENES
+\usepackage{tikz}                   %   PER DIBUIXAR QUADRES, LÍNIES, PUNTS I ESQUEMES
+\usepackage{ifthen}                 %   PER FER SERVIR CONDICIONALS
+\usepackage{etoolbox}               %   REDIFINICIÓ DE MACROS DE MANERA SEGURA
+\usepackage{xcolor}                 %   MANIPULACIÓ DE COLORS I MODELS DE COLORS
+\usepackage{graphicx}               %   PER A LA GESTIÓ D'IMATGE
+\usepackage{titlesec}               %   PER PERSONALITZAR TÍTOLS
+\usepackage{stackengine}            %   PER APILAR ELEMENTS VERTICAL I HORITZONTALMENT
+\usepackage{bm}                     %   PER NEGRETES AMB CARÀCTERS MATEMÀTICS ESPECIALS
+
+\usepackage{hyperref}               %   CREA I GESTIONA ENLLAÇOS AL PDF
+\hypersetup{
+  colorlinks=true,                  %   enllaços acolorits (en lloc de requadres)
+  linkcolor=black,                  %   color per a enllaços interns (seccions, figures, ...)
+  urlcolor=blue!60!black,           %   color per a enllaços externs (URL)
+}
+
+\usepackage{tabularx}               %   CONTROL DE TAULES AMB COLUMNES DE MIDA VARIABLE
+
+\usepackage{moresize}               %   PER GESTIONAR MIDES DE LLETRA
+\usepackage{enumitem}               %   PERSONALITZAR LLISTES
+
+\usepackage{cleveref}               %   REFERÈNCIES INTEL·LIGENTS I AUTOMÀTIQUES
+
+% --- MILLORES VISUALS ---
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\renewcommand{\arraystretch}{1.25}
+
+% Evitar orfes i vídues
+\clubpenalty=10000
+\widowpenalty=10000
+
+% Hipervincles elegants
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    urlcolor=blue!70!black
+}
+
+% -- PAQUETS PROPIS --
+
+\usepackage{Paquets/constDef}
+
+% ---------------------------------
+%% OPCIONS GENERALS
+% ---------------------------------
+
+% Dades generals
+\title{Matemàtiques\textbullet 2n de batxillerat (CNTEC)}    % Títol del document
+\subtitle{Teoria i activitats}  % Subtítol del document
+\materia{Matemàtiques}  % Materia
+\curs{2n de batxillerat (CNTEC)} %curs
+\author{Ignasi Irazuzta Cardús\\ Jordi Irazuzta Cardús}          % Autor/s
+\tema{Derivades}
+\capitol{2}
+\date{\today}
+
+% Configuració del text
+
+\ampleTInt{2}   % Marge del text interior (en cm)
+\ampleTExt{5.5}   % Marge del text exterior (en cm)
+\margeTSup{3}      % Marge superior del text (en cm)
+\margeTInf{2}      % Marge inferior del text (en cm)
+
+%Configuració de les notes laterals
+\ampleExtraN{0.5}     % Ample extra per a les notes del marge (en cm)
+\separacioNT{0.2}     % Separació de les notes del text (en cm)
+\factorNEst{0.9}      % Factor de proporcionalitat de separació entre les línies de les notes laterals
+
+% Configuració del peu de pàgina
+\despPX{1}  % Desplaçament horitzontal respecte el marge lateral (en cm)
+\despPY{1}  % Desplaçament vertical respecte el marge inferior (en cm)
+
+% ---------------------------------
+%        MARGES DEL DOCUMENT
+% ---------------------------------
+\makeatletter
+\geometry{
+  a4paper,
+  inner=\@ampleTInt cm,       % Marge interior
+  outer=\@ampleTExt cm,       % Marge exterior
+  top=\@margeTSup cm,       %Marge superior
+  bottom=\@margeTInf cm,    % Marge inferior
+  heightrounded
+}
+\makeatother
+
+%---------------------------------------------------------
+% ESPECÍFIC PER NUMERACIÓ DE PÀGINA DOBLE (ESQUERRA/DRETA)
+%--------------------------------------------------------
+\pagestyle{fancy}            % Activa fancyhdr per personalitzar
+\fancyhf{}                   % Neteja capçaleres i peus de pàgina
+
+%---------------------------------------------------------
+%            Configuració de les capçaleres 
+%            per a pàgines parelles i senars
+%---------------------------------------------------------
+\makeatletter
+\patchcmd{\chapter}{\thispagestyle{plain}}{\thispagestyle{fancy}}{}{}%Eliminem el comportament diferent de la primera pàgina del capítol
+\usetikzlibrary{calc} % Carreguem la biblioteca calc per realitzar càlculs geomètrics o posicionar elements gràfics de manera dinàmica
+\renewcommand{\headrulewidth}{0pt} % Eliminem la línia que té la capçalera per defecte
+\fancyhead[LE]{%LE = Left Even (pàgines parelles)
+    \begin{tikzpicture}[overlay, remember picture]
+        % Fons blau per a la capçalera
+        \fill[Blue1] (current page.north west) rectangle ($(current page.north east)+(0,-1in)$);
+        % Text de la capçalera (esquerra)
+        \node[anchor=north west, text=white, font=\Large, minimum size=1in, inner xsep=5mm, align=left] 
+            at (current page.north west) {\bf{\@materia}\\\bf{\@curs}};
+        %\node[anchor=north east, minimum size=1in, inner xsep=5mm] at (current page.north east) {};
+    \end{tikzpicture}
+}
+
+\fancyhead[RO]{% RO = Right Odd (pàgines senars)
+    \begin{tikzpicture}[overlay, remember picture]
+        % Fons blau per a la capçalera
+        \fill[Blue1] (current page.north west) rectangle ($(current page.north east)+(0,-1in)$);
+        % Text de la capçalera (dreta)
+        \node[anchor=north east, text=white, font=\Large, minimum size=1in, inner xsep=5mm, align=left] 
+            at (current page.north east) {\bf{\@subtitle}};
+        %\node[anchor=north east, minimum size=1in, inner xsep=5mm] at (current page.north east) ;
+    \end{tikzpicture}
+}
+
+%---------------------------------------------------------
+% Configuració dels peus per a pàgines parelles i senars
+%---------------------------------------------------------
+% Macro per personalitzar el títol del capítol a la capçalera
+\renewcommand{\chaptermark}[1]{%
+    \ifthenelse{\equal{#1}{}}{ % Si el títol del capítol està buit
+        \markboth{}{} % No mostrar res
+    }{
+        \markboth{{\MakeUppercase{Capítol \thechapter: #1}}~}{} % Si hi ha títol, mostrar-lo
+    }
+}
+
+% Macro per personalitzar el títol de la secció a la capçalera
+\renewcommand{\sectionmark}[1]{%
+    \ifthenelse{\equal{#1}{}}{ % Si el títol de la secció està buit
+        \markright{} % No mostrar res
+    }{
+        \markright{\MakeUppercase{~#1}} % Si hi ha títol, mostrar-lo
+    }
+}
+
+\fancyfoot[LE]{%
+    \begin{tikzpicture}[remember picture, overlay]
+        % Peu de pàgina per a pàgines parelles
+        \node[anchor=south west, xshift=\@despPX cm, yshift=\@despPY cm] at (current page.south west) {%
+            \scriptsize
+            \textcolor{PuntNumeracioPagina}{\textbullet}~%
+            \textcolor{NumeracioPagina}{\thepage}~%
+            \textcolor{PuntNumeracioPagina}{\textbullet}~%
+            \textcolor{TextNumeracioPagina}{\rightmark}%
+        };
+    \end{tikzpicture}%
+}
+
+\fancyfoot[RO]{%
+    \begin{tikzpicture}[remember picture, overlay]
+        % Peu de pàgina per a pàgines senars
+        \node[anchor=south east, xshift=-\@despPX cm, yshift=\@despPY cm] at (current page.south east) {%
+            \scriptsize
+            \textcolor{TextNumeracioPagina}{\leftmark}~%
+            \textcolor{PuntNumeracioPagina}{\textbullet}~%
+            \textcolor{NumeracioPagina}{\thepage}~%
+            \textcolor{PuntNumeracioPagina}{\textbullet}%
+        };
+    \end{tikzpicture}%
+}
+\makeatother
+%---------------------------------------------------------
+%         CONFIGURACIÓ DE ÍNDEXOS I MINI ÍNDEXOS
+%---------------------------------------------------------
+
+% Redefinició personalitzada de \tableofcontents
+% true->Mostra l'índex, false->no el mostra
+\newcommand{\customtableofcontents}[1]{%
+    \ifthenelse{\equal{#1}{true}}{%
+        \tableofcontents % Mostra l'índex de continguts
+    }{%
+        \thispagestyle{empty} %Pàgina en blanca (darrera portada)
+        \faketableofcontents
+    }%
+}
+
+% Configuració de les minitoc
+\addto{\captionscatalan}{% Configuració del títol del mini índex
+  \renewcommand{\mtctitle}{Índex de continguts del capítol}
+}
+\let\originalminitoc\minitoc
+\renewcommand{\minitoc}{%
+    \originalminitoc % Crida a la implementació original
+    \newpage % Salt automàtic de pàgina després de cada \minitoc
+}
+
+\setcounter{minitocdepth}{2} % Mostra seccions, subseccions i subsubseccions en la mini-índex
+\setlength{\mtcindent}{24pt} % Desplaça les entrades 24 punts cap a la dreta
+\renewcommand{\mtcfont}{\small\rm} % Utilitza font petita i de tipus roman per a la mini-índex
+\renewcommand{\mtcSfont}{\small\bf} % Utilitza font petita i negreta per a les seccions a la mini-índex
+
+%---------------------------------------------------------
+%         CONFIGURACIÓ DE CAPÍTOLS, SECCIONS
+%       SUBSECCIONS, SUBSUBSECCIONS, ENUMERACIONS
+%                       I ALTRES
+%---------------------------------------------------------
+% Configuració de capítols
+\titleformat{\chapter}[display] % Estil per a capítols, mode "display" per separació vertical
+    {} % Format del títol del capítol (buit, personalitzat amb TikZ més avall)
+    {%
+        \hfill % Fa que el número del capítol quedi alineat a la dreta
+        \tikz[remember picture] % Inicia TikZ per al disseny del número
+            \node[] (nr) {%
+                \bf{\fontsize{20}{70}\selectfont\color{black}\MakeUppercase{\chaptername}~~ % "Capítol" en majúscules
+                \fontsize{60}{70}\selectfont\color{black}\thechapter}% Número del capítol
+            };%
+        % Dibuixa una línia a la dreta del número del capítol
+        \begin{tikzpicture}[overlay, remember picture]
+            \coordinate (rightborder) at ($(nr)+(100,0)$); % Defineix la posició final de la línia
+            \coordinate (right) at ($(nr.east) + (0.5,0)$); % Posició inicial de la línia (dreta del número)
+            \draw[line width=4.5em, Blue2] (right) -- (rightborder); % Línia de gruix 4.5em amb color Blue2
+        \end{tikzpicture}%
+    }% Fi del format personalitzat per al número del capítol
+    {-1ex} % Separació vertical entre el número i el títol del capítol
+    {%
+        \filleft\fontsize{30}{50}\selectfont #1 % El títol del capítol, alineat a l'esquerra
+    }%
+    [\vspace{-1ex}] % Separació vertical addicional al final del capítol
+
+% Format per a seccions NUMERADES (\section)
+\titleformat{\section}[hang]
+  {}
+  {}
+  {0pt}
+  {%
+    \noindent\def\stackalignment{l}%
+    \stackunder[0pt]{%
+      \colorbox{Blue1}{\textcolor{white}{\textbf{\LARGE \thesection \large\MakeUppercase{\space #1}}}}%
+    }{%
+      \textcolor{Blue2}{\rule{\linewidth}{2pt}}%
+    }%
+  }[]
+
+% Format per a seccions SENSE NUMERAR (\section*)
+\titleformat{name=\section, numberless}[hang]
+  {}
+  {}
+  {0pt}
+  {%
+    \noindent\def\stackalignment{l}%
+    \stackunder[0pt]{%
+      \colorbox{Blue1}{\textcolor{white}{\textbf{\LARGE \MakeUppercase{#1}}}}%
+    }{%
+      \textcolor{Blue2}{\rule{\linewidth}{2pt}}%
+    }%
+  }[]
+
+% Format per a SUBSECCIONS NUMERADES (\subsection)
+\titleformat{\subsection}[hang]
+    {}
+    {}
+    {0pt}
+    {%
+        \noindent
+        \def\stackalignment{l}%
+        \stackunder[0pt]{%
+            \colorbox{Blue3!10!white}{%
+                \textcolor{black}{\textbf{\large \thesubsection \normalsize\MakeUppercase{\space #1}}}%
+            }%
+        }{%
+            \textcolor{Blue3!50!white}{\rule{\linewidth}{0.5pt}}%
+        }%
+    }[]
+
+% Format per a SUBSECCIONS SENSE NUMERAR (\subsection*)
+\titleformat{name=\subsection, numberless}[hang]
+    {}
+    {}
+    {0pt}
+    {%
+        \noindent
+        \def\stackalignment{l}%
+        \stackunder[0pt]{%
+            \colorbox{Blue3!10!white}{%
+                \textcolor{black}{\textbf{\large \MakeUppercase{#1}}}%
+            }%
+        }{%
+            \textcolor{Blue3!50!white}{\rule{\linewidth}{0.5pt}}%
+        }%
+    }[]
+
+% Configuració de subsubseccions sense numeració
+\titleformat{\subsubsection}[runin]
+    {}
+    {}{0pt}
+    {%
+        \noindent
+        \textbf{\textcolor{Blue3}{\large #1}}% Text més gran, sense numeració
+    }[]
+
+%Configuració dels paràgrafs
+\titleformat{\paragraph}[runin]
+{} % Format buit
+{}{0pt} % No hi ha separació inicial
+{%
+    \textit{\textcolor{black}{#1}}% Text del paràgraf en cursiva
+}[]
+
+% Configuració d'enumeracions i itemitzacions per notes laterals
+
+% Definició de l'entorn d'itemització pern notes laterals
+\newlist{itemLat}{itemize}{1} % Defineix un nou entorn tipus itemize
+\setlist[itemLat,1]{%
+    label=\textbullet,        % Defineix el símbol com a textbullet
+    labelsep=0.25em,          % Redueix l'espai entre el símbol i el text
+    leftmargin=0pt,           % Marges alineats amb el text general
+    labelwidth=0.5em,         % Amplada reservada pel símbol
+    itemindent=5.5pt,         % Fa que el text quedi alineat amb el marge
+    itemsep=0.2em,            % Espai entre ítems
+    parsep=0pt,               % Espai entre paràgrafs dins d'un ítem
+    topsep=3pt,               % Espai abans de la primera línia
+    after=\vspace{1em}        % Espai vertical després de l'últim element
+}
+
+% Definició de l'entorn d'enumeració per a notes laterals
+\newlist{enumLat}{enumerate}{1} % Defineix un nou entorn tipus enumerate
+\setlist[enumLat,1]{%
+    label=\arabic*.,          % Numeració 1., 2., 3...
+    labelsep=0.25em,          % Espai entre el número i el text
+    leftmargin=1.2em,         % Marge esquerre per encabir el número
+    itemindent=0pt,           % Alineació estàndard per a enumeracions
+    labelwidth=1em,           % Amplada del número
+    itemsep=0.2em,            % Espai entre ítems
+    parsep=0pt,               % Espai entre paràgrafs dins d'un ítem
+    topsep=3pt,               % Espai abans de la primera línia
+    after=\vspace{1em}        % Espai vertical després de l'últim element
+}
+
+% Redefinició del símbol de les llistes itemize
+\renewcommand\labelitemi{\textcolor{Blue3}{\textbullet}}
+
+% Configuració de la primera pàgina sense numeració
+\thispagestyle{empty}
+
+% Configuració de marges per assegurar col·locació
+\setlength{\footskip}{30pt}   % Espai inferior per a peus de pàgina (numeració de pàgina, en general)
+
+%---------------------------------------------------------
+%                 CONFIGURACIÓ DE LA PORTADA
+%---------------------------------------------------------
+
+\makeatletter
+\renewcommand\maketitle{%
+    %Marges per a la portada que no es restauren fins passat l'índex
+    \newgeometry{   
+      left=2.1cm,
+      right=2.1cm,
+      top=3.5cm,
+      bottom=2cm,
+      heightrounded
+    }
+    \vfill % Centrar verticalment el contingut
+
+    % Tema
+    \begin{center}
+        \vspace*{2cm}
+        \Roman{chapter}
+        \HUGE\bf\@capitol\text{ }\HUGE\bf\MakeUppercase{\@tema} \\
+        \ifdefempty{\@subtitle}{}% Si no hi ha subtítol, no mostrar res
+        {\textbf{\LARGE\color{gray}\@subtitle}}
+        \vspace*{11cm}
+    \end{center}
+
+    % Configuració de la imatge
+    \begin{tikzpicture}[remember picture, overlay]
+      % Inserir una imatge a la cantonada inferior dreta amb marge
+      \node[anchor=south east, xshift=-4cm, yshift=7cm, opacity=0.4] at (current page.south east) {
+        \includegraphics[width=13cm]{Imatges/imatge_portada.png}
+      };
+    \end{tikzpicture}
+    % Autor 
+    \begin{flushright}
+        \vspace*{3cm}
+        \textbf{\@author\\} % Autor principal
+        \vspace*{0.5cm}
+    \end{flushright}
+
+    %Capçalera personalitzada per a la portada
+    \begin{tikzpicture}[overlay, remember picture]
+        % Fons blau per a la capçalera
+        \fill[Blue1] (current page.north west) rectangle ($(current page.north east)+(0,-1in)$);
+        \node[anchor=north west, text=white, font=\Large, minimum size=1in, inner xsep=5mm, align=left] 
+            at (current page.north west) {\bf{\@materia}\\\bf{\@curs}};
+    \end{tikzpicture}
+    
+    \vfill % Centrar verticalment
+    
+    % Llicència Creative Commons
+    \begin{tikzpicture}
+        \node[anchor=west, text width=12cm] at (-3.8, 0) {%
+            \small Aquesta obra està subjecta a una llicència de Creative Commons Reconeixement-NoComercial-CompartirIgual 4.0 Internacional. Per veure una còpia d'aquesta llicència, visiteu \\ \url{https://creativecommons.org/licenses/by-nc-sa/4.0/}
+        };
+        \node[anchor=east] at (12, 0) {\includegraphics[scale=1]{Imatges/by-nc-sa.png}}; % Imatge de la llicència
+    \end{tikzpicture}
+    
+    % Estil de pàgina personalitzat per la portada
+    \thispagestyle{empty}
+    \restoregeometry %Tornem a la connfiguració de marges normal
+}
+\makeatother
+
+%---------------------------------------------------------
+%                 CONFIGURACIÓ DE L'ENUMERACIÓ
+%                          DE QÜESTIONS
+%               I ALTRES DETALLS PER A EXERCICIS
+%---------------------------------------------------------
+
+%% Llista d'enumeració per a exercicis/qüestions
+\newlist{questions}{enumerate}{2} % Definició per a dos nivells!!!!!
+\setlist[questions]{label*=\protect\circledex{\textbf{\arabic{*}}},ref=\arabic{*}.}
+%\setlist[questions,1]{label=\textbf{\arabic*.}, ref=\arabic*.}
+\setlist[questions,2]{label=\textbf{\alph*)}, ref=\alph*}
+\makeatletter
+\newcommand\question[1][]{%
+  \if\relax\detokenize{#1}\relax\item\relax%
+  \else\protected@edef\@currentlabel{#1}\item[#1:~]\fi}
+\makeatother
+
+%% Cercles dificultat exercicis
+\newcommand*{\dificultatFacil}{\tikz{\node[shape=circle,fill=Green2,draw=none,inner sep=2pt]{};} }
+
+\newcommand*{\dificultatNormal}{\tikz{\node[shape=circle,fill=Groc1,draw=none,inner sep=2pt]{};
+    \node at (7pt,0) [shape=circle,fill=Groc1,draw=none,inner sep=2pt]{};} }
+
+\newcommand*{\dificultatDificil}{\tikz{\node[shape=circle,fill=Red2,draw=none,inner sep=2pt]{};
+    \node at (7pt,0) [shape=circle,fill=Red2,draw=none,inner sep=2pt]{};
+    \node at (14pt,0) [shape=circle,fill=Red2,draw=none,inner sep=2pt]{};} }
+
+%% Text addicional per als items
+
+\newcommand{\textitem}[1]{\textcolor{TextEx}{\textbf{
+    \expandafter\MakeUppercase\expandafter{#1. }}}}
+
+% Cercle per a la numeració
+\newcommand*{\circledex}[1]{\tikz[baseline=(char.base)]{%
+            \node[shape=circle,fill=LightRed3,draw=none,inner sep=2pt] (char) {#1};}}
+
+% \textsolucio[<text opcional>]
+% - Sense paràmetre: mostra "Solució"
+% - Amb paràmetre: mostra el text indicat
+\newcommand{\textsolucio}[1][Solució]{%
+  \noindent
+  \def\stackalignment{l}%
+  \stackunder[0pt]{%
+    \textbf{\normalsize\textcolor{Blue2}{#1}}%
+  }{%
+    \textcolor{Blue2}{\rule{\linewidth}{0.5pt}}%
+  }%
+  \\
+}
+
+% ---------------------------------
+%   CONFIGURACIÓ DELS ANNEXOS
+% ---------------------------------
+
+% 1. Definició de comptadors
+\newcounter{annexcount}
+\renewcommand{\theannexcount}{\Alph{annexcount}} % Numeració A, B, C...
+
+\newcounter{subannexcount}[annexcount] % Es reinicia amb cada annex
+\renewcommand{\thesubannexcount}{\theannexcount.\arabic{subannexcount}} % Numeració A.1, A.2...
+
+% 2. Macro per a l'Annex (estil \section)
+\newcommand{\annex}[1]{%
+    \refstepcounter{annexcount}% Incrementa comptador i permet referències
+    \vspace{2em} % Espaiat superior
+    \noindent
+    \phantomsection % Per a enllaços hyperref correctes
+    \addcontentsline{toc}{section}{Annex \theannexcount: #1}% Afegir al TOC
+    \def\stackalignment{l}%
+    \stackunder[0pt]{%
+        \colorbox{Blue1}{%
+            \textcolor{white}{\textbf{\LARGE Annex \theannexcount :\large\MakeUppercase{\space #1}}}%
+        }%
+    }{%
+        \textcolor{Blue2}{\rule{\linewidth}{2pt}}% Línia gruixuda inferior
+    }%
+    \vspace{1em}\par % Espaiat inferior
+}
+
+% 3. Macro per al Subannex (estil \subsection)
+\newcommand{\subannex}[1]{%
+    \refstepcounter{subannexcount}%
+    \vspace{1.5em}
+    \noindent
+    \phantomsection
+    \addcontentsline{toc}{subsection}{\thesubannexcount \space #1}%
+    \def\stackalignment{l}%
+    \stackunder[0pt]{%
+        \colorbox{Blue3!10!white}{% Fons suau
+            \textcolor{black}{\textbf{\large \thesubannexcount \normalsize\MakeUppercase{\space #1}}}%
+        }%
+    }{%
+        \textcolor{Blue3!50!white}{\rule{\linewidth}{0.5pt}}% Línia fina inferior
+    }%
+    \vspace{0.8em}\par
+}
+
+%---------------------------------------------------------
+%                 CONFIGURACIÓ DELS PEUS
+%                     DE LES IMATGES
+%--------------------------------------------------------- 
+
+\captionsetup{
+    font=small,              
+    % Fem servir \color{Blue1} dins de labelfont per evitar l'error
+    labelfont={bf, color=Blue1},   
+    labelsep=quad,           
+    format=plain,            
+    justification=centering, 
+    singlelinecheck=true,    
+    skip=10pt                
+}
+
+% ---------------------------------
+% PERSONALITZACIÓ D'ÍNDEXS DE FIGURES I TAULES
+% ---------------------------------
+\usepackage{tocloft}
+
+% Elimina completament els títols per defecte de tocloft
+\makeatletter
+\def\@cftmakeloftitle{}
+\def\@cftmakelottitle{}
+\makeatother
+
+% Elimina els títols estàndard de LaTeX per seguretat
+\renewcommand{\listfigurename}{}
+\renewcommand{\listtablename}{}
+
+% Comanda per replicar exactament l'estil visual de \minitoc
+\newcommand{\subtitolIndex}[1]{%
+  \vspace{1em}\par\noindent
+  % 1. Títol amb la mateixa font i mida que fa servir minitoc
+  {\large\bfseries #1}\par\nobreak 
+  \vspace{0.4em}
+  % 2. Línia horitzontal exacta de minitoc (gruix de 0.4pt per defecte en LaTeX)
+  {\rule{\linewidth}{0.4pt}}\par\nobreak 
+  \vspace{0.8em}
+}

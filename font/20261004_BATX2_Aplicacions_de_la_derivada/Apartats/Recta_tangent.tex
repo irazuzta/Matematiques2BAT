@@ -1,0 +1,173 @@
+\section{Recta tangent a la corba d'una funció}\label{sec:recta-tangent}
+
+\paragraph{}{En la secció \ref{sec:calcul_derivades} hem recordat la definició de derivada en un punt. Ara ens plantegem el problema següent: donada una funció $f$ i dos punts del seu domini $a$ i $b=a+h$, quina és l'equació de la recta que passa pels punts $A(a,f(a))$ i $B(b,f(b))$?}
+
+\paragraph{}{Un vector director d’aquesta recta és}
+\[
+    \overrightarrow{AB}=B-A=(\,b-a,\ f(b)-f(a)\,),
+\]
+i, per tant, el pendent (mentre $b\ne a$) és
+\[
+    m=\frac{f(b)-f(a)}{\,b-a\,}
+      =\frac{f(a+h)-f(a)}{\,h\,}.
+\]
+
+\notaLateral[2]{Pendent d’un vector}{
+    Si $\overrightarrow{v}=(x,y)$ amb $x\neq 0$, el pendent és $m=\dfrac{y}{x}$.\\
+    Si $x=0$, la recta és vertical i el pendent no està definit.
+}
+
+% -------- Figura 1: Secant entre A i B (més concavitat i B a la corba) --------
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+    % Eixos
+    \draw[->] (-0.4,0) -- (5.2,0) node[right] {$x$};
+    \draw[->] (0,-0.2) -- (0,4.1) node[above] {$y$};
+
+    % Corba amb més concavitat: f(x)=0.55(x-1)^2+1
+    \draw[domain=0.3:3.5,smooth,variable=\x,Blue3,thick]
+      plot ({\x},{0.55*(\x-1)*(\x-1)+1});
+
+    % Punt A (fix)
+    \filldraw[black] (1,1) circle (1.5pt) node[below left] {$A(a,f(a))$};
+
+    % Punt B definit sobre la corba: tria b=2.8 i calcula f(b)
+    \pgfmathsetmacro{\bb}{2.8}
+    \pgfmathsetmacro{\yb}{0.55*(\bb-1)*(\bb-1)+1}
+    \filldraw[black] (\bb,\yb) circle (1.5pt) node[above right] {$B(b,f(b))$};
+
+    % Secant AB
+    \draw[dashed,Blue3!60!white,thick] (0.3,0.3) -- (3.5,3.5)
+      node[midway,above,sloped] {\small secant $AB$};
+\end{tikzpicture}
+\end{center}
+
+\paragraph{}{Suposem ara que tots els punts de l’interval $[a,b]$ (si $a<b$; en cas contrari, invertim l’ordre) pertanyen al domini de $f$. Llavors podem considerar el pendent de la recta secant que passa per $A$ i per un punt variable $M(a+h,f(a+h))$ del mateix interval.}
+
+\paragraph{}{Quan $M$ s’apropa a $A$ (és a dir, quan $h\to 0$), la recta secant s’acosta a una recta límit. Si aquest límit existeix i és finit (i bilateral), aquesta recta límit és la \textbf{recta tangent} a la corba en $A$, i el seu pendent és}
+\[
+    m=\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}=f'(a).
+\]
+
+\notaLateral[-6]{Existència de tangent}{
+    Si el límit anterior no existeix o és $\pm\infty$, no hi ha tangent amb pendent finit.\\
+    Quan el pendent “és infinit”, la tangent és vertical: $x=a$.
+}
+
+% -------- Figura 2: Definició de tangent com a límit de secants --------
+\begin{center}
+\begin{tikzpicture}[scale=1.28]
+    % Eixos més grans
+    \draw[->] (-0.6,0) -- (6.2,0) node[right] {$x$};
+    \draw[->] (0,-0.3) -- (0,6.2) node[above] {$y$};
+
+    % Corba amb concavitat i pendent no nul a A:
+    % f(x)=0.12(x-1)^2 + 0.5x + 0.6 ; f'(x)=0.24(x-1)+0.5 ; f'(1)=0.5
+    \draw[domain=0.3:5.9,smooth,variable=\x,Blue3,thick]
+      plot ({\x},{0.12*(\x-1)*(\x-1) + 0.5*\x + 0.6});
+
+    % Punt A a x=1
+    \coordinate (A) at (1,1.1);
+    \filldraw[black] (A) circle (1.6pt) node[below left] at (2,1) {$A(a,f(a))$};
+
+    % Punts M només a la dreta d'A
+    \foreach \xx/\name in {1.3/M_1, 1.7/M_2, 2.2/M_3, 3.0/M_4, 4.2/M_5}{
+        \pgfmathsetmacro{\yy}{0.12*(\xx-1)*(\xx-1) + 0.5*\xx + 0.6}
+        \coordinate (\name) at (\xx,\yy);
+        \filldraw[black] (\name) circle (1.5pt);
+    }
+
+    % Secants des d'A als M_i
+    \foreach \name in {M_1,M_2,M_3,M_4,M_5}{
+        \draw[dashed,Blue3!55!white,thick] (A) -- (\name);
+    }
+
+    % Tangent en A: y = 0.5(x-1) + 1.1 = 0.5x + 0.6
+    \draw[Red2,thick,domain=0.3:5.9] plot (\x,{0.5*\x + 0.6});
+    \node[Red2] at (5.2,3.2) {\small tangent en $A$ ($m=f'(a)$)};
+\end{tikzpicture}
+\end{center}
+
+\caixa{prop}{recta tangent en un punt $a\in D(f)$}{
+    Si $f$ és derivable en $a$, la recta tangent a la corba $y=f(x)$ en el punt $A(a,f(a))$ té equació
+    \[
+        y-f(a)=f'(a)\,(x-a),
+        \qquad\text{és a dir}\qquad
+        y=f(a)+f'(a)\,(x-a).
+    \]
+}
+
+\caixa{exemple}{tangent a una paràbola}{
+    Siguin $f(x)=x^2$ i $a=1$. Com que $f'(x)=2x$, tenim $f(1)=1$ i $f'(1)=2$.\\
+    L’equació de la tangent en $A(1,1)$ és
+    \[
+        r:\; y-1=2(x-1)\quad\Longleftrightarrow\quad y=2x-1.
+    \]
+
+    \begin{center}
+    \begin{tikzpicture}[scale=1.05]
+        % Eixos
+        \draw[->] (-0.2,0) -- (2.6,0) node[right] {$x$};
+        \draw[->] (0,-0.2) -- (0,2.6) node[above] {$y$};
+
+        % Paràbola y=x^2
+        \draw[domain=-0.1:2.0,smooth,variable=\x,Blue3,thick]
+          plot ({\x},{(\x)*(\x)});
+
+        % Punt A i tangent
+        \filldraw[black] (1,1) circle (1.4pt) node[below left] {$A(1,1)$};
+        \draw[thick,domain=-0.1:2.4] plot(\x,{2*\x-1});
+        \node at (2.1,3.2/1.23) {\small $y=2x-1$};
+    \end{tikzpicture}
+    \end{center}
+}
+
+% ---------------- Activitats de consolidació ----------------
+\subsection{Activitats de consolidació}
+
+\begin{questions}[resume]
+    \item \textbf{Tangent en un punt.} Trobeu l’equació de la tangent a:
+    \begin{questions}
+        \item $f(x)=x^3-3x$ en $x=1$.
+        \item $g(x)=\e^{x^2}$ en $x=0$ i en $x=1$.
+        \item $h(x)=|x|$ en $x=0$ (discutiu si existeix la tangent).
+    \end{questions}
+    \notaLateral[-0.5]{Tangent horitzontal}{
+        Una recta té \textbf{tangent horitzontal} si el seu pendent és $0$.
+    }
+
+    \item \textbf{Tangent horitzontal / vertical.}
+    \begin{questions}
+        \item Indiqueu els punts on la tangent a $p(x)=x^4-2x^2$ és horitzontal.
+        \item Analitzeu $q(x)=\sqrt[3]{x}$ en $x=0$ i justifiqueu si la tangent és vertical.
+    \end{questions}
+    \notaLateral[-0.5]{Paral·lelisme}{
+        Dues rectes són \textbf{paral·leles} $\iff$ tenen el \textbf{mateix pendent}.
+    }
+
+    \item \textbf{Tangent paral·lela a una recta donada.} Trobeu els punts de la corba on la tangent és paral·lela a la recta $y=3x+1$:
+    \begin{questions}
+        \item $f(x)=x^3-3x^2+2$.
+        \item $g(x)=\ln{x^2+1}$.
+    \end{questions}
+
+    \notaLateral[-0.5]{Perpendicularitat}{
+        Dues rectes són \textbf{perpendiculars} $\iff$ els pendents $m,n$ compleixen $m\cdot n=-1$ (si cap de les dues és vertical).
+    }
+
+    \item \textbf{Recta normal (perpendicular).} En cada cas, determineu la \emph{tangent} i la \emph{normal} a la corba al punt indicat:
+    \begin{questions}
+        \item $f(x)=\sinus[x] + \cosinus[x]$ en $x=0$.
+        \item $g(x)=x^2+2x$ en $x=-1$.
+    \end{questions}
+
+    \notaLateral[-0.5]{Aproximació lineal}{
+        Si $r(x)$ és la recta tangent a $f(x)$ en $x=a$, és possible aproximar "raonablement" els valors pròxims a $a$ amb $r$; si $b$ és pròxim a $a$ aleshores $r(b) \approx f(b)$.
+    }
+
+    \item \textbf{Aproximació lineal.} Useu la tangent per aproximar el valor de la funció:
+    \begin{questions}
+        \item Aproximeu $\,\sqrt{1.08}\,$ mitjançant la tangent de $f(x)=\sqrt{x}$ en $x=1$.
+        \item Aproximeu $\,\e^{0.05}\,$ mitjançant la tangent de $g(x)=\e^{x}$ en $x=0$.
+    \end{questions}
+\end{questions}

@@ -1,0 +1,267 @@
+\section{Càlcul de derivades}\label{sec:calcul_derivades}
+
+\subsection{Recordatori del concepte de derivada}
+
+\paragraph{}{En aquest apartat recordarem el significat geomètric i físic de la derivada, la seva definició com a límit del quocient incremental i la notació habitual. Incloem també una figura que il·lustra el pendent de la tangent com a límit de les secants.}
+
+\caixa{def}{derivada en un punt}{\label{def:derivada_punt}
+    Es diu que una funció $f\colon D\subset\mathbb{R}\to\mathbb{R}$ és \textit{derivable en un punt} $a\in D$ si existeix el límit
+    \[
+        f'(a)=\limit{h}{0}{\frac{f(a+h)-f(a)}{h}}.
+    \]
+    A aquest límit se l’anomena \textbf{derivada de $f$ en $a$}. Notacions habituals:
+    \[
+        f'(a)=\left.\frac{df}{dx}\right|_{x=a}=\left.\frac{dy}{dx}\right|_{x=a}=Df(a).
+    \]
+}
+
+\caixa{prop}{interpretacions bàsiques de la derivada}{\label{prop:interpretacions_derivada}
+    \begin{itemize}
+        \item \textbf{Geomètrica:} $f'(a)$ és el \textit{pendent de la recta tangent} a la corba $y=f(x)$ en $x=a$.
+        \item \textbf{Física:} si $s=f(t)$ és la posició d’un mòbil al temps $t$, aleshores $v(t)=s'(t)$ és la \textit{velocitat instantània} i $a(t)=s''(t)$ l’\textit{acceleració instantània}.
+    \end{itemize}
+}
+
+\notaLateral[-5.25]{Recorda}{La derivada mesura la \textit{taxa de variació instantània}: com canvia una magnitud quan l’altra varia “molt poc”.}
+
+\caixa{exemple}{càlcul de $f'(a)$ amb la definició}{\label{ex:derivada_definicio}
+    Per a $f(x)=x^2$,
+    \[
+        f'(a)=\limit{h}{0}{\frac{(a+h)^2-a^2}{h}}
+        =\limit{h}{0}{\frac{2ah+h^2}{h}}
+        =\limit{h}{0}{(2a+h)}=2a.
+    \]
+    La funció derivada és, per tant, $f(x)=2x$.
+}
+
+\caixa{exemple}{interpretació física}{\label{ex:derivada_fisica}
+    Si $s(t)=5t^2 \ (\m)$ és la posició, aleshores $v(t)=s'(t)=10t \ (\m/\seg)$ i $a(t)=s''(t)=10 \ (\m/\seg^2)$. En $t=3\ \seg$ té $v(3)=30\ \m/\seg$.
+}
+
+\subsection{Derivades immediates i operacions}
+
+\paragraph{}{Recollim en una taula les derivades que convé \textit{saber de memòria} (no requereixen aplicar producte, quocient o cadena). S’indiquen també les restriccions de domini quan escau.}
+
+\caixa{def}{derivades immediates}{\label{def:derivades_immediates}
+    Anomenarem \textit{derivades immediates} les derivades de funcions elementals que s’obtenen directament a partir de definicions i resultats bàsics (sense regles de producte, quocient o cadena).
+}
+
+\begin{center}
+    \setlength{\tabcolsep}{6pt}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{adjustbox}{max width=\linewidth}
+        \begin{NiceTabular}{
+              >{\centering\arraybackslash}m{3.5cm}
+              >{\centering\arraybackslash}m{6cm}
+              >{\centering\arraybackslash}m{5.5cm}
+            }[code-before = {\arrayrulecolor{TaulaPropRule}}, rules/width=0.8pt]
+            \toprule
+            \rowcolor{TaulaPropHdr}\textbf{Tipus de funció} & \textbf{Expressió (exemple)} & \textbf{Derivada immediata} \\
+            \midrule
+            
+            \rowcolor{TaulaPropBandPos}
+            Constant & $f(x)=k$ & $f'(x)=0$ \\
+            \midrule
+
+            \rowcolor{TaulaPropBandNeg}
+            \Block{3-1}{Potències} & $f(x)=x$ & $f'(x)=1$ \\
+            \cmidrule{2-3}
+            \rowcolor{TaulaPropBandNeg}
+             & $f(x)=x^n$ ($n\in\mathbb{R}$) & $f'(x)=n\,x^{\,n-1}$ \\
+            \cmidrule{2-3}
+            \rowcolor{TaulaPropBandNeg}
+             & $f(x)=\sqrt{x}=x^{1/2}$ & $f'(x)=\dfrac{1}{2\sqrt{x}}$ \\
+            \midrule
+
+            \rowcolor{TaulaPropBandPos}
+            \Block{2-1}{Exponencials} & $f(x)=\e^{x}$ & $f'(x)=\e^{x}$ \\
+            \cmidrule{2-3}
+            \rowcolor{TaulaPropBandPos}
+             & $f(x)=a^{x}$ ($a>0,\,a\neq 1$) & $f'(x)=a^{x}\ln{a}$ \\
+            \midrule
+
+            \rowcolor{TaulaPropBandNeg}
+            \Block{2-1}{Logarítmiques} & $f(x)=\ln{x}$ & $f'(x)=\dfrac{1}{x}$ \\
+            \cmidrule{2-3}
+            \rowcolor{TaulaPropBandNeg}
+             & $f(x)=\log{a}{x}$ ($a>0,\,a\neq 1$) & $f'(x)=\dfrac{1}{x\ln{a}}$ \\
+            \midrule
+
+            \rowcolor{TaulaPropBandPos}
+            \Block{2-1}{Trigonomètriques} & $f(x)=\sinus[x],\; \cosinus[x]$ & $(\sinus[x])'=\cosinus[x],\; (\cosinus[x])'=-\sinus[x]$ \\
+            \cmidrule{2-3}
+            \rowcolor{TaulaPropBandPos}
+             & $f(x)=\tangent[x]=\dfrac{\sinus[x]}{\cosinus[x]}$ & $f'(x)=\dfrac{1}{\cosinus[x][2]} = \sec^2 x$ \\
+            \midrule
+
+            \rowcolor{TaulaPropBandNeg}
+            \Block{4-1}{Operacions} & $h(x)=f(x)\pm g(x)$ & $h'(x)=f'(x)\pm g'(x)$ \\
+            \cmidrule{2-3}
+            \rowcolor{TaulaPropBandNeg}
+             & $h(x)=f(x)\,g(x)$ & $h'(x)=f'(x)\,g(x)+f(x)\,g'(x)$ \\
+            \cmidrule{2-3}
+            \rowcolor{TaulaPropBandNeg}
+             & $\displaystyle h(x)=\frac{f(x)}{g(x)}$ & $\displaystyle h'(x)=\frac{f'(x)\,g(x)-f(x)\,g'(x)}{\big(g(x)\big)^{2}}$ \\
+            \cmidrule{2-3}
+            \rowcolor{TaulaPropBandNeg}
+             & $h(x)=f\!\big(g(x)\big)$ & $h'(x)=f'\!\big(g(x)\big)\cdot g'(x)$ \\
+             & Regla de la cadena       &\\
+            \bottomrule
+        \end{NiceTabular}
+    \end{adjustbox}
+\end{center}
+
+\caixa{exemple}{polinomis i constants}{\label{ex:polinomis_derivada}
+    \[
+        \begin{array}{rcl}
+        f(x) &=& 3x^3 - 5x^2 + 2x - 7 \\[2pt]
+        f'(x) &=& 9x^2 - 10x + 2
+        \end{array}
+    \]
+    Cada terme es deriva independentment amb la regla de potències.
+}
+
+\caixa{exemple}{radicals, exponencials i logaritmes}{\label{ex:radicals_exp_log}
+    \[
+        f(x)=\sqrt{x}+\e^x \;\;\Rightarrow\;\; f'(x)=\dfrac{1}{2\sqrt{x}}+\e^x.
+    \]
+    \[
+        g(x)=\ln{x^2+1}\;\;\Rightarrow\;\; g'(x)=\dfrac{2x}{x^2+1}.
+    \]
+    En $g$ hem aplicat la \textit{regla de la cadena} sobre la derivada immediata de $\ln{x}$.
+}
+
+\caixa{exemple}{trigonomètriques bàsiques}{\label{ex:trig_derivades}
+    \[
+        f(x)=\sinus[x]+\cosinus[x] \;\Rightarrow\; f'(x)=\cosinus[x]-\sinus[x], 
+    \]
+    \[
+        h(x)=\tangent[x] \;\Rightarrow\; h'(x)=\sec^2 x.
+    \]
+}
+
+\subsection{Activitats de consolidació}
+
+\begin{questions}
+    \item Calculeu la derivada de les funcions següents (immediates i sumes) i simplifiqueu el resultat:
+    \begin{questions}
+        \item $f(x)=5x^4 - 2x^3 + 8x - 6$
+        \item $g(x)=4\sqrt{x} + 2\e^x - 5\ln{x} \quad (x>0)$
+        \item $h(x)=3\sinus[x] - 2\cosinus[x] + \tangent[x]$
+    \end{questions}
+
+    \item Apliqueu les regles del producte i del quocient per calcular la derivada de les funcions següents:
+    \begin{questions}
+        \item $p(x)=x^3 \cdot \e^x$
+        \item $q(x)=x^2 \cdot \cosinus[x]$
+        \item $r(x)=\dfrac{3x-1}{x^2+2}$
+        \item $s(x)=\dfrac{\sinus[x]}{x}$
+    \end{questions}
+
+    \item Apliqueu la interpretació geomètrica i física de la derivada:
+    \begin{questions}
+        \item Trobeu el pendent de la recta tangent a la corba $f(x)=x^3 - 3x + 2$ en el punt d'abscissa $x=2$ i escriviu l'equació de la recta tangent.
+        \item La posició d'un mòbil ve donada per l'equació $s(t)=t^2 + 4t \ (\m)$. Calculeu la seva velocitat instantània $v(t)$ en l'instant $t=3\ \seg$.
+    \end{questions}
+\end{questions}
+
+\subsection{Derivades quasi immediates}
+
+\paragraph{}{Recollim patrons de derivació que s’obtenen directament aplicant la regla de la cadena de forma \textit{immediata}. Escriurem $u=u(x)$ per a una funció derivable i $u'=\dfrac{du}{dx}$.}
+
+\caixa{def}{derivades quasi immediates}{\label{def:derivades_quasi_immediates}
+    Direm que una derivada és \textit{quasi immediata} quan s’ajusta a un patró elemental de composició del tipus $h\!\big(u(x)\big)$ en què, coneguda $h'(x)$, el resultat s’obté com $h'\!\big(u(x)\big)\cdot u'(x)$ sense cap altre artifici.
+}
+
+\begin{center}
+    \setlength{\tabcolsep}{6pt}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{adjustbox}{max width=\linewidth}
+        \begin{NiceTabular}{
+              >{\centering\arraybackslash}m{4.0cm}
+              >{\centering\arraybackslash}m{6.5cm}
+              >{\centering\arraybackslash}m{5.0cm}
+            }[code-before = {\arrayrulecolor{TaulaPropRule}}, rules/width=0.8pt]
+            \toprule
+            \rowcolor{TaulaPropHdr}\textbf{Tipus} & \textbf{Expressió (amb $u(x)$)} & \textbf{Derivada} \\
+            \midrule
+
+            \rowcolor{TaulaPropBandPos}
+            Potència ($n\in\mathbb{R}$) & $y=\big(u(x)\big)^{n}$ & $y'=n\,\big(u(x)\big)^{n-1}\,u'(x)$ \\
+            \midrule
+
+            \rowcolor{TaulaPropBandNeg}
+            Arrel quadrada & $y=\sqrt{\,u(x)\,}$ & $y'=\dfrac{u'(x)}{2\sqrt{\,u(x)\,}}$ \\
+            \midrule
+
+            \rowcolor{TaulaPropBandPos}
+            Recíproc & $y=\dfrac{1}{u(x)}$ & $y'=-\,\dfrac{u'(x)}{\big(u(x)\big)^2}$ \\
+            \midrule
+
+            \rowcolor{TaulaPropBandNeg}
+            Exponencial neperiana & $y=\e^{\,u(x)}$ & $y'=\e^{\,u(x)}\,u'(x)$ \\
+            \midrule
+
+            \rowcolor{TaulaPropBandPos}
+            Exponencial base $a$ & $y=a^{\,u(x)}\ (a>0,\,a\neq 1)$ & $y'=a^{\,u(x)}\ln{a}\,u'(x)$ \\
+            \midrule
+
+            \rowcolor{TaulaPropBandNeg}
+            Logaritme neperià & $y=\ln{u(x)}$ & $y'=\dfrac{u'(x)}{u(x)}$ \\
+            \midrule
+
+            \rowcolor{TaulaPropBandPos}
+            Logaritme base $a$ & $y=\log{a}{u(x)}$ & $y'=\dfrac{u'(x)}{u(x)\,\ln{a}}$ \\
+            \midrule
+
+            \rowcolor{TaulaPropBandNeg}
+            Sinus compost & $y=\sinus[u(x)][][p]$ & $y'=\cosinus[u(x)][][p]\,u'(x)$ \\
+            \midrule
+
+            \rowcolor{TaulaPropBandPos}
+            Cosinus compost & $y=\cosinus[u(x)][][p]$ & $y'=-\sinus[u(x)][][p]\,u'(x)$ \\
+            \midrule
+
+            \rowcolor{TaulaPropBandNeg}
+            Tangent composta & $y=\tangent[u(x)][][p]$ & $y'=\sec^{2}\big(u(x)\big)\,u'(x)$ \\
+            \bottomrule
+        \end{NiceTabular}
+    \end{adjustbox}
+\end{center}
+
+\notaLateral[5]{Secant}{Recordeu que la secant d'un angle es defineix com
+\[
+    \sec x = \frac{1}{\cosinus[x]}
+\]
+}
+
+\subsection{Activitats de consolidació}
+
+\begin{questions}[resume]
+    \item Per a cadascuna de les funcions següents, indiqueu quina és la funció interna $u(x)$, quin patró de la taula cal fer servir i calculeu-ne la derivada:
+    \begin{questions}
+        \item $y=\big(2x^2+1\big)^{5}$
+        \item $y=\ln{3x-1}$
+        \item $y=\e^{x^2}$
+        \item $y=\tangent[\e^x]$
+    \end{questions}
+
+    \item Deriveu aplicant directament els patrons de derivades quasi immediates (simplifiqueu el resultat quan sigui possible):
+    \begin{questions}
+        \item $f(x)=\big(4x-3\big)^{8}$
+        \item $g(x)=\sqrt{\,5x^{2}-3x+2\,}$
+        \item $h(x)=\dfrac{1}{3x^2+2}$
+        \item $p(x)=\e^{\,x^{2}-5x}$
+        \item $q(x)=a^{\,\sinus[x]}$ \ (amb $a>0$, $a\neq 1$)
+        \item $r(x)=\ln{2x^{3}-x}$
+        \item $s(x)=\log{5}{1-4x}$
+        \item $t(x)=\sinus[x^{3}]$ \ \ i \ \ $u(x)=\cosinus[3x-2][][p]$
+        \item $v(x)=\tangent[\sqrt{x}]$
+    \end{questions}
+
+    \item \textbf Calculeu la derivada de les funcions següents combinant la regla de la cadena amb la regla del producte o del quocient:
+    \begin{questions}
+        \item $f(x)=x^2 \cdot \e^{3x}$
+        \item $g(x)=\dfrac{\ln{x^2+1}}{x}$
+    \end{questions}
+\end{questions}

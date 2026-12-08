@@ -1,0 +1,138 @@
+\ProvidesPackage{Paquets/constDef}[2026/01/24 Definicions i constants (v1.1)]
+
+\RequirePackage[table]{xcolor}   % Paquet per gestionar els colors
+
+%------------------------------------
+% DEFINICIÓ DE COLORS PERSONALITZATS
+%------------------------------------
+
+% Colors generals
+\definecolor{Green1}{HTML}{DAF7A6}
+\definecolor{Green2}{HTML}{3fd01b}
+\definecolor{Red1}{HTML}{F7A08D}
+\definecolor{Red2}{HTML}{a13732}
+\definecolor{Blue1}{HTML}{1FABD5}
+\definecolor{Blue2}{HTML}{1D8DB0}
+\definecolor{Blue3}{HTML}{116E8A}
+\definecolor{Grey1}{HTML}{e9e9e9}
+\definecolor{White}{HTML}{ffffff}
+\definecolor{Groc1}{HTML}{e5e214}
+\definecolor{Orange1}{RGB}{255, 127, 0}
+
+% Colors per tipus Mètode (exemples de colors verds/teal)
+\definecolor{FonsMetode}{RGB}{240, 250, 250} 
+\definecolor{LiniaMetode}{RGB}{0, 128, 128}
+
+% Comptador per als mètodes
+\newcounter{metodeCounter}[section]
+\renewcommand{\themetodeCounter}{\thesection.\arabic{metodeCounter}}
+
+% Colors per a exercicis
+\definecolor{TextEx}{HTML}{d66f19}
+\colorlet{LightBlue1}{Blue1!10!white}
+\colorlet{LightRed3}{Red1!50!LightBlue1}
+
+% Colors línies i fons
+\definecolor{LiniaExemple}{HTML}{F7A08D}
+\colorlet{FonsExemple}{Green1!20!white}
+
+\definecolor{LiniaDefinicio}{HTML}{1FABD5}
+\colorlet{FonsDefinicio}{LiniaDefinicio!10!white}
+
+\definecolor{LiniaPropietat}{HTML}{116E8A}
+\colorlet{FonsPropietat}{LiniaPropietat!10!white}
+
+\definecolor{LiniaNotaLateral}{HTML}{F7A08D}
+\colorlet{FonsNotaLateral}{LiniaNotaLateral!10!white}
+
+\definecolor{LiniaSolucio}{HTML}{556B2F}
+\colorlet{FonsSolucio}{LiniaSolucio!10!white}
+
+\colorlet{LiniaResum}{Red2!80!white}
+\colorlet{FonsResum}{LiniaResum!25!white}
+
+\colorlet{NumeracioPagina}{Grey1!50!black}
+\colorlet{PuntNumeracioPagina}{Grey1!50!black}
+\colorlet{TextNumeracioPagina}{Grey1!50!black}
+
+\definecolor{LiniaNotacio}{HTML}{E67E22}   % un lila/gris suau
+\colorlet{FonsNotacio}{LiniaNotacio!10!white}
+
+% Colors semàntics 
+\definecolor{TaulaPropRule}{RGB}{200,200,200} % color de línies
+\arrayrulecolor{TaulaPropRule}
+\colorlet{TaulaPropHdr}{FonsPropietat!90}     % capçalera
+\colorlet{TaulaPropBandPos}{FonsPropietat!60}  % banda suau 
+\colorlet{TaulaPropBandNeg}{FonsPropietat!30} % banda més fosca
+
+% Colors per a l'autoavaluacio
+\definecolor{AvalMarc}{HTML}{2E5984}      % Color del marc i títol secció
+\definecolor{AvalFons}{HTML}{F0F5F9}      % Color de fons de la caixa
+\definecolor{AvalTitolText}{HTML}{FFFFFF} % Color del text del títol
+\definecolor{AvalLinia}{HTML}{2E5984}     % Color de la línia de separació
+
+% Helpers de fila acolorida
+\newcommand{\hdr}{\rowcolor{TaulaPropHdr}}
+%\newcommand{\band}{\rowcolor{TaulaPropBand}}
+
+% Colors auxiliars (no utilitzats, de moment)
+
+%\definecolor{Bora1}{HTML}{CFA766}
+%\colorlet{LightBlue1}{x}
+%\colorlet{LightBlue2}{Blue2!30!white}
+%\colorlet{LightBlue3}{Blue2!60!white}
+%\colorlet{LigntGreen}{Green1!20!white}
+%\colorlet{LigntRed}{Red1!20!white}
+%\colorlet{BoraSuau}{Bora1!80!white}
+
+%------------------------------------
+%   DEFINICIÓ DE VARIABLES GLOBALS
+%------------------------------------
+\newcommand*{\@subtitle}{}%
+\newcommand*{\subtitle}[1]{\gdef\@subtitle{#1}}
+
+\newcommand*{\@capitol}{}%
+\newcommand*{\capitol}[1]{\gdef\@capitol{#1}}
+
+\newcommand*{\@materia}{}%
+\newcommand*{\materia}[1]{\gdef\@materia{#1}}
+
+\newcommand*{\@curs}{}%
+\newcommand*{\curs}[1]{\gdef\@curs{#1}}
+
+\newcommand*{\@tema}{}%
+\newcommand*{\tema}[1]{\gdef\@tema{#1}}
+
+\newcommand*{\@ampleT}{}%
+\newcommand*{\ampleT}[1]{\gdef\@ampleT{#1}}
+
+\newcommand*{\@ampleExtraN}{}%
+\newcommand*{\ampleExtraN}[1]{\gdef\@ampleExtraN{#1}}
+
+\newcommand*{\@separacioNT}{}%
+\newcommand*{\separacioNT}[1]{\gdef\@separacioNT{#1}}
+
+\newcommand*{\@correccioNV}{}%
+\newcommand*{\correccioNV}[1]{\gdef\@correccioNV{#1}}
+
+\newcommand*{\@ampleTInt}{}%
+\newcommand*{\ampleTInt}[1]{\gdef\@ampleTInt{#1}}
+
+\newcommand*{\@ampleTExt}{}%
+\newcommand*{\ampleTExt}[1]{\gdef\@ampleTExt{#1}}
+
+\newcommand*{\@factorNEst}{}%
+\newcommand*{\factorNEst}[1]{\gdef\@factorNEst{#1}}
+
+\newcommand*{\@margeTSup}{}%
+\newcommand*{\margeTSup}[1]{\gdef\@margeTSup{#1}}
+
+\newcommand*{\@margeTInf}{}%
+\newcommand*{\margeTInf}[1]{\gdef\@margeTInf{#1}}
+
+\newcommand*{\@despPX}{}%
+\newcommand*{\despPX}[1]{\gdef\@despPX{#1}}
+
+\newcommand*{\@despPY}{}%
+\newcommand*{\despPY}[1]{\gdef\@despPY{#1}}
+

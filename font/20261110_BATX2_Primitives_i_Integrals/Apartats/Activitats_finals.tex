@@ -1,0 +1,450 @@
+\section{Activitats de síntesi}
+
+\subsection{Càlcul de primitives i propietats de la integral}
+
+\begin{questions}[resume]
+
+  % -------------------- BLOC 1: PRIMITIVES POLINÒMIQUES I LINEALITAT --------------------
+  \item \dificultatFacil \textitem{Primitives de funcions polinòmiques i linealitat}
+  Calculeu les primeres integrals indefinides immediates aplicant les propietats de la linealitat ($\int (f \pm g) = \int f \pm \int g$ i $\int kf = k\int f$) i la regla de la potència:
+  \begin{multicols}{2}
+    \begin{questions}
+      \item $\displaystyle \int 2 \, dx$
+      \item $\displaystyle \int (5x+1) \, dx$
+      \item $\displaystyle \int x^2 \, dx$
+      \item $\displaystyle \int 4x^3 \, dx$
+      \item $\displaystyle \int \frac{3}{4}x^4 \, dx$
+      \item $\displaystyle \int (7x^3 - 3x^6) \, dx$
+      \item $\displaystyle \int (x + 3x^2 - x^5) \, dx$
+      \item $\displaystyle \int (3 - 2x^2 + x^3) \, dx$
+      \item $\displaystyle \int \left(\frac{1}{2}x^2 + 2x + 2\right) dx$
+      \item $\displaystyle \int (5x - 3) \, dx$
+    \end{questions}
+  \end{multicols}
+
+  % -------------------- BLOC 2: EXPONENTS NEGATIUS, RADICALS I OPERACIONS PRÈVIES --------------------
+  \item \dificultatNormal \textitem{Reescriptura algebraica, radicals i operacions prèvies}
+  Abans d'integrar, reescriviu l'expressió utilitzant potències d'exponent real ($x^{-n}$ o $x^{m/n}$) o desenvolupeu les operacions algebraiques quan calgui (binomis, productes o divisió terme a terme):
+  \begin{multicols}{2}
+    \begin{questions}
+      \item $\displaystyle \int \frac{1}{x^8} \, dx$
+      \item $\displaystyle \int \frac{4}{5x^2} \, dx$
+      \item $\displaystyle \int \frac{-\sqrt{3}}{3x^4} \, dx$
+      \item $\displaystyle \int \frac{-9}{4x^5} \, dx$
+      \item $\displaystyle \int \sqrt[3]{x^4} \, dx$
+      \item $\displaystyle \int \frac{2}{\sqrt[3]{x^2}} \, dx$
+      \item $\displaystyle \int 4\sqrt[3]{7x^5} \, dx$
+      \item $\displaystyle \int (1+x)^2 \, dx$
+      \item $\displaystyle \int (3x-1)(4x+2) \, dx$
+      \item $\displaystyle \int (3x+2)^2 \, dx$
+      \item $\displaystyle \int (x^2-3)(x^2+3x-1) \, dx$
+      \item $\displaystyle \int x(2x^2 + 3x - 1) \, dx$
+      \item $\displaystyle \int \left(x + \frac{1}{x}\right)^2 dx$
+      \item $\displaystyle \int \frac{x^3 - x^2 + x - 1}{x} \, dx$
+      \item $\displaystyle \int \frac{x\sqrt[3]{x^2}}{\sqrt[6]{x^5}} \, dx$
+      \item $\displaystyle \int \left(\frac{1}{x^2} - \frac{1}{x+1}\right) dx$
+    \end{questions}
+  \end{multicols}
+
+  % -------------------- BLOC 3: FUNCIONS TRANSCENDENTS I IMMEDIATES DE TABLA --------------------
+  \item \dificultatNormal \textitem{Funcions exponencials, logarítmiques, trigonomètriques i inverses}
+  Calculeu les primitives següents utilitzant directament la taula d'integrals immediates:
+  \begin{multicols}{2}
+    \begin{questions}
+      \item $\displaystyle \int \frac{1}{3x} \, dx$
+      \item $\displaystyle \int \left(3x^4 - \e^x - 2\right) dx$
+      \item $\displaystyle \int \left(5 \cdot 4^x + \sinus[x] - \e^{4x+1}\right) dx$
+      \item $\displaystyle \int (x^2 + 5^x) \, dx$
+      \item $\displaystyle \int \big(3\cosinus[x] - 2\sinus[x]\big) \, dx$
+      \item $\displaystyle \int \left(\frac{1}{\cosinus[x][2]} + 3\e^x\right) dx$
+      \item $\displaystyle \int \left(\frac{1}{x^2} + \frac{1}{1+x^2}\right) dx$
+      \item $\displaystyle \int \left(\frac{3}{1+x^2} - \frac{2}{\sqrt{1-x^2}}\right) dx$
+    \end{questions}
+  \end{multicols}
+
+  % -------------------- BLOC 4: DETERMINACIÓ DE LA CONSTANT C I CONDICIONS INICIALS --------------------
+  \item \dificultatNormal \textitem{Determinació de la constant d'integració $C$}
+  Trobeu l'expressió analítica exacta de la primitiva $F(x)$ que satisfà les condicions particulars en cada apartat:
+  \begin{questions}
+    \item Donada $f(x) = 6x^2 - 4x + 3$, trobeu la primitiva $F(x)$ tal que $F(1) = 5$.
+    \item De totes les primitives de la funció $f(x) = 4x^3 + 6x^2$, determineu la que s'anul·la quan $x = 1$.
+    \item Calculeu la primitiva de la funció $y = \dfrac{x^3 - x^2 + x - 1}{x}$ que s'anul·la per a $x = 1$.
+    \item Trobeu una funció $F(x)$ que sigui primitiva de $f(x) = 3\cosinus[x] - 2$ i que compleixi $F(0) = 4$.
+    \item Se sap que una funció derivable $F(x)$ verifica $F'(x) = \dfrac{1}{\sqrt[4]{x}}$ i $F(1) = 3$. Trobeu l'expressió analítica de $F(x)$.
+  \end{questions}
+
+  \notaLateral[4]{Diferència conceptual}{
+  Recordeu que la diferència entre integrar un polinomi i una funció racional elemental rau sovint en l'exponent: mentre que $\int x^{-n} \, dx = \frac{x^{-n+1}}{-n+1} + C$ per a tot $n \neq 1$, el cas $n = 1$ dona lloc directament a la funció logarítmica $\int \frac{1}{x} \, dx = \ln{|x|} + C$.
+  }
+
+  % -------------------- BLOC 5: PROBLEMES DE SÍNTESI I SELECTIVITAT (PAU) --------------------
+  \item \dificultatDificil \textitem{Problemes de síntesi i qüestions de les PAU}
+  Resoleu els problemes següents adaptats de les proves d'accés a la universitat (PAU):
+  \begin{questions}
+    \item \textbf{[PAU Catalunya]} Deriveu la funció $f(x) = x\ln{x} - x$ i utilitzeu aquest resultat per determinar la família de primitives de $g(x) = \ln{x}$.
+    \item \textbf{[PAU Catalunya]} Trobeu el polinomi $p(x) = x^2 + ax + b$ sabent que s'anul·la per a $x = 2$ i que una de les seves primitives $P(x)$ satisfà $P(2) - P(0) = 4$.
+    \item \textbf{[PAU Catalunya]} Donada la funció $f(x) = (2x+1)\e^{x^2+x}$, determineu la funció $g(x)$ tal que $g'(x) = f(x)$ i la seva gràfica passa pel punt $(0,2)$.
+    \item \textbf{[PAU Catalunya]} Trobeu la funció polinòmica $y = g(x)$ de grau 3 tal que talli l'eix de les ordenades en el punt $(0,5)$, que la recta tangent a $y = g(x)$ en el punt d'abscissa $x = 1$ sigui horitzontal, i que la seva segona derivada sigui $g''(x) = 2x + 1$.
+  \end{questions}
+
+\end{questions}
+
+\subsection{Integrals quasi-immediates. Canvi de variable}
+
+\begin{questions}[resume]
+
+  % -------------------- BLOC 1: TIPUS POTENCIAL I LOGARÍTMIC --------------------
+  \item \dificultatFacil \textitem{Integrals quasi-immediatesials de tipus potencial i logarítmic}
+  Calculeu les integrals següents reconeixent l'estructura $\int u^n u' \, dx$ o $\int \frac{u'}{u} \, dx$ i ajustant les constants si cal:
+  \begin{multicols}{2}
+    \begin{questions}
+      \item $\displaystyle \int (1+3x^2)^3 x \, dx$
+      \item $\displaystyle \int \frac{2}{5x+1} \, dx$
+      \item $\displaystyle \int \frac{x}{x^2+1} \, dx$
+      \item $\displaystyle \int \frac{\sinus[x]}{1+\cosinus[x]} \, dx$
+      \item $\displaystyle \int (x^3-1)^4 x^2 \, dx$
+      \item $\displaystyle \int \frac{5}{x+4} \, dx$
+      \item $\displaystyle \int \frac{2}{2x-3} \, dx$
+      \item $\displaystyle \int \frac{\e^x}{\e^x+4} \, dx$
+      \item $\displaystyle \int \frac{7x}{1+5x^2} \, dx$
+      \item $\displaystyle \int \frac{x^3}{x^4+3} \, dx$
+    \end{questions}
+  \end{multicols}
+
+  % -------------------- BLOC 2: TIPUS EXPONENCIAL I TRIGONOMÈTRIC --------------------
+  \item \dificultatNormal \textitem{Integrals de tipus exponencial, trigonomètric i inverses}
+  Resoleu les integrals següents ajustant la derivada de la funció interna o aplicant les fórmules trigonomètriques de compostes:
+  \begin{multicols}{2}
+    \begin{questions}
+      \item $\displaystyle \int \e^{7x} \, dx$
+      \item $\displaystyle \int x \e^{x^2} \, dx$
+      \item $\displaystyle \int \sinus[5x] \, dx$
+      \item $\displaystyle \int 5\sinus[4x] \, dx$
+      \item $\displaystyle \int \cosinus[3x] \, dx$
+      \item $\displaystyle \int 2x \cosinus[x^2+3] \, dx$
+      \item $\displaystyle \int \cosinus[x] \sinus[x][4] \, dx$
+      \item $\displaystyle \int \frac{1}{\cosinus[2x][2]} \, dx$
+      \item $\displaystyle \int \frac{2}{1+4x^2} \, dx$
+      \item $\displaystyle \int \frac{\cosinus[x]}{1+\sinus[x][2]} \, dx$
+      \item $\displaystyle \int \frac{\e^x}{1+\e^{2x}} \, dx$
+      \item $\displaystyle \int \frac{1}{\sqrt{1-4x^2}} \, dx$
+    \end{questions}
+  \end{multicols}
+
+  \notaLateral[4]{Absorció de variables}{
+  Als apartats on apareix una variable multiplicant fora de la funció principal (com $x \e^{x^2}$ o $\cosinus[x] \sinus[x][4]$), aquesta variable constitueix precisament la derivada $u'(x)$ necessària per a tancar la regla de la cadena.
+  }
+
+  % -------------------- BLOC 3: MÈTODE FORMAL DE CANVI DE VARIABLE --------------------
+  \item \dificultatNormal \textitem{Integració mitjançant canvi de variable formal}
+  Feu servir el canvi de variable indicat (o proposat) aïllant el diferencial $dx$ per calcular les primitives següents:
+  \begin{multicols}{2}
+    \begin{questions}
+      \item $\displaystyle \int \frac{1}{x\sqrt{\ln x}} \, dx \quad (u = \ln x)$
+      \item $\displaystyle \int \frac{\ln x}{x} \, dx \quad (u = \ln x)$
+      \item $\displaystyle \int \frac{\arctan x}{1+x^2} \, dx \quad (u = \arctan x)$
+      \item $\displaystyle \int \frac{\tangent[x]}{\cosinus[x][2]} \, dx \quad (u = \tangent[x])$
+      \item $\displaystyle \int \frac{\e^{\tangent[x]}}{\cosinus[x][2]} \, dx \quad (u = \tangent[x])$
+      \item $\displaystyle \int x \sqrt{1-x^2} \, dx \quad (u = 1-x^2)$
+      \item $\displaystyle \int x \sqrt{1+3x^2} \, dx \quad (u = 1+3x^2)$
+      \item $\displaystyle \int \frac{\cosinus[\ln x]}{x} \, dx \quad (u = \ln x)$
+    \end{questions}
+  \end{multicols}
+
+  % -------------------- BLOC 4: PROBLEMES AMB CONDICIÓ INICIAL I PAU --------------------
+  \item \dificultatDificil \textitem{Determinació de primitives particulars i exercicis de les PAU}
+  Resoleu els exercicis següents:
+  \begin{questions}
+    \item \textbf{[PAU Catalunya]} Donada la funció $f(x) = \dfrac{x}{\sqrt{5x^2-4}}$:
+    \begin{enumerate}
+        \item Calculeu la integral indefinida $\int f(x) \, dx$.
+        \item Trobeu la primitiva $F(x)$ de $f(x)$ que compleix la condició inicial $F(1) = 1$.
+    \end{enumerate}
+    \item \textbf{[PAU Catalunya]} Per a la funció $f(x) = \dfrac{1}{2x+1}$ definida per a $x > 0$:
+    \begin{enumerate}
+        \item Trobeu la família de primitives de $f(x)$.
+        \item Calculeu la primitiva $F(x)$ tal que la seva gràfica passi pel punt $(0, 0)$.
+    \end{enumerate}
+    \item \textbf{[PAU Catalunya]} Donada la funció $f(x) = (2x+1)\e^{x^2+x}$, determineu la funció $g(x)$ tal que $g'(x) = f(x)$ i la seva gràfica passi pel punt $(0,2)$.
+  \end{questions}
+
+\end{questions}
+
+\subsection{Integrals definides. Càlcul d'àrees}
+
+\begin{questions}[resume]
+
+  % -------------------- BLOC 1: REGLA DE BARROW I INTEGRAL DEFINIDA --------------------
+  \item \dificultatFacil \textitem{Càlcul d'integrals definides immediates i compostes}
+  Calculeu el valor exacte de les integrals definides següents aplicant la regla de Barrow:
+  \begin{multicols}{2}
+    \begin{questions}
+      \item $\displaystyle \int_2^5 (x^3 + x + 2) \, dx$
+      \item $\displaystyle \int_0^2 (3x^2 + \sinus[3x] - \e^{2x+1}) \, dx$
+      \item $\displaystyle \int_{-1}^5 \frac{5x}{x^2+1} \, dx$
+      \item $\displaystyle \int_{\pi/3}^{3\pi/5} \cosinus[4x] \, dx$
+      \item $\displaystyle \int_0^{\pi/4} \frac{\sinus[x]}{\cosinus[x]} \, dx$
+      \item $\displaystyle \int_1^{\e} \frac{1}{x} \, dx$
+    \end{questions}
+  \end{multicols}
+
+  % -------------------- BLOC 2: ÀREA GEOMÈTRICA AMB L'EIX OX --------------------
+  \item \dificultatNormal \textitem{Àrea geomètrica delimitada per una corba i l'eix d'abscisses}
+  Trobeu l'àrea geomètrica tancada per les funcions següents i l'eix $OX$:
+  \begin{questions}
+    \item $f(x) = -x^2 + x + 2$ entre $x=1$ i $x=2$.
+    \item $f(x) = x^2 + 6x + 8$ en el seu recinte negatiu.
+    \item $f(x) = x^3 + 2x^2 - x - 2$ en l'interval $[-1, 1]$.
+    \item $f(x) = x^4 - x^2$ en tot el seu recinte tancat amb l'eix $OX$.
+  \end{questions}
+
+  % -------------------- BLOC 3: ÀREA COMPRESA ENTRE DUES CORBES --------------------
+  \item \dificultatNormal \textitem{Àrea del recinte compformat entre dues gràfiques}
+  Determineu els punts d'intersecció i calculeu l'àrea tancada entre les corbes indicades:
+  \begin{questions}
+    \item $f(x) = 6x - x^2$ \ \ i \ \ $g(x) = x^2 - 2x$.
+    \item $f(x) = \sinus[x]$ \ \ i \ \ $g(x) = \cosinus[x]$ en l'interval $\left[\frac{\pi}{4}, \frac{5\pi}{4}\right]$.
+    \item $f(x) = -x^2 + 7$ \ \ i \ \ $g(x) = \frac{6}{x}$.
+    \item $f(x) = 4x - x^2$ \ \ i \ \ $g(x) = x^2 - 6$.
+  \end{questions}
+
+  \notaLateral[4]{Absorció del signe}{
+  Recordeu que per calcular l'àrea entre dues gràfiques només cal determinar quina funció està per sobre ($f(x) \geq g(x)$) en cada subinterval i integrar la diferència $f(x) - g(x)$, evitant així haver de calcular les superfícies respecte a l'eix $OX$ per separat.
+  }
+
+  % -------------------- BLOC 4: PROBLEMES AMB PARÀMETRES --------------------
+  \item \dificultatNormal \textitem{Determinació de paràmetres a partir d'àrees o integrals}
+  Resoleu els problemes següents trobant el valor dels paràmetres sol·licitats:
+  \begin{questions}
+    \item Trobeu el valor de $a > 0$ tal que l'àrea determinada per la gràfica de $f(x) = x^2 + a$, l'eix $OX$ i les rectes $x=0$ i $x=3$ valgui $27 \text{ u}^2$.
+    \item Calculeu el valor positiu de $a$ que fa que l'àrea compresa entre la recta $y = ax + 2a$ i la paràbola $y = ax^2$ valgui $18 \text{ u}^2$.
+    \item Trobeu els coeficients del polinomi $p(x) = x^2 + ax + b$ sabent que s'anul·la per a $x=2$ i que compleix $\int_0^2 p(x) \, dx = 4$.
+    \item Donada $f(x) = x^3 + mx^2 + 1$ ($m \geq 0$), calculeu $m$ perquè l'àrea en $[0, 2]$ sigui de $10 \text{ u}^2$.
+  \end{questions}
+
+  % -------------------- BLOC 5: PROBLEMES SELECCIONATS DE LES PAU --------------------
+  \item \dificultatDificil \textitem{Problemes de les Proves d'Accés a la Universitat (PAU)}
+  Resoleu els exercicis següents extrets de les proves de Selectivitat:
+  \begin{questions}
+    \item \textbf{[PAU Catalunya]} Donada la funció $f(x) = \e^x - \e$:
+    \begin{enumerate}
+        \item Calculeu els punts de tall del seu gràfic amb els eixos de coordenades.
+        \item Calculeu l'àrea limitada per la corba i l'eix d'abscisses entre $x=0$ i $x=1$.
+    \end{enumerate}
+    \item \textbf{[PAU Catalunya]} Considereu la paràbola d'equació $y = 4x - x^2$:
+    \begin{enumerate}
+        \item Calculeu l'equació de les rectes tangents a la gràfica en els punts d'abscisses $x=0$ i $x=4$.
+        \item Calculeu l'àrea compresa entre la gràfica de la paràbola i les dues rectes tangents trobades.
+    \end{enumerate}
+    \item \textbf{[PAU Catalunya]} Considerau la funció $f(x) = \cosinus[x] - \cosinus[x][3]$:
+    \begin{enumerate}
+        \item Trobeu la seva integral indefinida $\int f(x) \, dx$.
+        \item Quina és la primitiva de $f(x)$ que passa pel punt $\left(\frac{\pi}{2}, 0\right)$?
+    \end{enumerate}
+    \item \textbf{[PAU Catalunya]} Calculeu l'àrea de la superfície limitada per la gràfica de $f(x) = x \e^x$, per a $x \geq 0$, l'eix d'abscisses i la recta vertical $x=1$.
+  \end{questions}
+
+\end{questions}
+
+\section{Exercicis de Selectivitat (PAU)}
+
+\begin{questions}[resume]
+    \item \dificultatNormal \textitem{Catalunya — 2024 (Conv. ordinària, sèrie 1), Q3 — complet}
+    En Joan troba entre els papers del seu avi un esbós com el de la figura adjunta, on es descriu un terreny de regadiu que ha deixat en herència al seu pare.
+    
+    \begin{center}
+        \begin{tikzpicture}[x=0.6cm, y=0.7cm]
+            % Eixos
+            \draw[->] (-1,0) -- (17,0) node[right] {$x$};
+            \draw[->] (0,-1) -- (0,8) node[above] {$y$};
+            
+            % Funció "suavitzada"
+            % f(x) = 5 a x=0, x=9 i x=15
+            \def\fvisual#1{-0.015*(#1)*(#1-9)*(#1-15) + 5}
+            
+            % ÀREA 1: El "pic" (muntanya) entre P i Q
+            % Fem el plot de 9 a 15 i tanquem tornant a P(9,5)
+            \fill[gray!40] plot[domain=9:15, samples=50] (\x, {\fvisual{\x}}) -- (15,5) -- (9,5) -- cycle;
+            
+            % ÀREA 2: El triangle PQR
+            % P=(9,5), Q=(15,5), R=(15,0)
+            \fill[gray!40] (9,5) -- (15,5) -- (15,0) -- cycle;
+
+            % Línia y=5
+            \draw[thick] (0,5) -- (16,5);
+            \node[left] at (0,5) {$5$};
+
+            % Segment QR
+            \draw[red, thick] (15,5) -- (15,0);
+            
+            % Dibuix de la corba (blava)
+            \draw[blue, thick, domain=-0.5:16.2, samples=100] plot (\x, {\fvisual{\x}});
+            
+            % Hipotenusa del triangle (vermella)
+            \draw[red, thick] (9,5) -- (15,0);
+            
+            % Punts i etiquetes
+            \fill (9,5) circle (2.5pt) node[above left] {$P$};
+            \fill (15,5) circle (2.5pt) node[above right] {$Q$};
+            \fill (15,0) circle (2.5pt) node[below] {$R$};
+            
+        \end{tikzpicture}
+    \end{center}
+
+    La corba de la gràfica és $y=f(x)$, amb $f(x)=-x^3+7x^2-6x+5$.
+    \begin{questions}
+        \item A partir de l'expressió de $f(x)$, calculeu les coordenades dels punts $P$, $Q$ i $R$ indicats a la figura. Calculeu també l'equació de la recta $PR$.
+        \item Calculeu la superfície del terreny (corresponent a la regió ombrejada).
+    \end{questions}
+\end{questions}
+
+\begin{questions}[resume]
+    \item \dificultatNormal \textitem{Catalunya — 2024 (Setembre, sèrie 3), Q3 — complet}
+    La classe de l’Èlia ha dissenyat el logotip següent per a pintar-lo a la paret de l’institut:
+
+    \begin{center}
+    \begin{tikzpicture}[x=1cm, y=1cm]
+        \usetikzlibrary{patterns}
+        
+        % Eixos
+        \draw[->] (-0.8,0) -- (6,0) node[right] {$x$};
+        \draw[->] (0,-0.8) -- (0,5) node[above] {$y$};
+        
+        % Definicions de les funcions per a TikZ
+        \def\f#1{(#1)^3 - 4*(#1)^2 + 4*(#1)}
+        \def\g#1{-0.25*(#1-1)^2 + 4}
+        
+        % ÀREA RATLLADA (Vermella): Delimitada per l'outline A-C-D i l'eix OX
+        % Segment f(x) de 0 a 3 i g(x) de 3 a 5
+        \fill[pattern=north west lines, pattern color=red!60] 
+            plot[domain=0:3, samples=50] (\x, {\f{\x}}) -- (3,0) -- (0,0) -- cycle;
+        \fill[pattern=north west lines, pattern color=red!60] 
+            plot[domain=3:5, samples=50] (\x, {\g{\x}}) -- (5,0) -- (3,0) -- cycle;
+        
+        % ÀREA PUNTEJADA (Blava): Entre g(x) i f(x) de 0 a 3
+        \fill[pattern=dots, pattern color=blue!80] 
+            plot[domain=0:3, samples=50] (\x, {\g{\x}}) -- 
+            plot[domain=3:0, samples=50] (\x, {\f{\x}}) -- cycle;
+        
+        % Dibuix de les corbes (tal com estan definides)
+        \draw[blue, thick, domain=0:3, samples=100] plot (\x, {\f{\x}});
+        \draw[red, thick, domain=0:5, samples=100] plot (\x, {\g{\x}});
+        
+        % Punts sense coordenades (excepte C)
+        \fill (0,3.75) circle (2pt) node[left] {$B$};
+        \fill (2,0) circle (2pt) node[below] {$A$};
+        \fill (3,3) circle (2pt) node[above right] {$C(3,3)$};
+        \fill (5,0) circle (2pt) node[below] {$D$};
+        
+    \end{tikzpicture}
+    \end{center}
+
+    La corba que passa pel punt $A$ és $y=f(x)=x^3-4x^2+4x$, i la que passa pels punts $B$, $C=(3,3)$ i $D$ és $y=g(x)=-\left(\displaystyle\frac{x-1}{2}\right)^2 + 4$.
+    
+    \begin{questions}
+        \item Calculeu les coordenades dels punts $A$, $B$ i $D$ indicats a la figura.
+        \item Calculeu l’àrea de la zona puntejada.
+        \item Els alumnes volen pintar la part puntejada de color blau i la part ratllada de color vermell. Sabent que l’àrea total del logotip és $\displaystyle\frac{175}{12} \, m^2$, de quin color necessitaran més pintura?
+    \end{questions}
+\end{questions}
+
+\notaLateral[10]{Recorda}{
+    Si $f(x)$ i $g(x)$ són dues funcions:
+    \begin{enumLat}
+        \item \textbf{Punts d'intersecció}: igualem les funcions: $f(x) = g(x)$ i resolem.
+        \item \textbf{Àrea compresa entre les dues corbes}: és la integral definida de la funció ``superior'' menys la ``inferior''.
+    \end{enumLat}
+}
+
+\begin{questions}[resume]
+    \item \dificultatNormal \textitem{Catalunya — 2023 (Juny, sèrie 1), Q3 — fragment}
+    Sigui $f'(x)$ la funció derivada d’una funció derivable $f(x)$ que passa pel punt $A = (0, 3)$, definida a trossos per:
+    \[ f'(x) = \begin{cases} x-1 & \text{si } x \le 2 \\ \displaystyle\frac{1}{x-1} & \text{si } x > 2 \end{cases} \]
+    Calculeu la funció $f(x)$.
+
+    \notaLateral[4]{Càlcul de primitives per a funcions a trossos}{
+        Per trobar la funció $f(x)$ a partir de $f'(x)$:
+        \begin{enumLat}
+            \item Integrem cada tram per separat afegint una constant diferent $C_n$ a cadascun.
+            \item Utilitzem la \textbf{continuïtat} ($f$ és derivable) per lligar els trams i determinar les constants.
+            \item Utilitzem les condicions addicionals que ens donin (en aquest cas el punt pel que passa).
+        \end{enumLat}
+    }
+\end{questions}
+
+\begin{questions}[resume]
+    \item \dificultatNormal \textitem{Catalunya — 2023 (Juny, sèrie 5), Q1 — fragment}
+    Considereu les funcions $f(x)=-x^2+x+6$ i $g(x)=-9x+3x^2$. Calculeu l’àrea de la regió delimitada per les dues funcions.
+\end{questions}
+
+\begin{questions}[resume]
+    \item \dificultatNormal \textitem{Catalunya — 2023 (Setembre, sèrie 2), Q4 — fragment adaptat}
+    Siguin $f(x)=-3x+e^{2x^3-1}$ i $h(x)=-3x^2+e^{2x^3-1}$. Calculeu l’àrea de la regió compresa entre les gràfiques de les funcions $f(x)$ i $h(x)$.
+\end{questions}
+
+\begin{questions}[resume]
+    \item \dificultatNormal \textitem{Catalunya — 2022 (Juny, sèrie 2), Q1 — fragment adaptat}
+    Sigui $f'(x) = 3x^2-12x$. Sabem que l’àrea del recinte limitat per la corba $y=f''(x)$, l’eix de les abscisses i les rectes $x=0$ i $x=a$, amb $a > 2$, és $15$ $u^2$. Calculeu el valor de $a$.
+
+    \notaLateral[2.5]{Àrea i signe}{
+        Recordeu que l'àrea no és sempre la integral directa:
+        \begin{enumLat}
+            \item Cal trobar els punts on la funció talla l'eix $OX$ (on $f''(x)=0$).
+            \item Si la funció canvia de signe en l'interval, cal sumar les àrees de cada recinte en valor absolut.
+        \end{enumLat}
+    }
+\end{questions}
+
+\begin{questions}[resume]
+    \item \label{qu:corba_tangent}\dificultatNormal \textitem{Catalunya — 2022 (Juny, sèrie 5), Q2 — complet}
+    Considereu la funció $f(x)=x^3$ i sigui $a$ un nombre real estrictament positiu.
+    \begin{questions}
+        \item Calculeu l’equació de la recta $t$ tangent a la gràfica de la funció $f$ en el punt d’abscissa $x=a$. Trobeu el punt de tall de la recta $t$ amb l’eix de les abscisses (en funció de $a$).
+        \item Feu un esbós de la gràfica de la funció $f$ i la recta $t$. Calculeu el valor de $a$ perquè l’àrea en el primer quadrant limitada per la funció $f$, la recta $t$ i l’eix de les abscisses sigui $108$ $u^2$.
+    \end{questions}
+
+    \notaLateral[3]{Estratègia per l'exercici \ref{qu:corba_tangent}}{
+        L'àrea demanada es pot calcular de dues maneres:
+        \begin{enumLat}
+            \item Restant l'àrea del triangle que forma la tangent a l'integral de la funció: $\int_0^a f(x)dx - \text{A}_{\text{triangle}}$.
+            \item Dividint l'integral en dos trams: de $0$ a $\frac{2}{3}a$ (sota la corba) i de $\frac{2}{3}a$ a $a$ (entre la corba i la recta).
+        \end{enumLat}
+    }
+\end{questions}
+
+\begin{questions}[resume]
+    \item \dificultatFacil \textitem{Catalunya — 2022 (Setembre, sèrie 3), Q4 — fragment}
+    Calculeu la funció $g(x)$ que satisfà $g'(x)=\displaystyle\frac{x^3}{9x^4+1}$ i que passa pel punt $(0, -1)$.
+\end{questions}
+
+\begin{questions}[resume]
+    \item \dificultatFacil \textitem{Catalunya — 2021 (Juny, sèrie 2), Q4 fragment}
+    Considereu la funció $f(x) = \displaystyle \frac{\ln{x}}{x}$ per a $x > 0$. Calculeu l’àrea de la regió delimitada per la gràfica de la funció $f$, l’eix de les abscisses i les rectes $x=1$ i $x=e$.
+
+    \begin{center}
+    \begin{tikzpicture}[x=2cm, y=4cm]
+        % Eixos
+        \draw[->] (-0.2,0) -- (3.5,0) node[right] {$x$};
+        \draw[->] (0,-0.2) -- (0,0.6) node[above] {$y$};
+        
+        % Àrea ombrejada
+        \fill[blue!15, domain=1:2.718, samples=100] plot (\x, {ln(\x)/\x}) -- (2.718,0) -- (1,0) -- cycle;
+        
+        % Funció
+        \draw[blue, thick, domain=0.85:3.3, samples=100] plot (\x, {ln(\x)/\x}) node[right] {$f(x)=\frac{\ln{x}}{x}$};
+
+        % Funció x=1
+        \draw[red, dashed] (1,-0.2)--(1,0.6) node[right] {$x=1$};
+
+        % Funció x=e
+        \draw[red, dashed] (e,-0.2)--(e,0.6) node[right] {$x=e$};
+        
+        % Línies x=1 i x=e
+        \draw[dashed] (1,0) -- (1,0) node[below] {$1$};
+        %\draw[dashed] (2.718,0) -- (2.718,0.367) node[below at=0] {$e$};
+        \draw[dashed] (2.718,0) -- (2.718,0);
+        
+        %\node[below] at (2.718,0) {$e$};
+    \end{tikzpicture}
+    \end{center}
+\end{questions}

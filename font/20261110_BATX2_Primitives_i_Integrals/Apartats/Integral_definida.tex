@@ -1,0 +1,512 @@
+\section{La integral definida}
+
+Fins ara hem buscat la família de primitives d'una funció (la integral indefinida). Ara farem un pas endavant: la \textbf{integral definida} ens retornarà un valor numèric que té una interpretació geomètrica directa.
+
+\subsection{L'àrea sota la corba i el concepte de «signe»}
+
+Geomètricament, la integral definida $\int_a^b f(x) \, dx$ representa la suma de les àrees dels rectangles infinitament prims compresos entre la gràfica de la funció i l'eix d'abscisses ($OX$) en l'interval $[a, b]$. 
+
+Tanmateix, a diferència de la geometria clàssica on les àrees sempre són positives, en càlcul treballem amb el que anomenem \textbf{àrea amb signe}.
+
+\caixa{prop}{Interpretació de l'àrea amb signe}{
+Com que la integral és una suma de productes de l'altura ($f(x)$) per la base ($dx$):
+\begin{itemize}
+    \item \textbf{Si $f(x) > 0$:} La gràfica està per sobre de l'eix. L'altura és positiva i l'àrea suma positivament.
+    \item \textbf{Si $f(x) < 0$:} La gràfica està per sota de l'eix. L'altura és negativa i, per tant, el producte $f(x) \cdot dx$ és negatiu. L'àrea «suma» negativament (resta).
+\end{itemize}
+Diem, doncs, que la integral definida calcula el \textbf{balanç net} entre les zones positives i les negatives.
+}
+
+\begin{center}
+\begin{tikzpicture}[xscale=1.5, yscale=0.3, >=stealth, font=\footnotesize]
+    % --- Paràmetres ---
+    \def\func(#1){((#1)*(#1) - 4)}
+    \def\a{1}
+    \def\b{5}
+    \def\dx{0.25} 
+
+    % --- Eixos ---
+    \draw[->] (-0.5,0) -- (5.5,0) node[right] {$x$};
+    \draw[->] (0,-5) -- (0,23) node[above] {$y$};
+
+    % --- Rectangles de Riemann ---
+    \foreach \xstart in {1.0, 1.25, 1.5, 1.75, 2.0, 2.25, 2.5, 2.75, 3.0, 3.25, 3.5, 3.75, 4.0, 4.25, 4.5, 4.75} {
+        \pgfmathsetmacro{\xmid}{\xstart + \dx/2}
+        \pgfmathsetmacro{\height}{\func(\xmid)}
+        \pgfmathsetmacro{\xend}{\xstart + \dx}
+
+        \pgfmathparse{\height > 0 ? "Blue1" : "Red1"}
+        \edef\rectcolor{\pgfmathresult}
+
+        \draw[fill=\rectcolor!30, draw=\rectcolor!70!black, thin]
+            (\xstart, 0) rectangle (\xend, \height);
+   }
+
+    % --- Funció en Negre ---
+    \draw[ultra thick, black, domain=0.8:5.2, samples=100] plot (\x, {\func(\x)});
+    \node[right] at (5.1, 22) {$f(x) = x^2 - 4$};
+
+    % --- DETALL DEL RECTANGLE REPRESENTATIU (entre x=3.0 i x=3.25) ---
+    \pgfmathsetmacro{\xstar}{3.125}
+    \pgfmathsetmacro{\hstar}{\func(\xstar)}
+    
+    % 1. Marcar el punt x_i* a l'eix
+    \draw[thin] (\xstar, 0.1) -- (\xstar, -0.1) node[above, font=\scriptsize, yshift=-1pt] {$x_i^*$};
+    \filldraw[black] (\xstar, \hstar) circle (0.8pt);
+    
+    % 2. Marcar l'altura f(x_i*)
+    \draw[<->, thin, black] (3.3, 0) -- (3.3, \hstar) node[midway, right, font=\scriptsize] {$f(x_i^*)$};
+    \draw[dashed, very thin, gray] (3.25, \hstar) -- (3.3, \hstar);
+
+    % 3. Marcar la base Delta x
+    \draw[<->, black] (3.0, -1.5) -- (3.25, -1.5) node[midway, below, font=\scriptsize] {$\Delta x$};
+    \draw[thin, gray, dashed] (3.0,0) -- (3.0, -1.6);
+    \draw[thin, gray, dashed] (3.25,0) -- (3.25, -1.6);
+
+    % --- Límits i caixa de fórmula ---
+    \draw[thick] (\a,0.5) -- (\a,-0.5) node[below] {$x_0 = 1$};
+    \draw[thick] (\b,0.5) -- (\b,-0.5) node[below] {$x_n = 5$};
+
+    \node[draw, fill=white, rounded corners, inner sep=5pt, align=left] at (2.2, 15) {
+        $\displaystyle S_n = \sum_{i=1}^{n} \underbrace{f(x_i^*)}_{\text{altura}} \cdot \underbrace{\Delta x}_{\text{base}} \approx \int_{1}^{5} f(x) \, dx$
+   };
+
+    % --- Nota al peu de la imatge ---
+    \node[below, text width=10cm, align=center, font=\tiny, yshift=-2.5cm] at (2.5,0) {
+        * Nota sobre la notació: En cada subinterval $i$, triem un punt de mostra qualsevol $x_i^*$ (en aquest dibuix, el punt mitjà). L'altura del rectangle és el valor de la funció en aquest punt, $f(x_i^*)$, i la seva base és l'amplada de l'interval, $\Delta x$.
+   };
+\end{tikzpicture}
+\end{center}
+
+\subsection{El Teorema Fonamental i la Regla de Barrow}
+
+Després de veure que la integral definida és el límit d'una suma de rectangles, necessitem una eina pràctica per calcular-la sense haver de sumar infinits elements. Aquesta eina és el \textbf{Teorema Fonamental del Càlcul}.
+
+\caixa{prop}{Regla de Barrow}{
+Si $F(x)$ és una primitiva de $f(x)$, llavors la integral definida de $f$ en l'interval $[a, b]$ es calcula com:
+\[ \int_a^b f(x) \, dx = \left[ F(x) \right]_a^b = F(b) - F(a) \]
+}
+
+\caixa{ex}{Càlcul de l'àrea amb balanç de signes}{
+Calcular el valor de la integral de la funció $f(x) = x^2 - 4$ entre $x=1$ i $x=5$.
+\solucio{
+Trobem primer la primitiva:
+\[ F(x) = \int (x^2 - 4) \, dx = \frac{x^3}{3} - 4x \]
+Apliquem la regla de Barrow substituint els límits d'integració:
+\[ \int_1^5 (x^2 - 4) \, dx = \left( \frac{5^3}{3} - 4(5) \right) - \left( \frac{1^3}{3} - 4(1) \right) \]
+\[ = \left( \frac{125}{3} - 20 \right) - \left( \frac{1}{3} - 4 \right) = \frac{65}{3} - \left( -\frac{11}{3} \right) = \frac{76}{3} \approx 25.33 \]
+}
+}
+
+\begin{center}
+\begin{tikzpicture}[xscale=1.5, yscale=0.3, >=stealth, font=\footnotesize]
+    % --- Paràmetres ---
+    \def\func(#1){((#1)*(#1) - 4)}
+    
+    % --- Eixos ---
+    \draw[->] (-0.5,0) -- (5.5,0) node[right] {$x$};
+    \draw[->] (0,-5) -- (0,23) node[above] {$y$};
+
+    % --- Àrea 1: Negativa (Vermella) ---
+    \fill[Red1!20, domain=1:2, samples=50] (1,0) -- plot (\x, {\func(\x)}) -- (2,0) -- cycle;
+    \draw[Red1, thick, domain=1:2, samples=50] plot (\x, {\func(\x)});
+    \node[Red1, font=\bfseries] at (1.3, -1.2) {\footnotesize $-1,67$};
+
+    % --- Àrea 2: Positiva (Blava) ---
+    \fill[Blue1!20, domain=2:5, samples=50] (2,0) -- plot (\x, {\func(\x)}) -- (5,0) -- cycle;
+    \draw[Blue1, thick, domain=2:5, samples=50] plot (\x, {\func(\x)});
+    \node[Blue1, font=\bfseries] at (3.5, 5) {\footnotesize $+27$};
+
+    % --- Funció completa ---
+    \draw[black, thin, dashed, domain=0.8:5.2, samples=100] plot (\x, {\func(\x)});
+
+    % --- Recuadre de càlcul ---
+    \node[draw, fill=white, rounded corners, inner sep=6pt, align=left] at (2.2, 16) {
+        $\displaystyle \int_{1}^{5} (x^2 - 4) \, dx = 27 - 1,67 = \mathbf{25,33}$
+   };
+
+    % --- Límits ---
+    \draw[thick] (1,0.3) -- (1,-0.3) node[below] {$1$};
+    \draw[thick] (2,0.3) -- (2,-0.3) node[below] {$2$};
+    \draw[thick] (5,0.3) -- (5,-0.3) node[below] {$5$};
+
+    % --- Text explicatiu ---
+    \node[below, text width=10cm, align=center, font=\tiny, yshift=-1.5cm] at (2.5,0) {
+        \textbf{Interpretació del balanç net:} La integral definida no suma superfícies absolutes, sinó que té en compte el signe de la funció. La zona vermella resta valor al total perquè les seves altures són negatives.
+   };
+\end{tikzpicture}
+\end{center}
+
+\caixa{ex}{Càlcul de l'àrea amb balanç de signes nul}{\label{ex:sinus}
+Calcular el valor de la integral de la funció $f(x) = \sinus[x]$ entre $x=0$ i $x=2\pi$.
+\solucio{
+Trobem primer la primitiva:
+\[ F(x) = \int \sinus[x] \, dx = -\cosinus[x] \]
+Apliquem la regla de Barrow substituint els límits d'integració:
+\[ \int_0^{2\pi} \sinus[x] \, dx = \left( -\cosinus[2\pi] \right) - \left( -\cosinus[0] \right) \]
+\[ = -1 - \left( -1 \right) = -1+1=0 \]
+}
+}
+
+\begin{center}
+\begin{tikzpicture}[xscale=1.2, yscale=1.5, >=stealth, font=\footnotesize]
+    % --- Eixos ---
+    \draw[->] (-0.5,0) -- (7,0) node[right] {$x$};
+    \draw[->] (0,-1.5) -- (0,1.5) node[above] {$y$};
+
+    % --- Àrea 1: Positiva (Blau) ---
+    \fill[Blue1!20, domain=0:pi, samples=100] (0,0) -- plot (\x, {sin(\x r)}) -- (pi,0) -- cycle;
+    \node[Blue1, font=\bfseries] at (1.57, 0.4) {$+2$};
+
+    % --- Àrea 2: Negativa (Vermella) ---
+    \fill[Red1!20, domain=pi:2*pi, samples=100] (pi,0) -- plot (\x, {sin(\x r)}) -- (2*pi,0) -- cycle;
+    \node[Red1, font=\bfseries] at (4.71, -0.4) {$-2$};
+
+    % --- Funció Sinus ---
+    \draw[thick, black, domain=0:2*pi, samples=100] plot (\x, {sin(\x r)});
+    
+    % --- Etiquetes de l'eix X ---
+    \draw (pi,0.1) -- (pi,-0.1) node[below, yshift=-2pt] {$\pi$};
+    \draw (2*pi,0.1) -- (2*pi,-0.1) node[below, yshift=-2pt] {$2\pi$};
+\end{tikzpicture}
+\end{center}
+
+\notaLateral[5]{Balanç net enfront Àrea geomètrica}{Mentre que la integral és $0$, l'àrea física és $4$. \\
+        Per calcular superfícies, hem de dividir la integral en els punts on la funció talla l'eix ($f(x)=0$).}
+
+\subsection{Com calcular una àrea geomètrica}
+
+Per calcular l'àrea geomètrica compresa entre una funció $f(x)$ i l'eix $OX$ en un interval $[a, b]$, seguirem sempre aquest protocol:
+
+\begin{enumerate}
+    \item \textbf{Cerca de talls:} Resolem $f(x) = 0$. Siguin $c_1, c_2 \dots$ les arrels que pertanyen a l'interval $(a, b)$.
+    \item \textbf{Fragmentació:} Dividim l'interval d'integració fent servir aquests punts de tall. Per exemple, si només hi ha una arrel $c$:
+    \[ [a, b] \longrightarrow [a, c] \quad \text{i} \quad [c, b] \]
+    \item \textbf{Càlcul parcial:} Calculem cada integral definida individualment mitjançant la regla de Barrow:
+    \[ I_1 = \int_a^c f(x) \, dx \quad ; \quad I_2 = \int_c^b f(x) \, dx \]
+    \item \textbf{Suma absoluta:} L'àrea total és la suma dels valors absoluts de cada resultat:
+    \[ \text{Àrea} = |I_1| + |I_2| \]
+\end{enumerate}
+
+\notaLateral[3]{Per què el valor absolut?}{El valor absolut converteix les «valls» (àrees negatives) en superfícies positives, permetent que se sumin correctament a les «muntanyes».}
+
+\caixa{ex}{Àrea geomètrica del sinus}{Si reprenem l'exemple \ref{ex:sinus} de la pàgina \pageref{ex:sinus}, observem que, en tenir una única arrel dins l'interval $(0, 2\pi)$, que és $x = \pi$, el càlcul es divideix en:
+\[ I_1 = \int_0^{\pi} \sinus[x] \, dx = \left( -\cosinus[\pi] \right) - \left( -\cosinus[0] \right) = -(-1) - (-1) = 1 + 1 = 2 \]
+\[ I_2 = \int_{\pi}^{2\pi} \sinus[x] \, dx = \left( -\cosinus[2\pi] \right) - \left( -\cosinus[\pi] \right) = -(1) - (-(-1)) = -1 - 1 = -2 \]
+
+Per tant, l'àrea geomètrica total és la suma dels valors absoluts:
+\[ \text{Àrea} = |I_1| + |I_2| = |2| + |-2| = 2 + 2 = 4 \]}
+
+\caixa{ex}{Exemple d'aplicació: Funció cúbica}{
+Calcular l'àrea tancada per $f(x) = x^3 - x$ i l'eix $OX$ en l'interval $[-1, 1]$.
+\solucio{
+\begin{enumerate}
+    \item \textbf{Talls:} $x^3 - x = 0 \implies x(x^2 - 1) = 0$. Les arrels són $x=-1$, $x=0$ i $x=1$.
+    \item \textbf{Intervals:} Tenim dos trossos: $[-1, 0]$ i $[0, 1]$.
+    \item \textbf{Càlcul (Primitiva $F(x) = \frac{x^4}{4} - \frac{x^2}{2}$):}
+    \[ I_1 = \int_{-1}^0 (x^3-x) \, dx = F(0) - F(-1) = 0 - \left( \frac{1}{4} - \frac{1}{2} \right) = \mathbf{\frac{1}{4}} \]
+    \[ I_2 = \int_{0}^1 (x^3-x) \, dx = F(1) - F(0) = \left( \frac{1}{4} - \frac{1}{2} \right) - 0 = \mathbf{-\frac{1}{4}} \]
+    \item \textbf{Resultat final:} $\text{Àrea} = |1/4| + |-1/4| = 1/4 + 1/4 = \mathbf{1/2}$
+\end{enumerate}
+}
+}
+
+\begin{center}
+\begin{tikzpicture}[xscale=4, yscale=4, >=stealth, font=\footnotesize]
+    % --- Eixos ---
+    \draw[->] (-1.3,0) -- (1.3,0) node[right] {$x$};
+    \draw[->] (0,-0.7) -- (0,0.7) node[above] {$y$};
+
+    % --- Funció Cúbica f(x) = x^3 - x ---
+    \def\func(#1){((#1)^3 - (#1))}
+
+    % --- Àrea 1: Positiva (Blau) ---
+    \fill[Blue1!20, domain=-1:0, samples=100] (-1,0) -- plot (\x, {\func(\x)}) -- (0,0) -- cycle;
+    \node[Blue1, font=\bfseries] at (-0.5, 0.25) {\footnotesize $A_1 = \frac{1}{4}$};
+
+    % --- Àrea 2: Negativa (Vermella) ---
+    \fill[Red1!20, domain=0:1, samples=100] (0,0) -- plot (\x, {\func(\x)}) -- (1,0) -- cycle;
+    \node[Red1, font=\bfseries] at (0.5, -0.25) {\footnotesize $A_2 = -\frac{1}{4}$};
+
+    % --- Dibuix de la corba ---
+    \draw[thick, black, domain=-1.15:1.15, samples=100] plot (\x, {\func(\x)});
+    
+    % --- Marques eix X ---
+    \foreach \xval in {-1, 0, 1}
+        \draw (\xval,0.05) -- (\xval,-0.05) node[below] {$\xval$};
+
+    % --- Resum visual ---
+    \node[draw, fill=white, rounded corners, inner sep=5pt, align=left] at (0, -1) {
+        \textbf{Balanç Net (Integral):} $\frac{1}{4} + \left(-\frac{1}{4}\right) = 0$ \\
+        \textbf{Àrea Geomètrica (Suma):} $\left|\frac{1}{4}\right| + \left|-\frac{1}{4}\right| = \mathbf{\frac{1}{2}}$
+   };
+\end{tikzpicture}
+\end{center}
+
+\notaLateral[5]{Sempre les arrels}{Fins i tot si l'enunciat no et dóna l'interval, el primer pas sempre és buscar les arrels per saber on es tanca l'àrea amb l'eix.}
+
+\subsection{Àrea compresa entre dues corbes}
+
+Per acabar, veurem com calcular l'espai delimitat entre dues gràfiques $f(x)$ i $g(x)$ en un interval $[a, b]$. 
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2, >=stealth, font=\footnotesize]
+    % Eixos
+    \draw[->] (-0.5,0) -- (4,0) node[right] {$x$};
+    \draw[->] (0,-0.5) -- (0,3) node[above] {$y$};
+    
+    % Definicions de f i g
+    \def\f(#1){(2.5 - 0.2*(#1-2)^2)}
+    \def\g(#1){(0.5 + 0.1*(#1-1.5)^2)}
+    
+    % Ombrejat de l'àrea entre corbes
+    \fill[Green1!20, domain=0.5:3.5, samples=50] 
+        plot (\x, {\f(\x)}) -- plot[domain=3.5:0.5] (\x, {\g(\x)}) -- cycle;
+    
+    % Dibuix de les corbes
+    \draw[thick, Blue1, domain=0:3.8, samples=50] plot (\x, {\f(\x)}) node[right] {$f(x)$};
+    \draw[thick, Red1, domain=0:3.8, samples=50] plot (\x, {\g(\x)}) node[right] {$g(x)$};
+    
+    % Límits a i b
+    \draw[dashed] (0.5,0) node[below] {$a$} -- (0.5, {\f(0.5)});
+    \draw[dashed] (3.5,0) node[below] {$b$} -- (3.5, {\f(3.5)});
+    
+    \node[Green1!80!black] at (2, 1.5) {\textbf{Àrea}};
+\end{tikzpicture}
+\end{center}
+
+Com s'observa al gràfic, l'àrea entre les dues corbes és la resta de l'àrea sota la corba superior ($f$) menys l'àrea sota la corba inferior ($g$). 
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8, >=stealth, font=\tiny]
+    % --- DEFINICIONS COMUNES ---
+    \def\f(#1){(2.5 - 0.2*(#1-2)^2)}
+    \def\g(#1){(0.5 + 0.1*(#1-1.5)^2)}
+    \def\xmin{-0.2} \def\xmax{3.8}
+    \def\ymin{-0.2} \def\ymax{3.2}
+    \def\a{0.5} \def\b{3.5}
+
+    % --- BLOC 1: ÀREA SOTA f(x) ---
+    \begin{scope}[xshift=0cm]
+        \fill[Blue1!20, domain=\a:\b] (\a,0) -- plot (\x, {\f(\x)}) -- (\b,0) -- cycle;
+        \draw[->] (\xmin,0) -- (\xmax,0);
+        \draw[->] (0,\ymin) -- (0,\ymax);
+        \draw[thick, Blue1, domain=0:3.8] plot (\x, {\f(\x)});
+        \node[above] at (2, 3) {$A_1=\int_a^b f(x) dx$};
+    \end{scope}
+
+    % --- OPERADOR MENYS ---
+    \node at (4.5, 1.5) {\huge $-$};
+
+    % --- BLOC 2: ÀREA SOTA g(x) ---
+    \begin{scope}[xshift=5.5cm]
+        \fill[Red1!20, domain=\a:\b] (\a,0) -- plot (\x, {\g(\x)}) -- (\b,0) -- cycle;
+        \draw[->] (\xmin,0) -- (\xmax,0);
+        \draw[->] (0,\ymin) -- (0,\ymax);
+        \draw[thick, Red1, domain=0:3.8] plot (\x, {\g(\x)});
+        \node[above] at (2, 3) {$A_2=\int_a^b g(x) dx$};
+    \end{scope}
+
+    % --- OPERADOR IGUAL ---
+    \node at (10, 1.5) {\huge $=$};
+
+    % --- BLOC 3: ÀREA RESULTANT ---
+    \begin{scope}[xshift=11cm]
+        \fill[Green1!20, domain=\a:\b] plot (\x, {\f(\x)}) -- plot[domain=\b:\a] (\x, {\g(\x)}) -- cycle;
+        \draw[->] (\xmin,0) -- (\xmax,0);
+        \draw[->] (0,\ymin) -- (0,\ymax);
+        \draw[thick, Blue1, domain=0:3.8] plot (\x, {\f(\x)});
+        \draw[thick, Red1, domain=0:3.8] plot (\x, {\g(\x)});
+        \node[above] at (2, 3) {$A=A_1-A_2$};
+    \end{scope}
+
+    % --- FLETXES DE CONNEXIÓ ---
+    \draw[->, gray, thick] (2.5, -0.5) to [out=-30, in=210] (13, -0.5);
+    \draw[->, gray, thick] (8, -0.5) to [out=-30, in=210] (13.5, -0.5);
+    
+\end{tikzpicture}
+\end{center}
+
+Per la linealitat de la integral, això es resumeix en una sola expressió:
+
+\caixa{prop}{Àrea superior minus inferior}{
+Si $f(x) \geq g(x)$ en l'interval $[a, b]$, l'àrea entre elles és:
+\[ \text{Àrea} = \int_{a}^{b} [f(x) - g(x)] \, dx \]
+\textit{Nota: Aquesta fórmula funciona fins i tot si les funcions són negatives, ja que estem restant altures.}
+}
+
+\caixa{ex}{Exemple 1: Paràbola i recta}{
+Calcular l'àrea delimitada per $f(x) = -x^2 + 4x$ i $g(x) = x$.
+\solucio{
+\begin{enumerate}
+    \item \textbf{Trobem els talls:} $-x^2 + 4x = x \implies x^2 - 3x = 0 \implies x=0, x=3$.
+    \item \textbf{Identifiquem la superior:} En l'interval $[0, 3]$, la paràbola està per sobre de la recta.
+    \item \textbf{Integrem la diferència:}
+        \[ \text{Àrea} = \int_{0}^{3} [(-x^2 + 4x) - x] \, dx = \int_{0}^{3} (-x^2 + 3x) \, dx \]
+        \[ = \left[ -\frac{x^3}{3} + \frac{3x^2}{2} \right]_0^3 = \left( -\frac{27}{3} + \frac{27}{2} \right) - 0 = -9 + 13.5 = \mathbf{4.5} \]
+\end{enumerate}
+}
+}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5, >=stealth, font=\footnotesize]
+    % --- Definicions ---
+    \def\f(#1){-(#1)^2 + 4*(#1)}
+    \def\g(#1){#1}
+
+    % --- Eixos ---
+    \draw[->] (-1,0) -- (5,0) node[right] {$x$};
+    \draw[->] (0,-1) -- (0,5) node[above] {$y$};
+
+    % --- Ombrejat de l'àrea ---
+    \fill[Green1!30, domain=0:3, samples=100] 
+        plot (\x, {\f(\x)}) -- plot[domain=3:0] (\x, {\g(\x)}) -- cycle;
+
+    % --- Dibuix de les corbes ---
+    \draw[thick, Blue1, domain=0:4.2, samples=100] plot (\x, {\f(\x)}) node[right, yshift=-2pt] {$f(x)=-x^2+4x$};
+    \draw[thick, Red1, domain=-0.5:4.2, samples=100] plot (\x, {\g(\x)}) node[right] {$g(x)=x$};
+
+    % --- Punts de tall ---
+    \filldraw[black] (0,0) circle (1.5pt);
+    \node[below left] at (0,0) {$0$};
+    
+    \filldraw[black] (3,3) circle (1.5pt);
+    \draw[dashed] (3,0) -- (3,3);
+    \node[below] at (3,0) {$3$};
+
+    % --- Etiqueta ---
+    \node[Green1!60!black, font=\bfseries] at (1.3, 2.2) {\footnotesize Àrea = 4.5};
+
+\end{tikzpicture}
+\end{center}
+
+\caixa{ex}{Mètode alternatiu: Resta de superfícies}{
+Podem resoldre l'exercici anterior d'una forma més visual dividint el problema en dues figures:
+\begin{enumerate}
+    \item \textbf{Àrea sota la paràbola ($A_f$):} Integrem $f(x)$ entre els punts de tall:
+        \[ A_f = \int_{0}^{3} (-x^2 + 4x) \, dx = \left[ -\frac{x^3}{3} + 2x^2 \right]_0^3 = (-9 + 18) - 0 = \mathbf{9} \]
+    \item \textbf{Àrea del triangle ($A_g$):} La recta $g(x)=x$ fins a $x=3$ defineix un triangle de base 3 i altura $g(3)=3$:
+        \[ A_g = \frac{b \cdot h}{2} = \frac{3 \cdot 3}{2} = \mathbf{4.5} \]
+    \item \textbf{Resultat final:} L'àrea compresa és la diferència entre l'àrea total de la paràbola i el «buit» que deixa el triangle:
+        \[ \text{Àrea} = A_f - A_g = 9 - 4.5 = \mathbf{4.5} \]
+\end{enumerate}
+}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7, >=stealth, font=\footnotesize]
+    % --- DEFINICIONS COMUNES ---
+    \def\f(#1){-(#1)^2 + 4*(#1)}
+    \def\g(#1){#1}
+
+    % --- COLUMNA ESQUERRA ---
+    \begin{scope}[xshift=0cm, yshift=6cm]
+        \fill[Blue1!20, domain=0:3] (0,0) -- plot (\x, {\f(\x)}) -- (3,0) -- cycle;
+        \draw[->] (-0.5,0) -- (4,0) node[right] {$x$};
+        \draw[->] (0,-0.5) -- (0,4.5) node[above] {$f(x)$};
+        \draw[thick, Blue1, domain=0:3.5] plot (\x, {\f(\x)});
+        \node at (1.5,1.5) {\footnotesize \textbf{$A_f = 9$}};
+        \node[below] at (3,0) {\scriptsize $3$};
+    \end{scope}
+
+    \begin{scope}[xshift=0cm, yshift=0cm]
+        \fill[Red1!20] (0,0) -- (3,3) -- (3,0) -- cycle;
+        \draw[->] (-0.5,0) -- (4,0) node[right] {$x$};
+        \draw[->] (0,-0.5) -- (0,4.5) node[above] {$g(x)$};
+        \draw[thick, Red1, domain=0:3.5] plot (\x, {\g(\x)});
+        \node at (2,0.8) {\footnotesize \textbf{$A_g = 4.5$}};
+        \node[below] at (3,0) {\scriptsize $3$};
+    \end{scope}
+
+    % --- CENTRE ---
+    \draw[line width=1.5pt, ->] (5, 4.25) -- (7.5, 4.25) node[midway, above=2pt] {\footnotesize$\mathbf{A=A_f-A_g}$};
+
+    % --- COLUMNA DRETA ---
+    \begin{scope}[xshift=9.5cm, yshift=2.5cm] 
+        \fill[Green1!30, domain=0:3] plot (\x, {\f(\x)}) -- plot[domain=3:0] (\x, {\g(\x)}) -- cycle;
+        
+        \draw[->] (-0.5,0) -- (4.5,0) node[right] {$x$};
+        \draw[->] (0,-0.5) -- (0,5) node[above] {$y$};
+        
+        \draw[thick, Blue1, domain=0:3.8] plot (\x, {\f(\x)});
+        \draw[thick, Red1, domain=0:3.8] plot (\x, {\g(\x)});
+        
+        \draw[dashed] (3,0) -- (3,3);
+        \node[below] at (3,0) {\scriptsize $3$};
+        \node[Green1!60!black, font=\bfseries] at (1.5, 2.45) {\footnotesize $A=4.5$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\caixa{ex}{Exemple 2: Funcions trigonomètriques i potències}{
+Calcula l'àrea entre $f(x) = \sinus[x]$ i $g(x) = x^2$ en l'interval $[0, 0.5]$.
+\solucio{
+En aquest interval, $\sinus[x]$ creix més ràpid que $x^2$, per tant $f(x) > g(x)$.
+\[ \text{Àrea} = \int_{0}^{0.5} (\sinus[x] - x^2) \, dx = \left[ -\cosinus[x] - \frac{x^3}{3} \right]_0^{0.5} \]
+\[ = \left( -\cosinus[0.5] - \frac{0.5^3}{3} \right) - \left( -\cosinus[0] - 0 \right) \]
+\[ \approx (-0.877 - 0.041) - (-1) = -0.918 + 1 = \mathbf{0.082} \]
+}
+}
+
+\begin{center}
+\begin{tikzpicture}[xscale=8, yscale=8, >=stealth, font=\footnotesize]
+    % --- Definicions ---
+    \def\f(#1){sin((#1) r)}
+    \def\g(#1){(#1)^2}
+
+    % --- Eixos ---
+    \draw[->] (-0.05,0) -- (0.65,0) node[right] {$x$};
+    \draw[->] (0,-0.05) -- (0,0.6) node[above] {$y$};
+
+    % --- Ombrejat de l'àrea ---
+    \fill[Green1!30, domain=0:0.5, samples=100] 
+        plot (\x, {\f(\x)}) -- plot[domain=0.5:0] (\x, {\g(\x)}) -- cycle;
+
+    % --- Dibuix de les corbes ---
+    \draw[thick, Blue1, domain=0:0.6, samples=100] plot (\x, {\f(\x)}) node[right] {$f(x)=\sinus[x]$};
+    \draw[thick, Red1, domain=0:0.6, samples=100] plot (\x, {\g(\x)}) node[below right] {$g(x)=x^2$};
+
+    % --- Punts de tall ---
+    \node[below left] at (0,0) {$0$};
+    
+    \draw[dashed] (0.5,0) node[below] {$0.5$} -- (0.5, {\f(0.5)});
+    
+    \filldraw[Blue1] (0.5, {\f(0.5)}) circle (0.2pt);
+    \filldraw[Red1] (0.5, {\g(0.5)}) circle (0.2pt);
+
+    % --- Etiqueta ---
+    \node[Green1!60!black, font=\bfseries\tiny] at (0.3, 0.18) {Àrea $\approx$ 0.082};
+
+\end{tikzpicture}
+\end{center}
+
+\subsection{Activitats de consolidació}
+
+\begin{questions}[resume]
+    \item Calculeu el valor numèric de les integrals definides següents aplicant la regla de Barrow:
+    \begin{questions}
+        \item $\displaystyle \int_2^5 (3x^2 + 5) \, dx$
+        \item $\displaystyle \int_1^7 (4x + 1) \, dx$
+        \item $\displaystyle \int_1^3 \e^{2x} \, dx$
+        \item $\displaystyle \int_2^4 \frac{2}{3x+1} \, dx$
+    \end{questions}
+
+    \item Trobeu els punts de tall amb l'eix d'abscisses ($OX$) i calculeu l'àrea geomètrica compresa entre la gràfica i l'eix en l'interval indicat:
+    \begin{questions}
+        \item $f(x) = x^2 - 9$ en l'interval $[0, 4]$.
+        \item $g(x) = -x^2 + 5x - 4$ en l'interval de la seva regió positiva.
+        \item $h(x) = \cosinus[x]$ en l'interval $[0, \pi]$.
+    \end{questions}
+
+    \item Calculeu l'àrea compresa entre les gràfiques de les dues funcions següents:
+    \begin{questions}
+        \item $f(x) = 3x - x^2$ \ \ i \ \ $g(x) = x - 3$.
+        \item $f(x) = x^2$ \ \ i \ \ $g(x) = x + 6$.
+        \item $f(x) = x^4$ \ \ i \ \ $g(x) = 8x$.
+    \end{questions}
+
+    \item Determineu el valor del paràmetre $k > 0$ en cadascuna de les situacions geomètriques següents:
+    \begin{questions}
+        \item Trobeu $k$ tal que l'àrea delimitada per $f(x) = -x^2 + k$ i l'eix $OX$ sigui igual a $36 \text{ u}^2$.
+        \item Trobeu $k$ tal que es compleixi la igualtat $\displaystyle \int_{k+1}^{2k} \frac{1}{x-k} \, dx = 3$.
+    \end{questions}
+\end{questions}

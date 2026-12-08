@@ -1,0 +1,247 @@
+\ProvidesPackage{Paquets/caixes}[2026/08/18 Macros per a generar les caixes (v1.1)]
+
+% Carreguem les opcions i la llibreria enhanced de tcolorbox
+\PassOptionsToPackage{many}{tcolorbox}
+\RequirePackage{tcolorbox}
+\tcbset{estilBase/.style={colback=white,colframe=black}}
+
+\usepackage{tkz-euclide}    % Per dibuixar els quadres i línies (inclou TikZ)
+\usepackage{fontawesome}
+\usetikzlibrary{matrix,fit,calc,backgrounds}
+\usepackage{ifthen}     % Per a condicions
+\usepackage{xstring}    % Per a condicions avançades amb cadenes
+\usepackage{amsmath}
+\usepackage{marginnote} % Millor control dels marges laterals
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% -- PAQUETS PROPIS --
+\RequirePackage{Paquets/funcsAux}   % Paquet amb funcions auxiliars 
+
+%------------------------------------
+% DEFINICIÓ DE COMPTADORS PER CAIXES
+%------------------------------------
+\newcounter{exempleCounter}[section]
+\renewcommand{\theexempleCounter}{\thesection.\arabic{exempleCounter}}
+
+\newcounter{definicioCounter}[section]
+\renewcommand{\thedefinicioCounter}{\thesection.\arabic{definicioCounter}}
+
+\newcounter{propietatCounter}[section]
+\renewcommand{\thepropietatCounter}{\thesection.\arabic{propietatCounter}}
+
+\newcounter{notacioCounter}[section]
+\renewcommand{\thenotacioCounter}{\thesection.\arabic{notacioCounter}}
+
+\ifdefined\c@metodeCounter
+\else
+  \newcounter{metodeCounter}[section]
+\fi
+\renewcommand{\themetodeCounter}{\thesection.\arabic{metodeCounter}}
+
+\newcounter{observacioCounter}[section]
+\renewcommand{\theobservacioCounter}{\thesection.\arabic{observacioCounter}}
+
+
+%---------------------------------------
+% DEFINICIÓ DE CAIXES AMB TÍTOL NUMERAT
+%           SEGONS PARÀMETRES
+%---------------------------------------
+
+% Macro genèrica amb altura adaptativa i numeració automàtica
+% Paràmetres: #1->tipus de caixa, #2->títol de la caixa, #3->contingut de la caixa
+\newcommand{\caixa}[3]{%
+    \begingroup
+
+    % Inicialitzacions locals
+    \def\titol{Exemple}%
+    \def\descripcio{}%
+    \def\contingut{#3}%
+    \def\comptTitol{0}%
+    \def\colorFons{White}%
+    \def\colorLinia{White}%
+
+    % Selecció del tipus
+    \ifthenelse{\equal{#1}{def}}{%
+        \edef\titol{Definició}%
+        \edef\colorFons{FonsDefinicio}%
+        \edef\colorLinia{LiniaDefinicio}%
+        \refstepcounter{definicioCounter}%
+        \edef\comptTitol{\thedefinicioCounter}%
+    }{%
+        \ifthenelse{\equal{#1}{prop}}{%
+            \edef\titol{Propietat}%
+            \edef\colorFons{FonsPropietat}%
+            \edef\colorLinia{LiniaPropietat}%
+            \refstepcounter{propietatCounter}%
+            \edef\comptTitol{\thepropietatCounter}%
+        }{%
+            \ifthenelse{\equal{#1}{not}}{%
+                \edef\titol{Notació}%
+                \edef\colorFons{FonsNotacio}%
+                \edef\colorLinia{LiniaNotacio}%
+                \refstepcounter{notacioCounter}%
+                \edef\comptTitol{\thenotacioCounter}%
+            }{%
+                \ifthenelse{\equal{#1}{metode}}{%
+                    \edef\titol{Mètode}%
+                    \edef\colorFons{FonsMetode}%
+                    \edef\colorLinia{LiniaMetode}%
+                    \refstepcounter{metodeCounter}%
+                    \edef\comptTitol{\themetodeCounter}%
+                }{%
+                    \ifthenelse{\equal{#1}{obs}}{% CAS OBSERVACIÓ
+                        \edef\titol{Observació}%
+                        \edef\colorFons{FonsObservacio}%
+                        \edef\colorLinia{LiniaObservacio}%
+                        \refstepcounter{observacioCounter}%
+                        \edef\comptTitol{\theobservacioCounter}%
+                    }{%
+                        % Valor per defecte: Exemple
+                        \edef\titol{Exemple}%
+                        \edef\colorFons{FonsExemple}%
+                        \edef\colorLinia{LiniaExemple}%
+                        \refstepcounter{exempleCounter}%
+                        \edef\comptTitol{\theexempleCounter}%
+                    }%
+                }%
+            }%
+        }%
+    }%
+
+    % Descripció opcional (#2)
+    \ifx&#2&%
+    \else
+        \def\descripcio{: \NormalizeCaixaTitle{#2}}%
+    \fi
+
+    % Construcció de la caixa
+    \begin{center}
+    \par\medskip\noindent
+    \begin{tikzpicture}
+        % Cos de la caixa
+        \node[anchor=north west, fill=\colorFons,
+              inner sep=6pt, align=justify, text width=\dimexpr\linewidth-0.5cm\relax] 
+              (caixaBox) at (0,0) {\contingut};
+
+        % Títol
+        \node[anchor=south west, font=\bfseries\small, color=black, fill=\colorFons,
+              inner sep=6pt, text width=\dimexpr\linewidth-0.5cm\relax] 
+              (caixaTitol) at ([yshift=0mm]caixaBox.north west) {\titol~\comptTitol\descripcio};
+
+        % Línies
+        \draw[thick, color=\colorLinia] (caixaBox.north west) -- (caixaBox.north east);
+        \draw[thick, color=\colorLinia] (caixaTitol.north west) -- (caixaTitol.north east);
+        \draw[thick, color=\colorLinia] (caixaBox.south west) -- (caixaBox.south east);
+    \end{tikzpicture}
+    \par\medskip
+    \end{center}
+
+    \endgroup
+}
+
+\newcommand{\observacio}[2][]{
+    \par\medskip\noindent
+    \begin{center}
+    \begin{tikzpicture}
+        % Caixa principal
+        \node[anchor=north west, fill=FonsSolucio, inner sep=8pt, text width=\dimexpr\linewidth-0.5cm\relax, align=justify] 
+        (noteBox) {
+            % Lògica: Si #1 està buit, només Observació. Si no, Observació: #1
+            \textbf{Observació\if\relax\detokenize{#1}\relax\else: #1\fi} \\ 
+            \vspace{-6pt} % Ajustem espai per a la línia
+            {\color{LiniaSolucio}\rule{\linewidth}{0.8pt}} \\ \vspace{2pt}
+            #2
+        };
+        
+        % Línia superior de la caixa
+        \draw[thick, LiniaSolucio] (noteBox.north west) -- (noteBox.north east);
+        % Línia inferior de la caixa
+        \draw[thick, LiniaSolucio] (noteBox.south west) -- (noteBox.south east);
+    \end{tikzpicture}
+    \end{center}
+    \par\medskip
+}
+
+\newcommand{\solucio}[1]{
+    \par\medskip\noindent
+    \begin{center}
+    \begin{tikzpicture}
+    % Caixa amb línies superior i inferior marcades
+        \node[anchor=north west, fill=FonsSolucio, inner sep=6pt, text width=\dimexpr\linewidth-0.5cm\relax, align=justify] 
+        (noteBox) {\textbf{Solució:}\\#1};
+        % Línia superior més marcada
+        \draw[thick, LiniaSolucio] (noteBox.north west) -- (noteBox.north east);
+        % Línia inferior més marcada
+        \draw[thick, LiniaSolucio] (noteBox.south west) -- (noteBox.south east);
+    \end{tikzpicture}
+    \end{center}
+}
+
+% Macro per generar les notes laterals distingint pàgina dreta i esquerra.
+% #1 (opcional)->correcció, en centímetres, vertical per acabar d'ajustar
+% #2 -> Contingut del títol de la nota lateral
+% #3 -> Contingut del text de la nota lateral
+
+\newcommand{\notaLateral}[3][0]{%
+    \marginnote{%
+        \par\medskip
+        \begingroup
+        \def\localTitolNota{#2}
+        \def\localSeparacioNT{#1}
+        \begin{tikzpicture}[remember picture, overlay]
+            % Determinem la posició depenent de la paritat de la pàgina
+            \ifodd\thepage
+                \node[anchor=north west, fill=FonsNotaLateral,
+                    inner sep=6pt, text width=\dimexpr\marginparwidth+\@ampleExtraN cm\relax,
+                    align=justify, yshift=\localSeparacioNT cm, xshift=\@separacioNT cm,
+                    font=\scriptsize]
+                    (noteBox) {#3};
+            \else
+                \node[anchor=north east, fill=FonsNotaLateral,
+                    inner sep=6pt, text width=\dimexpr\marginparwidth+\@ampleExtraN cm\relax,
+                    align=justify, yshift=\localSeparacioNT cm, xshift=-\@separacioNT cm,
+                    font=\scriptsize]
+                    (noteBox) {#3};
+            \fi
+
+            % Comprovem si #2 està buit. En cas contrari escrivim el títol
+            \ifx&#2&%
+                % No fa res
+            \else
+                \node[anchor=south west, font=\bfseries\scriptsize, color=black, fill=FonsNotaLateral, inner sep=6pt, text width=\dimexpr\marginparwidth+\@ampleExtraN cm\relax] 
+                   (noteTitol) at ([yshift=0mm]noteBox.north west) {\localTitolNota};
+                \draw[thick, LiniaNotaLateral] 
+                   (noteTitol.north west) -- (noteTitol.north east);
+            \fi
+
+            % Dibuixem les línies superior i inferior
+            \draw[thick, LiniaNotaLateral] 
+                (noteBox.north west) -- (noteBox.north east);
+            \draw[thick, LiniaNotaLateral] 
+                (noteBox.south west) -- (noteBox.south east);
+        \end{tikzpicture}
+        \endgroup
+    }%
+}
+
+\newcommand{\caixaResum}[2][]{
+    \newpage
+    \begin{tikzpicture}[remember picture, overlay]
+        \node[anchor=north west, fill=FonsResum,
+            inner sep=6pt, align=justify, text width=\dimexpr\linewidth-0.5cm\relax] 
+            (resumBox) at (0,0) {\vspace{0.2cm}\\#2};
+        \draw[line width=0.75mm, color=LiniaResum] 
+            (resumBox.north west) -- (resumBox.north east);
+        \draw[line width=0.75mm, color=LiniaResum] 
+            (resumBox.north east) -- (resumBox.south east);
+        \draw[line width=0.75mm, color=LiniaResum] 
+            (resumBox.south west) -- (resumBox.south east);
+        \draw[line width=0.75mm, color=LiniaResum] 
+            (resumBox.north west) -- (resumBox.south west);
+        \node[anchor=north west, fill=LiniaResum,
+            inner sep=3pt, align=center, xshift=0.25cm, yshift=0.25cm] 
+            (resumBox) at (0,0) {\large{\textcolor{white}{RESUM:~#1}}};
+    \end{tikzpicture}
+}

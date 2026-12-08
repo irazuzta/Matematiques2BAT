@@ -1,0 +1,115 @@
+\annex{Aplicació a la Física}\label{an:A}
+
+L'anàlisi matemàtica és el llenguatge de la física. Moltes magnituds es defineixen com l'acumulació de canvis, on la integral és l'eina clau.
+
+\subannex{El Treball realitzat per una força}
+
+Tal com s'estudia en els cursos elementals de física, el treball ($W$) es defineix com el producte de la força pel desplaçament ($W = F \cdot \Delta x$). A escala intuïtiva, podem entendre el treball com l'esforç necessari per realitzar un desplaçament. 
+
+Si la força és constant, aquest esforç creix de manera directament proporcional a la distància recorreguda: per realitzar un desplaçament determinat caldrà la meitat d'esforç que per a un desplaçament doble, o si tripliquem la distància, triplicarem l'esforç invertit.
+
+D'aquesta manera, la força actua com la \textbf{constant de proporcionalitat} entre el treball i el desplaçament:
+\[ F = \frac{W}{x} \]
+
+Si pensem en el desplaçament com un increment (posant el «comptador a zero» en un punt inicial), podem analitzar com varia el treball a mesura que avancem:
+\[ F = \frac{\Delta W}{\Delta x} \]
+
+\paragraph{}{Quan la força no és constant, sinó que canvia en cada punt, hem de mirar què passa en intervals de desplaçament infinitament petits ($dx$). En aquestes regions microscòpiques, la força es pot considerar constant i la relació esdevé una derivada:}
+\[ F = \frac{dW}{dx} \implies dW = F \cdot dx \]
+
+\paragraph{}{Si volem conèixer el treball total fet entre un punt $a$ i un punt $b$, hem de «sumar» (integrar) tots aquests petits fragments d'esforç acumulats}:
+\[ \int_{W_a}^{W_b} dW = \int_{a}^{b} F(x) \, dx \]
+\[ W_{total} = \int_{a}^{b} F(x) \, dx \]
+
+\paragraph{}{Per tant, el treball esdevé, geomètricament, l'àrea delimitada per la gràfica de la força amb l'eix d'abscisses entre dos punts: com més gran és la força o més gran és la distància entre aquests dos punts, major serà l'àrea i, per tant, major serà el treball; és a dir, necessitarem un esforç més gran per a realitzar el desplaçament.}
+
+\paragraph{}{Observem que la generalització funciona bé amb el cas conegut de força constant. Tal com es veu al gràfic següent, el doble o el triple de desplaçament provoca que hi hagi el doble i el triple d'àrea. Si apliquem la fórmula coneguda de treball, obtenim el doble i el triple de valor, coincidint exactament amb l'àrea determinada per la gràfica de la força.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7, >=stealth, font=\footnotesize]
+    % --- CONFIGURACIÓ COMUNA ---
+    \def\F{1.5} % Altura de la força constant
+    \def\d{1.2} % Unitat de desplaçament
+
+    % --- GRÀFIC 1: Desplaçament d ---
+    \begin{scope}[xshift=0cm]
+        \fill[Blue1!20] (0,0) rectangle (\d,\F);
+        \draw[->] (-0.2,0) -- (4,0) node[right] {$x$};
+        \draw[->] (0,-0.2) -- (0,2.5) node[above] {$F$};
+        \draw[thick, Blue1] (0,\F) -- (3.8,\F) node[right] {$F_0$};
+        \draw[dashed] (\d,0) node[below] {$d$} -- (\d,\F);
+        \node at (\d/2, \F/2) {$W$};
+        \node[below] at (2, -0.8) {Treball = $W$};
+    \end{scope}
+
+    % --- GRÀFIC 2: Desplaçament 2d ---
+    \begin{scope}[xshift=7cm]
+        \fill[Blue1!20] (0,0) rectangle (2*\d,\F);
+        \draw[->] (-0.2,0) -- (4,0) node[right] {$x$};
+        \draw[->] (0,-0.2) -- (0,2.5) node[above] {$F$};
+        \draw[thick, Blue1] (0,\F) -- (3.8,\F);
+        \draw[dashed] (\d,0) node[below] {\color{gray}$d$} -- (\d,\F);
+        \draw[dashed] (2*\d,0) node[below] {$2d$} -- (2*\d,\F);
+        \node at (\d, \F/2) {$2W$};
+        \node[below] at (2, -0.8) {Treball = $2W$};
+    \end{scope}
+
+    % --- GRÀFIC 3: Desplaçament 3d ---
+    \begin{scope}[xshift=14cm]
+        \fill[Blue1!20] (0,0) rectangle (3*\d,\F);
+        \draw[->] (-0.2,0) -- (4,0) node[right] {$x$};
+        \draw[->] (0,-0.2) -- (0,2.5) node[above] {$F$};
+        \draw[thick, Blue1] (0,\F) -- (3.8,\F);
+        \draw[dashed] (\d,0) node[below] {\color{gray}$d$} -- (\d,\F);
+        \draw[dashed] (2*\d,0) node[below] {\color{gray}$2d$} -- (2*\d,\F);
+        \draw[dashed] (3*\d,0) node[below] {$3d$} -- (3*\d,\F);
+        \node at (1.5*\d, \F/2) {$3W$};
+        \node[below] at (2, -0.8) {Treball = $3W$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\paragraph{}{Vegem què passa amb un cas més complex: la \textbf{llei de Hooke}. Quan volem estirar una molla, la força que hem d'aplicar no és constant; com més l'estirem, més oposició fa la molla i més fort hem d'estirar. Segons la llei de Hooke, la força és proporcional al desplaçament: }
+\[ F(x) = k \cdot x \]
+on $k$ és la constant elàstica de la molla. Si apliquem el mateix raonament que abans, el treball necessari per fer un desplaçament infinitament petit $dx$ serà:
+\[ dW = F(x) \, dx = (kx) \, dx \]
+
+\paragraph{}{Per trobar el treball total fet per estirar la molla des del seu estat de repòs ($x=0$) fins a una posició final ($x=d$), integrem l'expressió anterior:}
+\[ W = \int_{0}^{d} kx \, dx = k \left[ \frac{x^2}{2} \right]_0^d = \mathbf{\frac{1}{2}kd^2} \]
+
+\paragraph{}{Aquest resultat coincideix exactament amb la geometria de la gràfica. Com que $F(x)=kx$ és una recta, l'àrea sota la corba és un \textbf{triangle} de base $d$ i altura $k \cdot d$.}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2, >=stealth, font=\footnotesize]
+    % --- Paràmetres ---
+    \def\k{0.8}
+    \def\d{3}
+    \def\kd{2.4} % Resultat de \k * \d
+
+    % --- Àrea sota la corba (Triangle) ---
+    \fill[Red1!20] (0,0) -- (\d,\kd) -- (\d,0) -- cycle;
+
+    % --- Eixos ---
+    \draw[->] (-0.2,0) -- (4,0) node[right] {$x$ (posició)};
+    \draw[->] (0,-0.2) -- (0,3) node[above] {$F$ (força)};
+
+    % --- Gràfica F = kx ---
+    \draw[thick, Red1] (0,0) -- (3.5, 2.8) node[right] {$F(x) = kx$};
+
+    % --- Línies de projecció ---
+    \draw[dashed] (\d,0) node[below] {$d$} -- (\d,\kd);
+    \draw[dashed] (0,\kd) node[left] {$kd$} -- (\d,\kd);
+
+    % --- Etiquetes ---
+    \node[Red1!80!black] at (1.8, 0.6) {\footnotesize $W = \int_0^d kx \, dx$};
+    \node[Red1!80!black, font=\bfseries] at (1.8, 0.25) {\footnotesize Àrea = $\frac{1}{2}kd^2$};
+
+    % --- Il·lustració de la molla ---
+    \begin{scope}[yshift=-1.2cm]
+        \draw[thick, gray] (-0.2,0) -- (-0.2,0.6); % Paret
+        \draw[decoration={aspect=0.3, segment length=1.5mm, amplitude=2mm, coil}, decorate, gray] (0,0.3) -- (\d,0.3);
+        \draw[fill=gray!30] (\d-0.1,0.1) rectangle (\d+0.3,0.5); % Bloc
+        \node[gray, font=\tiny] at (\d/2, 0) {Molla estirada una distància $d$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}

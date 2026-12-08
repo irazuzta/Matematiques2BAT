@@ -1,0 +1,205 @@
+\section{Propietats de la integral}
+
+Un cop entesa la relació entre l'àrea i la derivació, formalitzarem les regles que ens permetran treballar amb funcions més complexes. En aquest apartat, considerarem sempre funcions $f(x)$ contínues en un interval $[a, b]$.
+
+\subsection{El conjunt de totes les primitives}
+
+\caixa{prop}{Existència i família de primitives}{
+Si $f(x)$ és una funció contínua, aleshores és integrable i, a més, si $F(x)$ és una primitiva de $f(x)$, aleshores qualsevol altra primitiva de $f(x)$ és de la forma:
+\[ G(x) = F(x) + C \quad \text{on } C \in \mathbb{R} \]
+Així, la integral indefinida $\int f(x) \, dx$ representa tota una família de funcions que només es diferencien per una constant.
+}
+
+Com hem vist a l'exemple \ref{ex:int_lineal} (pàg. \pageref{ex:int_lineal}), la primitiva de la funció $f(x)=2x$ és $x^2$. Però qualsevol desplaçament vertical d'aquesta paràbola, com $x^2+1$ o $x^2-3$, tindria la mateixa derivada.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1, >=stealth]
+    % Família de corbes x^2 + C
+    \foreach \c in {-1, 0, 1, 2} {
+        \draw[thick, Blue1, samples=50, domain=-1.5:1.5] plot (\x, {\x*\x + \c});
+        \node[left, Blue1] at (-1.5, {2.25 + \c}) {\tiny $C=\c$};
+    }
+    % Eixos
+    \draw[->] (-2,0) -- (2.5,0) node[right] {\footnotesize $x$};
+    \draw[->] (0,-1.5) -- (0,4.5) node[above] {\footnotesize $y$};
+    
+    % Pendent igual en un punt x=1
+    \foreach \c in {-1, 0, 1, 2} {
+        \draw[Red2, thick] (0, {2*1*(0-1) + 1 + \c}) -- (2, {2*1*(2-1) + 1 + \c});
+    }
+    \draw[dashed, Grey1!50!black] (1,-1.2) -- (1,4);
+    \node[below] at (1,-1.2) {\footnotesize $x=x_0$};
+\end{tikzpicture}
+\end{center}
+
+\notaLateral[6]{Pendent compartit}{Geomètricament, totes les primitives de la família tenen rectes tangents paral·leles (mateix pendent) per a un mateix valor de $x$, ja que $F'(x) = f(x)$ és el mateix per a totes.}
+
+\subsection{Linealitat de la integral}
+
+La integral gaudeix de dues propietats que la fan un \textbf{operador lineal}. Això ens permet «separar» les operacions per facilitar el càlcul:
+
+\caixa{prop}{Linealitat}{
+Siguin $f(x)$ i $g(x)$ dues funcions contínues i $k$ una constant real:
+\begin{enumerate}
+    \item \textbf{Integral de la suma:} la integral d'una suma és la suma de les integrals.
+    \[ \int (f(x) \pm g(x)) \, dx = \int f(x) \, dx \pm \int g(x) \, dx \]
+    \item \textbf{Producte per una constant:} les constants que multipliquen poden "sortir" fora de la integral.
+    \[ \int k \cdot f(x) \, dx = k \cdot \int f(x) \, dx \]
+\end{enumerate}
+}
+
+\subsection{Taula d'integrals immediates}
+
+A partir de les regles de derivació apreses anteriorment, podem construir la taula de les primitives més habituals.
+
+\begin{center}
+\begin{NiceTabular}{L{5cm} L{6cm}}[hvlines, cell-space-limits=4pt]
+    \CodeBefore
+        \rowcolor{LiniaDefinicio!15}{1}
+    \Body
+    \textbf{Funció} $f(x)$ & \textbf{Integral} $\int f(x) \, dx$ \\
+    $k$ (constant) & $k \cdot x + C$ \\
+    $x^n \quad (n \neq -1)$ & $\dfrac{x^{n+1}}{n+1} + C$ \\
+    $\dfrac{1}{x}$ & $\ln{|x|} + C$ \\
+    $\e^x$ & $\e^x + C$ \\
+    $a^x$ & $\dfrac{a^x}{\ln{a}} + C$ \\
+    $\cosinus[x]$ & $\sinus[x] + C$ \\
+    $\sinus[x]$ & $-\cosinus[x] + C$ \\
+    $1 + \tangent[x][2]$ & $\tangent[x] + C$ \\
+    $\dfrac{1}{\sqrt{1-x^2}}$ & $\arcsin(x) + C$ \\
+    $\dfrac{1}{1+x^2}$ & $\arctan(x) + C$ \\
+\end{NiceTabular}
+\end{center}
+
+\notaLateral[8.4]{Valor absolut}{Recordeu que \[ \int \frac{1}{x} \, dx = \ln{|x|} + C \]
+El valor absolut és necessari perquè el logaritme no accepta valors negatius, però la funció $1/x$ sí que en té en el seu domini.}
+
+\subsection{Exemples: de monomis a polinomis}
+
+\paragraph{}{Amb les poques eines que hem definit (la linealitat i la regla de la potència), ja som capaços d'integrar un ventall immens de funcions. De fet, \textbf{qualsevol polinomi}, per llarg que sigui, és integrable mitjançant aquest mètode.}
+
+\paragraph{}{L'únic secret és recordar que moltes expressions algebraiques (arrels i fraccions) es poden reescriure com a potències de $x$ fent servir les propietats d'aquestes:}
+\begin{itemize}
+    \item \textbf{Fraccions:} $\dfrac{1}{x^n} = x^{-n}$
+    \item \textbf{Arrels:} $\sqrt[n]{x^m} = x^{\frac{m}{n}}$
+\end{itemize}
+
+\subsubsection{Integració de monomis amb exponents negatius i radicals}
+
+Abans d'atacar un polinomi complet, mirem com tractar els monomis que no apareixen directament com a $x^n$ a simple vista.
+
+\caixa{ex}{Monomis amb exponents «especials»}{
+Calcular les següents primitives:
+\begin{multicols}{2}
+\begin{enumerate}
+    \item $f(x) = \dfrac{3}{x^5}$
+    \item $g(x) = \sqrt[3]{x^2}$
+\end{enumerate}
+\end{multicols}
+\solucio{
+\begin{enumerate}
+    \item Primer reescrivim la fracció com una potència negativa: $f(x) = 3x^{-5}$.
+    \[ \int 3x^{-5} \, dx = 3 \int x^{-5} \, dx = 3 \frac{x^{-4}}{-4} + C = \mathbf{-\frac{3}{4x^4} + C} \]
+    \item Reescrivim l'arrel com a exponent fraccionari: $g(x) = x^{2/3}$.
+    \[ \int x^{2/3} \, dx = \frac{x^{2/3+1}}{2/3+1} + C = \frac{x^{5/3}}{5/3} + C = \mathbf{\frac{3}{5}\sqrt[3]{x^5} + C} \]
+\end{enumerate}
+}
+}
+
+\subsubsection{Integració de polinomis generals}
+
+Gràcies a la propietat de linealitat, integrar un polinomi és tan senzill com integrar cada monomi per separat. A la pràctica, no cal escriure cada integral per separat, sinó que es pot fer directament terme a terme.
+
+\caixa{ex}{Integració d'un polinomi complet}{
+Trobar la primitiva de la funció: $p(x) = 4x^3 - 5x^2 + \frac{1}{2}x - 7$
+\solucio{
+Integrem cada terme aplicant la regla de la potència:
+\[ \int (4x^3 - 5x^2 + \frac{1}{2}x - 7) \, dx = 4 \cdot \frac{x^4}{4} - 5 \cdot \frac{x^3}{3} + \frac{1}{2} \cdot \frac{x^2}{2} - 7x + C \]
+Simplificant els coeficients obtenim el resultat final:
+\[ = \mathbf{x^4 - \frac{5}{3}x^3 + \frac{1}{4}x^2 - 7x + C} \]
+}
+}
+
+\caixa{ex}{Operacions prèvies}{\label{ex:int_binomi}
+A vegades cal arreglar la funció abans d'integrar. Calcular: $\int (x+3)^2 \, dx$
+\solucio{
+Primer desenvolupem el binomi (producte notable): $(x+3)^2 = x^2 + 6x + 9$.
+\[ \int (x^2 + 6x + 9) \, dx = \mathbf{\frac{x^3}{3} + 3x^2 + 9x + C} \]
+}
+}
+
+En la pròxima secció veurem que aquesta darrera integral pot calcular-se sense desenvolupar el binomi.
+
+\notaLateral[6]{L'excepció de la potència}{Recorda que la regla $\frac{x^{n+1}}{n+1}$ serveix per a tots els casos \textbf{excepte per a $n = -1$}. En aquest cas, la integral no és una potència, sinó un logaritme: 
+\[ \int x^{-1} \, dx = \ln{|x|} + C \]}
+
+\begin{center}
+\begin{tikzpicture}[scale=1, >=stealth]
+    % Definim un estil per als blocs per no repetir codi
+    \tikzset{bloc/.style={
+        draw, 
+        rounded corners, 
+        align=center, 
+        text width=2.2cm, % Forçem l'amplada per evitar que creixin massa
+        inner sep=5pt, 
+        font=\footnotesize
+    }}
+
+    % Nodes principals
+    \node[bloc, fill=Grey1!10] (A) at (0,0) {Expressió\\algebraica};
+    \node[bloc, fill=Blue1!10] (B) at (4,0) {Potència\\$x^n$};
+    \node[bloc, fill=Green1!10] (C) at (8,0) {Integral\\immediata};
+    
+    % Fleixes amb text en dues línies per estalviar espai horitzontal
+    \draw[->, thick] (A) -- (B) node[midway, above, font=\tiny, align=center] {Propietats\\potències};
+    \draw[->, thick] (B) -- (C) node[midway, above, font=\tiny, align=center] {Regla\\$\frac{x^{n+1}}{n+1}$};
+    
+    % Exemples inferiors (posicionats manualment per evitar errors de paquets)
+    \node[font=\tiny] at (0,-1) {$\displaystyle\frac{1}{x^3}$};
+    \draw[|->] (1.2,-1) -- (2.8,-1);
+    \node[font=\tiny] at (4,-1) {$\displaystyle x^{-3}$};
+    \draw[|->] (5.2,-1) -- (6.8,-1);
+    \node[font=\tiny] at (8,-1) {$\displaystyle -\frac{1}{2x^2} + C$};
+
+    \node[font=\tiny] at (0,-2) {$\displaystyle\sqrt[5]{x}$};
+    \draw[|->] (1.2,-2) -- (2.8,-2);
+    \node[font=\tiny] at (4,-2) {$\displaystyle x^{\frac{1}{5}}$};
+    \draw[|->] (5.2,-2) -- (6.8,-2);
+    \node[font=\tiny] at (8,-2) {$\displaystyle \frac{5}{6} \sqrt[5]{x^6}+ C$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Activitats de consolidació}
+
+\begin{questions}[resume]
+    \item Calculeu les primeres primitives immediates següents aplicant les propietats de linealitat de la integral i la regla de la potència:
+    \begin{questions}
+        \item $\displaystyle \int \big(3x^4 - 5x^2 + 7x - 2\big) \, dx$
+        \item $\displaystyle \int \left(\frac{x^3}{2} - 4x^2 + \frac{1}{3}\right) \, dx$
+        \item $\displaystyle \int (2x+1)(x-3) \, dx$
+        \item $\displaystyle \int \big(3x-2\big)^2 \, dx$
+    \end{questions}
+
+    \item Reescriviu les expressions següents com a potències d'exponent real ($x^n$) abans d'integrar i trobeu-ne la família de primitives:
+    \begin{questions}
+        \item $\displaystyle \int \left(\frac{5}{x^4} - \frac{2}{x^2}\right) \, dx$
+        \item $\displaystyle \int \left(\sqrt[3]{x^2} + 4\sqrt{x}\right) \, dx$
+        \item $\displaystyle \int \frac{3x^3 - 2x + 5}{x^2} \, dx$
+        \item $\displaystyle \int \frac{x^2 - 1}{\sqrt{x}} \, dx$
+    \end{questions}
+
+    \item Calculeu les primitives immediates següents fent ús de la taula de primitives fonamentals (funcions exponencials, logarítmiques, trigonomètriques i inverses):
+    \begin{questions}
+        \item $\displaystyle \int \left(4\e^x - 3 \cdot 2^x + \frac{5}{x}\right) \, dx$
+        \item $\displaystyle \int \big(3\cosinus[x] - 2\sinus[x]\big) \, dx$
+        \item $\displaystyle \int \left(\frac{2}{\cosinus[x][2]} - \big(1+\tangent[x][2]\big)\right) \, dx$
+        \item $\displaystyle \int \left(\frac{3}{1+x^2} - \frac{4}{\sqrt{1-x^2}}\right) \, dx$
+    \end{questions}
+
+    \item Trobeu la primitiva $F(x)$ que compleixi la condició inicial donada en cada cas:
+    \begin{questions}
+        \item $f(x) = 6x^2 - 4x + 3$, sabent que $F(1) = 5$.
+        \item $g(x) = \e^x - \frac{2}{x}$, sabent que la gràfica de $G(x)$ passa pel punt $(1, \e+3)$.
+        \item $h(x) = 3\sinus[x] + 2$, sabent que $H(0) = 4$.
+    \end{questions}
+\end{questions}

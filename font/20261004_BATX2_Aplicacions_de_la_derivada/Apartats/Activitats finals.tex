@@ -1,0 +1,644 @@
+\section{Activitats de síntesi}
+
+\subsection{Càlcul de derivades}
+
+\begin{questions}[resume]
+
+  % -------------------- BLOC 1: DERIVADES IMMEDIATES --------------------
+  \item \dificultatFacil \textitem{Derivades immediates}
+  Deriveu les funcions següents (on estiguin definides). Simplifiqueu el resultat quan es pugui.
+  \begin{multicols}{2}
+    \begin{questions}
+      \item $y=5$
+      \item $y=3x-7$
+      \item $y=7x^{4}$
+      \item $y=x^{5}$
+      \item $y=x^{-1}$
+      \item $y=x^{\tfrac12}$
+      \item $y=x^{\tfrac32}$
+      \item $y=x^{-3}$
+      \item $y=\e^{x}$
+      \item $y=3^{x}$
+      \item $y=\ln{x}$
+      \item $y=\log{10}{x}$
+      \item $y=\sinus[x]$
+      \item $y=\cosinus[x]$
+      \item $y=\tangent[x]$
+    \end{questions}
+  \end{multicols}
+
+  % -------------------- BLOC 2: DERIVADES QUASIIMMEDIATES --------------------
+  \item \dificultatNormal \textitem{Derivades quasiimmediates (suma, producte, quocient i cadena)}
+  Feu servir les regles pertinents i indiqueu el domini si cal.
+  \begin{multicols}{2}
+    \begin{questions}
+      \item $y=(x^2+1)(x-3)$
+      \item $y=\dfrac{x-1}{x+1}$
+      \item $y=\sqrt{x}\,(x^2+1)$
+      \item $y=\e^{2x}$
+      \item $y=\e^{x^2}$
+      \item $y=\ln{3x-1}$
+      \item $y=\ln{x^2+1}$
+      \item $y=\dfrac{\ln{x}}{x}$
+      \item $y=x\,\e^{x}$
+      \item $y=\e^{x}\sinus[x]$
+      \item $y=\sinus[2x][][p]$
+      \item $y=\cosinus[3x-\pi][][p]$
+      \item $y=\dfrac{x^2+1}{x^2-1}$
+      \item $y=x^{3}\ln{x}\quad(x>0)$
+      \item $y=\sqrt{1+x^{2}}$
+      \item $y=(2x-1)^{-4}$
+      \item $y=2^{\,x^{2}}$
+      \item $y=\log{2}{3x+1}$
+      \item $y=\sec x$
+      \item $y=\csc x$
+      \item $y=\cot x$
+    \end{questions}
+  \end{multicols}
+
+  \notaLateral[5]{Funcions trigonomètriques (recíproques)}{
+  Recordeu les definicions correctes de les funcions recíproques de les trigonomètriques bàsiques:
+  \begin{enumLat}
+      \item $\displaystyle \sec x=\frac{1}{\cosinus[x]}$ \quad (definida quan $\cosinus[x]\neq 0$).
+      \item $\displaystyle \csc x=\frac{1}{\sinus[x]}$ \quad (definida quan $\sinus[x]\neq 0$).
+      \item $\displaystyle \cot x=\frac{\cosinus[x]}{\sinus[x]}=\frac{1}{\tangent[x]}$ \quad (definida quan $\sinus[x]\neq 0$).
+  \end{enumLat}
+  \vspace{2pt}
+  \textbf{Atenció a la notació:} $(\cosinus[x])^{-1}$, $(\sinus[x])^{-1}$ i $(\tangent[x])^{-1}$ signifiquen \emph{recíprocs}, mentre que
+  $\cos^{-1}x=\arccos x$, $\sin^{-1}x=\arcsin x$ i $\tan^{-1}x=\arctan x$ són les \emph{funcions inverses} (angles).
+  }
+
+  % -------------------- BLOC 3: EXERCICI FINAL (FUNCIÓ A TROSSOS) --------------------
+  \item \dificultatNormal \textitem{Funcions definides a trossos}
+  Per a \textbf{cada} funció següent:
+  \begin{enumerate}
+    \item Determineu el \textbf{domini}.
+    \item Calculeu $f'(x)$ en cada interval de definició on sigui derivable.
+    \item Estudieu la \textbf{continuïtat} i la \textbf{derivabilitat} en els punts de canvi de definició, justificant els resultats.
+  \end{enumerate}
+  \begin{multicols}{2}
+    \begin{questions}
+      \item $f(x)=\begin{cases}
+        x^{2}, & x\le 1,\\[2pt]
+        2x+1, & x>1.
+      \end{cases}$
+      \item $f(x)=\begin{cases}
+        \sinus[x], & x<0,\\[2pt]
+        x, & x\ge 0.
+      \end{cases}$
+      \item $f(x)=\begin{cases}
+        \sqrt{x+1}, & x\ge -1,\\[2pt]
+        x^{2}-1, & x<-1.
+      \end{cases}$
+      \item $f(x)=\begin{cases}
+        \e^{2x}, & x\le 0,\\[2pt]
+        \ln{1+x}, & x>0.
+      \end{cases}$
+    \end{questions}
+  \end{multicols}
+
+\end{questions}
+
+\subsection{Càlcul de rectes tangents a una corba}
+
+\notaLateral[-0.5]{Angle amb l’abscissa d’una recta}{
+    Per a una recta \emph{no vertical} de pendent $m$, l’angle d’inclinació $\alpha$ amb l’eix d’abscisses (mesurat des de l’eix $OX$ positiu en sentit antihorari) compleix
+    \[
+        m=\tangent[\alpha].
+    \]
+    Si es pren l’angle principal, $\alpha=\arctan(m)\in\!\left(-\tfrac{\pi}{2},\tfrac{\pi}{2}\right)$; en general, $\alpha\equiv\arctan(m)\ (\mathrm{mod}\ \pi)$.\\
+    En una recta \emph{vertical} el pendent no està definit i $\alpha=\tfrac{\pi}{2}$.
+}
+
+\begin{questions}[resume]
+
+  % ----------- A) Tangent a partir de l’abscissa -----------
+  \item \dificultatFacil \textitem{A partir de l’abscissa $x=a$}
+  Calculeu l’equació de la \textbf{recta tangent} en el punt d’abscissa indicat. En els apartats on s’indica, trobeu també l’\textbf{angle} que forma amb l’eix $OX$.
+  \begin{multicols}{2}
+    \begin{questions}
+      \item $f(x)=x^2$ a $x=6$
+      \item $g(x)=\sinus[x]$ a $x=\pi$
+      \item $h(x)=x^2-5x+6$ a $x=1$
+      \item $y=\dfrac{1}{x}$ a $x=2$
+      \item $y=\ln{3x-1}$ a $x=1$
+      \item $y=\e^{2x}$ a $x=0$
+    \end{questions}
+  \end{multicols}
+
+  % ----------- B) Tangent a partir de l’ordenada -----------
+  \item \dificultatFacil \textitem{A partir de l’ordenada $y=b$}
+  Trobeu el(s) punt(s) de la corba amb ordenada indicada i, en cadascun, \textbf{la tangent}.
+  \begin{multicols}{2}
+    \begin{questions}
+      \item $f(x)=x\sqrt{x}$ quan $y=27$
+      \item $g(x)=\sqrt{x+2}$ quan $y=3$
+      \item $h(x)=\cosinus[x]$ quan $y=0$
+      \item $y=\dfrac{x-1}{x+1}$ quan $y=\dfrac12$
+    \end{questions}
+  \end{multicols}
+
+  % ----------- C) Tangent a partir del pendent -----------
+  \item \dificultatNormal \textitem{A partir del pendent $m$}
+  Trobeu el(s) punt(s) on $f'(x)=m$ i determineu la \textbf{tangent} (i la \textbf{normal} on s’indica).
+  \begin{multicols}{2}
+    \begin{questions}
+      \item $f(x)=-\dfrac{1}{x^2}$ amb pendent $m=\tangent[45^\circ]$; i la \textbf{normal} en aquests punts
+      \item $g(x)=x^3-5x^2+kx-1$ amb pendent $m=0$ a $x=1$ (trobeu $k$ i la tangent)
+      \item $h(x)=\tangent[2x][][p]$ amb pendent $m=2$
+      \item $y=\sqrt{1+x^2}$ amb pendent $m=1$
+    \end{questions}
+  \end{multicols}
+
+  % ----------- D) Tangents paral·leles/perpendiculars -----------
+  \item \dificultatNormal \textitem{Paral·leles i perpendiculars}
+  \begin{questions}
+    \item Trobeu la(s) tangent(s) a $h(x)=x^2-5x+6$ \textbf{paral·leles} a $r:\;y=-3x+2$
+    \item Siguin $y=\dfrac{x-1}{x+1}$ i $s:\;y=-2x-3$. Calculeu els punts on la tangent és \textbf{perpendicular} a $s$ i escriviu l’equació de cada tangent.
+  \end{questions}
+
+  % ----------- E) Tangent que passa per un punt donat -----------
+  \item \dificultatNormal \textitem{Tangent que passa per un punt donat}
+  Determineu les tangents a $f(x)=x^3-3x$ que \textbf{passen pel punt} $P(0,2)$.
+
+  % ----------- F) Angle de la tangent -----------
+  \item \dificultatDificil \textitem{Angle de la tangent}
+  Siguin $g(x)=\sinus[x] + \dfrac{x}{2}$ i $\alpha=30^\circ$. Trobeu tots els punts on la tangent forma un \textbf{angle} $\alpha$ amb $OX$ i determineu les respectives \textbf{rectes normals}.
+
+  % ----------- G) Tangent horitzontal/vertical i punts notables -----------
+  \item \dificultatNormal \textitem{Tangents horitzontals/verticals i punts d’inflexió}
+  \begin{questions}
+    \item $f(x)=x^4+bx^2+c$. Sabent que la corba és \textbf{tangent} a l’eix $OX$ a l’origen i que les tangents en $x=\pm1$ són \textbf{paral·leles} a $OX$, trobeu $b$ i $c$.
+    \item $h(x)=x^3-6x$. Trobeu el punt d’\textbf{inflexió} i les equacions de la \textbf{tangent} i la \textbf{normal} en aquest punt.
+  \end{questions}
+
+\end{questions}
+
+\subsection{Exercicis de selectivitat: Derivades i tangents}
+
+\begin{questions}[resume]
+
+    \item \dificultatFacil \textitem{Catalunya — 2025 (Conv. ordinària, sèrie 1), Q1 — fragment}  
+    Considereu la funció $f(x)=\dfrac{x^2-2x}{x-1}$.  
+    \begin{questions}
+        \item Calculeu les equacions de les \textbf{rectes tangents} a la corba $y=f(x)$ en els punts $x=0$ i $x=2$. Aquestes dues rectes són \textbf{paral·leles}? Justifiqueu la resposta.  
+        \item Hi ha algun punt on la recta tangent a $f(x)$ tingui \textbf{pendent} $1$? En cas afirmatiu, trobeu-lo.  
+    \end{questions}
+
+    \item \dificultatNormal \textitem{Catalunya — 2024 (Conv. ordinària, sèrie 1), Q1 — fragment}  
+    Considereu $f(x)=\dfrac{2\ln{x}}{x}$, definida per $x>0$.  
+    \begin{questions}
+        \item Calculeu l’equació de la \textbf{recta tangent} a la gràfica $y=f(x)$ en el punt d’abscissa $x=1$.  
+    \end{questions}
+
+    \item \dificultatFacil \textitem{Catalunya — 2023 (Conv. extraordinària, sèrie 2), Q2 — fragment}  
+    Sigui $f(x)=\dfrac{1}{x}$.  
+    \begin{questions}
+        \item Calculeu l’equació de la \textbf{recta tangent} a la gràfica de $f$ en el punt d’abscissa $x=2$.
+        \item Calculeu l’equació de la \textbf{recta tangent} a la gràfica de $f$ en el punt d’abscissa $x=k$, on $k$ és un nombre real positiu.  
+    \end{questions}
+
+    \item \dificultatNormal \textitem{Catalunya — 2022 (Conv. ordinària, sèrie 2), Q4(a) — fragment}  
+    Trobeu una funció polinòmica $y=g(x)$ de \textbf{grau 3} tal que talli l’eix de les ordenades al punt $(0,5)$, que la seva \textbf{recta tangent} en el punt d’abscissa $x=1$ sigui \textbf{horitzontal} i que $g''(x)=2x+1$.  
+
+    \item \dificultatFacil \textitem{Catalunya — 2018 (Conv. ordinària, Sèrie 1), Q3(a) — fragment}  
+    Sigui $f(x)=x^{3}-x^{2}$.  
+    Trobeu l’equació de la \textbf{recta tangent} a la gràfica i que és \textbf{paral·lela} a la recta d’equació $x+3y=0$.
+
+\end{questions}
+
+\subsection{Monotonia}
+
+\begin{questions}[resume]
+
+\item \dificultatFacil \textitem{Monotonia d'una funció}
+  De les següents funcions, estudieu-ne el creixement i decreixement. Indiqueu el resultat en forma d'intervals i classifiqueu, si cal, els punts estacionaris.
+  \begin{multicols}{2}
+    \begin{questions}
+      \item $y=x^3-12x+6$
+      \item $y=x^3-3x+1$
+      \item $y=x^4-2x^2$
+      \item $y=3x^4 + 8x^3 + 6x^2+1$
+      \item $\displaystyle y=\frac{x}{x-1}$
+      \item $\displaystyle y=\frac{2x+1}{x^2+1}$
+      \item $y=\dfrac{x^2+x+1}{(x-1)^2}$
+      \item $y=\dfrac{x^2}{x-1}$
+      \item $y=\dfrac{8x+20}{x^2-4}$
+      \item $y=e^x-x$
+      \item $\displaystyle y=\frac{x}{2}-\ln{x}$
+      \item $y=\ln{x^2+1}$
+      \item $y=x^4-8x^3+22x^2-24x$
+      \item $y=e^{x^2-3x+1}$
+      \item $y=x \cdot e^x$
+      \item $y=\sqrt{x}-x$
+      \item $y=\sqrt{1-x^2}$
+    \end{questions}
+  \end{multicols}
+
+\item \dificultatNormal \textitem{Monotonia en funcions a trossos}
+    Estudieu la monotonia de la funció següent, parant atenció especial al punt de contacte $x=1$.
+    \[
+        f(x) = \begin{cases} 
+            x^2 - 4x + 5 & \text{si } x \le 1 \\ 
+            \dfrac{2}{x} & \text{si } x > 1 
+        \end{cases}
+    \]
+    \begin{questions}
+        \item Estudieu la monotonia per a $x<1$ i per a $x>1$.
+        \item Analitzeu la continuïtat en $x=1$.
+        \item Analitzeu la derivabilitat en $x=1$ (calculant $f'(1^-)$ i $f'(1^+)$).
+        \item Amb la informació anterior, classifiqueu el punt $x=1$. És un extrem relatiu? És un punt angulós?
+        \item Resumiu els intervals de creixement i decreixement de $f(x)$.
+    \end{questions}
+
+\item \dificultatFacil \textitem{Raonament (Monotonia i angle de la tangent)}
+    Considereu la funció $f(x) = 2x^3 + x - 5$.
+    \begin{questions}
+        \item Demostreu que la funció és sempre creixent (monòtona creixent) en tot el seu domini $\mathbb{R}$.
+        \item Justifiqueu que totes les rectes tangents a la corba $y=f(x)$ formen un angle $\alpha$ amb l'eix $OX$ superior o igual a $45^\circ$.
+    \end{questions}
+    \notaLateral[4]{Pista}{
+        Calculeu $f'(x)$. 
+        \begin{enumLat}
+            \item Quin és el valor mínim del pendent de les rectes tangents a la corba? (Penseu en el mínim de $x^2$).
+            \item Recordeu que el pendent compleix la relació
+            \[
+                f'(a)=m_a=\tan{(\alpha)}
+            \]
+        \end{enumLat}
+    }
+
+\item \dificultatNormal \textitem{Càlcul de paràmetres}
+    Trobeu els valors dels paràmetres $a$ i $b$ perquè la funció $f(x) = x^3 + ax + b$ tingui un extrem relatiu en el punt $(1, 0)$.
+    \begin{questions}
+        \item Quina condició ha de complir $f'(x)$ en un extrem relatiu? Imposeu aquesta condició per a $x=1$ i trobeu $a$.
+        \item Quina condició ha de complir la funció $f(x)$ si sabem que passa pel punt $(1, 0)$? Useu-la per trobar $b$.
+    \end{questions}
+
+\item \dificultatDificil \textitem{Monotonia i paràmetres}
+    Determineu el valor del paràmetre $k$ perquè la funció $f(x) = \dfrac{e^x}{x+k}$ tingui un únic punt crític en $x=2$.
+\end{questions}
+
+\subsection{Curvatura i punts d'inflexió}
+
+\begin{questions}[resume]
+
+\item \dificultatFacil \textitem{Curvatura d'una funció}
+    Estudieu els intervals de curvatura (concavitat $\smile$ i convexitat $\frown$) i trobeu els punts d'inflexió de les funcions següents:
+    \begin{multicols}{2}
+      \begin{questions}
+        \item $y = x^3 - 6x^2 + 5$
+        \item $y = x^4 - 2x^2$
+        \item $y = \dfrac{1}{x}$
+        \item $y = x e^x$
+      \end{questions}
+    \end{multicols}
+  
+\item \dificultatNormal \textitem{Anàlisi d'extrems i inflexions}
+    Considereu la funció $f(x) = x^4 - 4x^3 + 10$.
+    \begin{questions}
+        \item Calculeu els candidats a extrems relatius ($f'(x)=0$) i els candidats a punts d'inflexió ($f''(x)=0$).
+        \item Analitzeu el punt $x=0$. És un extrem relatiu? És un punt d'inflexió? Què tenen d'especial la tangent i la curvatura en aquest punt?
+        \item Analitzeu la resta de punts trobats i classifiqueu-los (mínim, màxim o inflexió).
+    \end{questions}
+    \notaLateral[-5.5]{PIH}{
+        Un punt $a$ on $f'(a)=0$ (tangent horitzontal) i $f''(a)=0$ (candidat a inflexió) que, a més, experimenta un canvi de curvatura, és un \textbf{Punt d'Inflexió de Tangent Horitzontal} (PIH).
+    }
+  
+\item \dificultatNormal \textitem{Càlcul de paràmetres (Inflexió)}
+    Trobeu els valors dels paràmetres $a$ i $b$ perquè la funció $f(x) = x^4 + ax^3 + b$ compleixi les dues condicions següents:
+    \begin{itemize}
+        \item Té un punt d'inflexió en $x=1$.
+        \item La gràfica de la funció passa pel punt $(1, 2)$.
+    \end{itemize}
+    \begin{questions}
+        \item Quina condició ha de complir $f''(x)$ en un punt d'inflexió? Imposeu-la en $x=1$ per trobar $a$.
+        \item Quina condició ha de complir $f(x)$ si passa pel punt $(1, 2)$? Useu-la (amb el valor d'$a$ ja trobat) per trobar $b$.
+    \end{questions}
+  
+\item \dificultatDificil \textitem{Curvatura en funcions a trossos}
+    Estudieu la curvatura de la funció següent:
+    \[
+        f(x) = \begin{cases} 
+            x^3 & \text{si } x \le 1 \\ 
+            (x-1)^2 + 1 & \text{si } x > 1 
+        \end{cases}
+    \]
+    \begin{questions}
+        \item Estudieu la continuïtat i derivabilitat en $x=1$.
+        \item Estudieu la curvatura per a $x<1$ (trobant $f''$ i els seus signes).
+        \item Estudieu la curvatura per a $x>1$ (trobant $f''$ i els seus signes).
+        \item Resumiu els intervals de curvatura de $f(x)$ i indiqueu els punts d'inflexió. (Compte: $x=1$ és un punt d'inflexió?)
+    \end{questions}
+
+\end{questions}
+
+\subsection{Continuïtat i derivabilitat}
+
+\begin{questions}[resume]
+
+\item \dificultatFacil \textitem{Derivabilitat en punts de contacte}
+    Considereu la funció següent:
+    \[
+        f(x) = \begin{cases} 
+            x+1 & \text{si } x \le 1 \\ 
+            x+2 & \text{si } x > 1 
+        \end{cases}
+    \]
+    \begin{questions}
+        \item Estudieu la continuïtat de $f(x)$ en $x=1$.
+        \item Tenint en compte el resultat anterior, és $f(x)$ derivable en $x=1$? Justifiqueu-ho.
+    \end{questions}
+
+\item \dificultatFacil \textitem{Anàlisi d'un punt angulós}
+    Considereu la funció següent:
+    \[
+        f(x) = \begin{cases} 
+            x^2+1 & \text{si } x \le 1 \\ 
+            3x-1 & \text{si } x > 1 
+        \end{cases}
+    \]
+    Apliqueu el "Test de derivabilitat en un punt de contacte" vist a teoria per determinar si $f(x)$ és derivable en $x=1$.
+    \begin{questions}
+        \item \textbf{Pas 1 (Continuïtat):} És $f(x)$ contínua en $x=1$?
+        \item \textbf{Pas 2 (Derivades laterals):} Si la resposta anterior és sí, calculeu $f'(1^-)$ i $f'(1^+)$. Coincideixen?
+        \item \textbf{Conclusió:} És $f(x)$ derivable en $x=1$? Si no ho és, de quin tipus de punt es tracta?
+    \end{questions}
+
+\item \dificultatNormal \textitem{Domini de $f$ vs. Domini de $f'$}
+    Considereu les dues funcions següents:
+    \begin{itemize}
+        \item $f(x) = \ln{(x^2-4)}$
+        \item $g(x) = \ln{(x-2)} + \ln{(x+2)}$
+    \end{itemize}
+    \begin{questions}
+        \item Calculeu els dominis $D(f)$ i $D(g)$. Són iguals?
+        \item Calculeu les funcions derivades $f'(x)$ i $g'(x)$. Com són les fórmules resultants?
+        \item Calculeu els dominis $D(f')$ i $D(g')$.
+        \item Justifiqueu per què $D(f') \neq D(g')$ tot i tenir la mateixa fórmula.
+    \end{questions}
+
+\item \dificultatFacil \textitem{Domini i extrems d'un interval}
+    Considereu la funció $f(x) = \sqrt{x}$.
+    \begin{questions}
+        \item Quin és el domini $D(f)$?
+        \item Calculeu $f'(x)$. Quin és el domini $D(f')$?
+        \item La funció existeix en $x=0$, però la derivada no. Feu servir la definició de derivada (amb límit lateral) per comprovar si la funció és derivable en $x=0$.
+        \notaLateral[2]{Tangent vertical}{
+            Si $\lim_{h\to 0^+} \frac{f(a+h)-f(a)}{h} = \pm\infty$, la funció no és derivable en $a$, però té una tangent vertical.
+        }
+    \end{questions}
+\end{questions}
+
+\subsection{Exercicis de selectivitat: Estudi de funcions i derivabilitat}
+
+\begin{questions}[resume]
+
+\item \dificultatNormal \textitem{Catalunya — 2025 (Conv. ordinària, sèrie 1), Q1 — fragment amb variació}
+    Considereu la funció \(f(x)=\dfrac{x^2-2x}{x-1}\).
+    \begin{questions}
+        \item Determineu els talls de la corba $y=f(x)$ amb els eixos de coordenades, i les equacions de les seves possibles asímptotes verticals, horitzontals i oblíqües. 
+        \item Comproveu que la funció és creixent en tot el seu domini estudiant el signe de la derivada.
+    \end{questions}
+    
+\item \dificultatNormal \textitem{Catalunya — 2025 (Conv. ordinària, sèrie 4), Q1. Fragment}
+    Considereu la funció \(f(x) = \sqrt{1+x^2}\).
+    \begin{questions}
+        \item Indiqueu el domini d'aquesta funció i els talls de la corba $y=f(x)$ amb els eixos de coordenades.
+        \item Resoleu l'equació $f'(x)=0$ i estudieu les zones de creixement i decreixement de la funció $f(x)$, així com els seus màxims i mínims locals.
+    \end{questions}
+    
+\item \dificultatNormal \textitem{Catalunya — 2024 (Conv. ordinària, sèrie 5), Q1. Variació}
+    Considereu la funció \(f(x) = -2+10(x-1)\ln{x}\), definida per a $x>0$.
+    \begin{questions}
+        \item Justifiqueu que $f(x)$ és decreixent a l'interval $(0,1)$ i creixent a $(1,+\infty)$. Quins màxims i mínims té aquesta funció?
+    \end{questions}
+    
+\item \dificultatNormal \textitem{Catalunya — 2024 (Conv. ordinària, sèrie 3), Q2. Fragment amb variació}
+    Considereu la funció polinòmica \(f(x) = 3x^{13}+5x^3+2\).
+    \begin{questions}
+        \item Estudieu les zones de creixement i de decreixement, i els màxims i els mínims de $y=f(x)$. Quants punts de tall té exactament la gràfica d'aquesta funció amb l'eix de les abscisses? Justifiqueu la resposta.
+        \item Estudieu els intervals de concavitat i convexitat, i els punts d'inflexió. Comproveu, si cal, quins d'aquests punts tenen tangent horitzontal.
+    \end{questions}
+    
+\item \dificultatFacil \textitem{Catalunya — 2023 (Conv. ordinària, sèrie 1), Q6}
+    Calculeu els coeficients $a$, $b$, $c$ i $d$ de la funció $f(x)=ax^3+bx^2+cx+d$ si sabem que l'equació de la recta tangent a la gràfica de la funció en el punt d'inflexió $(1,0)$ és $y=-3x+3$ i que la funció té un extrem relatiu en el punt de la gràfica d'abscissa $x=0$.
+    
+\item \dificultatNormal \textitem{Catalunya — 2022 (Conv. extraordinària, sèrie 3), Q2 — fragment}
+    Considereu la funció \(f(x) = \dfrac{9}{x^2+x-2}\).
+    \begin{questions}
+        \item Determineu el domini, les possibles asímptotes, els extrems relatius i els intervals de creixement i decreixement de la funció.
+    \end{questions}
+    
+\item \dificultatNormal \textitem{Catalunya — 2022 (Conv. ordinària, sèrie 2), Q4 - fragment i variació}
+    \begin{questions}
+        \item Trobeu una funció polinòmica $y=g(x)$ de grau $3$ tal que talli l'eix de les ordenades en el punt $(0,5)$, que la recta tangent a $y=g(x)$ en el punt d'abscissa $x=1$ sigui horitzontal i que $g''(x)=2x+1$.
+        \item Estudieu els intervals de concavitat i convexitat, i els punts d'inflexió de $g$. 
+    \end{questions}
+
+\item \dificultatNormal \textitem{Catalunya — 2022 (Conv. extraordinària, sèrie 3), Q4}
+    Considereu la funció \( f(x) = \begin{cases} a(x-1)^2 & \text{si } x \le 1 \\ x^2-bx+1 & \text{si } x > 1 \end{cases} \), on \(a\) i \(b\) són dos paràmetres reals.
+    \begin{questions}
+        \item Calculeu els valors de \(a\) i \(b\) perquè la funció \(f(x)\) sigui derivable en \(x=1\).
+    \end{questions}
+
+\item \dificultatNormal \textitem{Catalunya — 2019 (Conv. ordinària, sèrie 4), Q4}
+    Considereu la funció \( f(x) = \begin{cases} e^{x-1} & \text{si } x < 1 \\ (x+a)^2 & \text{si } x \ge 1 \end{cases} \).
+    \begin{questions}
+        \item Calculeu el valor del paràmetre \(a\) perquè la funció sigui contínua en \(x = 1\).
+        \item Per al valor de \(a\) obtingut, estudieu si la funció és derivable en \(x = 1\).
+    \end{questions}
+
+\item \dificultatFacil \textitem{Catalunya — 2008 (Conv. ordinària, sèrie 5), Q1}
+    Considereu la funció \( f(x) = \begin{cases} x^2+ax+3 & \text{si } x < 1 \\ 2x+b & \text{si } x \ge 1 \end{cases} \), on \(a\) i \(b\) són nombres reals.
+    \begin{questions}
+        \item Calculeu \(a\) i \(b\) perquè la funció \(f(x)\) sigui derivable per a tots els nombres reals.
+    \end{questions}
+
+\item \dificultatNormal \textitem{Catalunya — 2005 (LOGSE, Sèrie 3), P2}
+    Considereu la funció \( f(x) = \begin{cases} x^3+ax^2 & \text{si } x < 1 \\ bx+\ln{x} & \text{si } x \ge 1 \end{cases} \).
+    \begin{questions}
+        \item Determineu \(a\) i \(b\) per tal que \(f(x)\) sigui derivable en \(x=1\).
+    \end{questions}
+
+\item \dificultatFacil \textitem{Catalunya — 2001 (LOGSE, Sèrie 4), Q3}
+    Considereu la funció \( f(x) = \begin{cases} 2x-3 & \text{si } x \le 2 \\ \ln{x-1} & \text{si } x > 2 \end{cases} \).
+    \begin{questions}
+        \item Estudieu la continuïtat i la derivabilitat de \(f(x)\) en el punt \(x=2\).
+    \end{questions}
+
+\end{questions}
+
+\subsection{Problemes d'Optimització}
+
+\begin{questions}[resume]
+    
+    \item \dificultatFacil
+        Determineu un nombre positiu tal que la suma d'ell amb $25$ vegades el seu invers sigui mínima. Quina és la suma mínima?
+    
+    \item \dificultatFacil
+        Determineu dos nombres reals positius si sabem que la seva suma és $10$ i el producte dels seus quadrats és màxim.
+
+    \item \dificultatFacil
+        De tots els rectangles de perímetre $12\text{ m}$, determineu les dimensions del que tingui mínima diagonal. Calculeu la mesura de la diagonal mínima.
+        
+    \item \dificultatFacil
+        De tots els rectangles d'àrea $100\text{ dm}^2$, determineu les dimensions del que tingui diagonal mínima i calculeu aquesta diagonal.
+
+    \item \dificultatNormal
+        D'entre tots els rectangles que tenen un dels vèrtexs en l'origen de coordenades, l'oposat en la corba $\displaystyle y=\frac{2x^2}{x^2-1}$, amb $x>1$, un dels seus costats sobre l'eix positiu d'abscisses i l'altre sobre l'eix positiu d'ordenades, determineu el que té àrea mínima.
+        
+    \item \dificultatNormal
+        Es vol construir una caixa sense tapa superior de base quadrada i amb $32$ litres de capacitat. Determineu les dimensions de la caixa que té menor quantitat de xapa.
+
+    \item \dificultatFacil
+        De tots els triangles la base dels quals i l'altura sumen $20\text{ cm}$, determineu el que té àrea màxima i calculeu aquesta àrea.
+
+    \item \dificultatNormal
+        De tots els cons rectes de generatriu $9\text{ cm}$, determineu quin és el de major volum. Calculeu aquest volum màxim.
+    
+        \notaLateral[1.5]{Volum d'un con}{%
+            El volum d'un con ve donat per la fórmula:
+            \[V = \frac{1}{3} \pi r^2 h\]
+            on $r$ és el radi de la base i $h$ és l'altura.
+        }
+    
+\end{questions}
+
+\subsection{Exercicis de selectivitat: Optimització}
+
+\begin{questions}[resume]
+    
+    \item \dificultatNormal \textitem{Catalunya — 2024 (Conv. extraordinària, sèrie 3), Q5 — fragment}
+        Per a cada punt $(x, y)$ de la corba $\displaystyle y = e^{-2x}$, amb $x > 0$ i $y > 0$, considereu el rectangle amb vèrtexs als punts $(0, 0)$, $(x, 0)$, $(0, y)$ i $(x, y)$. Comproveu que, d'entre tots aquests rectangles, el que té $x=\frac{1}{2}$ és el d'àrea màxima.
+
+    \item \dificultatNormal \textitem{Catalunya — 2023 (Conv. ordinària, sèrie 1), Q5 — complet}
+        La Núria té un jardí rectangular i vol fer-hi un tancat (rectangular o quadrat) de $8\text{ m}^2$ per al seu gos. Ha pensat de posar el tancat tocant al mur del jardí, tal com es mostra a la figura, per estalviar-se així un dels quatre costats.
+        
+        El preu de la tanca que vol fer servir és de $2,5\text{ €/m}$.
+        
+        \begin{center}
+        \begin{tikzpicture}[scale=0.8]
+            % Dibuix del Jardí (línia contínua gruixuda)
+            \draw[line width=1.5pt] (0, 0) rectangle (6, 4);
+            
+            % Text Jardí
+            \node at (3, 1) {Jardí};
+            
+            % Dibuix del Tancat (línia discontínua) adossat al mur superior (y=4)
+            \coordinate (A) at (1.5, 4);
+            \coordinate (B) at (4.5, 4);
+            \coordinate (C) at (4.5, 2);
+            \coordinate (D) at (1.5, 2);
+            
+            % Línies discontínues del tancat
+            \draw[dashed, thick] (A) -- (D) -- (C);
+            \draw[dashed, thick] (C) -- (B);
+            
+            % Text Tancat
+            \node at (3, 3) {\scriptsize{Tancat per al gos}};
+            
+            % Indicadors de Mur (part superior)
+            \draw[line width=3pt, black] (0, 4) -- (6, 4);
+        \end{tikzpicture}
+        \end{center}
+
+        \begin{questions}
+            \item Quines dimensions ha de tenir el tancat perquè el cost sigui mínim? Quin és aquest cost mínim?
+            \item Si manteniu la forma rectangular o quadrada del tancat i feu que un dels vèrtexs del jardí coincideixi amb un vèrtex del tancat, quants euros us podeu estalviar? Raoneu com posaríeu el tancat i justifiqueu amb càlculs matemàtics les dimensions de la vostra proposta.
+        \end{questions}
+
+    \item \dificultatNormal \textitem{Catalunya — 2023 (Conv. ordinària, sèrie 5), Q4 — complet}
+        En una carretera principal hi trobem el poble $\mathbf{A}$. A $12\text{ km}$ del poble $A$, hi ha un encreuament $\mathbf{O}$ amb una carretera secundària que talla perpendicularment la carretera principal. A $9\text{ km}$ de l'encreuament, a la carretera secundària, hi trobem el poble $\mathbf{B}$. Es vol construir una torre de comunicacions $\mathbf{T}$ en un punt de la carretera principal situat entre el poble $A$ i l'encreuament $O$. Aquesta torre ha d'estar connectada amb cadascun dels dos pobles en línia recta per cable. Sabem que instal·lar el cable entre la torre $T$ i el poble $B$ té un preu de $250\text{ €/km}$ i, en canvi, instal·lar el cable entre la torre $T$ i el poble $A$ té un preu de $125\text{ €/km}$.
+
+        Determineu a quina distància de l'encreuament $O$ a la carretera principal cal situar la torre $T$ perquè el preu del cablejat sigui mínim i quin serà el valor d'aquest preu mínim.
+
+        \begin{center}
+        \begin{tikzpicture}[scale=0.75]
+            % Definició dels punts clau
+            \coordinate (O) at (0, 0);   % Encreuament O
+            \coordinate (A) at (10, 0);  % Poble A
+            \coordinate (T) at (6, 0);   % Torre T
+            \coordinate (B) at (0, 8);   % Poble B
+            
+            % Eixos/Carreteres
+            \draw[line width=2pt, gray!70] (-2, 0) -- (12, 0); % Carretera principal
+            \draw[line width=2pt, gray!70] (0, -1) -- (0, 9);  % Carretera secundària
+            
+            % Etiquetes de Carreteres
+            \node[align=center] at (3, -1) {\small Carretera\\ \small principal};
+            \node[align=center] at (-1.5, 4) {\small Carretera\\ \small secundària};
+            
+            % Connexions de Cable
+            \draw[dashed, blue, line width=1pt] (T) -- (A); % Cable T a A
+            \draw[dashed, red, line width=1pt] (T) -- (B);  % Cable T a B
+            
+            % Angle Recte (Encreuament)
+            \draw (0.5, 0) -- (0.5, 0.5) -- (0, 0.5);
+            
+            % Etiquetes de Punts
+            \fill (A) circle (3pt) node[below] {\small \textbf{A}: poble A};
+            \fill (O) circle (3pt) node[below left] {\small \textbf{O}: encreuament};
+            \fill (B) circle (3pt) node[above right] {\small \textbf{B}: poble B};
+            \fill (T) circle (3pt) node[below] {\small \textbf{T}: Torre};
+        \end{tikzpicture}
+        \end{center}
+
+    \item \dificultatNormal \textitem{Catalunya — 2023 (Conv. extraordinària, sèrie 2), Q6 — complet}
+        Volem construir una peça metàl·lica que tingui per secció un trapezi isòsceles amb la base superior tres vegades més llarga que la base inferior. Els altres costats del trapezi fan $10\text{ mm}$, tal com podeu observar en la figura següent:
+
+        \begin{center}
+        \begin{tikzpicture}[scale=0.3]
+            \pgfmathsetmacro{\x}{4}
+            \pgfmathsetmacro{\h}{9.165}
+            \pgfmathsetmacro{\baseprojeccio}{4}
+            
+            \coordinate (P1) at (0, 0);
+            \coordinate (P2) at (\x, 0);
+            \coordinate (P3) at (\x + \baseprojeccio, \h);
+            \coordinate (P4) at (0 - \baseprojeccio, \h);
+            
+            \draw[line width=1pt] (P1) -- (P2) node[midway, below] {$x$};
+            \draw[line width=1pt] (P2) -- (P3) node[midway, right] {$10\text{ mm}$};
+            \draw[line width=1pt] (P3) -- (P4) node[midway, above] {$3x$};
+            \draw[line width=1pt] (P4) -- (P1) node[midway, left] {$10\text{ mm}$};
+        \end{tikzpicture}
+        \end{center}
+
+        \begin{questions}
+            \item Expresseu l'altura $h$ del trapezi en funció de la longitud $x$ de la base inferior.
+            \item Calculeu la longitud de la base inferior del trapezi de manera que l'àrea de la peça sigui màxima i trobeu el valor d'aquesta àrea màxima.
+        \end{questions}
+
+    \item \dificultatNormal \textitem{Catalunya — 2022 (Conv. ordinària, sèrie 2), Q6 — complet}
+        Al pati d'una escola es vol crear una àrea de joc de $30\text{ m}^2$ per als més petits en forma de trapezi rectangular, de manera que la base més gran mesuri el doble que la base més petita, tal com mostra la figura, i que el costat oblic respecte a les bases ($\mathbf{D}$) sigui tan curt com sigui possible.
+
+        \begin{center}
+        \begin{tikzpicture}[scale=0.9]
+            \coordinate (A) at (0, 0);
+            \coordinate (B) at (6, 0);
+            \coordinate (C) at (4, 2);
+            \coordinate (D) at (0, 2);
+            
+            \draw[line width=1pt] (A) -- (B) node[midway, below] {$2x$};
+            \draw[line width=1pt] (B) -- (C) node[midway, right] {$D$};
+            \draw[line width=1pt] (C) -- (D) node[midway, above] {$x$};
+            \draw[line width=1pt] (D) -- (A) node[midway, left] {$h$};
+        \end{tikzpicture}
+        \end{center}
+
+        \begin{questions}
+            \item Justifiqueu que se satisfan les relacions següents:
+            \[h = \frac{20}{x} \quad \text{i} \quad D(x)=\sqrt{\frac{400}{x^2} + x^2}\]
+            \item Trobeu les dimensions del trapezi per a les quals la longitud del costat $D$ és mínima.
+        \end{questions}
+
+    \item \dificultatNormal \textitem{Catalunya — 2022 (Conv. ordinària, sèrie 5), Q4 — complet}
+        A $\mathbb{R}^2$, considereu els triangles rectangles que tenen els vèrtexs en els punts $\mathbf{O}=(0, 0)$, $\mathbf{A}=(x, 0)$ i $\mathbf{B}=(0, y)$, amb $x > 0$ i $y > 0$, i en què la suma dels catets és $10$.
+
+        \begin{questions}
+            \item Expresseu l'àrea del triangle $\text{AOB}$ en funció de $x$. Per a quin valor de $x$ l'àrea del triangle $\text{AOB}$ és la més gran possible? Quin valor té aquesta àrea màxima?
+            \item Expresseu la hipotenusa del triangle $\text{AOB}$ en funció de $x$. Per a quin valor de $x$ la hipotenusa del triangle $\text{AOB}$ és la més petita possible? Quin és aquest valor mínim?
+        \end{questions}
+
+\end{questions}
