@@ -8,3 +8,4 @@ En aquest tema repassem el **concepte de derivada** i estudiem la **derivabilita
 
 - [Concepte de derivada](01_concepte_derivada.md) — taxa de variació mitjana, derivada en un punt, funció derivada, interpretació geomètrica i física, derivades laterals, derivabilitat i continuïtat, funcions a trossos.
 - [Càlcul de derivades](02_calcul_derivades.md) — derivades de les funcions elementals, regles d'operació, regla de la cadena, funcions compostes, domini de la derivada, derivades successives.
+- [Recta tangent i recta normal](03_recta_tangent.md) — equació de la tangent, pendent i angle, tangents horitzontals, tangent paral·lela a una recta, recta normal, aproximació lineal.
