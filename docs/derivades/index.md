@@ -12,3 +12,4 @@ En aquest tema repassem el **concepte de derivada** i estudiem la **derivabilita
 - [Monotonia i extrems relatius](04_monotonia_extrems.md) — creixement i decreixement, signe de la derivada, extrems relatius, punts crítics, problemes amb paràmetres, extrems absoluts en un interval tancat.
 - [Curvatura i punts d'inflexió](05_curvatura_inflexio.md) — funcions còncaves i convexes, derivada segona, punts d'inflexió, criteri de la derivada segona per als extrems, problemes amb paràmetres.
 - [Estudi complet d'una funció](06_estudi_complet.md) — guió de l'estudi, simetries, taula resum, exemples polinòmic, racional i logarítmic.
+- [Problemes d'optimització](07_optimitzacio.md) — funció objectiu, optimització en un interval tancat, guió de resolució, distàncies, intervals oberts.

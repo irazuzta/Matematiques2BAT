@@ -1,0 +1,13 @@
+\begin{tikzpicture}
+\begin{axis}[eixos, xmin=-0.3, xmax=1.5, ymin=-0.3, ymax=2.3, xtick=\empty, ytick={1,2}, axis equal image]
+  \addplot[blau, very thick, domain=-0.1:1.1, samples=2] {2*x};
+  \addplot[vermell, thick] coordinates {(1,0) (0.6,1.2)};
+  \addplot[vermell, thick, dashed] coordinates {(1,0) (0.2,0.4)};
+  \addplot[only marks, mark=*, mark size=2.2pt, color=black] coordinates {(0,0) (1,0) (0.6,1.2)};
+  \punt{0.2}{0.4}
+  \node[anchor=north east] at (axis cs:0,0) {$O$};
+  \node[anchor=north] at (axis cs:1,-0.05) {$A$};
+  \node[anchor=west] at (axis cs:0.66,1.15) {$B(x,2x)$};
+  \node[blau, anchor=west] at (axis cs:1.1,2.1) {$y=2x$};
+\end{axis}
+\end{tikzpicture}
