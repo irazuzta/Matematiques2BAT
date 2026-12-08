@@ -119,10 +119,10 @@ $$\int\frac{B}{(x-a)^2}\,dx=B\int(x-a)^{-2}\,dx=-\frac{B}{x-a}+C$$
 
 | Cas | Què cal fer |
 |:--|:--|
-| el numerador és la derivada del denominador (llevat d'una constant) | logaritme directament |
-| grau del numerador $\geq$ grau del denominador | dividir: $\dfrac PQ=C+\dfrac RQ$ |
-| denominador de grau $1$ | $\int\dfrac{A}{x-a}\,dx=A\ln\lvert x-a\rvert$ |
+| numerador $=$ derivada del denominador | logaritme directament |
+| grau de $P\geq$ grau de $Q$ | dividir: $\dfrac PQ=C+\dfrac RQ$ |
+| denominador $x-a$ | $\displaystyle\int\dfrac{A}{x-a}\,dx=A\ln\lvert x-a\rvert$ |
 | dues arrels reals diferents | $\dfrac{A}{x-a}+\dfrac{B}{x-b}$: dos logaritmes |
-| una arrel doble | $\dfrac{A}{x-a}+\dfrac{B}{(x-a)^2}$: un logaritme i una potència |
+| una arrel doble | $\dfrac{A}{x-a}+\dfrac{B}{(x-a)^2}$: logaritme i potència |
 
 Amb això acabem els mètodes d'integració del tema. A la nota històrica veurem com van anar sorgint aquestes idees, des dels grecs fins a l'actualitat.

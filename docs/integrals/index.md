@@ -4,6 +4,12 @@ La **integral** és l'eina matemàtica per **acumular**: sumar infinites contrib
 
 En aquest tema aprendrem a calcular **primitives**, primer les **immediates** i després les **quasi immediates**, amb la regla de la cadena inversa i el **canvi de variable**. Després definirem la **integral definida** com un límit de sumes de rectangles i veurem el **teorema fonamental del càlcul** i la **regla de Barrow**, que connecten les àrees amb les primitives. Amb tot això calcularem **àrees** de regions planes i el **treball** d'una força. Acabarem, com a apartats extra, amb dos mètodes d'integració més: la **integració per parts** i les **integrals racionals**.
 
+<div class="no-print" markdown="1">
+
+**Apunts en PDF:** [descarrega la teoria de tot el tema en format de llibre](../assets/llibre/3_integrals.pdf).
+
+</div>
+
 ## Apartats
 
 - [Primitives i integral indefinida](01_primitives.md) — els dos problemes del càlcul integral, primitiva, família de primitives, integral indefinida, linealitat, taula d'integrals immediates, primitiva que passa per un punt.
@@ -15,3 +21,6 @@ En aquest tema aprendrem a calcular **primitives**, primer les **immediates** i 
 - [Integrals racionals](07_integrals_racionals.md) — apartat extra: divisió prèvia, descomposició en fraccions simples amb arrels reals simples i dobles.
 - [Nota històrica](08_nota_historica.md) — d'Eudox i Arquimedes als indivisibles de Cavalieri, Newton, Leibniz i Riemann, i a les integrals numèriques d'avui.
 
+## Per practicar
+
+- [Exercicis i problemes](practicar/index.md) — relació d'exercicis de tot el bloc, ordenada com els apartats i de menys a més dificultat. Cada exercici té la solució pas a pas plegada.

@@ -36,6 +36,7 @@ LLIBRE = os.path.join(ARREL, "llibre")
 TEMES = {
     "limits-continuitat": 1,
     "derivades": 2,
+    "integrals": 3,
 }
 # Adreça del web publicat (per als codis QR que porten als interactius)
 WEB = "https://irazuzta.github.io/Matematiques2BAT/"

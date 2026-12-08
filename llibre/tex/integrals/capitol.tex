@@ -1,0 +1,1421 @@
+% Contingut generat per llibre/llibre.py a partir de docs/integrals/.
+% No l'editis a mà: torna'l a generar.
+
+\chapter{Primitives i integrals}
+
+La \textbf{integral} és l'eina matemàtica per \textbf{acumular}: sumar infinites contribucions petites per obtenir un total. Serveix per calcular l'àrea d'una regió limitada per corbes, però també el treball que fa una força variable, la distància que recorre un mòbil a partir de la seva velocitat o l'energia que consumeix un edifici al llarg d'un dia. Sorprenentment, totes aquestes sumes infinites es poden calcular desfent una derivada: integrar i derivar són processos inversos.
+
+En aquest tema aprendrem a calcular \textbf{primitives}, primer les \textbf{immediates} i després les \textbf{quasi immediates}, amb la regla de la cadena inversa i el \textbf{canvi de variable}. Després definirem la \textbf{integral definida} com un límit de sumes de rectangles i veurem el \textbf{teorema fonamental del càlcul} i la \textbf{regla de Barrow}, que connecten les àrees amb les primitives. Amb tot això calcularem \textbf{àrees} de regions planes i el \textbf{treball} d'una força. Acabarem, com a apartats extra, amb dos mètodes d'integració més: la \textbf{integració per parts} i les \textbf{integrals racionals}.
+
+\section{Primitives i integral indefinida}
+
+Al tema anterior, donada una funció, n'hem calculat la derivada. Ara farem el camí invers: coneixem la derivada i volem trobar la funció. És el que passa a la física quan sabem la velocitat d'un mòbil en cada instant i volem saber-ne la posició. Sorprenentment, aquest problema està lligat a un altre d'aparença molt diferent: calcular l'\textbf{àrea} d'una regió limitada per una corba. Totes dues preguntes es responen amb la mateixa eina, la \textbf{integral}.
+
+El càlcul integral va néixer, doncs, de dos problemes:
+
+\begin{enumerate}
+\item \textbf{El problema de la primitiva:} trobar una funció coneixent-ne la derivada, com trobar la posició a partir de la velocitat.
+\item \textbf{El problema de l'àrea:} calcular la superfície de figures amb contorns corbs, un repte que ja ocupava els matemàtics grecs.
+\end{enumerate}
+
+En aquest apartat i el següent aprendrem a resoldre el primer. A l'apartat 3 veurem que, gràcies al \textbf{teorema fonamental del càlcul}, resoldre'l també resol el segon.
+
+\subsection{Primitiva d'una funció}
+
+\begin{definicio}{Definició: primitiva}
+Una funció $F$ és una \textbf{primitiva} de $f$ en un interval si és derivable i
+
+\[
+F'(x)=f(x)
+\]
+
+per a tots els punts de l'interval.
+\end{definicio}
+
+Per exemple, $F(x)=x^2$ és una primitiva de $f(x)=2x$, perquè $\left(x^2\right)'=2x$. Però $x^2+1$, $x^2-3$ o $x^2+\pi$ també ho són: la derivada d'una constant és $0$. Una funció no té una sola primitiva, sinó tota una família.
+
+\begin{propietat}{Propietat: família de primitives}
+Si $F$ és una primitiva de $f$ en un interval, totes les primitives de $f$ en aquest interval són de la forma
+
+\[
+F(x)+C,\qquad C\in\mathbb{R}
+\]
+
+Dues primitives de la mateixa funció només es diferencien en una constant.
+\end{propietat}
+
+Geomètricament, les gràfiques de les primitives s'obtenen desplaçant-ne una verticalment. Com que totes tenen la mateixa derivada, en un mateix valor de $x$ les seves rectes tangents són paral·leles.
+
+\begin{center}
+\input{../../../figures/integrals/familia_primitives.tex}
+\end{center}
+
+Que dues funcions amb la mateixa derivada només difereixin en una constant és conseqüència del fet que una funció amb derivada $0$ a tot un interval és constant: no creix ni decreix enlloc.
+
+\begin{nota}{Notació: integral indefinida}
+El conjunt de totes les primitives de $f$ s'anomena \textbf{integral indefinida} de $f$ i s'escriu
+
+\[
+\int f(x)\,dx=F(x)+C
+\]
+
+La funció $f(x)$ s'anomena \textbf{integrand}, $C$ és la \textbf{constant d'integració} i $dx$ indica quina és la variable. El símbol $\int$ és una \emph{S} allargada, de \emph{summa}: a l'apartat 3 veurem per què.
+\end{nota}
+
+Integrar és, per tant, el procés invers de derivar. Això dona una manera segura de \textbf{comprovar} qualsevol integral: derivar el resultat ha de tornar l'integrand.
+
+\begin{exemple}{\textbf{Exemple 1:} comprovar una primitiva}
+Comprova que $\displaystyle\int\frac{2x}{x^2+1}\,dx=\ln\left(x^2+1\right)+C$.
+
+Derivem el resultat amb la regla de la cadena:
+
+\[
+\Big(\ln\left(x^2+1\right)+C\Big)'=\frac{1}{x^2+1}\cdot2x+0=\frac{2x}{x^2+1}
+\]
+
+Obtenim l'integrand, i per tant la igualtat és certa.
+\end{exemple}
+
+\subsection{Linealitat de la integral}
+
+Les regles de derivació de la suma i del producte per una constant es traslladen directament a les integrals.
+
+\begin{propietat}{Propietat: linealitat de la integral}
+Si $f$ i $g$ tenen primitiva i $k$ és una constant real:
+
+\begin{itemize}
+\item \textbf{Integral d'una suma:} la integral d'una suma és la suma de les integrals.
+\end{itemize}
+
+\[
+\int\big(f(x)\pm g(x)\big)\,dx=\int f(x)\,dx\pm\int g(x)\,dx
+\]
+
+\begin{itemize}
+\item \textbf{Producte per una constant:} les constants que multipliquen surten fora de la integral.
+\end{itemize}
+
+\[
+\int k\,f(x)\,dx=k\int f(x)\,dx
+\]
+\end{propietat}
+
+\begin{compte}{Compte: no hi ha regla del producte}
+La integral d'un producte \textbf{no} és el producte de les integrals. Per exemple, $\displaystyle\int x\cdot x\,dx=\int x^2\,dx=\frac{x^3}{3}+C$, mentre que $\displaystyle\int x\,dx\cdot\int x\,dx$ donaria $\dfrac{x^4}{4}$. Per integrar un producte cal transformar-lo abans o fer servir els mètodes dels apartats següents.
+\end{compte}
+
+\subsection{Taula d'integrals immediates}
+
+Si llegim al revés la taula de derivades, obtenim la taula de les \textbf{integrals immediates}, les que es resolen directament.
+
+\begin{propietat}{Propietat: integrals immediates}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Funció $f(x)$ & Integral $\int f(x)\,dx$ \\
+\midrule
+$k$ (constant) & $k\,x+C$ \\
+\rule[-2.2ex]{0pt}{6.4ex}$x^n$ ($n\neq-1$) & $\dfrac{x^{n+1}}{n+1}+C$ \\
+\rule[-2.2ex]{0pt}{6.4ex}$\dfrac1x$ & $\ln\lvert x\rvert+C$ \\
+$e^x$ & $e^x+C$ \\
+\rule[-2.2ex]{0pt}{6.4ex}$a^x$ ($a>0$, $a\neq1$) & $\dfrac{a^x}{\ln a}+C$ \\
+$\cos x$ & $\sin x+C$ \\
+$\sin x$ & $-\cos x+C$ \\
+\rule[-2.2ex]{0pt}{6.4ex}$\dfrac{1}{\cos^2x}=1+\tan^2x$ & $\tan x+C$ \\
+\rule[-2.2ex]{0pt}{6.4ex}$\dfrac{1}{1+x^2}$ & $\arctan x+C$ \\
+\rule[-2.2ex]{0pt}{6.4ex}$\dfrac{1}{\sqrt{1-x^2}}$ & $\arcsin x+C$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{propietat}
+
+Totes es comproven derivant. Fixa't en tres detalls:
+
+\begin{itemize}
+\item La regla de la potència $\dfrac{x^{n+1}}{n+1}$ serveix per a tots els exponents \textbf{excepte} $n=-1$, que faria zero el denominador. La integral de $x^{-1}=\dfrac1x$ no és una potència, sinó un logaritme.
+\item El \textbf{valor absolut} de $\ln\lvert x\rvert$ és necessari perquè $\dfrac1x$ també existeix per a $x<0$, on $\ln x$ no està definit. Per a $x<0$, $\big(\ln(-x)\big)'=\dfrac{-1}{-x}=\dfrac1x$, com vam veure al tema de derivades.
+\item Les dues últimes files fan servir les funcions inverses de la tangent i del sinus: $\arctan x$ és l'angle, en radiants, la tangent del qual és $x$, i $\arcsin x$ és l'angle el sinus del qual és $x$. No cal saber-les derivar: n'hi ha prou de reconèixer aquests dos integrands quan apareguin.
+\end{itemize}
+
+\subsection{Integració de potències i polinomis}
+
+Amb la linealitat i la regla de la potència ja podem integrar \textbf{qualsevol polinomi} i moltes expressions amb arrels i fraccions. La clau és la mateixa que per derivar: escriure-ho tot com a potències de $x$ abans de començar.
+
+\[
+\frac{1}{x^n}=x^{-n}\qquad\qquad\sqrt[n]{x^m}=x^{m/n}
+\]
+
+\begin{exemple}{\textbf{Exemple 2:} monomis amb exponents negatius i fraccionaris}
+Calcula $\displaystyle\int\frac{3}{x^5}\,dx$ i $\displaystyle\int\sqrt[3]{x^2}\,dx$.
+
+\begin{itemize}
+\item Escrivim la fracció com a potència negativa: $\dfrac{3}{x^5}=3x^{-5}$.
+\end{itemize}
+
+\[
+\int3x^{-5}\,dx=3\cdot\frac{x^{-4}}{-4}+C=-\frac{3}{4x^4}+C
+\]
+
+\begin{itemize}
+\item Escrivim l'arrel com a potència d'exponent fraccionari: $\sqrt[3]{x^2}=x^{2/3}$.
+\end{itemize}
+
+\[
+\int x^{2/3}\,dx=\frac{x^{5/3}}{5/3}+C=\frac35\sqrt[3]{x^5}+C
+\]
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 3:} un polinomi}
+Calcula $\displaystyle\int\left(4x^3-5x^2+\frac12\,x-7\right)dx$.
+
+Per la linealitat, integrem terme a terme amb la regla de la potència:
+
+\[
+\begin{aligned}&\int\left(4x^3-5x^2+\frac12\,x-7\right)dx\\[6pt]&\quad=4\cdot\frac{x^4}{4}-5\cdot\frac{x^3}{3}+\frac12\cdot\frac{x^2}{2}-7x+C\\[6pt]&\quad=x^4-\frac53\,x^3+\frac14\,x^2-7x+C\end{aligned}
+\]
+
+N'hi ha prou amb una sola constant $C$ per a tota la suma.
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 4:} operacions prèvies}
+Calcula $\displaystyle\int(x+3)^2\,dx$ i $\displaystyle\int\frac{x^2-1}{\sqrt x}\,dx$.
+
+\begin{itemize}
+\item Com que no hi ha regla del producte, desenvolupem el quadrat: $(x+3)^2=x^2+6x+9$.
+\end{itemize}
+
+\[
+\int\left(x^2+6x+9\right)dx=\frac{x^3}{3}+3x^2+9x+C
+\]
+
+\begin{itemize}
+\item Separem la fracció en dos termes i els escrivim com a potències: $\dfrac{x^2-1}{\sqrt x}=x^{3/2}-x^{-1/2}$.
+\end{itemize}
+
+\[
+\begin{aligned}\int\left(x^{3/2}-x^{-1/2}\right)dx&=\frac{x^{5/2}}{5/2}-\frac{x^{1/2}}{1/2}+C\\[6pt]&=\frac25\sqrt{x^5}-2\sqrt x+C\end{aligned}
+\]
+\end{exemple}
+
+A l'apartat següent veurem que la primera integral també es pot calcular sense desenvolupar el quadrat.
+
+\begin{exemple}{\textbf{Exemple 5:} amb la taula d'immediates}
+Calcula $\displaystyle\int\left(4e^x-3\cdot2^x+\frac5x-2\sin x\right)dx$.
+
+Integrem cada terme amb la fila corresponent de la taula:
+
+\[
+\begin{aligned}&\int\left(4e^x-3\cdot2^x+\frac5x-2\sin x\right)dx\\[6pt]&\quad=4e^x-\frac{3\cdot2^x}{\ln2}+5\ln\lvert x\rvert+2\cos x+C\end{aligned}
+\]
+\end{exemple}
+
+\subsection{Primitiva que passa per un punt}
+
+De totes les primitives $F(x)+C$, sovint només n'interessa una: la que compleix una condició, com ara passar per un punt donat. La condició fixa el valor de $C$. És el que fem a la física quan, a partir de la velocitat, trobem la posició sabent on era el mòbil en l'instant inicial.
+
+\begin{exemple}{\textbf{Exemple 6:} una condició inicial}
+Troba la funció $F$ tal que $F'(x)=6x^2-4x+3$ i $F(1)=5$.
+
+\begin{itemize}
+\item Totes les primitives: $F(x)=\displaystyle\int\left(6x^2-4x+3\right)dx=2x^3-2x^2+3x+C$.
+\item Imposem la condició: $F(1)=2-2+3+C=3+C=5\ \Rightarrow\ C=2$.
+\end{itemize}
+
+\textbf{Resposta:} $F(x)=2x^3-2x^2+3x+2$.
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 7:} la posició d'un mòbil}
+Un mòbil es mou en línia recta amb velocitat $v(t)=3t^2-4$ (en m/s). Si a l'instant $t=0$ és a la posició $s=2\ \text{m}$, on és a l'instant $t=3\ \text{s}$?
+
+La posició és una primitiva de la velocitat: $s(t)=\displaystyle\int\left(3t^2-4\right)dt=t^3-4t+C$. Com que $s(0)=C=2$, tenim $s(t)=t^3-4t+2$ i
+
+\[
+s(3)=27-12+2=17\ \text{m}
+\]
+\end{exemple}
+
+\subsection{Taula resum}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{lY}
+\toprule
+\textbf{Concepte} & \textbf{Expressió} \\
+\midrule
+primitiva de $f$ & $F$ tal que $F'=f$ \\
+integral indefinida & $\int f(x)\,dx=F(x)+C$ \\
+linealitat & $\int(k\,f\pm g)\,dx=k\int f\,dx\pm\int g\,dx$ \\
+\rule[-2.2ex]{0pt}{6.4ex}regla de la potència & $\int x^n\,dx=\dfrac{x^{n+1}}{n+1}+C$, si $n\neq-1$ \\
+\rule[-2.2ex]{0pt}{6.4ex}cas $n=-1$ & $\int\dfrac1x\,dx=\ln\lvert x\rvert+C$ \\
+primitiva amb una condició & calcular $F+C$ i imposar la condició per trobar $C$ \\
+comprovació & derivar el resultat ha de donar l'integrand \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+La majoria de funcions que trobarem no són immediates, sinó compostes, com $(2x+5)^4$ o $e^{x^2}$. A l'apartat següent aprendrem a integrar-les llegint al revés la regla de la cadena.
+
+\section{Integrals quasi immediates i canvi de variable}
+
+A l'apartat anterior hem integrat funcions en què la variable apareixia sola: $x^n$, $e^x$, $\sin x$… Però la majoria de funcions són \textbf{compostes}, com $(2x+5)^4$, $e^{5x}$ o $\ln\left(x^2+1\right)$. Per derivar-les fèiem servir la regla de la cadena; per integrar-les, la llegirem al revés.
+
+\subsection{Regla de la cadena inversa}
+
+Recorda la regla de la cadena: si $F$ és derivable i $u=u(x)$ també ho és,
+
+\[
+\Big(F\big(u(x)\big)\Big)'=F'\big(u(x)\big)\cdot u'(x)
+\]
+
+Si llegim aquesta igualtat de dreta a esquerra, obtenim una regla d'integració.
+
+\begin{propietat}{Propietat: regla de la cadena inversa}
+Si $F$ és una primitiva de $f$, aleshores
+
+\[
+\int f\big(u(x)\big)\cdot u'(x)\,dx=F\big(u(x)\big)+C
+\]
+\end{propietat}
+
+És a dir: si l'integrand és una funció de la taula aplicada a una funció interior $u$, \textbf{multiplicada per la derivada} d'aquesta funció interior, la integral és immediata. Per això aquestes integrals s'anomenen \textbf{quasi immediates}. Cada fila de la taula d'immediates dona una fila nova, ara amb $u$ en lloc de $x$.
+
+\begin{propietat}{Propietat: integrals quasi immediates}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Tipus} & \textbf{Integral} \\
+\midrule
+\rule[-2.2ex]{0pt}{6.4ex}potencial & $\displaystyle\int u^n\cdot u'\,dx=\frac{u^{n+1}}{n+1}+C$ ($n\neq-1$) \\
+\rule[-2.2ex]{0pt}{6.4ex}logarítmic & $\displaystyle\int\frac{u'}{u}\,dx=\ln\lvert u\rvert+C$ \\
+exponencial & $\displaystyle\int e^u\cdot u'\,dx=e^u+C$ \\
+\rule[-2.2ex]{0pt}{6.4ex}exponencial de base $a$ & $\displaystyle\int a^u\cdot u'\,dx=\frac{a^u}{\ln a}+C$ \\
+sinus & $\displaystyle\int\cos u\cdot u'\,dx=\sin u+C$ \\
+cosinus & $\displaystyle\int\sin u\cdot u'\,dx=-\cos u+C$ \\
+\rule[-2.2ex]{0pt}{6.4ex}tangent & $\displaystyle\int\frac{u'}{\cos^2u}\,dx=\tan u+C$ \\
+\rule[-2.2ex]{0pt}{6.4ex}arc tangent & $\displaystyle\int\frac{u'}{1+u^2}\,dx=\arctan u+C$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{propietat}
+
+Per aplicar-la seguim sempre tres passos: \textbf{identificar} la funció interior $u$, \textbf{buscar} la seva derivada $u'$ a l'integrand i, si hi és, \textbf{aplicar} la fila de la taula que toca.
+
+\begin{exemple}{\textbf{Exemple 1:} el quadrat d'un binomi}
+Calcula $\displaystyle\int(x+3)^2\,dx$ sense desenvolupar el quadrat.
+
+La funció interior és $u=x+3$, amb $u'=1$. El factor $1$ hi és, encara que no es vegi, i tenim l'estructura $\int u^2\cdot u'\,dx$:
+
+\[
+\int(x+3)^2\,dx=\int(x+3)^2\cdot1\,dx=\frac{(x+3)^3}{3}+C
+\]
+\end{exemple}
+
+A l'apartat anterior, desenvolupant el quadrat, havíem obtingut $\dfrac{x^3}{3}+3x^2+9x+C$. Si desenvolupem $\dfrac{(x+3)^3}{3}$ obtenim $\dfrac{x^3}{3}+3x^2+9x+9$: les dues respostes només es diferencien en la constant $9$, que queda absorbida per $C$. Totes dues són correctes.
+
+\subsection{Ajust de constants}
+
+Sovint la derivada de la funció interior hi és «gairebé»: només hi falta un factor numèric. Com que les constants poden entrar i sortir de la integral, el podem afegir a dins i compensar-lo a fora amb el seu invers.
+
+\begin{exemple}{\textbf{Exemple 2:} una exponencial}
+Calcula $\displaystyle\int e^{5x}\,dx$.
+
+La funció interior és $u=5x$, amb $u'=5$. Ens falta el $5$: el posem a dins i el compensem amb $\dfrac15$ a fora.
+
+\[
+\int e^{5x}\,dx=\frac15\int e^{5x}\cdot5\,dx=\frac15\,e^{5x}+C
+\]
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 3:} un logaritme}
+Calcula $\displaystyle\int\frac{x^2}{x^3-1}\,dx$.
+
+El denominador és $u=x^3-1$, amb $u'=3x^2$. Al numerador hi ha $x^2$: hi falta el $3$.
+
+\[
+\begin{aligned}\int\frac{x^2}{x^3-1}\,dx&=\frac13\int\frac{3x^2}{x^3-1}\,dx\\[6pt]&=\frac13\ln\left\lvert x^3-1\right\rvert+C\end{aligned}
+\]
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 4:} una potència amb arrel}
+Calcula $\displaystyle\int x\sqrt{x^2+1}\,dx$.
+
+Escrivim l'arrel com a potència: $\sqrt{x^2+1}=\left(x^2+1\right)^{1/2}$. Amb $u=x^2+1$ tenim $u'=2x$, i al costat hi ha $x$: hi falta el $2$.
+
+\[
+\begin{aligned}\int x\left(x^2+1\right)^{1/2}dx&=\frac12\int\left(x^2+1\right)^{1/2}\cdot2x\,dx\\[6pt]&=\frac12\cdot\frac{\left(x^2+1\right)^{3/2}}{3/2}+C\\[6pt]&=\frac13\sqrt{\left(x^2+1\right)^3}+C\end{aligned}
+\]
+\end{exemple}
+
+\begin{compte}{Compte: només es poden ajustar constants}
+El truc de multiplicar i dividir serveix per a \textbf{números}, no per a expressions amb $x$, perquè una $x$ no pot sortir de la integral. Per exemple, $\displaystyle\int e^{x^2}\,dx$ \textbf{no} és quasi immediata: caldria un factor $2x$ i no el podem fabricar. En canvi, $\displaystyle\int x\,e^{x^2}\,dx=\frac12\,e^{x^2}+C$ sí que ho és.
+\end{compte}
+
+\subsection{Canvi de variable}
+
+Hi ha una manera més sistemàtica de fer el mateix que no obliga a «veure» quina constant falta: canviar de nom la funció interior i escriure tota la integral en termes de la nova variable. Per fer-ho necessitem donar sentit al símbol $dx$.
+
+\subsubsection{Els diferencials}
+
+Considera la recta tangent a la gràfica de $u(x)$ en un punt $P$ d'abscissa $a$. Si ens desplacem una distància horitzontal $dx$, la tangent puja una distància $du$. Com que la tangent és una recta de pendent $u'(a)$, el quocient entre els dos desplaçaments és sempre el mateix:
+
+\[
+\frac{du}{dx}=u'(a)\qquad\Longrightarrow\qquad du=u'(a)\,dx
+\]
+
+Les quantitats $dx$ i $du$ s'anomenen \textbf{diferencials}: són longituds de segments i es poden manipular com nombres reals.
+
+\begin{center}
+\input{../../../figures/integrals/diferencial.tex}
+\end{center}
+
+L'increment real de la funció, $\Delta u$, no coincideix amb el diferencial $du$, que mesura l'increment sobre la tangent. Però com més petit és $dx$, més s'acosten la corba i la tangent, i en el límit la diferència desapareix. Per això, dins d'una integral, podem escriure
+
+\[
+du=u'(x)\,dx
+\]
+
+i substituir l'una per l'altra. És la notació de Leibniz $\dfrac{du}{dx}$ funcionant com una autèntica fracció.
+
+\subsubsection{El mètode}
+
+\begin{propietat}{Propietat: integració per canvi de variable}
+\begin{enumerate}
+\item \textbf{Triar:} anomenem $u$ la funció interior.
+\item \textbf{Diferenciar:} calculem $du=u'(x)\,dx$ i n'aïllem $dx$, o el grup de factors que acompanya $dx$.
+\item \textbf{Substituir:} escrivim tota la integral en funció de $u$ i $du$. No hi pot quedar cap $x$.
+\item \textbf{Integrar i desfer el canvi:} calculem la integral en $u$ i tornem a posar $u=u(x)$.
+\end{enumerate}
+\end{propietat}
+
+\begin{exemple}{\textbf{Exemple 5:} l'exponencial, amb canvi de variable}
+Calcula $\displaystyle\int e^{5x}\,dx$ amb el canvi $u=5x$.
+
+\begin{itemize}
+\item Diferencial: $du=5\,dx\ \Rightarrow\ dx=\dfrac{du}{5}$.
+\item Substituïm i integrem:
+\end{itemize}
+
+\[
+\int e^{5x}\,dx=\int e^u\,\frac{du}{5}=\frac15\,e^u+C=\frac15\,e^{5x}+C
+\]
+
+El factor $\dfrac15$ apareix sol en substituir $dx$, sense haver de pensar què falta.
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 6:} el diferencial absorbeix una $x$}
+Calcula $\displaystyle\int x\,e^{x^2+1}\,dx$.
+
+\begin{itemize}
+\item Canvi: $u=x^2+1$.
+\item Diferencial: $du=2x\,dx\ \Rightarrow\ x\,dx=\dfrac12\,du$. A la integral hi ha justament el grup $x\,dx$.
+\item Substituïm i integrem:
+\end{itemize}
+
+\[
+\begin{aligned}\int e^{x^2+1}\cdot x\,dx&=\int e^u\cdot\frac12\,du\\[6pt]&=\frac12\,e^u+C=\frac12\,e^{x^2+1}+C\end{aligned}
+\]
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 7:} un logaritme a la funció interior}
+Calcula $\displaystyle\int\frac{\ln x}{x}\,dx$.
+
+\begin{itemize}
+\item Canvi: $u=\ln x$.
+\item Diferencial: $du=\dfrac1x\,dx$. A la integral hi ha el grup $\dfrac{dx}{x}$.
+\item Substituïm i integrem:
+\end{itemize}
+
+\[
+\int\ln x\cdot\frac{dx}{x}=\int u\,du=\frac{u^2}{2}+C=\frac{(\ln x)^2}{2}+C
+\]
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 8:} potència del cosinus}
+Calcula $\displaystyle\int\sin x\cos^3x\,dx$.
+
+\begin{itemize}
+\item Canvi: $u=\cos x$.
+\item Diferencial: $du=-\sin x\,dx\ \Rightarrow\ \sin x\,dx=-du$.
+\item Substituïm i integrem:
+\end{itemize}
+
+\[
+\begin{aligned}\int\cos^3x\cdot\sin x\,dx&=\int u^3\cdot(-du)\\[6pt]&=-\frac{u^4}{4}+C=-\frac{\cos^4x}{4}+C\end{aligned}
+\]
+\end{exemple}
+
+Comprova sempre el resultat derivant: per exemple, $\left(-\dfrac{\cos^4x}{4}\right)'=-\dfrac{4\cos^3x\cdot(-\sin x)}{4}=\sin x\cos^3x$.
+
+\subsection{Taula resum}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{lY}
+\toprule
+\textbf{Si a l'integrand hi ha…} & \textbf{Fes…} \\
+\midrule
+una funció de la taula aplicada a $u$ i el factor $u'$ & aplicar directament la taula de quasi immediates \\
+$u'$ llevat d'una constant & multiplicar i dividir per aquesta constant \\
+\rule[-2.2ex]{0pt}{6.4ex}una fracció amb la derivada del denominador al numerador & tipus logarítmic: $\ln\lvert u\rvert$ \\
+una funció interior i un grup de factors que és $du$ & canvi de variable $u=u(x)$ \\
+un factor amb $x$ que no és $u'$ & no és quasi immediata: cal un altre mètode \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Ja sabem calcular moltes primitives. A l'apartat següent tornarem al segon problema del càlcul integral, el de l'àrea, i descobrirem que les primitives en són la clau.
+
+\section{La integral definida}
+
+Als dos primers apartats hem après a calcular primitives. Ara tornem al segon problema que va donar origen al càlcul integral: calcular l'\textbf{àrea} d'una regió limitada per una corba. Començarem veient, amb dos exemples senzills, que les primitives hi tenen molt a veure. Després definirem la \textbf{integral definida} com una suma de rectangles i acabarem amb el resultat central del tema, el \textbf{teorema fonamental del càlcul}, que permet calcular-la amb una primitiva.
+
+\subsection{Per què la primitiva dona l'àrea?}
+
+Considerem una funció positiva $f(t)$ i anomenem $A(x)$ l'àrea de la regió compresa entre la seva gràfica i l'eix d'abscisses, des de $t=0$ fins a $t=x$. Quan $x$ varia, l'àrea també varia: $A(x)$ és una funció de $x$, la \textbf{funció àrea}.
+
+\begin{exemple}{\textbf{Exemple 1:} àrea sota una funció constant}
+Calcula la funció àrea de $f(t)=1$ des de $0$ fins a $x$.
+
+\begin{center}
+\input{../../../figures/integrals/area_constant.tex}
+\end{center}
+
+La regió és un rectangle de base $x$ i altura $1$, i per tant $A(x)=x\cdot1=x$.
+
+Una primitiva de $f(t)=1$ és precisament $F(t)=t$: la funció àrea és una primitiva de $f$.
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 2:} àrea sota una funció lineal}
+Calcula la funció àrea de $f(t)=2t$ des de $0$ fins a $x$.
+
+\begin{center}
+\input{../../../figures/integrals/area_lineal.tex}
+\end{center}
+
+La regió és un triangle de base $x$ i altura $f(x)=2x$, i per tant
+
+\[
+A(x)=\frac{x\cdot2x}{2}=x^2
+\]
+
+Una primitiva de $f(t)=2t$ és $F(t)=t^2$: de nou, la funció àrea és una primitiva de $f$.
+\end{exemple}
+
+No és cap casualitat. Al final de l'apartat veurem que això passa sempre: la derivada de la funció àrea és la funció $f$. Aquest fet ens estalviarà haver de calcular àrees sumant infinits trossos.
+
+\subsection{Sumes de Riemann}
+
+Per a figures amb contorns corbs no tenim cap fórmula geomètrica. La idea, que ja feien servir els grecs, és aproximar la regió amb figures de les quals sí que sabem calcular l'àrea: rectangles.
+
+Dividim l'interval $[a,b]$ en $n$ subintervals de la mateixa amplada $\Delta x=\dfrac{b-a}{n}$. Sobre cada subinterval aixequem un rectangle d'altura $f(x_i)$, on $x_i$ és un punt del subinterval (per exemple, el punt mitjà). La suma de les àrees dels rectangles
+
+\[
+\begin{aligned}S_n&=f(x_1)\,\Delta x+f(x_2)\,\Delta x+\dots+f(x_n)\,\Delta x\\[6pt]&=\sum_{i=1}^{n}f(x_i)\,\Delta x\end{aligned}
+\]
+
+s'anomena \textbf{suma de Riemann}. Com més rectangles fem servir, més s'acosta la suma a l'àrea de la regió.
+
+\begin{center}
+\input{../../../figures/integrals/riemann.tex}
+\end{center}
+
+\begin{definicio}{Definició: integral definida}
+Sigui $f$ una funció contínua en l'interval $[a,b]$. La \textbf{integral definida} de $f$ entre $a$ i $b$ és el límit de les sumes de Riemann quan el nombre de rectangles tendeix a infinit:
+
+\[
+\int_a^b f(x)\,dx=\lim_{n\to\infty}\sum_{i=1}^{n}f(x_i)\,\Delta x
+\]
+
+Els nombres $a$ i $b$ són els \textbf{límits d'integració}.
+\end{definicio}
+
+La notació recorda la definició: la $\int$ és una \emph{S} allargada de \emph{suma}, $f(x)$ és l'altura de cada rectangle i $dx$ és la seva base, infinitament petita. Fixa't que, a diferència de la integral indefinida, la integral definida \textbf{és un nombre}, no una família de funcions.
+
+\subsection{Àrea amb signe}
+
+A la figura anterior hi ha rectangles per sota de l'eix. En aquests, l'altura $f(x_i)$ és negativa i el producte $f(x_i)\,\Delta x$ també: resten en lloc de sumar.
+
+\begin{propietat}{Propietat: interpretació de la integral definida}
+\begin{itemize}
+\item Si $f(x)\geq0$ en $[a,b]$, la integral $\displaystyle\int_a^b f(x)\,dx$ és l'\textbf{àrea} de la regió compresa entre la gràfica i l'eix $OX$.
+\item Si $f(x)\leq0$ en $[a,b]$, la integral és l'àrea d'aquesta regió \textbf{canviada de signe}.
+\item Si $f$ canvia de signe, la integral és el \textbf{balanç net}: l'àrea de les zones per sobre de l'eix menys l'àrea de les zones per sota.
+\end{itemize}
+\end{propietat}
+
+Per això diem que la integral definida calcula una \textbf{àrea amb signe}. A l'apartat següent veurem com obtenir l'àrea geomètrica, sempre positiva.
+
+La definició dona immediatament unes quantes propietats que farem servir sovint.
+
+\begin{propietat}{Propietat: propietats de la integral definida}
+Si $f$ i $g$ són contínues i $k$ és una constant:
+
+\begin{itemize}
+\item $\displaystyle\int_a^a f(x)\,dx=0$: sobre un interval d'amplada zero no hi ha àrea.
+\item $\displaystyle\int_b^a f(x)\,dx=-\int_a^b f(x)\,dx$: si s'intercanvien els límits, la integral canvia de signe.
+\item $\displaystyle\int_a^b f(x)\,dx=\int_a^c f(x)\,dx+\int_c^b f(x)\,dx$: l'àrea es pot partir per qualsevol punt $c$.
+\item $\displaystyle\int_a^b\big(k\,f(x)\pm g(x)\big)\,dx=k\int_a^b f(x)\,dx\pm\int_a^b g(x)\,dx$: linealitat.
+\end{itemize}
+\end{propietat}
+
+\subsection{El teorema fonamental del càlcul}
+
+Calcular una integral definida com a límit de sumes és llarg i difícil. El teorema fonamental del càlcul diu que no cal: n'hi ha prou amb una primitiva. Recuperem la funció àrea de l'inici de l'apartat, ara a partir d'un punt $a$ qualsevol:
+
+\[
+A(x)=\int_a^x f(t)\,dt
+\]
+
+\begin{propietat}{Teorema fonamental del càlcul}
+Si $f$ és contínua en $[a,b]$, la funció $A(x)=\displaystyle\int_a^x f(t)\,dt$ és derivable i
+
+\[
+A'(x)=f(x)\qquad\text{per a tot }x\in[a,b]
+\]
+
+És a dir, la funció àrea és una primitiva de $f$.
+\end{propietat}
+
+\begin{center}
+\input{../../../figures/integrals/funcio_area.tex}
+\end{center}
+
+\begin{nota}{Demostració}
+Quan $x$ augmenta en $h$, l'àrea augmenta en la franja estreta compresa entre $x$ i $x+h$:
+
+\[
+A(x+h)-A(x)=\int_x^{x+h}f(t)\,dt
+\]
+
+Si $h$ és petit, la franja és gairebé un rectangle de base $h$ i altura $f(x)$, de manera que $A(x+h)-A(x)\approx f(x)\cdot h$. Més precisament, si $m$ i $M$ són el mínim i el màxim de $f$ en $[x,x+h]$, que existeixen pel teorema de Weierstrass, la franja queda entre dos rectangles:
+
+\[
+\begin{gathered}m\cdot h\leq A(x+h)-A(x)\leq M\cdot h\\[6pt]\Rightarrow\quad  m\leq\frac{A(x+h)-A(x)}{h}\leq M\end{gathered}
+\]
+
+Quan $h\to0$, l'interval $[x,x+h]$ s'encongeix fins al punt $x$ i, com que $f$ és contínua, tant $m$ com $M$ tendeixen a $f(x)$. El quocient incremental, que hi queda atrapat, també: $A'(x)=f(x)$.
+\end{nota}
+
+El teorema connecta els dos problemes del càlcul integral: \textbf{derivar i integrar són processos inversos}, i calcular àrees es redueix a buscar primitives. També dona una manera de construir funcions noves a partir d'una integral i de saber-ne la derivada sense calcular cap primitiva.
+
+\begin{exemple}{\textbf{Exemple 3:} derivar una funció definida amb una integral}
+Sigui $F(x)=\displaystyle\int_0^x e^{-t^2}\,dt$. Calcula $F'(x)$ i estudia la monotonia de $F$.
+
+Pel teorema fonamental, $F'(x)=e^{-x^2}$. Com que una exponencial sempre és positiva, $F'(x)>0$ per a tot $x$: \textbf{$F$ és creixent} a tot $\mathbb{R}$.
+
+Fixa't que no hem hagut de calcular cap primitiva de $e^{-t^2}$, cosa que, de fet, no es pot fer amb funcions elementals.
+\end{exemple}
+
+\subsection{Regla de Barrow}
+
+De la funció àrea en surt la regla pràctica per calcular integrals definides.
+
+\begin{propietat}{Regla de Barrow}
+Si $f$ és contínua en $[a,b]$ i $F$ és una primitiva qualsevol de $f$, aleshores
+
+\[
+\int_a^b f(x)\,dx=\Big[F(x)\Big]_a^b=F(b)-F(a)
+\]
+\end{propietat}
+
+\begin{nota}{Demostració}
+La funció àrea $A(x)=\displaystyle\int_a^x f(t)\,dt$ és una primitiva de $f$ pel teorema fonamental. Com que dues primitives només es diferencien en una constant, $A(x)=F(x)+C$. Per a $x=a$, $A(a)=0$, i per tant $C=-F(a)$. Per a $x=b$:
+
+\[
+\int_a^b f(t)\,dt=A(b)=F(b)-F(a)
+\]
+\end{nota}
+
+Per aplicar-la, la constant d'integració no cal: a $F(b)-F(a)$ es cancel·laria. La notació $\Big[F(x)\Big]_a^b$ indica que cal avaluar $F$ en el límit superior i restar-hi el valor en el límit inferior.
+
+\begin{exemple}{\textbf{Exemple 4:} un polinomi}
+Calcula $\displaystyle\int_1^5\left(x^2-4\right)dx$.
+
+Una primitiva és $F(x)=\dfrac{x^3}{3}-4x$. Apliquem la regla de Barrow:
+
+\[
+\begin{aligned}\int_1^5\left(x^2-4\right)dx&=\left[\frac{x^3}{3}-4x\right]_1^5\\[6pt]&=\left(\frac{125}{3}-20\right)-\left(\frac13-4\right)\\[6pt]&=\frac{65}{3}+\frac{11}{3}=\frac{76}{3}\approx25{,}33\end{aligned}
+\]
+
+La funció és negativa en $[1,2)$ i positiva en $(2,5]$. Calculant cada tros per separat, $\displaystyle\int_1^2\left(x^2-4\right)dx=-\frac53$ i $\displaystyle\int_2^5\left(x^2-4\right)dx=27$. La integral és el balanç: $27-\dfrac53=\dfrac{76}{3}$.
+
+\begin{center}
+\input{../../../figures/integrals/signe_parabola.tex}
+\end{center}
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 5:} un balanç nul}
+Calcula $\displaystyle\int_0^{2\pi}\sin x\,dx$.
+
+\[
+\begin{aligned}\int_0^{2\pi}\sin x\,dx&=\Big[-\cos x\Big]_0^{2\pi}\\[6pt]&=-\cos2\pi-(-\cos0)\\[6pt]&=-1+1=0\end{aligned}
+\]
+
+\begin{center}
+\input{../../../figures/integrals/signe_sinus.tex}
+\end{center}
+
+La integral val $0$, tot i que la regió té àrea: l'arc positiu i el negatiu són iguals i es compensen.
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 6:} amb una integral quasi immediata}
+Calcula $\displaystyle\int_0^1 x\,e^{x^2}\,dx$ i $\displaystyle\int_2^4\frac{2}{3x+1}\,dx$.
+
+\begin{itemize}
+\item Amb $u=x^2$, una primitiva és $\dfrac12\,e^{x^2}$:
+\end{itemize}
+
+\[
+\int_0^1x\,e^{x^2}\,dx=\left[\frac12\,e^{x^2}\right]_0^1=\frac{e}{2}-\frac12=\frac{e-1}{2}\approx0{,}86
+\]
+
+\begin{itemize}
+\item Amb $u=3x+1$ i $u'=3$, una primitiva és $\dfrac23\ln\lvert3x+1\rvert$:
+\end{itemize}
+
+\[
+\begin{aligned}\int_2^4\frac{2}{3x+1}\,dx&=\left[\frac23\ln\lvert3x+1\rvert\right]_2^4\\[6pt]&=\frac23\left(\ln13-\ln7\right)=\frac23\ln\frac{13}{7}\approx0{,}41\end{aligned}
+\]
+\end{exemple}
+
+\subsection{Taula resum}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{lY}
+\toprule
+\textbf{Concepte} & \textbf{Expressió} \\
+\midrule
+suma de Riemann & $\sum f(x_i)\,\Delta x$: suma d'àrees de rectangles \\
+integral definida & límit de les sumes de Riemann; és un nombre \\
+interpretació & àrea amb signe: positiva per sobre de l'eix, negativa per sota \\
+funció àrea & $A(x)=\int_a^x f(t)\,dt$ \\
+teorema fonamental & $A'(x)=f(x)$ \\
+regla de Barrow & $\int_a^b f(x)\,dx=F(b)-F(a)$ \\
+intercanvi de límits & $\int_b^a f=-\int_a^b f$ \\
+additivitat & $\int_a^b f=\int_a^c f+\int_c^b f$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+La integral definida dona un balanç amb signe. A l'apartat següent aprendrem a calcular l'àrea geomètrica d'una regió, tant si està limitada per una corba i l'eix com per dues corbes.
+
+\section{Càlcul d'àrees}
+
+A l'apartat anterior hem vist que la integral definida és una àrea \textbf{amb signe}: les zones per sota de l'eix resten. Però quan l'enunciat demana una àrea, demana una superfície, que sempre és positiva. En aquest apartat veurem com calcular l'\textbf{àrea geomètrica} d'una regió limitada per una corba i l'eix d'abscisses i, després, la d'una regió limitada per \textbf{dues corbes}. És un dels exercicis més habituals de les PAU.
+
+\subsection{Àrea entre una corba i l'eix d'abscisses}
+
+A l'exemple del sinus de l'apartat anterior, la integral entre $0$ i $2\pi$ valia $0$, però la regió té dos arcs d'àrea $2$ cadascun. Per obtenir l'àrea, cal separar les zones positives de les negatives i sumar-ne els \textbf{valors absoluts}. Les zones canvien de signe als punts on la gràfica talla l'eix, és a dir, a les solucions de $f(x)=0$.
+
+\begin{propietat}{Propietat: àrea entre una corba i l'eix OX}
+Per calcular l'àrea compresa entre la gràfica d'una funció contínua $f$ i l'eix $OX$ en l'interval $[a,b]$:
+
+\begin{enumerate}
+\item \textbf{Talls amb l'eix:} resolem $f(x)=0$ i ens quedem amb les solucions $c_1<c_2<\dots$ que són dins de $(a,b)$.
+\item \textbf{Divisió:} partim l'interval amb aquests punts. En cada tros, $f$ té signe constant.
+\item \textbf{Integrals parcials:} calculem la integral de cada tros amb la regla de Barrow.
+\item \textbf{Suma:} l'àrea és la suma dels valors absoluts de les integrals parcials.
+\end{enumerate}
+
+Per exemple, si només hi ha un tall $c$:
+
+\[
+\text{Àrea}=\left\lvert\int_a^c f(x)\,dx\right\rvert+\left\lvert\int_c^b f(x)\,dx\right\rvert
+\]
+\end{propietat}
+
+\begin{compte}{Compte: no integris d'una tirada}
+Si $f$ canvia de signe dins de l'interval, $\left\lvert\displaystyle\int_a^b f(x)\,dx\right\rvert$ \textbf{no} és l'àrea: el valor absolut s'ha d'aplicar a cada tros per separat, abans de sumar. Busca sempre primer els talls amb l'eix, encara que l'enunciat no els demani.
+\end{compte}
+
+\begin{exemple}{\textbf{Exemple 1:} l'àrea del sinus}
+Calcula l'àrea compresa entre la gràfica de $f(x)=\sin x$ i l'eix $OX$ en $[0,2\pi]$.
+
+\begin{itemize}
+\item Talls: $\sin x=0$ dins de $(0,2\pi)$ només en $x=\pi$.
+\item Integrals parcials:
+\end{itemize}
+
+\[
+\begin{gathered}\int_0^{\pi}\sin x\,dx=\Big[-\cos x\Big]_0^{\pi}=1+1=2\\[6pt]\int_{\pi}^{2\pi}\sin x\,dx=\Big[-\cos x\Big]_{\pi}^{2\pi}=-1-1=-2\end{gathered}
+\]
+
+\begin{itemize}
+\item Àrea: $\lvert2\rvert+\lvert-2\rvert=4$ unitats quadrades.
+\end{itemize}
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 2:} una funció cúbica}
+Calcula l'àrea compresa entre la gràfica de $f(x)=x^3-x$ i l'eix $OX$.
+
+\begin{itemize}
+\item Talls: $x^3-x=x\left(x^2-1\right)=0\ \Leftrightarrow\ x=-1,\ x=0,\ x=1$. Com que no ens donen cap interval, la regió és la que tanquen la corba i l'eix entre el primer tall i l'últim: $[-1,1]$, partit en $[-1,0]$ i $[0,1]$.
+\item Amb la primitiva $F(x)=\dfrac{x^4}{4}-\dfrac{x^2}{2}$:
+\end{itemize}
+
+\[
+\begin{aligned}\int_{-1}^{0}\left(x^3-x\right)dx&=F(0)-F(-1)\\[6pt]&=0-\left(\frac14-\frac12\right)=\frac14\\[12pt]\int_{0}^{1}\left(x^3-x\right)dx&=F(1)-F(0)\\[6pt]&=\left(\frac14-\frac12\right)-0=-\frac14\end{aligned}
+\]
+
+\begin{itemize}
+\item Àrea: $\dfrac14+\dfrac14=\dfrac12$ unitats quadrades.
+\end{itemize}
+
+La integral entre $-1$ i $1$ valdria $0$: la funció és senar i les dues zones es compensen.
+\end{exemple}
+
+\begin{center}
+\input{../../../figures/integrals/area_cubica.tex}
+\end{center}
+
+\begin{exemple}{\textbf{Exemple 3:} la paràbola de l'apartat anterior}
+Calcula l'àrea compresa entre la gràfica de $f(x)=x^2-4$ i l'eix $OX$ en $[1,5]$.
+
+A l'apartat anterior hem calculat $\displaystyle\int_1^5\left(x^2-4\right)dx=\frac{76}{3}$. Però $f$ s'anul·la en $x=2$, dins de l'interval, i les dues integrals parcials són $-\dfrac53$ i $27$. L'àrea és
+
+\[
+\text{Àrea}=\left\lvert-\frac53\right\rvert+\lvert27\rvert=\frac{86}{3}\approx28{,}67\ \text{u}^2
+\]
+\end{exemple}
+
+\subsection{Àrea entre dues corbes}
+
+Considerem ara la regió compresa entre les gràfiques de dues funcions $f$ i $g$ en un interval $[a,b]$, amb $f$ per sobre de $g$.
+
+\begin{center}
+\input{../../../figures/integrals/area_entre_corbes.tex}
+\end{center}
+
+Si totes dues són positives, l'àrea de la regió és l'àrea sota $f$ menys l'àrea sota $g$. Per la linealitat de la integral, això és la integral de la diferència.
+
+\begin{propietat}{Propietat: àrea entre dues corbes}
+Si $f$ i $g$ són contínues i $f(x)\geq g(x)$ en $[a,b]$, l'àrea de la regió compresa entre les seves gràfiques és
+
+\[
+\text{Àrea}=\int_a^b\big(f(x)-g(x)\big)\,dx
+\]
+
+La fórmula val també si les funcions són negatives: la diferència $f(x)-g(x)$ és la distància vertical entre les dues corbes, que no depèn de la posició de l'eix.
+\end{propietat}
+
+Si no sabem quina és la de sobre, o si les corbes es creuen dins de l'interval, apliquem el mateix protocol que amb l'eix a la funció diferència $h(x)=f(x)-g(x)$: els talls entre les corbes són les solucions de $f(x)=g(x)$, i l'àrea és la suma dels valors absoluts de les integrals de $f-g$ en cada tros. Així no cal saber quina corba és la de sobre.
+
+\begin{exemple}{\textbf{Exemple 4:} paràbola i recta}
+Calcula l'àrea de la regió tancada per $f(x)=-x^2+4x$ i $g(x)=x$.
+
+\begin{itemize}
+\item Talls: $-x^2+4x=x\ \Leftrightarrow\ x^2-3x=0\ \Leftrightarrow\ x=0,\ x=3$.
+\item Quina és la de sobre? En un punt intermedi, $f(1)=3$ i $g(1)=1$: la paràbola està per sobre de la recta en $[0,3]$.
+\item Integrem la diferència:
+\end{itemize}
+
+\[
+\begin{aligned}\text{Àrea}&=\int_0^3\big(\left(-x^2+4x\right)-x\big)\,dx\\[6pt]&=\int_0^3\left(-x^2+3x\right)dx=\left[-\frac{x^3}{3}+\frac{3x^2}{2}\right]_0^3\\[6pt]&=-9+\frac{27}{2}=\frac92=4{,}5\ \text{u}^2\end{aligned}
+\]
+\end{exemple}
+
+\begin{center}
+\input{../../../figures/integrals/area_parabola_recta.tex}
+\end{center}
+
+\begin{nota}{Una altra manera: resta de superfícies}
+El mateix resultat s'obté restant dues àrees. L'àrea sota la paràbola entre $0$ i $3$ és
+
+\[
+\begin{aligned}\int_0^3\left(-x^2+4x\right)dx&=\left[-\frac{x^3}{3}+2x^2\right]_0^3\\[6pt]&=-9+18=9\end{aligned}
+\]
+
+La recta $y=x$ forma amb l'eix, entre $0$ i $3$, un triangle de base $3$ i altura $3$, d'àrea $\dfrac{3\cdot3}{2}=4{,}5$. L'àrea entre les dues corbes és la diferència: $9-4{,}5=4{,}5$.
+\end{nota}
+
+\begin{exemple}{\textbf{Exemple 5:} dues corbes que es creuen}
+Calcula l'àrea de la regió tancada per les gràfiques de $y=x^3$ i $y=x$.
+
+\begin{itemize}
+\item Talls: $x^3=x\ \Leftrightarrow\ x\left(x^2-1\right)=0\ \Leftrightarrow\ x=-1,\ x=0,\ x=1$. Hi ha dues regions: $[-1,0]$ i $[0,1]$.
+\item Integrem la diferència $h(x)=x^3-x$ en cada tros (és la funció de l'exemple 2):
+\end{itemize}
+
+\[
+\begin{gathered}\int_{-1}^{0}\left(x^3-x\right)dx=\frac14\\[6pt]\int_{0}^{1}\left(x^3-x\right)dx=-\frac14\end{gathered}
+\]
+
+\begin{itemize}
+\item Àrea: $\dfrac14+\dfrac14=\dfrac12$ unitats quadrades.
+\end{itemize}
+
+Entre $-1$ i $0$ la cúbica queda per sobre de la recta, i entre $0$ i $1$, per sota. Si haguéssim integrat $x^3-x$ de $-1$ a $1$ d'una tirada, hauríem obtingut $0$.
+\end{exemple}
+
+\begin{center}
+\input{../../../figures/integrals/area_cubica_recta.tex}
+\end{center}
+
+\begin{exemple}{\textbf{Exemple 6:} funcions trigonomètriques i potències}
+Calcula l'àrea compresa entre $f(x)=\sin x$ i $g(x)=x^2$ en l'interval $[0;\,0{,}5]$.
+
+Les dues gràfiques es tallen en $x=0$ i tornen a fer-ho prop de $x\approx0{,}88$, fora de l'interval. Com que en $x=0{,}5$ tenim $\sin0{,}5\approx0{,}48>0{,}25$, el sinus queda per sobre a tot l'interval:
+
+\[
+\begin{aligned}\text{Àrea}&=\int_0^{0{,}5}\left(\sin x-x^2\right)dx=\left[-\cos x-\frac{x^3}{3}\right]_0^{0{,}5}\\[6pt]&=\left(-\cos0{,}5-\frac{0{,}125}{3}\right)-(-1)\approx0{,}08\ \text{u}^2\end{aligned}
+\]
+
+Recorda que, en integrar funcions trigonomètriques, la calculadora ha de ser en \textbf{radiants}.
+\end{exemple}
+
+\subsection{Taula resum}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{lY}
+\toprule
+\textbf{Situació} & \textbf{Àrea} \\
+\midrule
+$f\geq0$ en $[a,b]$ & $\int_a^b f(x)\,dx$ \\
+$f\leq0$ en $[a,b]$ & $-\int_a^b f(x)\,dx$ \\
+$f$ canvia de signe & partir pels talls amb l'eix i sumar valors absoluts \\
+entre dues corbes, $f\geq g$ & $\int_a^b(f-g)\,dx$ \\
+entre dues corbes que es creuen & partir pels talls de $f=g$ i sumar els valors absoluts de $\int(f-g)$ \\
+regió tancada sense interval donat & els límits d'integració són els punts de tall \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Fins ara hem fet servir la integral per calcular superfícies. A l'apartat següent veurem que la mateixa idea, sumar infinits trossos petits, permet calcular magnituds físiques com el \textbf{treball} d'una força.
+
+\section{Aplicació: el treball d'una força}
+
+La relació entre àrea i primitiva no és només un resultat geomètric. Moltes magnituds de la física es defineixen com l'\textbf{acumulació} de petites contribucions, i la integral és l'eina per sumar-les. En aquest apartat ho veurem amb el \textbf{treball} que fa una força, i acabarem amb un altre exemple conegut: el desplaçament d'un mòbil a partir de la seva velocitat.
+
+\subsection{Treball amb una força constant}
+
+Com s'estudia a física, quan una força constant $F$ desplaça un objecte una distància $\Delta x$ en la seva mateixa direcció, el \textbf{treball} que fa és
+
+\[
+W=F\cdot\Delta x
+\]
+
+Si fem la gràfica de la força en funció de la posició, és una recta horitzontal, i el treball és l'àrea del rectangle de base $\Delta x$ i altura $F$. Si doblem o tripliquem el desplaçament, l'àrea, i per tant el treball, es doblen o es tripliquen. La força és la \textbf{constant de proporcionalitat} entre treball i desplaçament:
+
+\[
+F=\frac{\Delta W}{\Delta x}
+\]
+
+\subsection{Treball amb una força variable}
+
+Què passa si la força canvia a mesura que l'objecte es mou, com quan estirem una molla? Ja no podem multiplicar una força per una distància. Però podem fer el mateix que amb les sumes de Riemann: dividir el desplaçament en trossos petits $\Delta x$, en cadascun dels quals la força és gairebé constant, i sumar els treballs de cada tros.
+
+\begin{center}
+\input{../../../figures/integrals/treball_variable.tex}
+\end{center}
+
+\[
+W\approx F(x_1)\,\Delta x+F(x_2)\,\Delta x+\dots+F(x_n)\,\Delta x
+\]
+
+Quan els trossos es fan infinitament petits, la força en cada un és exactament constant, el quocient $\dfrac{\Delta W}{\Delta x}$ es converteix en una derivada i la suma, en una integral:
+
+\[
+F(x)=\frac{dW}{dx}\qquad\Longrightarrow\qquad dW=F(x)\,dx
+\]
+
+\begin{definicio}{Definició: treball d'una força variable}
+Si una força $F(x)$, que depèn de la posició, desplaça un objecte des de $x=a$ fins a $x=b$ en la seva mateixa direcció, el \textbf{treball} que fa és
+
+\[
+W=\int_a^b F(x)\,dx
+\]
+
+Geomètricament, és l'àrea compresa entre la gràfica de la força i l'eix d'abscisses entre $a$ i $b$.
+\end{definicio}
+
+Si la força és constant, la integral torna a donar $F\cdot(b-a)$: la definició nova generalitza la que ja coneixíem.
+
+\subsection{La llei de Hooke}
+
+Quan estirem una molla, com més l'allarguem més força hem de fer. Segons la \textbf{llei de Hooke}, la força necessària per mantenir-la allargada una distància $x$ respecte de la posició de repòs és proporcional a l'allargament:
+
+\[
+F(x)=k\,x
+\]
+
+on $k$ és la \textbf{constant elàstica} de la molla, que es mesura en $\text{N/m}$.
+
+\begin{exemple}{\textbf{Exemple 1:} el treball per estirar una molla}
+Calcula el treball necessari per estirar una molla de constant $k$ des de la posició de repòs, $x=0$, fins a un allargament $d$.
+
+\[
+W=\int_0^d k\,x\,dx=\left[\frac{k\,x^2}{2}\right]_0^d=\frac12\,k\,d^2
+\]
+
+\begin{center}
+\input{../../../figures/integrals/treball_hooke.tex}
+\end{center}
+
+El resultat coincideix amb la geometria: la gràfica de $F(x)=kx$ és una recta i l'àrea sota ella és un triangle de base $d$ i altura $kd$, d'àrea $\dfrac12\,k\,d^2$.
+\end{exemple}
+
+Fixa't que el treball no és proporcional a l'allargament, sinó al seu \textbf{quadrat}: estirar el doble costa quatre vegades més.
+
+\begin{exemple}{\textbf{Exemple 2:} el segon tram costa més}
+Una molla té constant elàstica $k=200\ \text{N/m}$. Calcula el treball necessari per allargar-la $10\ \text{cm}$ des del repòs, i el necessari per allargar-la $10\ \text{cm}$ més.
+
+Treballem en unitats del sistema internacional: $10\ \text{cm}=0{,}1\ \text{m}$.
+
+\[
+\begin{gathered}W_1=\int_0^{0{,}1}200\,x\,dx=\Big[100\,x^2\Big]_0^{0{,}1}=1\ \text{J}\\[6pt]W_2=\int_{0{,}1}^{0{,}2}200\,x\,dx=\Big[100\,x^2\Big]_{0{,}1}^{0{,}2}=4-1=3\ \text{J}\end{gathered}
+\]
+
+El segon tram de $10\ \text{cm}$ costa el triple que el primer, perquè la molla ja està estirada i fa més força.
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 3:} una força que no és lineal}
+Una força $F(x)=6x^2+2\ \text{N}$ actua sobre un objecte que es desplaça des de $x=0$ fins a $x=3\ \text{m}$. Calcula el treball que fa.
+
+\[
+\begin{aligned}W&=\int_0^3\left(6x^2+2\right)dx=\Big[2x^3+2x\Big]_0^3\\[6pt]&=54+6=60\ \text{J}\end{aligned}
+\]
+\end{exemple}
+
+\subsection{Desplaçament a partir de la velocitat}
+
+La mateixa idea serveix per a qualsevol magnitud que sigui el ritme de canvi d'una altra. Per exemple, la velocitat és la derivada de la posició, $v(t)=s'(t)$. Pel teorema fonamental, el desplaçament entre dos instants és la integral de la velocitat:
+
+\[
+s(t_2)-s(t_1)=\int_{t_1}^{t_2}v(t)\,dt
+\]
+
+Geomètricament, el desplaçament és l'àrea sota la gràfica de la velocitat, com ja vas veure a física per al moviment uniforme (un rectangle) i l'uniformement accelerat (un trapezi).
+
+\begin{exemple}{\textbf{Exemple 4:} la distància recorreguda per un cotxe que frena}
+Un cotxe que va a $20\ \text{m/s}$ comença a frenar, i la seva velocitat és $v(t)=20-4t$ fins que s'atura. Quina distància recorre fins a aturar-se?
+
+El cotxe s'atura quan $v(t)=0$, és a dir, en $t=5\ \text{s}$. Com que la velocitat és positiva en $[0,5]$:
+
+\[
+\int_0^5(20-4t)\,dt=\Big[20t-2t^2\Big]_0^5=100-50=50\ \text{m}
+\]
+\end{exemple}
+
+\subsection{Taula resum}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Magnitud} & \textbf{Integral} \\
+\midrule
+treball d'una força variable & $W=\int_a^b F(x)\,dx$ \\
+\rule[-2.2ex]{0pt}{6.4ex}treball per estirar una molla (Hooke) & $W=\int_0^d kx\,dx=\frac12\,k\,d^2$ \\
+desplaçament a partir de la velocitat & $\int_{t_1}^{t_2}v(t)\,dt$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Amb això acabem els continguts que entren a les PAU. Els dos apartats següents són \textbf{apartats extra}: dos mètodes d'integració, per parts i de funcions racionals, que permeten calcular moltes primitives que encara no sabem fer.
+
+\section{Integració per parts}
+
+Amb les integrals immediates i el canvi de variable podem integrar moltes funcions, però no productes tan senzills com $x\,e^x$ o $x\sin x$, ni tan sols $\ln x$, que no és a la taula. Al primer apartat hem vist que no hi ha cap regla per integrar un producte factor a factor. En canvi, sí que hi ha una regla per \textbf{derivar} un producte, i llegint-la al revés n'obtindrem un mètode: la \textbf{integració per parts}. Aquest apartat és un \textbf{apartat extra}, que va més enllà del que es demana a les PAU.
+
+\subsection{La fórmula}
+
+Siguin $u=u(x)$ i $v=v(x)$ dues funcions derivables. La regla del producte diu que
+
+\[
+(u\cdot v)'=u'\cdot v+u\cdot v'
+\]
+
+Integrant els dos costats, $u\cdot v=\displaystyle\int u'\,v\,dx+\int u\,v'\,dx$. Si aïllem l'última integral i escrivim els diferencials $du=u'\,dx$ i $dv=v'\,dx$, obtenim la fórmula.
+
+\begin{propietat}{Propietat: integració per parts}
+Si $u$ i $v$ són funcions derivables,
+
+\[
+\int u\,dv=u\cdot v-\int v\,du
+\]
+\end{propietat}
+
+La fórmula no resol la integral, sinó que la \textbf{transforma} en una altra, $\int v\,du$. Té sentit quan la integral nova és més fàcil que l'original. Per aplicar-la:
+
+\begin{enumerate}
+\item Partim l'integrand en dues parts: una és $u$ i l'altra, juntament amb $dx$, és $dv$.
+\item Derivem $u$ per obtenir $du$ i integrem $dv$ per obtenir $v$ (sense constant).
+\item Apliquem la fórmula i calculem la integral nova.
+\end{enumerate}
+
+\begin{exemple}{\textbf{Exemple 1:} polinomi per exponencial}
+Calcula $\displaystyle\int x\,e^x\,dx$.
+
+Triem $u=x$, que es simplifica en derivar, i $dv=e^x\,dx$, que és fàcil d'integrar:
+
+\[
+\begin{aligned}u&=x&\quad du&=dx\\dv&=e^x\,dx&\quad v&=e^x\end{aligned}
+\]
+
+\[
+\begin{aligned}\int x\,e^x\,dx&=x\,e^x-\int e^x\,dx\\[6pt]&=x\,e^x-e^x+C=(x-1)\,e^x+C\end{aligned}
+\]
+\end{exemple}
+
+\begin{compte}{Compte: la tria importa}
+Si a l'exemple 1 haguéssim triat $u=e^x$ i $dv=x\,dx$, tindríem $v=\dfrac{x^2}{2}$ i la integral nova seria $\displaystyle\int\frac{x^2}{2}\,e^x\,dx$, \textbf{més difícil} que l'original. Si la integral nova es complica, canvia la tria.
+\end{compte}
+
+Com a regla pràctica, es tria com a $u$ el factor que \textbf{es simplifica en derivar-lo} i com a $dv$ el que \textbf{sabem integrar}:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Producte de…} & $u$ & $dv$ \\
+\midrule
+polinomi i exponencial & el polinomi & l'exponencial \\
+polinomi i sinus o cosinus & el polinomi & el sinus o el cosinus \\
+polinomi i logaritme & el logaritme & el polinomi \\
+exponencial i sinus o cosinus & qualsevol dels dos & l'altre \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{exemple}{\textbf{Exemple 2:} polinomi per sinus}
+Calcula $\displaystyle\int x\sin x\,dx$.
+
+\[
+\begin{aligned}u&=x&\quad du&=dx\\dv&=\sin x\,dx&\quad v&=-\cos x\end{aligned}
+\]
+
+\[
+\begin{aligned}\int x\sin x\,dx&=-x\cos x-\int(-\cos x)\,dx\\[6pt]&=-x\cos x+\sin x+C\end{aligned}
+\]
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 3:} la integral del logaritme}
+Calcula $\displaystyle\int\ln x\,dx$.
+
+No hi ha cap producte a la vista, però podem escriure l'integrand com $\ln x\cdot1$. El logaritme no el sabem integrar, però sí derivar:
+
+\[
+\begin{aligned}u&=\ln x&\quad du&=\frac1x\,dx\\dv&=dx&\quad v&=x\end{aligned}
+\]
+
+\[
+\int\ln x\,dx=x\ln x-\int x\cdot\frac1x\,dx=x\ln x-x+C
+\]
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 4:} polinomi per logaritme}
+Calcula $\displaystyle\int x\ln x\,dx$.
+
+El logaritme fa de $u$, perquè en derivar-lo desapareix:
+
+\[
+\begin{aligned}u&=\ln x&\quad du&=\frac1x\,dx\\dv&=x\,dx&\quad v&=\frac{x^2}{2}\end{aligned}
+\]
+
+\[
+\begin{aligned}\int x\ln x\,dx&=\frac{x^2}{2}\ln x-\int\frac{x^2}{2}\cdot\frac1x\,dx\\[6pt]&=\frac{x^2}{2}\ln x-\frac{x^2}{4}+C\end{aligned}
+\]
+\end{exemple}
+
+\subsection{Aplicar la fórmula més d'una vegada}
+
+Si el polinomi és de grau $2$ o més, cada aplicació en rebaixa el grau en una unitat. Cal aplicar la fórmula tantes vegades com indiqui el grau.
+
+\begin{exemple}{\textbf{Exemple 5:} dues vegades seguides}
+Calcula $\displaystyle\int x^2e^x\,dx$.
+
+\begin{itemize}
+\item Primera vegada, amb $u=x^2$ i $dv=e^x\,dx$ ($du=2x\,dx$, $v=e^x$):
+\end{itemize}
+
+\[
+\int x^2e^x\,dx=x^2e^x-\int2x\,e^x\,dx
+\]
+
+\begin{itemize}
+\item La integral nova és la de l'exemple 1 multiplicada per $2$: $\displaystyle\int2x\,e^x\,dx=2(x-1)\,e^x$. Per tant,
+\end{itemize}
+
+\[
+\begin{aligned}\int x^2e^x\,dx&=x^2e^x-2(x-1)\,e^x+C\\[6pt]&=\left(x^2-2x+2\right)e^x+C\end{aligned}
+\]
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 6:} una integral que torna a aparèixer}
+Calcula $I=\displaystyle\int e^x\sin x\,dx$.
+
+\begin{itemize}
+\item Amb $u=\sin x$ i $dv=e^x\,dx$:
+\end{itemize}
+
+\[
+I=e^x\sin x-\int e^x\cos x\,dx
+\]
+
+\begin{itemize}
+\item Tornem a aplicar la fórmula a la integral nova, amb $u=\cos x$ i $dv=e^x\,dx$:
+\end{itemize}
+
+\[
+\begin{aligned}\int e^x\cos x\,dx&=e^x\cos x+\int e^x\sin x\,dx\\[6pt]&=e^x\cos x+I\end{aligned}
+\]
+
+\begin{itemize}
+\item Substituint, ens torna a aparèixer la integral de partida:
+\end{itemize}
+
+\[
+\begin{gathered}I=e^x\sin x-e^x\cos x-I\\[6pt]\Rightarrow\quad 2I=e^x\left(\sin x-\cos x\right)\end{gathered}
+\]
+
+\textbf{Resultat:} $\displaystyle\int e^x\sin x\,dx=\frac{e^x\left(\sin x-\cos x\right)}{2}+C$.
+
+Aquestes integrals s'anomenen \textbf{cícliques}: en lloc de calcular la integral, l'aïllem com si fos una incògnita.
+\end{exemple}
+
+\subsection{Integrals definides per parts}
+
+En una integral definida, la part $u\cdot v$ també s'avalua entre els límits:
+
+\[
+\int_a^b u\,dv=\Big[u\cdot v\Big]_a^b-\int_a^b v\,du
+\]
+
+Sovint és més còmode calcular primer la primitiva i aplicar la regla de Barrow al final.
+
+\begin{exemple}{\textbf{Exemple 7:} àrea sota el logaritme}
+Calcula l'àrea compresa entre la gràfica de $f(x)=\ln x$, l'eix $OX$ i la recta $x=e$.
+
+El logaritme talla l'eix en $x=1$ i és positiu per a $x>1$. Amb la primitiva de l'exemple 3:
+
+\[
+\begin{aligned}\text{Àrea}&=\int_1^e\ln x\,dx=\Big[x\ln x-x\Big]_1^e\\[6pt]&=(e-e)-(0-1)=1\ \text{u}^2\end{aligned}
+\]
+\end{exemple}
+
+\subsection{Taula resum}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{lY}
+\toprule
+\textbf{Pas} & \textbf{Què cal fer} \\
+\midrule
+fórmula & $\int u\,dv=u\,v-\int v\,du$ \\
+tria de $u$ & el factor que es simplifica en derivar (logaritme, polinomi) \\
+tria de $dv$ & el factor que sabem integrar (exponencial, sinus, cosinus, potència) \\
+polinomi de grau $n$ & aplicar la fórmula $n$ vegades \\
+integral cíclica & aplicar-la dues vegades i aïllar la integral \\
+comprovació & derivar el resultat \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+A l'apartat següent veurem com integrar una altra família de funcions que no és a la taula: els quocients de polinomis.
+
+\section{Integrals racionals}
+
+Una \textbf{funció racional} és un quocient de polinomis, $\dfrac{P(x)}{Q(x)}$. Algunes ja les sabem integrar: si el numerador és la derivada del denominador, la integral és un logaritme. Però $\displaystyle\int\frac{1}{x^2-1}\,dx$ o $\displaystyle\int\frac{x^2+1}{x-1}\,dx$ no són quasi immediates. En aquest \textbf{apartat extra} veurem com integrar-les quan el denominador és de grau $1$ o $2$ i té arrels reals. La idea és descompondre la fracció en una suma de fraccions més senzilles que sí que són immediates.
+
+\subsection{Pas previ: és logarítmica?}
+
+Abans de començar qualsevol càlcul, convé mirar si el numerador és, llevat d'una constant, la derivada del denominador. En aquest cas, la integral és de tipus logarítmic i no cal fer res més.
+
+\begin{exemple}{\textbf{Exemple 1:} una racional que és logarítmica}
+Calcula $\displaystyle\int\frac{2x+1}{x^2+x-6}\,dx$ i $\displaystyle\int\frac{x}{x^2-1}\,dx$.
+
+\begin{itemize}
+\item La derivada de $x^2+x-6$ és $2x+1$: $\displaystyle\int\frac{2x+1}{x^2+x-6}\,dx=\ln\left\lvert x^2+x-6\right\rvert+C$.
+\item La derivada de $x^2-1$ és $2x$, i al numerador hi ha $x$:
+\end{itemize}
+
+\[
+\begin{aligned}\int\frac{x}{x^2-1}\,dx&=\frac12\int\frac{2x}{x^2-1}\,dx\\[6pt]&=\frac12\ln\left\lvert x^2-1\right\rvert+C\end{aligned}
+\]
+\end{exemple}
+
+\subsection{Numerador de grau més gran o igual: divisió}
+
+Si el grau del numerador és \textbf{més gran o igual} que el del denominador, primer fem la divisió de polinomis. Si $C(x)$ és el quocient i $R(x)$ el residu,
+
+\[
+\begin{gathered}P(x)=Q(x)\cdot C(x)+R(x)\\[6pt]\Longrightarrow\quad \frac{P(x)}{Q(x)}=C(x)+\frac{R(x)}{Q(x)}\end{gathered}
+\]
+
+El quocient és un polinomi, que s'integra directament, i la fracció que queda té el numerador de grau més petit que el denominador.
+
+\begin{exemple}{\textbf{Exemple 2:} denominador de grau 1}
+Calcula $\displaystyle\int\frac{x^2+1}{x-1}\,dx$.
+
+Dividim $x^2+1$ entre $x-1$ (per exemple, amb la regla de Ruffini): el quocient és $x+1$ i el residu, $2$. Per tant,
+
+\[
+\frac{x^2+1}{x-1}=x+1+\frac{2}{x-1}
+\]
+
+\[
+\begin{aligned}\int\frac{x^2+1}{x-1}\,dx&=\int\left(x+1+\frac{2}{x-1}\right)dx\\[6pt]&=\frac{x^2}{2}+x+2\ln\lvert x-1\rvert+C\end{aligned}
+\]
+\end{exemple}
+
+Quan el denominador és de grau $1$, la fracció que queda després de dividir sempre és del tipus $\dfrac{A}{x-a}$, que s'integra amb un logaritme:
+
+\[
+\int\frac{A}{x-a}\,dx=A\ln\lvert x-a\rvert+C
+\]
+
+\subsection{Denominador de grau 2 amb dues arrels reals diferents}
+
+Suposem que el numerador ja és de grau més petit que el denominador, i que el denominador té dues arrels reals diferents $a$ i $b$, de manera que $Q(x)=(x-a)(x-b)$. Llavors la fracció es pot escriure com una suma de dues fraccions \textbf{simples}:
+
+\[
+\frac{P(x)}{(x-a)(x-b)}=\frac{A}{x-a}+\frac{B}{x-b}
+\]
+
+on $A$ i $B$ són nombres. Cadascuna de les fraccions simples dona un logaritme.
+
+\begin{propietat}{Propietat: descomposició en fraccions simples (arrels simples)}
+Per trobar $A$ i $B$:
+
+\begin{enumerate}
+\item Factoritzem el denominador: $Q(x)=(x-a)(x-b)$. Si el coeficient principal no és $1$, el traiem fora de la integral.
+\item Escrivim la igualtat $\dfrac{P(x)}{(x-a)(x-b)}=\dfrac{A}{x-a}+\dfrac{B}{x-b}$ i fem comú denominador: $P(x)=A(x-b)+B(x-a)$.
+\item Donem a $x$ els valors de les arrels: amb $x=a$ s'anul·la el terme de $B$ i trobem $A$; amb $x=b$ trobem $B$.
+\end{enumerate}
+\end{propietat}
+
+\begin{exemple}{\textbf{Exemple 3:} dues arrels simples}
+Calcula $\displaystyle\int\frac{x+5}{x^2+x-2}\,dx$.
+
+\begin{itemize}
+\item El numerador no és la derivada del denominador ($2x+1$), i el seu grau és més petit. Factoritzem: $x^2+x-2=0\ \Leftrightarrow\ x=1,\ x=-2$, i per tant $x^2+x-2=(x-1)(x+2)$.
+\item Descomposició:
+\end{itemize}
+
+\[
+\begin{gathered}\frac{x+5}{(x-1)(x+2)}=\frac{A}{x-1}+\frac{B}{x+2}\\[6pt]\Rightarrow\quad  x+5=A(x+2)+B(x-1)\end{gathered}
+\]
+
+\begin{itemize}
+\item Per a $x=1$: $6=3A\ \Rightarrow\ A=2$. Per a $x=-2$: $3=-3B\ \Rightarrow\ B=-1$.
+\item Integrem:
+\end{itemize}
+
+\[
+\begin{aligned}\int\frac{x+5}{x^2+x-2}\,dx&=\int\left(\frac{2}{x-1}-\frac{1}{x+2}\right)dx\\[6pt]&=2\ln\lvert x-1\rvert-\ln\lvert x+2\rvert+C\end{aligned}
+\]
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 4:} la integral de la introducció}
+Calcula $\displaystyle\int\frac{1}{x^2-1}\,dx$.
+
+\[
+\begin{gathered}\frac{1}{(x-1)(x+1)}=\frac{A}{x-1}+\frac{B}{x+1}\\[6pt]\Rightarrow\quad 1=A(x+1)+B(x-1)\end{gathered}
+\]
+
+Per a $x=1$: $A=\dfrac12$. Per a $x=-1$: $B=-\dfrac12$. Per tant,
+
+\[
+\begin{aligned}\int\frac{1}{x^2-1}\,dx&=\frac12\ln\lvert x-1\rvert-\frac12\ln\lvert x+1\rvert+C\\[6pt]&=\frac12\ln\left\lvert\frac{x-1}{x+1}\right\rvert+C\end{aligned}
+\]
+\end{exemple}
+
+\subsection{Denominador de grau 2 amb una arrel doble}
+
+Si el denominador té una arrel doble, $Q(x)=(x-a)^2$, la descomposició és diferent: les dues fraccions simples tenen el mateix factor, una amb exponent $1$ i l'altra amb exponent $2$.
+
+\[
+\frac{P(x)}{(x-a)^2}=\frac{A}{x-a}+\frac{B}{(x-a)^2}
+\]
+
+La primera dona un logaritme, i la segona, una potència:
+
+\[
+\int\frac{B}{(x-a)^2}\,dx=B\int(x-a)^{-2}\,dx=-\frac{B}{x-a}+C
+\]
+
+\begin{exemple}{\textbf{Exemple 5:} una arrel doble}
+Calcula $\displaystyle\int\frac{3x+1}{x^2-2x+1}\,dx$.
+
+\begin{itemize}
+\item Factoritzem: $x^2-2x+1=(x-1)^2$.
+\item Descomposició: $\dfrac{3x+1}{(x-1)^2}=\dfrac{A}{x-1}+\dfrac{B}{(x-1)^2}\ \Rightarrow\ 3x+1=A(x-1)+B$.
+\item Per a $x=1$: $B=4$. Comparant els coeficients de $x$: $A=3$.
+\item Integrem:
+\end{itemize}
+
+\[
+\begin{aligned}\int\frac{3x+1}{(x-1)^2}\,dx&=\int\left(\frac{3}{x-1}+\frac{4}{(x-1)^2}\right)dx\\[6pt]&=3\ln\lvert x-1\rvert-\frac{4}{x-1}+C\end{aligned}
+\]
+\end{exemple}
+
+\begin{nota}{I si el denominador no té arrels reals?}
+Si el denominador de grau $2$ no té arrels reals, com $x^2+1$ o $x^2+2x+5$, no es pot factoritzar i la integral sol donar una arc tangent. Per exemple, $\displaystyle\int\frac{1}{1+x^2}\,dx=\arctan x+C$. Els casos generals queden fora d'aquest curs.
+\end{nota}
+
+\subsection{Un exemple complet}
+
+\begin{exemple}{\textbf{Exemple 6:} divisió i logaritme}
+Calcula $\displaystyle\int\frac{x^3}{x^2-1}\,dx$.
+
+\begin{itemize}
+\item El grau del numerador és més gran: dividim. $x^3=(x^2-1)\cdot x+x$, i per tant
+\end{itemize}
+
+\[
+\frac{x^3}{x^2-1}=x+\frac{x}{x^2-1}
+\]
+
+\begin{itemize}
+\item La fracció que queda és logarítmica (exemple 1):
+\end{itemize}
+
+\[
+\int\frac{x^3}{x^2-1}\,dx=\frac{x^2}{2}+\frac12\ln\left\lvert x^2-1\right\rvert+C
+\]
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 7:} una integral definida}
+Calcula $\displaystyle\int_2^3\frac{1}{x^2-1}\,dx$.
+
+Amb la primitiva de l'exemple 4:
+
+\[
+\begin{aligned}\int_2^3\frac{dx}{x^2-1}&=\left[\frac12\ln\left\lvert\frac{x-1}{x+1}\right\rvert\right]_2^3\\[6pt]&=\frac12\left(\ln\frac12-\ln\frac13\right)=\frac12\ln\frac32\approx0{,}20\end{aligned}
+\]
+\end{exemple}
+
+\subsection{Taula resum}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{lY}
+\toprule
+\textbf{Cas} & \textbf{Què cal fer} \\
+\midrule
+numerador $=$ derivada del denominador & logaritme directament \\
+\rule[-2.2ex]{0pt}{6.4ex}grau de $P\geq$ grau de $Q$ & dividir: $\dfrac PQ=C+\dfrac RQ$ \\
+\rule[-2.2ex]{0pt}{6.4ex}denominador $x-a$ & $\displaystyle\int\dfrac{A}{x-a}\,dx=A\ln\lvert x-a\rvert$ \\
+\rule[-2.2ex]{0pt}{6.4ex}dues arrels reals diferents & $\dfrac{A}{x-a}+\dfrac{B}{x-b}$: dos logaritmes \\
+\rule[-2.2ex]{0pt}{6.4ex}una arrel doble & $\dfrac{A}{x-a}+\dfrac{B}{(x-a)^2}$: logaritme i potència \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Amb això acabem els mètodes d'integració del tema. A la nota històrica veurem com van anar sorgint aquestes idees, des dels grecs fins a l'actualitat.
+
+\section{Nota històrica}
+
+El problema de calcular àrees és molt més antic que el de calcular tangents. Ja els egipcis i els babilonis tenien regles per mesurar camps, però va ser a la Grècia clàssica on es va plantejar amb rigor com calcular l'àrea de figures corbes. \textbf{Eudox de Cnidos}, al segle IV aC, va idear el \textbf{mètode d'exhaustió}: inscriure dins de la figura polígons amb cada vegada més costats, que l'«exhaureixen» fins que la diferència és tan petita com es vulgui. És la mateixa idea que les sumes de Riemann, dos mil anys abans.
+
+Qui va portar el mètode més lluny va ser \textbf{Arquimedes de Siracusa}, al segle III aC. A \emph{La quadratura de la paràbola} va demostrar que l'àrea d'un segment de paràbola és $\dfrac43$ de l'àrea del triangle inscrit que té la mateixa base i el mateix vèrtex. Ho va fer omplint el segment amb triangles cada vegada més petits i sumant una sèrie geomètrica. També va calcular l'àrea del cercle, el volum de l'esfera i l'àrea de la seva superfície, un resultat del qual estava tan orgullós que va demanar que a la seva tomba hi gravessin una esfera inscrita en un cilindre.
+
+\begin{nota}{El palimpsest d'Arquimedes}
+Una de les obres d'Arquimedes, \emph{El mètode}, es va donar per perduda durant segles. El 1906 el filòleg danès \textbf{Johan Ludvig Heiberg} la va descobrir en un llibre de pregàries del segle XIII: un monjo havia raspat el pergamí d'una còpia de les obres d'Arquimedes per escriure-hi a sobre. Amb una lupa, Heiberg va poder llegir-ne una part. A principis del segle XXI, el manuscrit es va estudiar amb imatges multiespectrals i raigs X, que van fer visible gairebé tot el text esborrat. Hi apareix Arquimedes «pesant» figures, dividides en infinites làmines primes, per endevinar-ne l'àrea abans de demostrar-la amb rigor: una idea molt propera a la de la integral.
+\end{nota}
+
+Després dels grecs, el problema va quedar aturat fins al segle XVII. El 1635, \textbf{Bonaventura Cavalieri}, deixeble de Galileu, va publicar el seu mètode dels \textbf{indivisibles}: una superfície es pensa formada per infinits segments, i un volum, per infinites seccions planes. Poc després, \textbf{Pierre de Fermat} va calcular l'àrea sota les corbes $y=x^n$ dividint l'interval en trossos que formaven una progressió geomètrica, i va obtenir l'equivalent del nostre $\dfrac{x^{n+1}}{n+1}$. Però cada àrea era encara un problema nou, que calia resoldre amb enginy.
+
+El pas decisiu va ser adonar-se que calcular àrees i calcular tangents són \textbf{problemes inversos}. \textbf{Isaac Barrow}, professor de Cambridge, ho va entreveure en un argument geomètric publicat el 1670, i el seu alumne \textbf{Isaac Newton} en va fer el fonament del seu càlcul de fluxions: si coneixem com varia una magnitud, en podem recuperar la magnitud mateixa. Independentment, \textbf{Gottfried Wilhelm Leibniz} va arribar al mateix resultat i, sobretot, li va donar una notació que ho feia gairebé automàtic: el símbol $\int$, una \emph{S} allargada de \emph{summa}, i el diferencial $dx$. Les fórmules que hem fet servir per al canvi de variable, en què $dx$ i $du$ es manipulen com fraccions, són herència directa de Leibniz.
+
+\begin{nota}{El naixement del símbol}
+El 29 d'octubre de 1675, en uns apunts de treball, Leibniz va escriure que seria útil fer servir el signe $\int$ en lloc de la paraula \emph{omnia} («tots»), amb què Cavalieri i els seus contemporanis indicaven la suma de tots els indivisibles. Dues setmanes després hi va afegir el $dx$. El símbol es va publicar per primera vegada el 1686 i és el que encara fem servir avui.
+\end{nota}
+
+Durant el segle XVIII, el càlcul integral es va fer servir amb èxit enorme en mecànica, astronomia i enginyeria, de la mà de \textbf{Leonhard Euler} i la família \textbf{Bernoulli}, tot i que encara no hi havia una definició precisa d'integral. Va ser \textbf{Augustin-Louis Cauchy}, el 1823, qui la va definir com el límit d'una suma, i \textbf{Bernhard Riemann}, el 1854, qui va donar la definició amb sumes de rectangles que hem vist en aquest tema i que porta el seu nom. A principis del segle XX, \textbf{Henri Lebesgue} va construir una teoria de la integral encara més general, que és la que fan servir avui els matemàtics.
+
+No totes les integrals es poden calcular amb una primitiva. Ja hem vist que $e^{-x^2}$ no té cap primitiva que es pugui escriure amb funcions elementals, i tanmateix és la funció que defineix la \textbf{campana de Gauss}, la base de l'estadística. Per a aquestes integrals es fan servir \textbf{mètodes numèrics}: sumes de Riemann amb milions de rectangles, o variants més precises, calculades per ordinador. Avui la integral és a tot arreu: en les imatges mèdiques de tomografia, que reconstrueixen l'interior del cos a partir d'integrals de la densitat al llarg de milers de línies, o en els models que prediuen l'evolució del clima. La idea d'Eudox i Arquimedes, sumar trossos infinitament petits, continua sent una de les eines més potents de la ciència.
