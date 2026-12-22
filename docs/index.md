@@ -9,6 +9,7 @@ Aquest lloc recull, tema per tema, el contingut treballat a classe, amb explicac
 - [Límits i continuïtat](limits-continuitat/index.md) — repàs de funcions, concepte i càlcul de límits, indeterminacions, asímptotes, continuïtat i teorema de Bolzano.
 - [Derivades i aplicacions](derivades/index.md) — concepte de derivada i derivabilitat, càlcul de derivades, recta tangent, monotonia, extrems, curvatura, estudi de funcions, optimització i regla de L'Hôpital.
 - [Primitives i integrals](integrals/index.md) — primitives immediates i quasi immediates, canvi de variable, integral definida, teorema fonamental del càlcul i regla de Barrow, càlcul d'àrees, treball d'una força, integració per parts i integrals racionals.
+- [Matrius i determinants](matrius-determinants/index.md) — tipus de matrius, operacions, potències, determinants i les seves propietats, matriu inversa, equacions matricials i rang d'una matriu.
 
 Els altres temes s'aniran publicant a mesura que estiguin enllestits.
 

@@ -1,0 +1,27 @@
+\begin{tikzpicture}[x=1.15cm, y=0.95cm,
+    elem/.style={font=\small, inner sep=1pt},
+    sump/.style={blau, very thick, line join=round, opacity=0.85},
+    resp/.style={vermell, very thick, line join=round, opacity=0.85}]
+  % Productes amb signe +
+  \begin{scope}
+    \foreach \i in {1,2,3} \foreach \j in {1,2,3}
+      \fill[gray!70] (\j,-\i) circle (2.2pt);
+    \draw[sump] (1,-1) -- (3,-3);
+    \draw[sump] (2,-1) -- (3,-2) -- (1,-3) -- cycle;
+    \draw[sump, dashed] (3,-1) -- (1,-2) -- (2,-3) -- cycle;
+    \draw[thick] (0.55,-0.6) -- (0.55,-3.4);
+    \draw[thick] (3.45,-0.6) -- (3.45,-3.4);
+    \node[blau, font=\large\bfseries] at (2,-4) {$+$};
+  \end{scope}
+  % Productes amb signe -
+  \begin{scope}[xshift=4.6cm]
+    \foreach \i in {1,2,3} \foreach \j in {1,2,3}
+      \fill[gray!70] (\j,-\i) circle (2.2pt);
+    \draw[resp] (3,-1) -- (1,-3);
+    \draw[resp] (1,-1) -- (2,-3) -- (3,-2) -- cycle;
+    \draw[resp, dashed] (2,-1) -- (1,-2) -- (3,-3) -- cycle;
+    \draw[thick] (0.55,-0.6) -- (0.55,-3.4);
+    \draw[thick] (3.45,-0.6) -- (3.45,-3.4);
+    \node[vermell, font=\large\bfseries] at (2,-4) {$-$};
+  \end{scope}
+\end{tikzpicture}
