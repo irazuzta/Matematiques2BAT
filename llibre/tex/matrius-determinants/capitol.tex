@@ -1,0 +1,1407 @@
+% Contingut generat per llibre/llibre.py a partir de docs/matrius-determinants/.
+% No l'editis a mà: torna'l a generar.
+
+\chapter{Matrius i determinants}
+
+Una \textbf{matriu} és una taula de nombres que es tracta com un sol objecte: es pot sumar, multiplicar per un nombre i multiplicar per una altra matriu. Amb aquesta idea tan senzilla es poden organitzar i transformar grans quantitats de dades: les matrius són el llenguatge dels sistemes d'equacions lineals, dels gràfics per ordinador, de l'economia o de la intel·ligència artificial. Associat a cada matriu quadrada hi ha un nombre, el \textbf{determinant}, que en resumeix una propietat clau: si la matriu es pot «desfer» o no.
+
+En aquest tema definirem les matrius i els seus \textbf{tipus}, i aprendrem a fer-hi \textbf{operacions}, amb especial atenció al \textbf{producte}, que no és commutatiu. Calcularem \textbf{potències} de matrius i \textbf{determinants} d'ordre $2$ i $3$, i n'estudiarem les propietats. Amb els determinants decidirem quan una matriu té \textbf{inversa} i la calcularem, cosa que ens permetrà resoldre \textbf{equacions matricials}. Acabarem amb el \textbf{rang} d'una matriu, la clau per discutir sistemes d'equacions, i, com a apartat extra, amb el càlcul de \textbf{determinants d'ordre $n$}.
+
+\section{Matrius}
+
+Moltes dades s'organitzen de manera natural en files i columnes: les notes d'un grup d'alumnes en diverses matèries, els horaris d'un tren o les vendes de diversos productes en diverses botigues. Les \textbf{matrius} són la manera matemàtica de treballar amb aquestes taules com si fossin un sol objecte. Van néixer com una eina per resoldre sistemes d'equacions lineals, però avui són el llenguatge de camps molt diversos: els gràfics per ordinador (girar un objecte en 3D és multiplicar per una matriu), l'economia, la física o la intel·ligència artificial.
+
+\subsection{Definició i notació}
+
+Imaginem una empresa que té dues botigues i ven tres productes: samarretes, pantalons i jaquetes. Les unitats venudes en un dia es poden recollir en una taula:
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ & \textbf{Samarretes} & \textbf{Pantalons} & \textbf{Jaquetes} \\
+\midrule
+Botiga 1 & $10$ & $5$ & $2$ \\
+Botiga 2 & $8$ & $6$ & $4$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Si traiem els rètols i ens quedem amb els nombres, obtenim una matriu:
+
+\[
+V=\begin{pmatrix}10&5&2\\8&6&4\end{pmatrix}
+\]
+
+\begin{definicio}{Definició: matriu}
+Una \textbf{matriu} de dimensió $m\times n$ és una disposició rectangular de nombres reals en $m$ \textbf{files} i $n$ \textbf{columnes}, tancada entre parèntesis:
+
+\[
+A=\begin{pmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\a_{21}&a_{22}&\cdots&a_{2n}\\\vdots&\vdots&\ddots&\vdots\\a_{m1}&a_{m2}&\cdots&a_{mn}\end{pmatrix}
+\]
+
+Les matrius es designen amb lletres majúscules ($A$, $B$, $C$…) i els seus \textbf{elements} amb la mateixa lletra en minúscula i dos subíndexs: $a_{ij}$ és l'element de la \textbf{fila} $i$ i la \textbf{columna} $j$. De manera abreujada, escrivim $A=\left(a_{ij}\right)$.
+\end{definicio}
+
+\begin{nota}{Notació: dimensió}
+La \textbf{dimensió} d'una matriu és el nombre de files per el nombre de columnes, $m\times n$, sempre en aquest ordre. El conjunt de totes les matrius reals de dimensió $m\times n$ es designa per $\mathcal{M}_{m\times n}$.
+\end{nota}
+
+\begin{exemple}{\textbf{Exemple 1:} dimensió i elements}
+Considerem la matriu
+
+\[
+A=\begin{pmatrix}2&0&-1\\5&\pi&8\end{pmatrix}
+\]
+
+\begin{itemize}
+\item Té $2$ files i $3$ columnes: és de dimensió $2\times3$.
+\item $a_{11}=2$, $a_{13}=-1$ i $a_{22}=\pi$.
+\item L'element $a_{31}$ no existeix: la matriu no té tercera fila.
+\end{itemize}
+
+A la matriu de vendes $V$, l'element $v_{23}=4$ vol dir que la botiga 2 ha venut $4$ jaquetes.
+\end{exemple}
+
+\begin{compte}{Compte: primer la fila, després la columna}
+Tant a la dimensió com als subíndexs, el primer nombre és sempre la \textbf{fila} (horitzontal) i el segon, la \textbf{columna} (vertical). Una matriu $2\times3$ i una de $3\times2$ són diferents.
+\end{compte}
+
+Quan dues matrius representen la mateixa informació, han de tenir la mateixa forma i els mateixos nombres a cada lloc.
+
+\begin{definicio}{Definició: igualtat de matrius}
+Dues matrius $A$ i $B$ són \textbf{iguals} si tenen la mateixa dimensió i els elements que ocupen la mateixa posició (els elements \textbf{homòlegs}) són iguals: $a_{ij}=b_{ij}$ per a tots els valors d'$i$ i de $j$.
+\end{definicio}
+
+Una igualtat entre matrius equival, doncs, a tantes igualtats entre nombres com elements tenen.
+
+\begin{exemple}{\textbf{Exemple 2:} incògnites en una igualtat}
+Troba $x$ i $y$ perquè es compleixi
+
+\[
+\begin{pmatrix}x&2y\\3&x-y\end{pmatrix}=\begin{pmatrix}4&6\\3&1\end{pmatrix}
+\]
+
+\begin{itemize}
+\item Igualem els elements homòlegs: $x=4$, $2y=6$ i $x-y=1$.
+\item De les dues primeres, $x=4$ i $y=3$. La tercera també es compleix: $4-3=1$.
+\end{itemize}
+
+\textbf{Solució:} $x=4$, $y=3$. Si la tercera igualtat hagués fallat, no hi hauria cap solució.
+\end{exemple}
+
+\subsection{Tipus de matrius}
+
+Segons la seva forma o els valors que contenen, algunes matrius reben un nom propi. Els farem servir constantment a la resta del tema.
+
+\subsubsection{Segons la forma}
+
+\begin{definicio}{Definició: matriu fila, matriu columna i matriu quadrada}
+\begin{itemize}
+\item Una \textbf{matriu fila} té una sola fila (dimensió $1\times n$), i una \textbf{matriu columna} té una sola columna (dimensió $m\times1$). També s'anomenen \textbf{vector fila} i \textbf{vector columna}.
+\item Una \textbf{matriu quadrada} té el mateix nombre de files que de columnes. Si és de dimensió $n\times n$, diem que és d'\textbf{ordre} $n$.
+\item La \textbf{matriu nul·la} té tots els elements iguals a zero. Es designa per $O$ (o $O_{m\times n}$ si cal indicar-ne la dimensió).
+\end{itemize}
+\end{definicio}
+
+\begin{exemple}{\textbf{Exemple 3:} fila, columna, quadrada i nul·la}
+\[
+\begin{gathered}\begin{pmatrix}2&-3&5\end{pmatrix}\quad\begin{pmatrix}4\\0\\-1\end{pmatrix}\quad\begin{pmatrix}1&-2\\4&5\end{pmatrix}\quad\begin{pmatrix}0&0&0\\0&0&0\end{pmatrix}\end{gathered}
+\]
+
+Són, per ordre, una matriu fila $1\times3$, una matriu columna $3\times1$, una matriu quadrada d'ordre $2$ i la matriu nul·la $O_{2\times3}$.
+\end{exemple}
+
+\subsubsection{Matrius quadrades}
+
+En una matriu quadrada, els elements $a_{11},a_{22},\dots,a_{nn}$, que tenen igual el número de fila i el de columna, formen la \textbf{diagonal principal}. L'altra diagonal, de dalt a la dreta a baix a l'esquerra, és la \textbf{diagonal secundària}. Molts tipus de matrius quadrades es defineixen segons què hi ha a banda i banda de la diagonal principal.
+
+\begin{definicio}{Definició: matrius triangulars, diagonal i identitat}
+Sigui $A$ una matriu quadrada.
+
+\begin{itemize}
+\item $A$ és \textbf{triangular superior} si tots els elements per sota de la diagonal principal són zero ($a_{ij}=0$ si $i>j$).
+\item $A$ és \textbf{triangular inferior} si tots els elements per sobre de la diagonal principal són zero ($a_{ij}=0$ si $i<j$).
+\item $A$ és \textbf{diagonal} si tots els elements de fora de la diagonal principal són zero.
+\item La \textbf{matriu identitat} d'ordre $n$, $I_n$ (o simplement $I$), és la matriu diagonal amb tots els elements de la diagonal iguals a $1$.
+\end{itemize}
+\end{definicio}
+
+\begin{exemple}{\textbf{Exemple 4:} matrius quadrades especials}
+\[
+\begin{gathered}U=\begin{pmatrix}2&-1&5\\0&3&4\\0&0&-2\end{pmatrix}\qquad L=\begin{pmatrix}1&0&0\\4&5&0\\7&8&9\end{pmatrix}\\[6pt]D=\begin{pmatrix}3&0&0\\0&-1&0\\0&0&2\end{pmatrix}\qquad I_3=\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}\end{gathered}
+\]
+
+$U$ és triangular superior, $L$ és triangular inferior, $D$ és diagonal i $I_3$ és la identitat d'ordre $3$. Una matriu diagonal és alhora triangular superior i inferior.
+\end{exemple}
+
+\subsubsection{Transposada i simetria}
+
+\begin{definicio}{Definició: matriu transposada}
+La \textbf{transposada} d'una matriu $A$ de dimensió $m\times n$ és la matriu $A^t$, de dimensió $n\times m$, que s'obté canviant les files per les columnes: la primera fila d'$A$ és la primera columna d'$A^t$, i així successivament. És a dir, l'element $(i,j)$ d'$A^t$ és $a_{ji}$.
+\end{definicio}
+
+\begin{exemple}{\textbf{Exemple 5:} transposar una matriu}
+\[
+A=\begin{pmatrix}1&2\\3&4\\5&6\end{pmatrix}\ \Rightarrow\ A^t=\begin{pmatrix}1&3&5\\2&4&6\end{pmatrix}
+\]
+
+$A$ és de dimensió $3\times2$ i $A^t$, de dimensió $2\times3$. Si tornem a transposar, recuperem la matriu inicial: $\left(A^t\right)^t=A$.
+\end{exemple}
+
+Quan una matriu quadrada és «simètrica» respecte de la diagonal principal, transposar-la no la canvia.
+
+\begin{definicio}{Definició: matriu simètrica i antisimètrica}
+Sigui $A$ una matriu quadrada.
+
+\begin{itemize}
+\item $A$ és \textbf{simètrica} si $A^t=A$, és a dir, si $a_{ij}=a_{ji}$: els elements situats simètricament respecte de la diagonal principal són iguals.
+\item $A$ és \textbf{antisimètrica} si $A^t=-A$, és a dir, si $a_{ij}=-a_{ji}$. En particular, $a_{ii}=-a_{ii}$, i per tant la diagonal principal és de zeros.
+\end{itemize}
+\end{definicio}
+
+\begin{exemple}{\textbf{Exemple 6:} simètrica i antisimètrica}
+\[
+S=\begin{pmatrix}1&5&0\\5&2&3\\0&3&4\end{pmatrix}\qquad T=\begin{pmatrix}0&2&-1\\-2&0&4\\1&-4&0\end{pmatrix}
+\]
+
+$S$ és simètrica: $s_{12}=s_{21}=5$, $s_{13}=s_{31}=0$ i $s_{23}=s_{32}=3$. $T$ és antisimètrica: té la diagonal de zeros i cada element és l'oposat del seu simètric, per exemple $t_{12}=2$ i $t_{21}=-2$.
+\end{exemple}
+
+\begin{nota}{Simetria només en matrius quadrades}
+Una matriu de dimensió $m\times n$ amb $m\neq n$ no pot ser simètrica: la seva transposada és de dimensió $n\times m$, i dues matrius de dimensions diferents no poden ser iguals.
+\end{nota}
+
+\subsection{Taula resum}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Tipus} & \textbf{Condició} \\
+\midrule
+Fila / columna & una sola fila / una sola columna \\
+Quadrada d'ordre $n$ & $n$ files i $n$ columnes \\
+Nul·la $O$ & tots els elements són $0$ \\
+Triangular superior & zeros per sota de la diagonal \\
+Triangular inferior & zeros per sobre de la diagonal \\
+Diagonal & zeros fora de la diagonal \\
+Identitat $I_n$ & diagonal amb uns a la diagonal \\
+Simètrica & $A^t=A$ \\
+Antisimètrica & $A^t=-A$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A l'apartat següent veurem com es fan operacions amb matrius: sumar-les, multiplicar-les per un nombre i, sobretot, multiplicar-les entre si.
+
+\section{Operacions amb matrius}
+
+A l'apartat anterior hem vist que una matriu és una taula de nombres. Ara aprendrem a operar-hi. La suma i el producte per un nombre es fan element a element, com era d'esperar. El producte de dues matrius, en canvi, es fa d'una manera menys evident, que respon a una necessitat pràctica: combinar quantitats amb preus, o aplicar una transformació darrere d'una altra. És l'operació més important del tema.
+
+\subsection{Suma i resta de matrius}
+
+Si l'endemà les dues botigues de l'apartat anterior venen $W$ unitats, el total dels dos dies s'obté sumant les vendes de cada botiga i cada producte: posició a posició.
+
+\begin{definicio}{Definició: suma i resta}
+Siguin $A=\left(a_{ij}\right)$ i $B=\left(b_{ij}\right)$ dues matrius de la \textbf{mateixa dimensió} $m\times n$. La seva \textbf{suma} és la matriu $A+B$, també de dimensió $m\times n$, que s'obté sumant els elements homòlegs:
+
+\[
+A+B=\left(a_{ij}+b_{ij}\right)
+\]
+
+De la mateixa manera, la \textbf{resta} és $A-B=\left(a_{ij}-b_{ij}\right)$.
+\end{definicio}
+
+Dues matrius de dimensions diferents no es poden sumar ni restar.
+
+\begin{exemple}{\textbf{Exemple 1:} suma de dues matrius}
+\[
+\begin{aligned}&\begin{pmatrix}2&-1\\3&0\end{pmatrix}+\begin{pmatrix}5&4\\-1&2\end{pmatrix}\\[6pt]&\quad=\begin{pmatrix}2+5&-1+4\\3+(-1)&0+2\end{pmatrix}=\begin{pmatrix}7&3\\2&2\end{pmatrix}\end{aligned}
+\]
+\end{exemple}
+
+Com que es fa element a element, la suma de matrius hereta les propietats de la suma de nombres.
+
+\begin{propietat}{Propietat: propietats de la suma}
+Per a matrius $A$, $B$ i $C$ de la mateixa dimensió:
+
+\begin{itemize}
+\item \textbf{Commutativa:} $A+B=B+A$.
+\item \textbf{Associativa:} $(A+B)+C=A+(B+C)$.
+\item \textbf{Element neutre:} la matriu nul·la compleix $A+O=A$.
+\item \textbf{Element oposat:} la matriu $-A=\left(-a_{ij}\right)$ compleix $A+(-A)=O$.
+\end{itemize}
+\end{propietat}
+
+\subsection{Producte per un nombre}
+
+Si una botiga ven exactament el triple que un altre dia, totes les quantitats de la taula es multipliquen per $3$.
+
+\begin{definicio}{Definició: producte per un nombre}
+El producte d'un nombre real $k$ per una matriu $A=\left(a_{ij}\right)$ és la matriu $k\cdot A$, de la mateixa dimensió, que s'obté multiplicant cada element d'$A$ per $k$:
+
+\[
+k\cdot A=\left(k\cdot a_{ij}\right)
+\]
+\end{definicio}
+
+En aquest context, el nombre $k$ s'anomena \textbf{escalar}.
+
+\begin{exemple}{\textbf{Exemple 2:} una combinació de matrius}
+Siguin $A=\begin{pmatrix}1&-2\\0&5\end{pmatrix}$ i $B=\begin{pmatrix}3&0\\-1&2\end{pmatrix}$. Calcula $2A-3B$.
+
+\[
+\begin{aligned}2A-3B&=\begin{pmatrix}2&-4\\0&10\end{pmatrix}-\begin{pmatrix}9&0\\-3&6\end{pmatrix}\\[6pt]&=\begin{pmatrix}-7&-4\\3&4\end{pmatrix}\end{aligned}
+\]
+\end{exemple}
+
+\begin{propietat}{Propietat: propietats del producte per un nombre}
+Per a nombres reals $k$, $h$ i matrius $A$, $B$ de la mateixa dimensió:
+
+\begin{itemize}
+\item $k\cdot(A+B)=k\cdot A+k\cdot B$ i $(k+h)\cdot A=k\cdot A+h\cdot A$.
+\item $k\cdot(h\cdot A)=(k\cdot h)\cdot A$.
+\item $1\cdot A=A$.
+\end{itemize}
+\end{propietat}
+
+Amb aquestes propietats, una igualtat com $2X+A=B$ es resol igual que una equació de primer grau: $X=\dfrac12(B-A)$.
+
+\subsection{Producte de matrius}
+
+Tornem a la matriu de vendes $V$ i suposem que una samarreta val $15$ €, uns pantalons $30$ € i una jaqueta $60$ €. Quant ha ingressat cada botiga? La botiga 1 ha ingressat
+
+\[
+10\cdot15+5\cdot30+2\cdot60=420\ \text{€}
+\]
+
+Hem multiplicat \textbf{la fila} de la botiga per \textbf{la columna} de preus, element a element, i hem sumat els resultats. Aquesta és exactament la regla del producte de matrius.
+
+\begin{definicio}{Definició: producte de matrius}
+Siguin $A$ una matriu de dimensió $m\times n$ i $B$ una matriu de dimensió $n\times p$. El \textbf{producte} $A\cdot B$ és la matriu $C$ de dimensió $m\times p$ en què l'element $c_{ij}$ s'obté multiplicant la \textbf{fila $i$} d'$A$ per la \textbf{columna $j$} de $B$:
+
+\[
+c_{ij}=a_{i1}b_{1j}+a_{i2}b_{2j}+\dots+a_{in}b_{nj}
+\]
+\end{definicio}
+
+Perquè es pugui fer el producte, cada fila d'$A$ ha de tenir tants elements com cada columna de $B$: el \textbf{nombre de columnes d'$A$\textbf{ ha de coincidir amb el }nombre de files de $B$}. Una manera de recordar-ho és escriure les dimensions una al costat de l'altra:
+
+\[
+\underset{m\times \boxed{n}}{A}\ \cdot\ \underset{\boxed{n}\times p}{B}\ =\ \underset{m\times p}{C}
+\]
+
+Els dos nombres del mig han de ser iguals, i els dels extrems donen la dimensió del resultat.
+
+\begin{exemple}{\textbf{Exemple 3:} els ingressos de les botigues}
+Amb la matriu de vendes $V$ ($2\times3$) i la matriu columna de preus $P$ ($3\times1$), el producte és una matriu $2\times1$:
+
+\[
+\begin{aligned}V\cdot P&=\begin{pmatrix}10&5&2\\8&6&4\end{pmatrix}\begin{pmatrix}15\\30\\60\end{pmatrix}\\[6pt]&=\begin{pmatrix}150+150+120\\120+180+240\end{pmatrix}=\begin{pmatrix}420\\540\end{pmatrix}\end{aligned}
+\]
+
+La botiga 1 ha ingressat $420$ € i la botiga 2, $540$ €.
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 4:} producte d'una $2\times2$ per una $2\times3$}
+Siguin $A=\begin{pmatrix}1&2\\0&3\end{pmatrix}$ i $B=\begin{pmatrix}4&1&1\\-2&0&5\end{pmatrix}$. El producte $A\cdot B$ existeix ($2\times\boxed2$ per $\boxed2\times3$) i és de dimensió $2\times3$:
+
+\begin{itemize}
+\item Fila 1 d'$A$ per cada columna de $B$: $\ 1\cdot4+2\cdot(-2)=0$, $\ 1\cdot1+2\cdot0=1$, $\ 1\cdot1+2\cdot5=11$.
+\item Fila 2 d'$A$ per cada columna de $B$: $\ 0\cdot4+3\cdot(-2)=-6$, $\ 0\cdot1+3\cdot0=0$, $\ 0\cdot1+3\cdot5=15$.
+\end{itemize}
+
+\[
+A\cdot B=\begin{pmatrix}0&1&11\\-6&0&15\end{pmatrix}
+\]
+
+En canvi, $B\cdot A$ no existeix: $B$ té $3$ columnes i $A$ només té $2$ files.
+\end{exemple}
+
+\subsubsection{El producte no és commutatiu}
+
+L'exemple anterior mostra que pot passar que $A\cdot B$ existeixi i $B\cdot A$ no. Però, fins i tot quan existeixen tots dos productes, en general no coincideixen.
+
+\begin{exemple}{\textbf{Exemple 5:} dues matrius que no commuten}
+Siguin $A=\begin{pmatrix}1&2\\0&1\end{pmatrix}$ i $B=\begin{pmatrix}3&0\\1&1\end{pmatrix}$. Totes dues són quadrades d'ordre $2$ i es poden multiplicar en tots dos ordres:
+
+\[
+A\cdot B=\begin{pmatrix}5&2\\1&1\end{pmatrix}\qquad B\cdot A=\begin{pmatrix}3&6\\1&3\end{pmatrix}
+\]
+
+\textbf{$A\cdot B\neq B\cdot A$.}
+\end{exemple}
+
+Quan $A\cdot B=B\cdot A$, diem que les matrius $A$ i $B$ \textbf{commuten}. La matriu identitat commuta amb totes les matrius quadrades del seu ordre: $A\cdot I=I\cdot A=A$. Fa el mateix paper que el nombre $1$ en el producte de nombres.
+
+\begin{propietat}{Propietat: propietats del producte}
+Sempre que les dimensions permetin fer les operacions:
+
+\begin{itemize}
+\item \textbf{Associativa:} $(A\cdot B)\cdot C=A\cdot(B\cdot C)$.
+\item \textbf{Distributiva:} $A\cdot(B+C)=A\cdot B+A\cdot C$ i $(B+C)\cdot A=B\cdot A+C\cdot A$.
+\item \textbf{Element neutre:} si $A$ és de dimensió $m\times n$, $I_m\cdot A=A\cdot I_n=A$.
+\item \textbf{Transposada d'un producte:} $(A\cdot B)^t=B^t\cdot A^t$ (l'ordre s'inverteix).
+\item \textbf{No commutativa:} en general, $A\cdot B\neq B\cdot A$.
+\end{itemize}
+\end{propietat}
+
+La manca de commutativitat té conseqüències que cal tenir molt presents en fer càlculs.
+
+\begin{compte}{Compte: les identitats notables canvien}
+Desenvolupem el quadrat d'una suma amb la propietat distributiva:
+
+\[
+\begin{aligned}(A+B)^2&=(A+B)(A+B)\\[3pt]&=A^2+AB+BA+B^2\end{aligned}
+\]
+
+Com que en general $AB\neq BA$, \textbf{no} podem agrupar $AB+BA$ en $2AB$. La identitat $(A+B)^2=A^2+2AB+B^2$ només és certa si $A$ i $B$ commuten. El mateix passa amb $(A+B)(A-B)$, que en general no és $A^2-B^2$.
+\end{compte}
+
+Una altra diferència amb els nombres: si el producte de dos nombres és zero, un dels dos ha de ser zero. Amb matrius no és així.
+
+\begin{exemple}{\textbf{Exemple 6:} un producte nul amb factors no nuls}
+\[
+\begin{aligned}\begin{pmatrix}1&1\\1&1\end{pmatrix}\begin{pmatrix}1&-1\\-1&1\end{pmatrix}&=\begin{pmatrix}1-1&-1+1\\1-1&-1+1\end{pmatrix}\\[6pt]&=\begin{pmatrix}0&0\\0&0\end{pmatrix}\end{aligned}
+\]
+
+\textbf{Cap dels dos factors és la matriu nul·la, però el producte sí que ho és.} Per tant, d'$A\cdot B=O$ no podem deduir que $A=O$ o $B=O$.
+\end{exemple}
+
+\subsection{Taula resum}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{lYY}
+\toprule
+\textbf{Operació} & \textbf{Condició} & \textbf{Resultat} \\
+\midrule
+$A\pm B$ & mateixa dimensió & element a element \\
+$k\cdot A$ & cap & cada element per $k$ \\
+$A\cdot B$ & columnes d'$A$ $=$ files de $B$ & fila $i$ d'$A$ per columna $j$ de $B$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Si una matriu és quadrada, la podem multiplicar per ella mateixa tantes vegades com vulguem. A l'apartat següent estudiarem aquestes \textbf{potències} de matrius.
+
+\section{Potències de matrius}
+
+Amb els nombres, $a^n$ és el producte de $n$ factors iguals a $a$. Amb les matrius podem fer el mateix, però només si la matriu es pot multiplicar per ella mateixa: cal que tingui tantes columnes com files, és a dir, que sigui \textbf{quadrada}. En aquest apartat veurem com calcular potències de matrius i, sobretot, com trobar $A^n$ per a qualsevol $n$, o una potència molt gran com $A^{2027}$, sense haver de fer milers de productes.
+
+\subsection{Definició}
+
+\begin{definicio}{Definició: potència d'una matriu}
+Sigui $A$ una matriu quadrada i $n$ un nombre natural. La \textbf{potència} $n$-èsima d'$A$ és el producte
+
+\[
+A^n=\underbrace{A\cdot A\cdot\ldots\cdot A}_{n\ \text{factors}}
+\]
+
+Per conveni, $A^1=A$ i $A^0=I$.
+\end{definicio}
+
+Com que el producte és associatiu, les potències es poden calcular aprofitant les anteriors: $A^3=A^2\cdot A$, $A^4=A^3\cdot A$ o també $A^4=A^2\cdot A^2$. A més, es compleixen les regles $A^p\cdot A^q=A^{p+q}$ i $\left(A^p\right)^q=A^{pq}$.
+
+\begin{compte}{Compte: la potència d'un producte}
+Amb nombres, $(ab)^2=a^2b^2$. Amb matrius, $(AB)^2=ABAB$, que en general \textbf{no} és $A^2B^2=AABB$, perquè no podem canviar l'ordre de $B$ i $A$ al mig. Tampoc s'eleva element a element: $A^2$ no és la matriu dels quadrats dels elements.
+\end{compte}
+
+\subsection{Potència n-èsima per inducció}
+
+Hi ha matrius en què les potències successives segueixen un patró. Per trobar $A^n$, calculem les primeres potències, observem com canvien els elements i en deduïm una fórmula general.
+
+\begin{exemple}{\textbf{Exemple 1:} un patró en un element}
+Calcula $A^n$ si $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$.
+
+\[
+\begin{aligned}A^2&=\begin{pmatrix}1&1\\0&1\end{pmatrix}\begin{pmatrix}1&1\\0&1\end{pmatrix}=\begin{pmatrix}1&2\\0&1\end{pmatrix}\\[6pt]A^3&=A^2\cdot A=\begin{pmatrix}1&2\\0&1\end{pmatrix}\begin{pmatrix}1&1\\0&1\end{pmatrix}=\begin{pmatrix}1&3\\0&1\end{pmatrix}\end{aligned}
+\]
+
+Cada vegada que multipliquem per $A$, l'element de dalt a la dreta augmenta en $1$ i la resta no canvia. Per tant,
+
+\[
+A^n=\begin{pmatrix}1&n\\0&1\end{pmatrix}
+\]
+
+Per exemple, $A^{50}=\begin{pmatrix}1&50\\0&1\end{pmatrix}$.
+\end{exemple}
+
+\begin{nota}{Demostració (per inducció)}
+La fórmula és certa per a $n=1$. Suposem que és certa per a un cert $n$, és a dir, $A^n=\begin{pmatrix}1&n\\0&1\end{pmatrix}$. Aleshores
+
+\[
+\begin{aligned}A^{n+1}&=A^n\cdot A=\begin{pmatrix}1&n\\0&1\end{pmatrix}\begin{pmatrix}1&1\\0&1\end{pmatrix}\\[6pt]&=\begin{pmatrix}1&n+1\\0&1\end{pmatrix}\end{aligned}
+\]
+
+que és la fórmula per a $n+1$. Per tant, és certa per a tots els naturals.
+\end{nota}
+
+En els exercicis de Batxillerat n'hi ha prou de calcular les primeres potències i justificar el patró; la demostració per inducció completa la idea, però no se sol demanar.
+
+Les matrius diagonals són el cas més senzill: el producte de dues matrius diagonals és la matriu diagonal dels productes.
+
+\begin{exemple}{\textbf{Exemple 2:} potències d'una matriu diagonal}
+Si $D=\begin{pmatrix}2&0\\0&3\end{pmatrix}$:
+
+\[
+\begin{gathered}D^2=\begin{pmatrix}4&0\\0&9\end{pmatrix},\quad D^3=\begin{pmatrix}8&0\\0&27\end{pmatrix},\quad\dots\\[6pt]D^n=\begin{pmatrix}2^n&0\\0&3^n\end{pmatrix}\end{gathered}
+\]
+
+\textbf{Només en les matrius diagonals} les potències es calculen elevant cada element.
+\end{exemple}
+
+\subsection{Matrius cícliques}
+
+En algunes matrius, en calcular les potències, s'arriba a la identitat. A partir d'aquí, les potències es repeteixen.
+
+\begin{definicio}{Definició: matriu cíclica}
+Una matriu quadrada $A$ és \textbf{cíclica} de període $k$ si $k$ és el nombre natural més petit tal que $A^k=I$. Aleshores les potències d'$A$ es repeteixen cada $k$ passos: $A^{k+1}=A$, $A^{k+2}=A^2$…
+\end{definicio}
+
+Per calcular una potència molt gran, $A^N$, dividim $N$ entre el període $k$. Si el quocient és $q$ i el residu és $r$, aleshores $N=k\cdot q+r$ i
+
+\[
+A^N=\left(A^k\right)^q\cdot A^r=I^q\cdot A^r=A^r
+\]
+
+\begin{exemple}{\textbf{Exemple 3:} una potència molt gran}
+Calcula $B^{2027}$ si $B=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$.
+
+\begin{itemize}
+\item Calculem les primeres potències fins que arribem a la identitat:
+\end{itemize}
+
+\[
+\begin{aligned}B^2&=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\begin{pmatrix}0&-1\\1&0\end{pmatrix}=\begin{pmatrix}-1&0\\0&-1\end{pmatrix}=-I\\[6pt]B^4&=B^2\cdot B^2=(-I)(-I)=I\end{aligned}
+\]
+
+\begin{itemize}
+\item El període és $4$. Dividim: $2027=4\cdot506+3$.
+\item Per tant,
+\end{itemize}
+
+\[
+\begin{aligned}B^{2027}&=\left(B^4\right)^{506}\cdot B^3=B^3\\[3pt]&=B^2\cdot B=-B=\begin{pmatrix}0&1\\-1&0\end{pmatrix}\end{aligned}
+\]
+\end{exemple}
+
+La matriu $B$ d'aquest exemple, aplicada a un vector del pla, el gira $90^\circ$. Quatre girs de $90^\circ$ fan una volta completa: per això $B^4=I$.
+
+\subsection{Matrius idempotents i nilpotents}
+
+Hi ha dos casos més en què les potències són molt fàcils de calcular.
+
+\begin{definicio}{Definició: matriu idempotent i matriu nilpotent}
+Sigui $A$ una matriu quadrada.
+
+\begin{itemize}
+\item $A$ és \textbf{idempotent} si $A^2=A$. Aleshores $A^3=A^2\cdot A=A\cdot A=A$ i, en general, $A^n=A$ per a tot $n\geq1$.
+\item $A$ és \textbf{nilpotent} si alguna potència seva és la matriu nul·la. Si $k$ és el nombre natural més petit amb $A^k=O$, diem que $A$ és nilpotent d'\textbf{ordre} $k$, i aleshores $A^n=O$ per a tot $n\geq k$.
+\end{itemize}
+\end{definicio}
+
+\begin{exemple}{\textbf{Exemple 4:} una matriu idempotent}
+Comprova que $A=\begin{pmatrix}2&-1\\2&-1\end{pmatrix}$ és idempotent.
+
+\[
+\begin{aligned}A^2&=\begin{pmatrix}2&-1\\2&-1\end{pmatrix}\begin{pmatrix}2&-1\\2&-1\end{pmatrix}\\[6pt]&=\begin{pmatrix}4-2&-2+1\\4-2&-2+1\end{pmatrix}=\begin{pmatrix}2&-1\\2&-1\end{pmatrix}\end{aligned}
+\]
+
+\textbf{$A^2=A$}, i per tant $A^n=A$ per a tot $n\geq1$.
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 5:} una matriu nilpotent}
+Comprova que $N=\begin{pmatrix}0&1&2\\0&0&3\\0&0&0\end{pmatrix}$ és nilpotent i troba'n l'ordre.
+
+\[
+\begin{aligned}N^2&=\begin{pmatrix}0&1&2\\0&0&3\\0&0&0\end{pmatrix}\begin{pmatrix}0&1&2\\0&0&3\\0&0&0\end{pmatrix}=\begin{pmatrix}0&0&3\\0&0&0\\0&0&0\end{pmatrix}\\[6pt]N^3&=N^2\cdot N=\begin{pmatrix}0&0&3\\0&0&0\\0&0&0\end{pmatrix}\begin{pmatrix}0&1&2\\0&0&3\\0&0&0\end{pmatrix}=O\end{aligned}
+\]
+
+\textbf{$N$ és nilpotent d'ordre $3$}: $N^2\neq O$ però $N^3=O$. A cada potència, els elements no nuls «pugen» una diagonal fins que desapareixen.
+\end{exemple}
+
+\subsection{Taula resum}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{lY}
+\toprule
+\textbf{Cas} & Com és $A^n$ \\
+\midrule
+Patró en els elements & calcular $A^2$, $A^3$… i deduir la fórmula \\
+Diagonal & elevar cada element de la diagonal \\
+Cíclica ($A^k=I$) & $A^N=A^r$, amb $r$ el residu de $N$ entre $k$ \\
+Idempotent ($A^2=A$) & $A^n=A$ \\
+Nilpotent ($A^k=O$) & $A^n=O$ per a $n\geq k$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+A l'apartat següent associarem a cada matriu quadrada un nombre, el \textbf{determinant}, que ens dirà, entre altres coses, si la matriu té inversa.
+
+\section{Determinants}
+
+Si resolem el sistema general de dues equacions amb dues incògnites
+
+\[
+\left\{\begin{aligned}ax+by&=e\\cx+dy&=f\end{aligned}\right.
+\]
+
+per reducció, obtenim $x=\dfrac{ed-bf}{ad-bc}$ i $y=\dfrac{af-ec}{ad-bc}$. El nombre $ad-bc$, que només depèn dels coeficients, decideix si el sistema té solució única: cal que sigui diferent de zero. Aquest nombre és el \textbf{determinant} de la matriu de coeficients $\begin{pmatrix}a&b\\c&d\end{pmatrix}$. En aquest apartat el definirem per a matrius d'ordre $2$ i $3$, n'estudiarem les propietats i, a l'apartat següent, veurem que ens diu si una matriu té inversa.
+
+\subsection{Determinants d'ordre 2 i 3}
+
+\begin{nota}{Notació: determinant}
+El \textbf{determinant} és un nombre real associat a una matriu \textbf{quadrada} $A$. S'escriu $\lvert A\rvert$ o $\det(A)$, o bé posant els elements de la matriu entre dues barres verticals.
+\end{nota}
+
+\begin{definicio}{Definició: determinant d'ordre 2}
+El determinant d'una matriu d'ordre $2$ és el producte dels elements de la diagonal principal menys el producte dels de la diagonal secundària:
+
+\[
+\begin{vmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{vmatrix}=a_{11}a_{22}-a_{12}a_{21}
+\]
+\end{definicio}
+
+\begin{exemple}{\textbf{Exemple 1:} un determinant d'ordre 2}
+\[
+\begin{vmatrix}3&-1\\4&2\end{vmatrix}=3\cdot2-(-1)\cdot4=6+4=10
+\]
+\end{exemple}
+
+\begin{compte}{Compte: les barres no són un valor absolut}
+Un determinant pot ser negatiu: $\begin{vmatrix}1&2\\3&4\end{vmatrix}=4-6=-2$. En una matriu d'ordre $1$, $A=(a)$, el determinant és el mateix element: si $A=(-5)$, $\lvert A\rvert=-5$.
+\end{compte}
+
+Per a matrius d'ordre $3$, el determinant és una suma de sis productes de tres elements, un de cada fila i un de cada columna. Tres porten signe $+$ i tres porten signe $-$.
+
+\begin{definicio}{Definició: determinant d'ordre 3 (regla de Sarrus)}
+\[
+\begin{aligned}\begin{vmatrix}a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\\a_{31}&a_{32}&a_{33}\end{vmatrix}={}&a_{11}a_{22}a_{33}+a_{12}a_{23}a_{31}\\[3pt]&+a_{13}a_{21}a_{32}-a_{13}a_{22}a_{31}\\[3pt]&-a_{11}a_{23}a_{32}-a_{12}a_{21}a_{33}\end{aligned}
+\]
+\end{definicio}
+
+No cal memoritzar la fórmula: la \textbf{regla de Sarrus} la dona amb un esquema. Els productes amb signe $+$ són la diagonal principal i els dos «triangles» que tenen un costat paral·lel a aquesta diagonal. Els productes amb signe $-$ són la diagonal secundària i els dos triangles paral·lels a ella.
+
+\begin{center}
+\input{../../../figures/matrius-determinants/sarrus.tex}
+\end{center}
+
+\begin{exemple}{\textbf{Exemple 2:} la regla de Sarrus}
+Calcula el determinant de $M=\begin{pmatrix}1&2&0\\0&-1&3\\4&0&1\end{pmatrix}$.
+
+\begin{itemize}
+\item Productes amb signe $+$: $\ 1\cdot(-1)\cdot1+2\cdot3\cdot4+0\cdot0\cdot0=-1+24+0=23$.
+\item Productes amb signe $-$: $\ 0\cdot(-1)\cdot4+1\cdot3\cdot0+2\cdot0\cdot1=0$.
+\item $\lvert M\rvert=23-0=23$.
+\end{itemize}
+\end{exemple}
+
+\begin{nota}{Una altra manera de recordar Sarrus}
+També es pot copiar les dues primeres files sota la matriu. Aleshores els tres productes positius són les tres diagonals completes que baixen cap a la dreta, i els tres negatius, les tres que baixen cap a l'esquerra.
+\end{nota}
+
+Els determinants amb un paràmetre donen una equació.
+
+\begin{exemple}{\textbf{Exemple 3:} quan s'anul·la un determinant?}
+Troba els valors d'$a$ per als quals $\begin{vmatrix}a&1&0\\1&a&1\\0&1&a\end{vmatrix}=0$.
+
+\begin{itemize}
+\item Per Sarrus: positius $a^3+0+0$; negatius $0+a+a$. El determinant és $a^3-2a$.
+\item $a^3-2a=a\left(a^2-2\right)=0\ \Leftrightarrow\ a=0,\ a=\sqrt2,\ a=-\sqrt2$.
+\end{itemize}
+\end{exemple}
+
+\subsection{Propietats dels determinants}
+
+Les propietats següents permeten calcular alguns determinants sense desenvolupar-los i, sobretot, saber com canvia un determinant quan modifiquem la matriu. Totes es refereixen a \textbf{línies}, que poden ser files o columnes. Les enunciem per a matrius quadrades d'ordre $n$.
+
+\begin{propietat}{Propietat: propietats dels determinants}
+\begin{enumerate}
+\item \textbf{Transposada:} $\lvert A^t\rvert=\lvert A\rvert$. Per tant, tot el que es digui de les files val també per a les columnes.
+\item \textbf{Línia de zeros:} si una línia és tota de zeros, el determinant val $0$.
+\item \textbf{Intercanvi:} si s'intercanvien dues línies paral·leles, el determinant canvia de signe.
+\item \textbf{Línies iguals o proporcionals:} si dues línies paral·leles són iguals o proporcionals, el determinant val $0$.
+\item \textbf{Una línia per un nombre:} si es multiplica una línia per $k$, el determinant queda multiplicat per $k$.
+\item \textbf{Matriu per un nombre:} $\lvert k\cdot A\rvert=k^n\cdot\lvert A\rvert$, perquè es multipliquen les $n$ files per $k$.
+\item \textbf{Suma en una línia:} si una línia és la suma de dues, el determinant és la suma dels dos determinants que tenen, en aquella línia, cadascun dels sumands, i la resta igual.
+\item \textbf{Combinació lineal:} si a una línia se li suma un múltiple d'una altra (o una combinació de les altres), el determinant no varia. En particular, si una línia és combinació lineal de les altres, el determinant val $0$.
+\item \textbf{Producte:} $\lvert A\cdot B\rvert=\lvert A\rvert\cdot\lvert B\rvert$.
+\end{enumerate}
+\end{propietat}
+
+Per exemple, per les propietats 3, 4 i 5:
+
+\[
+\begin{gathered}\begin{vmatrix}3&4\\1&2\end{vmatrix}=-\begin{vmatrix}1&2\\3&4\end{vmatrix}=2\qquad\begin{vmatrix}1&3\\2&6\end{vmatrix}=0\\[6pt]\begin{vmatrix}5&10\\3&4\end{vmatrix}=5\begin{vmatrix}1&2\\3&4\end{vmatrix}=-10\end{gathered}
+\]
+
+\begin{compte}{Compte: $\lvert kA\rvert$ no és $k\lvert A\rvert$}
+Multiplicar \textbf{una} línia per $k$ multiplica el determinant per $k$, però multiplicar \textbf{la matriu} per $k$ multiplica totes les files: si $A$ és d'ordre $3$, $\lvert2A\rvert=2^3\lvert A\rvert=8\lvert A\rvert$. Tampoc hi ha una regla per a la suma: en general, $\lvert A+B\rvert\neq\lvert A\rvert+\lvert B\rvert$.
+\end{compte}
+
+\begin{exemple}{\textbf{Exemple 4:} aplicar les propietats}
+Sabent que $\begin{vmatrix}a&b&c\\d&e&f\\g&h&i\end{vmatrix}=5$, calcula $\begin{vmatrix}d&e&f\\a&b&c\\2g&2h&2i\end{vmatrix}$.
+
+\begin{itemize}
+\item S'han intercanviat les dues primeres files: el determinant canvia de signe i passa a valer $-5$.
+\item La tercera fila està multiplicada per $2$: el determinant queda multiplicat per $2$.
+\item \textbf{El determinant val $-5\cdot2=-10$.}
+\end{itemize}
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 5:} un determinant nul sense calcular}
+Justifica que $\begin{vmatrix}1&2&3\\4&5&6\\5&7&9\end{vmatrix}=0$.
+
+La tercera fila és la suma de les dues primeres: $(5,7,9)=(1,2,3)+(4,5,6)$. Per la propietat 8, \textbf{el determinant val $0$}. Ho podem comprovar amb Sarrus: $(45+60+84)-(75+42+72)=189-189=0$.
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 6:} determinants de matrius relacionades}
+$A$ és una matriu d'ordre $3$ amb $\lvert A\rvert=4$. Calcula $\lvert2A\rvert$ i $\lvert A\cdot A^t\rvert$.
+
+\begin{itemize}
+\item $\lvert2A\rvert=2^3\cdot\lvert A\rvert=8\cdot4=32$.
+\item $\lvert A\cdot A^t\rvert=\lvert A\rvert\cdot\lvert A^t\rvert=4\cdot4=16$.
+\end{itemize}
+\end{exemple}
+
+\subsection{Taula resum}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{lY}
+\toprule
+\textbf{Operació sobre la matriu} & \textbf{Efecte sobre el determinant} \\
+\midrule
+Transposar & no canvia \\
+Intercanviar dues línies & canvia de signe \\
+Multiplicar una línia per $k$ & queda multiplicat per $k$ \\
+Multiplicar la matriu d'ordre $n$ per $k$ & queda multiplicat per $k^n$ \\
+Sumar a una línia un múltiple d'una altra & no canvia \\
+Línia de zeros, o dues línies proporcionals & val $0$ \\
+Multiplicar dues matrius & es multipliquen els determinants \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+A l'apartat següent farem servir el determinant per decidir si una matriu té inversa i per calcular-la.
+
+\section{La matriu inversa}
+
+Amb els nombres reals, l'equació $3x=6$ es resol multiplicant els dos membres per l'invers de $3$: $x=3^{-1}\cdot6=2$. L'invers de $p$ és el nombre $p^{-1}=\dfrac1p$, que compleix $p\cdot p^{-1}=1$, i existeix per a tots els nombres excepte el $0$. Amb les matrius quadrades, la matriu identitat fa el paper del $1$: $A\cdot I=I\cdot A=A$. Ens preguntem, doncs, si per a una matriu $A$ hi ha una matriu que multiplicada per $A$ doni $I$. Veurem que de vegades sí i de vegades no, i que el determinant és qui ho decideix.
+
+\subsection{Definició i existència}
+
+\begin{definicio}{Definició: matriu inversa}
+Una matriu quadrada $A$ d'ordre $n$ és \textbf{invertible} (o \textbf{regular}) si existeix una matriu $A^{-1}$, també d'ordre $n$, tal que
+
+\[
+A\cdot A^{-1}=A^{-1}\cdot A=I_n
+\]
+
+La matriu $A^{-1}$ és la \textbf{inversa} d'$A$. Si $A$ no té inversa, diem que és \textbf{singular}.
+\end{definicio}
+
+Si una matriu té inversa, aquesta és única. Per comprovar que una matriu $B$ és la inversa d'$A$, n'hi ha prou de comprovar que $A\cdot B=I$: per a matrius quadrades, aleshores també es compleix $B\cdot A=I$.
+
+\begin{exemple}{\textbf{Exemple 1:} comprovar una inversa}
+Comprova que $B=\begin{pmatrix}3&-5\\-1&2\end{pmatrix}$ és la inversa d'$A=\begin{pmatrix}2&5\\1&3\end{pmatrix}$.
+
+\[
+A\cdot B=\begin{pmatrix}6-5&-10+10\\3-3&-5+6\end{pmatrix}=\begin{pmatrix}1&0\\0&1\end{pmatrix}=I
+\]
+
+\textbf{Per tant, $B=A^{-1}$.}
+\end{exemple}
+
+No totes les matrius no nul·les tenen inversa. Si $A\cdot A^{-1}=I$, per la propietat del determinant d'un producte, $\lvert A\rvert\cdot\lvert A^{-1}\rvert=\lvert I\rvert=1$, i això és impossible si $\lvert A\rvert=0$. El recíproc també és cert, i ho veurem en construir la inversa amb la fórmula dels adjunts.
+
+\begin{propietat}{Teorema: existència de la matriu inversa}
+Una matriu quadrada $A$ té inversa si i només si el seu determinant és diferent de zero:
+
+\[
+A\ \text{és invertible}\ \Leftrightarrow\ \lvert A\rvert\neq0
+\]
+
+A més, en aquest cas, $\lvert A^{-1}\rvert=\dfrac{1}{\lvert A\rvert}$.
+\end{propietat}
+
+\begin{exemple}{\textbf{Exemple 2:} inversa amb un paràmetre}
+Per a quins valors de $k$ és invertible la matriu $M=\begin{pmatrix}1&0&k\\0&1&0\\1&0&2\end{pmatrix}$?
+
+\begin{itemize}
+\item Per Sarrus: $\lvert M\rvert=(2+0+0)-(k+0+0)=2-k$.
+\item $\lvert M\rvert=0\ \Leftrightarrow\ k=2$.
+\end{itemize}
+
+\textbf{$M$ és invertible per a tot $k\neq2$}; per a $k=2$ és singular.
+\end{exemple}
+
+\subsection{Càlcul per un sistema d'equacions}
+
+La manera més directa de trobar la inversa és escriure-la amb incògnites i imposar la definició $A\cdot A^{-1}=I$.
+
+\begin{exemple}{\textbf{Exemple 3:} inversa per un sistema}
+Troba la inversa d'$A=\begin{pmatrix}1&2\\0&1\end{pmatrix}$.
+
+\begin{itemize}
+\item Escrivim $A^{-1}=\begin{pmatrix}x&y\\z&t\end{pmatrix}$ i imposem $A\cdot A^{-1}=I$:
+\end{itemize}
+
+\[
+\begin{pmatrix}1&2\\0&1\end{pmatrix}\begin{pmatrix}x&y\\z&t\end{pmatrix}=\begin{pmatrix}x+2z&y+2t\\z&t\end{pmatrix}=\begin{pmatrix}1&0\\0&1\end{pmatrix}
+\]
+
+\begin{itemize}
+\item Igualant elements: $z=0$, $t=1$, $x+2z=1$ i $y+2t=0$. Per tant, $x=1$ i $y=-2$.
+\end{itemize}
+
+\[
+A^{-1}=\begin{pmatrix}1&-2\\0&1\end{pmatrix}
+\]
+\end{exemple}
+
+Aquest mètode és còmode per a matrius d'ordre $2$, però per a una d'ordre $3$ caldria resoldre un sistema de $9$ equacions amb $9$ incògnites. Per a aquests casos fem servir un mètode més mecànic, basat en els determinants.
+
+\subsection{Càlcul per adjunts}
+
+\begin{definicio}{Definició: menor complementari i adjunt}
+Sigui $A$ una matriu quadrada.
+
+\begin{itemize}
+\item El \textbf{menor complementari} de l'element $a_{ij}$, $M_{ij}$, és el determinant de la matriu que queda en suprimir la fila $i$ i la columna $j$ d'$A$.
+\item L'\textbf{adjunt} de l'element $a_{ij}$ és el menor complementari amb un signe que depèn de la posició:
+\end{itemize}
+
+\[
+A_{ij}=(-1)^{i+j}\cdot M_{ij}
+\]
+
+\begin{itemize}
+\item La \textbf{matriu d'adjunts}, $\operatorname{Adj}(A)$, és la matriu que té a cada posició l'adjunt de l'element corresponent.
+\end{itemize}
+\end{definicio}
+
+El signe $(-1)^{i+j}$ és $+$ quan $i+j$ és parell i $-$ quan és senar. Forma un tauler d'escacs que comença amb $+$:
+
+\[
+\begin{pmatrix}+&-\\-&+\end{pmatrix}\qquad\begin{pmatrix}+&-&+\\-&+&-\\+&-&+\end{pmatrix}
+\]
+
+\begin{propietat}{Teorema: fórmula de la matriu inversa}
+Si $\lvert A\rvert\neq0$, la inversa d'$A$ és
+
+\[
+A^{-1}=\frac{1}{\lvert A\rvert}\cdot\left(\operatorname{Adj}(A)\right)^t
+\]
+
+És a dir: es calcula la matriu d'adjunts, es \textbf{transposa} i es divideix cada element pel determinant.
+\end{propietat}
+
+La fórmula mostra per què cal que el determinant sigui diferent de zero: si $\lvert A\rvert=0$, no podem dividir.
+
+\begin{nota}{Per què funciona la fórmula}
+L'element $(i,i)$ del producte $A\cdot\left(\operatorname{Adj}(A)\right)^t$ és $a_{i1}A_{i1}+a_{i2}A_{i2}+\dots+a_{in}A_{in}$: la suma dels elements de la fila $i$ multiplicats pels seus adjunts. Aquesta suma és el desenvolupament del determinant per la fila $i$ (ho veurem a l'apartat Determinants d'ordre n) i val $\lvert A\rvert$.
+
+L'element $(i,j)$ amb $i\neq j$ és $a_{i1}A_{j1}+\dots+a_{in}A_{jn}$: els elements de la fila $i$ multiplicats pels adjunts de la fila $j$. És el desenvolupament d'un determinant que té la fila $i$ repetida al lloc de la fila $j$; com que té dues files iguals, val $0$. Per tant,
+
+\[
+A\cdot\left(\operatorname{Adj}(A)\right)^t=\lvert A\rvert\cdot I
+\]
+
+i, dividint per $\lvert A\rvert$, obtenim la fórmula.
+\end{nota}
+
+\begin{exemple}{\textbf{Exemple 4:} inversa d'una matriu d'ordre 3}
+Calcula la inversa de $C=\begin{pmatrix}1&0&3\\2&1&0\\0&1&1\end{pmatrix}$.
+
+\textbf{1. Determinant.} Per Sarrus, $\lvert C\rvert=(1+0+6)-(0+0+0)=7\neq0$: la matriu és invertible.
+
+\textbf{2. Matriu d'adjunts.} Per a cada element, suprimim la seva fila i la seva columna, calculem el determinant d'ordre $2$ que queda i hi posem el signe del tauler:
+
+\begin{itemize}
+\item Fila 1: $C_{11}=+\begin{vmatrix}1&0\\1&1\end{vmatrix}=1$, $\ C_{12}=-\begin{vmatrix}2&0\\0&1\end{vmatrix}=-2$, $\ C_{13}=+\begin{vmatrix}2&1\\0&1\end{vmatrix}=2$.
+\item Fila 2: $C_{21}=-\begin{vmatrix}0&3\\1&1\end{vmatrix}=3$, $\ C_{22}=+\begin{vmatrix}1&3\\0&1\end{vmatrix}=1$, $\ C_{23}=-\begin{vmatrix}1&0\\0&1\end{vmatrix}=-1$.
+\item Fila 3: $C_{31}=+\begin{vmatrix}0&3\\1&0\end{vmatrix}=-3$, $\ C_{32}=-\begin{vmatrix}1&3\\2&0\end{vmatrix}=6$, $\ C_{33}=+\begin{vmatrix}1&0\\2&1\end{vmatrix}=1$.
+\end{itemize}
+
+\[
+\operatorname{Adj}(C)=\begin{pmatrix}1&-2&2\\3&1&-1\\-3&6&1\end{pmatrix}
+\]
+
+\textbf{3. Transposada.} Les files passen a ser columnes:
+
+\[
+\left(\operatorname{Adj}(C)\right)^t=\begin{pmatrix}1&3&-3\\-2&1&6\\2&-1&1\end{pmatrix}
+\]
+
+\textbf{4. Dividim pel determinant.}
+
+\[
+C^{-1}=\frac17\begin{pmatrix}1&3&-3\\-2&1&6\\2&-1&1\end{pmatrix}
+\]
+
+\textbf{Comprovació:} la primera fila de $C$ per la primera columna de la matriu és $1\cdot1+0\cdot(-2)+3\cdot2=7$, i dividit per $7$ dona $1$. Fent la resta de productes, s'obté $C\cdot C^{-1}=I$.
+\end{exemple}
+
+\begin{nota}{Deixa el factor fora}
+Quan el determinant no és $\pm1$, és més clar deixar la inversa com $\frac{1}{\lvert A\rvert}$ per una matriu d'enters, com a l'exemple anterior, que escriure-la amb fraccions a cada element. Els càlculs posteriors (com multiplicar-la per una altra matriu) també són més fàcils.
+\end{nota}
+
+\subsubsection{La fórmula ràpida per a matrius d'ordre 2}
+
+Si apliquem el mètode dels adjunts a una matriu d'ordre $2$, $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$, cada menor complementari és un sol element: $A_{11}=d$, $A_{12}=-c$, $A_{21}=-b$ i $A_{22}=a$. Transposant i dividint pel determinant:
+
+\begin{propietat}{Propietat: inversa d'una matriu d'ordre 2}
+Si $ad-bc\neq0$,
+
+\[
+\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}
+\]
+
+És a dir: s'intercanvien els elements de la diagonal principal, es canvia el signe dels de la diagonal secundària i es divideix pel determinant.
+\end{propietat}
+
+\begin{exemple}{\textbf{Exemple 5:} la fórmula ràpida}
+Calcula la inversa d'$A=\begin{pmatrix}4&3\\2&2\end{pmatrix}$.
+
+$\lvert A\rvert=8-6=2$, i per tant
+
+\[
+A^{-1}=\frac12\begin{pmatrix}2&-3\\-2&4\end{pmatrix}=\begin{pmatrix}1&-\frac32\\-1&2\end{pmatrix}
+\]
+\end{exemple}
+
+\subsection{Propietats de la inversa}
+
+\begin{propietat}{Propietat: propietats de la matriu inversa}
+Siguin $A$ i $B$ matrius invertibles del mateix ordre i $k\neq0$ un nombre real.
+
+\begin{enumerate}
+\item $\left(A^{-1}\right)^{-1}=A$.
+\item $(A\cdot B)^{-1}=B^{-1}\cdot A^{-1}$ (l'ordre s'inverteix).
+\item $\left(A^t\right)^{-1}=\left(A^{-1}\right)^t$.
+\item $(k\cdot A)^{-1}=\dfrac1k\cdot A^{-1}$.
+\item $\lvert A^{-1}\rvert=\dfrac{1}{\lvert A\rvert}$.
+\end{enumerate}
+\end{propietat}
+
+La propietat 2 es comprova directament: $(A\cdot B)\cdot\left(B^{-1}\cdot A^{-1}\right)=A\cdot\left(B\cdot B^{-1}\right)\cdot A^{-1}=A\cdot I\cdot A^{-1}=I$. És com posar-se i treure's els mitjons i les sabates: per desfer-ho, es treu primer el que s'ha posat últim.
+
+\begin{compte}{Compte: no hi ha inversa de la suma}
+En general, $(A+B)^{-1}\neq A^{-1}+B^{-1}$. Fins i tot pot passar que $A$ i $B$ siguin invertibles i $A+B$ no ho sigui: per exemple, $I+(-I)=O$.
+\end{compte}
+
+\begin{exemple}{\textbf{Exemple 6:} determinants i inverses}
+$A$ i $B$ són matrius d'ordre $3$ amb $\lvert A\rvert=5$ i $\lvert B\rvert=-2$. Calcula $\lvert A^{-1}\rvert$ i $\lvert(A\cdot B)^{-1}\rvert$.
+
+\begin{itemize}
+\item $\lvert A^{-1}\rvert=\dfrac{1}{\lvert A\rvert}=\dfrac15=0{,}2$.
+\item $\lvert(A\cdot B)^{-1}\rvert=\dfrac{1}{\lvert A\rvert\cdot\lvert B\rvert}=\dfrac{1}{5\cdot(-2)}=-\dfrac{1}{10}$.
+\end{itemize}
+
+No cal calcular cap inversa: n'hi ha prou amb les propietats.
+\end{exemple}
+
+\subsection{Taula resum}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Pas} & \textbf{Què es fa} \\
+\midrule
+1. Determinant & si $\lvert A\rvert=0$, no hi ha inversa \\
+2. Adjunts & $A_{ij}=(-1)^{i+j}M_{ij}$, amb el tauler de signes \\
+3. Transposar & $\left(\operatorname{Adj}(A)\right)^t$ \\
+\rule[-2.2ex]{0pt}{6.4ex}4. Dividir & $A^{-1}=\dfrac{1}{\lvert A\rvert}\left(\operatorname{Adj}(A)\right)^t$ \\
+Comprovar & $A\cdot A^{-1}=I$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Amb la matriu inversa podrem aïllar la incògnita en equacions en què la incògnita és una matriu. És el que farem a l'apartat següent.
+
+\section{Equacions matricials}
+
+Una \textbf{equació matricial} és una igualtat entre matrius en què la incògnita és una matriu, que normalment s'anomena $X$. Les resolem com les equacions de primer grau: aïllant la incògnita. Però hi ha dues diferències importants amb els nombres: no podem dividir per una matriu, sinó que multipliquem per la seva inversa, i com que el producte no és commutatiu, cal vigilar si multipliquem per l'esquerra o per la dreta. És un dels tipus d'exercici més habituals de les PAU.
+
+\subsection{Equacions del tipus AX = B i XA = B}
+
+Si $A$ és invertible, multipliquem els dos membres d'$AX=B$ \textbf{per l'esquerra} per $A^{-1}$:
+
+\[
+A^{-1}AX=A^{-1}B\ \Rightarrow\ IX=A^{-1}B\ \Rightarrow\ X=A^{-1}B
+\]
+
+Si l'equació és $XA=B$, la $A$ és a la dreta de la $X$, i per eliminar-la hem de multiplicar \textbf{per la dreta}:
+
+\[
+XAA^{-1}=BA^{-1}\ \Rightarrow\ X=BA^{-1}
+\]
+
+\begin{propietat}{Propietat: resolució d'AX = B i XA = B}
+Si $A$ és una matriu quadrada invertible:
+
+\[
+\begin{gathered}AX=B\ \Leftrightarrow\ X=A^{-1}B\\[6pt]XA=B\ \Leftrightarrow\ X=BA^{-1}\end{gathered}
+\]
+
+La inversa es col·loca \textbf{al mateix costat} on era $A$ respecte de la $X$.
+\end{propietat}
+
+\begin{compte}{Compte: no es pot «passar dividint»}
+Escriure $X=\dfrac BA$ no té sentit, i $A^{-1}B$ i $BA^{-1}$ són, en general, matrius diferents. A més, quan es multiplica un membre per una matriu, cal multiplicar l'altre membre \textbf{pel mateix costat}.
+\end{compte}
+
+\begin{exemple}{\textbf{Exemple 1:} una equació AX = B}
+Resol $AX=B$ amb $A=\begin{pmatrix}2&1\\3&2\end{pmatrix}$ i $B=\begin{pmatrix}1&0\\2&1\end{pmatrix}$.
+
+\begin{itemize}
+\item $\lvert A\rvert=4-3=1\neq0$, i per la fórmula de les matrius d'ordre $2$, $A^{-1}=\begin{pmatrix}2&-1\\-3&2\end{pmatrix}$.
+\item $X=A^{-1}B$:
+\end{itemize}
+
+\[
+X=\begin{pmatrix}2&-1\\-3&2\end{pmatrix}\begin{pmatrix}1&0\\2&1\end{pmatrix}=\begin{pmatrix}0&-1\\1&2\end{pmatrix}
+\]
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 2:} la mateixa equació amb la X a l'altre costat}
+Resol $XA=B$ amb les mateixes matrius.
+
+\[
+X=BA^{-1}=\begin{pmatrix}1&0\\2&1\end{pmatrix}\begin{pmatrix}2&-1\\-3&2\end{pmatrix}=\begin{pmatrix}2&-1\\1&0\end{pmatrix}
+\]
+
+\textbf{La solució és diferent de la de l'exemple 1}: canviar la $X$ de costat canvia l'equació.
+\end{exemple}
+
+Abans de resoldre, convé comprovar que les dimensions quadren. Si $A$ és d'ordre $n$ i $B$ és de dimensió $n\times p$, l'equació $AX=B$ té sentit, i $X=A^{-1}B$ és de dimensió $n\times p$. En canvi, $XA=B$ necessitaria que $B$ tingués $n$ columnes.
+
+\subsection{Equacions més complicades}
+
+Quan l'equació té més termes, primer \textbf{agrupem} els termes amb $X$ en un membre i la resta a l'altre, com en una equació de primer grau. Després \textbf{traiem factor comú} la $X$, pel costat on és, i finalment multipliquem per la inversa.
+
+\begin{compte}{Compte: el factor comú amb la identitat}
+$AX+X=AX+IX=(A+I)X$. \textbf{No} és $(A+1)X$: no es pot sumar un nombre a una matriu. I si la $X$ és a l'esquerra, el factor comú també: $XA+X=X(A+I)$.
+\end{compte}
+
+\begin{exemple}{\textbf{Exemple 3:} treure factor comú}
+Resol $AX+2X=C$ amb $A=\begin{pmatrix}1&1\\2&0\end{pmatrix}$ i $C=\begin{pmatrix}4&0\\8&4\end{pmatrix}$.
+
+\begin{itemize}
+\item Traiem factor comú per l'esquerra: $(A+2I)X=C$, amb
+\end{itemize}
+
+\[
+A+2I=\begin{pmatrix}3&1\\2&2\end{pmatrix},\qquad\lvert A+2I\rvert=6-2=4\neq0
+\]
+
+\begin{itemize}
+\item $(A+2I)^{-1}=\dfrac14\begin{pmatrix}2&-1\\-2&3\end{pmatrix}$, i per tant
+\end{itemize}
+
+\[
+\begin{aligned}X&=\frac14\begin{pmatrix}2&-1\\-2&3\end{pmatrix}\begin{pmatrix}4&0\\8&4\end{pmatrix}\\[6pt]&=\frac14\begin{pmatrix}0&-4\\16&12\end{pmatrix}=\begin{pmatrix}0&-1\\4&3\end{pmatrix}\end{aligned}
+\]
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 4:} una equació d'ordre 3}
+Resol $AX+B=I$, amb $A=\begin{pmatrix}1&0&0\\1&1&0\\0&1&1\end{pmatrix}$ i $B=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}$.
+
+\begin{itemize}
+\item Aïllem: $AX=I-B$, i per tant $X=A^{-1}(I-B)$.
+\item $A$ és triangular inferior: per Sarrus, $\lvert A\rvert=1$. Els adjunts són
+\end{itemize}
+
+\[
+\begin{gathered}\operatorname{Adj}(A)=\begin{pmatrix}1&-1&1\\0&1&-1\\0&0&1\end{pmatrix}\\[6pt]\Rightarrow\ A^{-1}=\begin{pmatrix}1&0&0\\-1&1&0\\1&-1&1\end{pmatrix}\end{gathered}
+\]
+
+\begin{itemize}
+\item Finalment,
+\end{itemize}
+
+\[
+\begin{aligned}X&=\begin{pmatrix}1&0&0\\-1&1&0\\1&-1&1\end{pmatrix}\begin{pmatrix}1&0&-1\\-1&1&0\\0&-1&1\end{pmatrix}\\[6pt]&=\begin{pmatrix}1&0&-1\\-2&1&1\\2&-2&0\end{pmatrix}\end{aligned}
+\]
+\end{exemple}
+
+\subsection{Equacions sense inversa}
+
+Si la matriu que multiplica la $X$ no és invertible, o si la incògnita apareix pels dos costats (com a $AX=XA$), no podem aïllar-la. Aleshores escrivim la $X$ amb incògnites numèriques, fem les operacions i igualem els elements homòlegs. Obtenim un sistema d'equacions.
+
+\begin{exemple}{\textbf{Exemple 5:} les matrius que commuten amb una matriu donada}
+Troba totes les matrius $X$ d'ordre $2$ que commuten amb $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$.
+
+\begin{itemize}
+\item Escrivim $X=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ i calculem els dos productes:
+\end{itemize}
+
+\[
+AX=\begin{pmatrix}a+c&b+d\\c&d\end{pmatrix}\qquad XA=\begin{pmatrix}a&a+b\\c&c+d\end{pmatrix}
+\]
+
+\begin{itemize}
+\item Igualem els elements homòlegs: $a+c=a$, $b+d=a+b$, $c=c$ i $d=c+d$. D'aquí, $c=0$ i $d=a$.
+\end{itemize}
+
+\textbf{Les matrius que commuten amb $A$ són les de la forma $X=\begin{pmatrix}a&b\\0&a\end{pmatrix}$}, amb $a$ i $b$ qualssevol.
+\end{exemple}
+
+\subsection{Sistemes d'equacions matricials}
+
+Quan hi ha dues incògnites matricials, $X$ i $Y$, i dues equacions, el sistema es resol per reducció o per substitució, com amb nombres. Només cal recordar que els nombres que multipliquen les matrius es poden moure lliurement, però les matrius no.
+
+\begin{exemple}{\textbf{Exemple 6:} un sistema per reducció}
+Resol el sistema
+
+\[
+\left\{\begin{aligned}2X+Y&=\begin{pmatrix}3&0\\6&3\end{pmatrix}\\[3pt]X-Y&=\begin{pmatrix}0&3\\0&0\end{pmatrix}\end{aligned}\right.
+\]
+
+\begin{itemize}
+\item Sumant les dues equacions, la $Y$ desapareix:
+\end{itemize}
+
+\[
+3X=\begin{pmatrix}3&3\\6&3\end{pmatrix}\ \Rightarrow\ X=\begin{pmatrix}1&1\\2&1\end{pmatrix}
+\]
+
+\begin{itemize}
+\item De la segona equació, $Y=X-\begin{pmatrix}0&3\\0&0\end{pmatrix}=\begin{pmatrix}1&-2\\2&1\end{pmatrix}$.
+\end{itemize}
+\end{exemple}
+
+\subsection{La inversa a partir d'una igualtat}
+
+De vegades sabem que una matriu compleix una igualtat amb les seves potències, com $A^2-3A+2I=O$, i volem saber si és invertible sense conèixer-la. La idea és aïllar la identitat i treure factor comú l'$A$.
+
+\begin{exemple}{\textbf{Exemple 7:} la inversa sense calcular cap determinant}
+Una matriu quadrada $A$ compleix $A^2-3A+2I=O$. Justifica que és invertible i expressa $A^{-1}$ en funció d'$A$ i d'$I$.
+
+\begin{itemize}
+\item Aïllem la identitat: $A^2-3A=-2I$.
+\item Traiem factor comú $A$: $A(A-3I)=-2I$.
+\item Dividim per $-2$:
+\end{itemize}
+
+\[
+A\cdot\frac{3I-A}{2}=I
+\]
+
+\textbf{Per tant, $A$ és invertible i $A^{-1}=\dfrac12(3I-A)$.} També es compleix en l'altre ordre, $\dfrac{3I-A}{2}\cdot A=I$, perquè $A$ commuta amb ella mateixa i amb $I$.
+\end{exemple}
+
+\subsection{Taula resum}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Equació} & \textbf{Solució (si les inverses existeixen)} \\
+\midrule
+$AX=B$ & $X=A^{-1}B$ \\
+$XA=B$ & $X=BA^{-1}$ \\
+$AX+B=C$ & $X=A^{-1}(C-B)$ \\
+$AX+kX=C$ & $X=(A+kI)^{-1}C$ \\
+$AXB=C$ & $X=A^{-1}CB^{-1}$ \\
+Sense inversa, o $AX=XA$ & $X$ amb incògnites i igualar elements \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A l'apartat següent estudiarem el \textbf{rang} d'una matriu, que generalitza la idea de determinant no nul a matrius de qualsevol dimensió.
+
+\section{El rang d'una matriu}
+
+El determinant només té sentit per a matrius quadrades, i només ens dona una resposta de sí o no: és zero o no ho és. Però sovint volem saber més: en una matriu de qualsevol dimensió, \textbf{quantes files aporten informació nova} i quantes es poden obtenir a partir de les altres? Aquest nombre és el \textbf{rang}. És la clau per discutir sistemes d'equacions lineals, i també per estudiar la posició relativa de rectes i plans a la geometria de l'espai.
+
+\subsection{Files dependents i independents}
+
+Considerem la matriu
+
+\[
+A=\begin{pmatrix}1&0&1\\0&1&1\\1&1&2\end{pmatrix}
+\]
+
+La tercera fila és la suma de les dues primeres: $(1,1,2)=(1,0,1)+(0,1,1)$. La matriu té tres files, però només dues aporten informació; la tercera és \textbf{redundant}.
+
+\begin{definicio}{Definició: combinació lineal i dependència}
+Una fila és \textbf{combinació lineal} d'unes altres si s'obté multiplicant-les per nombres i sumant els resultats. Unes files són \textbf{linealment dependents} si alguna d'elles és combinació lineal de les altres, i \textbf{linealment independents} si cap no ho és. El mateix es diu de les columnes.
+\end{definicio}
+
+A la matriu $A$, la tercera fila és $1\cdot F_1+1\cdot F_2$: les tres files són dependents. Per la propietat 8 dels determinants, això fa que $\lvert A\rvert=0$. En canvi, les dues primeres files són independents: cap no és múltiple de l'altra.
+
+\subsection{Definició de rang}
+
+Per comptar les files independents sense haver de buscar combinacions lineals, fem servir determinants. Si en una matriu triem unes quantes files i el mateix nombre de columnes, els elements on es creuen formen una matriu quadrada; el seu determinant s'anomena \textbf{menor} de la matriu. Per exemple, triant les files $1$ i $2$ i les columnes $1$ i $3$ d'$A$, obtenim el menor d'ordre $2$
+
+\[
+\begin{vmatrix}1&1\\0&1\end{vmatrix}=1
+\]
+
+\begin{definicio}{Definició: rang}
+El \textbf{rang} d'una matriu $A$, $\operatorname{rang}(A)$, és l'ordre del menor no nul més gran que es pot trobar a $A$. La matriu nul·la té rang $0$.
+\end{definicio}
+
+\begin{propietat}{Teorema: rang i línies independents}
+El rang d'una matriu és igual al nombre màxim de files linealment independents, i també al nombre màxim de columnes linealment independents.
+\end{propietat}
+
+A la matriu $A$ hi ha un menor d'ordre $2$ no nul, i l'únic menor d'ordre $3$ és $\lvert A\rvert=0$. Per tant, $\operatorname{rang}(A)=2$: dues files independents, com havíem vist.
+
+Del teorema se'n dedueixen algunes conseqüències immediates.
+
+\begin{propietat}{Propietat: propietats del rang}
+\begin{enumerate}
+\item $\operatorname{rang}\left(A^t\right)=\operatorname{rang}(A)$, perquè el nombre de files independents i el de columnes independents coincideixen.
+\item Si $A$ és de dimensió $m\times n$, $\operatorname{rang}(A)\leq\min\{m,n\}$: no hi ha menors més grans que la dimensió més petita.
+\item Una matriu quadrada d'ordre $n$ té rang $n$ (\textbf{rang màxim}) si i només si $\lvert A\rvert\neq0$, és a dir, si i només si és invertible.
+\item Si se suprimeix una línia de zeros, o una línia que és combinació lineal de les altres, el rang no canvia.
+\end{enumerate}
+\end{propietat}
+
+\subsection{Càlcul del rang per menors}
+
+Per trobar el rang, busquem menors no nuls cada vegada més grans:
+
+\begin{enumerate}
+\item Si la matriu té algun element no nul, el rang és almenys $1$.
+\item Busquem un menor d'ordre $2$ no nul. Si n'hi ha, el rang és almenys $2$.
+\item Per passar a ordre $3$, només cal estudiar els menors d'ordre $3$ que \textbf{contenen} el menor d'ordre $2$ no nul que hem trobat, és a dir, els que s'obtenen afegint-hi una fila i una columna més. Diem que \textbf{orlem} el menor. Si tots aquests menors són nuls, el rang és $2$.
+\item Continuem així fins que no es pugui augmentar l'ordre.
+\end{enumerate}
+
+\begin{exemple}{\textbf{Exemple 1:} una matriu d'ordre 2}
+Calcula el rang d'$A=\begin{pmatrix}1&-2\\-3&6\end{pmatrix}$.
+
+\begin{itemize}
+\item $a_{11}=1\neq0$: $\operatorname{rang}(A)\geq1$.
+\item L'únic menor d'ordre $2$ és $\lvert A\rvert=6-6=0$.
+\end{itemize}
+
+\textbf{$\operatorname{rang}(A)=1$.} De fet, la segona fila és $-3$ vegades la primera.
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 2:} una matriu d'ordre 3}
+Calcula el rang de $B=\begin{pmatrix}1&0&2\\2&1&0\\3&1&2\end{pmatrix}$.
+
+\begin{itemize}
+\item Hi ha un menor d'ordre $2$ no nul: $\begin{vmatrix}1&0\\2&1\end{vmatrix}=1\neq0$. Per tant, $\operatorname{rang}(B)\geq2$.
+\item L'únic menor d'ordre $3$ és $\lvert B\rvert=(2+0+4)-(6+0+0)=0$.
+\end{itemize}
+
+\textbf{$\operatorname{rang}(B)=2$.} Efectivament, la tercera fila és la suma de les dues primeres.
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 3:} una matriu que no és quadrada}
+Calcula el rang de $C=\begin{pmatrix}1&2&0&1\\2&4&1&3\\3&6&1&4\end{pmatrix}$.
+
+\begin{itemize}
+\item El rang és com a molt $3$, perquè la matriu té $3$ files.
+\item Hi ha un menor d'ordre $2$ no nul a les files $1$ i $2$ i les columnes $2$ i $3$: $\begin{vmatrix}2&0\\4&1\end{vmatrix}=2\neq0$.
+\item L'orlem amb la fila $3$ i cadascuna de les columnes que falten, la $1$ i la $4$:
+\end{itemize}
+
+\[
+\begin{vmatrix}1&2&0\\2&4&1\\3&6&1\end{vmatrix}=0\qquad\begin{vmatrix}2&0&1\\4&1&3\\6&1&4\end{vmatrix}=0
+\]
+
+El primer és zero perquè té les dues primeres columnes proporcionals; el segon, per Sarrus: $(8+0+4)-(6+6+0)=0$.
+
+\textbf{$\operatorname{rang}(C)=2$.} La tercera fila és la suma de les dues primeres.
+\end{exemple}
+
+\begin{nota}{Per què n'hi ha prou d'orlar}
+Hi ha quatre menors d'ordre $3$ a la matriu $C$, i a l'exemple només n'hem calculat dos. Es pot demostrar que, si tots els menors que orlen un menor no nul són zero, també ho són tots els altres del mateix ordre. Això estalvia molts càlculs.
+\end{nota}
+
+\subsection{Rang d'una matriu amb un paràmetre}
+
+Quan la matriu depèn d'un paràmetre, el rang pot canviar segons el valor que pren. Si la matriu és quadrada, l'estratègia és:
+
+\begin{enumerate}
+\item Calcular el determinant i trobar els valors del paràmetre que l'anul·len.
+\item Per a la resta de valors, el determinant no és zero i el rang és màxim.
+\item Per a cada valor que anul·la el determinant, substituir-lo a la matriu i calcular-ne el rang.
+\end{enumerate}
+
+\begin{exemple}{\textbf{Exemple 4:} rang segons un paràmetre}
+Estudia el rang de $M=\begin{pmatrix}k&1&1\\1&k&1\\1&1&k\end{pmatrix}$ segons els valors de $k$.
+
+\begin{itemize}
+\item Per Sarrus: $\lvert M\rvert=\left(k^3+1+1\right)-(k+k+k)=k^3-3k+2$.
+\item Busquem les arrels. $k=1$ ho és, i per Ruffini, $k^3-3k+2=(k-1)\left(k^2+k-2\right)=(k-1)^2(k+2)$. Per tant, $\lvert M\rvert=0\ \Leftrightarrow\ k=1$ o $k=-2$.
+\end{itemize}
+
+Analitzem els casos:
+
+\begin{itemize}
+\item \textbf{Si $k\neq1$ i $k\neq-2$:} $\lvert M\rvert\neq0$, i $\operatorname{rang}(M)=3$.
+\item \textbf{Si $k=1$:} totes les files són $(1,1,1)$. Hi ha elements no nuls, però tots els menors d'ordre $2$ tenen dues files iguals i valen $0$: $\operatorname{rang}(M)=1$.
+\item \textbf{Si $k=-2$:} $M=\begin{pmatrix}-2&1&1\\1&-2&1\\1&1&-2\end{pmatrix}$. El menor $\begin{vmatrix}-2&1\\1&-2\end{vmatrix}=3\neq0$ i $\lvert M\rvert=0$, de manera que $\operatorname{rang}(M)=2$.
+\end{itemize}
+\end{exemple}
+
+\subsection{Taula resum}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{lY}
+\toprule
+\textbf{Situació} & \textbf{Rang} \\
+\midrule
+Matriu nul·la & $0$ \\
+Dimensió $m\times n$ & com a molt $\min\{m,n\}$ \\
+Quadrada d'ordre $n$ amb $\lvert A\rvert\neq0$ & $n$ (rang màxim) \\
+Quadrada d'ordre $n$ amb $\lvert A\rvert=0$ & menor que $n$: cal buscar menors més petits \\
+Hi ha un menor d'ordre $r$ no nul i tots els que l'orlen són nuls & $r$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Al tema de sistemes d'equacions lineals farem servir el rang per discutir-los amb el teorema de Rouché–Frobenius.
+
+\section{Determinants d'ordre n}
+
+La regla de Sarrus només serveix per a determinants d'ordre $3$: per a ordre $4$ o més no hi ha cap esquema semblant. En aquest apartat extra veurem dos mètodes que funcionen per a qualsevol ordre. El primer redueix un determinant d'ordre $n$ a determinants d'ordre $n-1$ fent servir els \textbf{adjunts} que ja coneixem de la matriu inversa. El segon fa servir les propietats dels determinants per convertir la matriu en una de \textbf{triangular}. Combinats, permeten calcular determinants grans amb pocs càlculs.
+
+\subsection{Desenvolupament per una línia}
+
+\begin{propietat}{Teorema: desenvolupament per una línia (Laplace)}
+El determinant d'una matriu quadrada és igual a la suma dels elements d'una fila o columna qualsevol multiplicats pels seus adjunts. Per exemple, desenvolupant per la fila $i$:
+
+\[
+\lvert A\rvert=a_{i1}A_{i1}+a_{i2}A_{i2}+\dots+a_{in}A_{in}
+\]
+
+on $A_{ij}=(-1)^{i+j}M_{ij}$ és l'adjunt de l'element $a_{ij}$.
+\end{propietat}
+
+Recorda que el signe de cada adjunt segueix el tauler d'escacs que comença amb $+$ a dalt a l'esquerra. Com que es pot triar la línia, convé triar la que té \textbf{més zeros}: els termes amb $a_{ij}=0$ no cal calcular-los.
+
+\begin{exemple}{\textbf{Exemple 1:} un determinant d'ordre 3 per adjunts}
+Calcula $\begin{vmatrix}2&0&1\\3&-1&4\\5&0&2\end{vmatrix}$ desenvolupant per la segona columna.
+
+La segona columna té dos zeros. L'únic terme que queda és el de $a_{22}=-1$, amb signe $+$:
+
+\[
+\begin{aligned}\begin{vmatrix}2&0&1\\3&-1&4\\5&0&2\end{vmatrix}&=(-1)\cdot(+1)\cdot\begin{vmatrix}2&1\\5&2\end{vmatrix}\\[6pt]&=(-1)\cdot(4-5)=1\end{aligned}
+\]
+\end{exemple}
+
+\begin{exemple}{\textbf{Exemple 2:} un determinant d'ordre 4}
+Calcula $\lvert A\rvert=\begin{vmatrix}1&5&2&1\\3&-1&0&4\\0&0&3&0\\2&4&1&1\end{vmatrix}$.
+
+\begin{itemize}
+\item Desenvolupem per la tercera fila, que només té un element no nul, $a_{33}=3$, amb signe $(-1)^{3+3}=+1$.
+\item Suprimint la fila $3$ i la columna $3$:
+\end{itemize}
+
+\[
+\lvert A\rvert=3\cdot\begin{vmatrix}1&5&1\\3&-1&4\\2&4&1\end{vmatrix}
+\]
+
+\begin{itemize}
+\item Per Sarrus, el determinant d'ordre $3$ val $(-1+40+12)-(-2+16+15)=51-29=22$.
+\end{itemize}
+
+\textbf{$\lvert A\rvert=3\cdot22=66$.}
+\end{exemple}
+
+\subsection{Mètode de Gauss}
+
+Hi ha un tipus de matriu en què el determinant es calcula immediatament.
+
+\begin{propietat}{Propietat: determinant d'una matriu triangular}
+El determinant d'una matriu triangular (superior o inferior) és el producte dels elements de la diagonal principal:
+
+\[
+\lvert A\rvert=a_{11}\cdot a_{22}\cdots a_{nn}
+\]
+\end{propietat}
+
+Per exemple, desenvolupant una triangular superior per la primera columna, només queda $a_{11}$ per un determinant que també és triangular, i així successivament. En particular, $\lvert I_n\rvert=1$.
+
+El \textbf{mètode de Gauss} consisteix a fer zeros per sota de la diagonal fent servir la propietat 8 dels determinants: sumar a una fila un múltiple d'una altra no canvia el determinant. Quan la matriu és triangular, multipliquem la diagonal.
+
+\begin{exemple}{\textbf{Exemple 3:} el mètode de Gauss}
+Calcula $\begin{vmatrix}1&2&3\\1&5&7\\2&4&10\end{vmatrix}$.
+
+\begin{itemize}
+\item Fem zeros a la primera columna amb $F_2\to F_2-F_1$ i $F_3\to F_3-2F_1$:
+\end{itemize}
+
+\[
+\begin{vmatrix}1&2&3\\1&5&7\\2&4&10\end{vmatrix}=\begin{vmatrix}1&2&3\\0&3&4\\0&0&4\end{vmatrix}
+\]
+
+\begin{itemize}
+\item La matriu ja és triangular superior: el determinant és $1\cdot3\cdot4=12$.
+\end{itemize}
+\end{exemple}
+
+\begin{compte}{Compte: quines operacions no canvien el determinant}
+$F_2\to F_2-F_1$ no canvia el determinant, però $F_2\to 2F_2-F_1$ sí, perquè la fila $F_2$ queda multiplicada per $2$ (i el determinant també). Si s'intercanvien dues files per tenir un element no nul a la diagonal, el determinant canvia de signe.
+\end{compte}
+
+\subsection{El mètode combinat}
+
+A la pràctica, el més eficient és combinar els dos mètodes: amb operacions de Gauss fem zeros en una columna (o fila) i després desenvolupem per aquesta línia, de manera que l'ordre baixa en una unitat.
+
+\begin{exemple}{\textbf{Exemple 4:} fer zeros i desenvolupar}
+Calcula $\lvert B\rvert=\begin{vmatrix}1&2&-1&3\\2&5&1&4\\-1&0&3&2\\3&6&-2&10\end{vmatrix}$.
+
+\begin{itemize}
+\item Fem zeros a la primera columna amb $F_2\to F_2-2F_1$, $F_3\to F_3+F_1$ i $F_4\to F_4-3F_1$:
+\end{itemize}
+
+\[
+\lvert B\rvert=\begin{vmatrix}1&2&-1&3\\0&1&3&-2\\0&2&2&5\\0&0&1&1\end{vmatrix}
+\]
+
+\begin{itemize}
+\item Desenvolupem per la primera columna. Només queda l'$1$ de dalt, amb signe $+$:
+\end{itemize}
+
+\[
+\lvert B\rvert=1\cdot\begin{vmatrix}1&3&-2\\2&2&5\\0&1&1\end{vmatrix}
+\]
+
+\begin{itemize}
+\item Per Sarrus: $(2+0-4)-(0+5+6)=-2-11=-13$.
+\end{itemize}
+
+\textbf{$\lvert B\rvert=-13$.}
+\end{exemple}
+
+\subsection{Taula resum}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{lY}
+\toprule
+\textbf{Mètode} & \textbf{Quan convé} \\
+\midrule
+Sarrus & ordre $3$ \\
+Desenvolupament per una línia & hi ha una línia amb molts zeros \\
+Gauss (fer triangular) & qualsevol ordre; la matriu té nombres petits \\
+Combinat & ordre $4$ o més: fer zeros en una línia i desenvolupar \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Nota històrica}
+
+Avui expliquem primer les matrius i després els determinants, com una eina per estudiar-les. La història, però, va anar a l'inrevés: els determinants van aparèixer gairebé dos segles abans que ningú pensés en les matrius com a objectes amb entitat pròpia. I, abans de tots dos, hi havia hagut la idea de disposar els coeficients d'un sistema en una taula.
+
+La idea és molt antiga. Al llibre xinès \emph{Els nou capítols de l'art matemàtic}, compilat entre el segle II aC i el segle I dC, el capítol vuitè, \emph{Fangcheng} («disposició rectangular»), explica com resoldre sistemes d'equacions lineals col·locant els coeficients en columnes amb bastonets de comptar sobre un tauler. Després es feien operacions entre columnes fins a obtenir una disposició triangular. És, essencialment, el mètode que avui anomenem de Gauss, gairebé dos mil anys abans que Gauss el fes servir.
+
+Els determinants van néixer al segle XVII, de manera independent i gairebé simultània, a l'altra punta del món. El 1683, el matemàtic japonès \textbf{Seki Takakazu} va publicar un mètode per eliminar incògnites de sistemes d'equacions que calculava, de fet, determinants d'ordre $2$, $3$, $4$ i $5$. Deu anys més tard, el 1693, \textbf{Gottfried Wilhelm Leibniz} escrivia en una carta a L'Hôpital una condició perquè un sistema de tres equacions lineals amb dues incògnites tingués solució. Per fer-ho, va numerar els coeficients amb dos índexs, un per a l'equació i un per a la incògnita: és la notació $a_{ij}$ que fem servir avui.
+
+El 1750, el suís \textbf{Gabriel Cramer} va publicar la regla que porta el seu nom, que dona la solució d'un sistema com un quocient de determinants, tot i que la paraula «determinant» encara no existia. Al llarg del segle XVIII, \textbf{Alexandre-Théophile Vandermonde} va estudiar els determinants com a funcions per si mateixes, i \textbf{Pierre-Simon Laplace} va demostrar el desenvolupament per una línia que hem vist en aquest tema. El nom el va posar \textbf{Carl Friedrich Gauss}, el 1801, per a una expressió que «determinava» les propietats de certes equacions; però va ser \textbf{Augustin-Louis Cauchy}, el 1812, qui li va donar el sentit actual, va introduir la disposició en quadre i va demostrar que el determinant d'un producte és el producte dels determinants.
+
+El concepte de matriu és molt més jove. El 1850, l'anglès \textbf{James Joseph Sylvester} va encunyar el terme \emph{matrix}, que en llatí vol dir «matriu» en el sentit de lloc on es gesta alguna cosa: per a ell, una matriu era la taula de la qual «neixen» molts determinants, els seus menors. Va ser el seu amic \textbf{Arthur Cayley} qui, el 1858, en una memòria sobre la teoria de les matrius, les va tractar per primera vegada com a objectes algebraics: va definir-ne la suma, el producte i la inversa, i va observar que el producte no és commutatiu.
+
+\begin{nota}{Dos matemàtics als jutjats}
+Cayley i Sylvester es van conèixer cap al 1846 als jutjats de Londres: Cayley treballava d'advocat i Sylvester, que per ser jueu no havia pogut obtenir el títol a Cambridge, s'havia fet actuari i estudiava dret. Entre causa i causa parlaven de matemàtiques. En els catorze anys que va exercir d'advocat, Cayley va publicar uns dos-cents cinquanta articles. A la memòria de 1858 hi va enunciar que tota matriu quadrada compleix una equació polinòmica del seu mateix ordre, com $A^2-5A-2I=O$ per a $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$. Ho va comprovar per a matrius d'ordre $2$ i $3$ i va escriure que no li havia semblat necessari demostrar-ho en general. Avui és el \textbf{teorema de Cayley–Hamilton}.
+\end{nota}
+
+El concepte de rang va trigar una mica més. El va introduir \textbf{Ferdinand Georg Frobenius} el 1879, i amb ell es va poder enunciar amb precisió quan un sistema d'equacions lineals té solució: el teorema de Rouché–Frobenius, que veurem al tema de sistemes. A principis del segle XX, les matrius van entrar a la física de la mà de \textbf{Werner Heisenberg}, que el 1925 va formular la mecànica quàntica fent servir, sense saber-ho, taules que es multiplicaven com matrius i no commutaven.
+
+Avui les matrius són a tot arreu. Cada vegada que una pantalla mostra un objecte en tres dimensions que gira, la targeta gràfica multiplica milions de punts per matrius de gir, amb processadors dissenyats específicament per fer productes de matrius molt de pressa. El cercador de Google es va fer famós el 1998 amb un algorisme, el \emph{PageRank}, que ordenava les pàgines web a partir d'una matriu gegant que recollia els enllaços entre elles. I les xarxes neuronals de la intel·ligència artificial, en el fons, són cadenes de productes de matrius amb milers de milions d'elements. Les taules de bastonets dels \emph{Nou capítols} s'han convertit en una de les eines més potents de la ciència i la tecnologia actuals.
