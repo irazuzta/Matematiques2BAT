@@ -1,0 +1,170 @@
+\section{Activitats Finals}
+
+\paragraph{}{A continuació es presenta una selecció d'exercicis dissenyats per consolidar el bloc d'Àlgebra Matricial. Es recomana resoldre primer aquells d'operacions i equacions $2 \times 2$ abans d'abordar els problemes amb paràmetres i potències n-èsimes.}
+
+\subsection{Equacions matricials i operacions}
+
+\begin{questions}[resume]
+    \notaLateral[-.5]{Inverses}{Recordeu que per aïllar $X$ en una expressió del tipus $AX=B$, cal multiplicar per l'esquerra per la inversa: $X = A^{-1}B$.}
+
+    \item \textbf{Equacions elementals $2 \times 2$.} Resoleu les següents equacions matricials per a la matriu $X$:
+    \begin{questions}
+        \item $2X + \begin{pmatrix} 1 & 0 \\ 4 & 2 \end{pmatrix} = \begin{pmatrix} 5 & 2 \\ 0 & 6 \end{pmatrix}$
+        \item $\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix} X = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$
+    \end{questions}
+
+    \notaLateral{Notació de conjunts}{
+    Fem servir $\mathcal{M}_{m \times n}(\mathbb{R})$ per designar el conjunt de totes les matrius de dimensió $m \times n$ amb elements reals.\\ 
+    
+    Si la matriu és quadrada d'ordre $n$, sovint es simplifica com $\mathcal{M}_n(\mathbb{R})$.}
+    
+    \item \textbf{Equació amb transposada.} Trobeu la matriu $X \in \mathcal{M}_{2 \times 2}(\mathbb{R})$ que compleix la següent igualtat:
+    \[ X \cdot \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} - \begin{pmatrix} 2 & 1 \\ 3 & 0 \end{pmatrix}^t = I_2 \]
+
+    \item \textbf{Sistema d'equacions matricials.} Trobeu les matrius $X$ i $Y$ d'ordre 2 que són solució del següent sistema:
+    \[ \begin{cases} X + Y = \begin{pmatrix} 2 & 1 \\ 3 & 0 \end{pmatrix} \\ X - Y = \begin{pmatrix} 0 & 3 \\ -1 & 2 \end{pmatrix} \end{cases} \]
+
+    \item \textbf{Producte i identitat.} Donada la matriu $A = \begin{pmatrix} a & 0 \\ 1 & a \end{pmatrix}$, justifiqueu si existeix algun valor del paràmetre $a \in \mathbb{R}$ perquè es compleixi que $A^2 = I_2$.
+
+    \item \textbf{Matrius i polinomis.} Donada la matriu $B = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$, calculeu el valor de la següent expressió matricial: $B^2 - 5B - 2I_2$. Comproveu si el resultat és la matriu nul·la $\mathbf{0}$.
+\end{questions}
+
+\subsection{Determinants i matriu inversa}
+
+\begin{questions}[resume]
+    \item \textbf{Propietats dels determinants.} Sabent que el determinant de la matriu $A$ és:
+    \[ |A| = \begin{vmatrix} x & y & z \\ 1 & 0 & 2 \\ 1 & 1 & 1 \end{vmatrix} = 4 \]
+    Calculeu, sense desenvolupar per Sarrus, el valor dels següents determinants:
+    \begin{questions}
+        \item $\begin{vmatrix} x & y & z \\ 2 & 0 & 4 \\ 3 & 3 & 3 \end{vmatrix}$
+        \item $\begin{vmatrix} 1 & 1 & 1 \\ 1 & 0 & 2 \\ x & y & z \end{vmatrix}$
+    \end{questions}
+
+    \item \textbf{Inversa i determinants.} Si $A$ és una matriu d'ordre 3 tal que el seu determinant és $|A| = 1/2$, calculeu el valor de la següent expressió numèrica: $|2A^{-1} \cdot A^t|$.
+
+    \item \textbf{Equació matricial $3 \times 3$.} Siguin les matrius:
+    \[ A = \begin{pmatrix} 1 & 0 & 0 \\ 1 & 1 & 0 \\ 1 & 1 & 1 \end{pmatrix} \quad \text{i} \quad B = \begin{pmatrix} 0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0 \end{pmatrix} \]
+    Resoleu l'equació matricial $AX + B = I_3$.
+\end{questions}
+
+\subsection{Rangs i discussió amb paràmetres}
+
+\begin{questions}[resume]
+    \item \textbf{Discussió de rangs.} Estudieu el rang de les següents matrius segons els valors del paràmetre $a \in \mathbb{R}$:
+    \begin{questions}
+        \item $M = \begin{pmatrix} 1 & a & 1 \\ a & 1 & a \\ 0 & a & 1 \end{pmatrix}$
+        \item $N = \begin{pmatrix} 1 & 1 & a \\ 3 & 2 & 0 \\ 1 & 0 & 1 \end{pmatrix}$
+    \end{questions}
+
+    \item \textbf{Existència d'inversa.} Determineu per a quins valors del paràmetre $k$ la matriu següent \textbf{no} és invertible (és singular):
+    \[ A = \begin{pmatrix} 1 & 2 & 1 \\ k & 4 & 3 \\ -1 & 0 & 7 \end{pmatrix} \]
+
+    \item \textbf{Rang de matriu no quadrada.} Trobeu el rang de la matriu $P$ en funció del valor de $m$:
+    \[ P = \begin{pmatrix} 1 & m & 0 & 1 \\ m & 1 & m & 0 \\ 0 & m & 1 & 1 \end{pmatrix} \]
+    \notaLateral[2.5]{Límit del rang}{Atès que $\Dim{P} = 3 \times 4$, el rang màxim possible és $\min{}{\{3, 4\}} = 3$.}
+
+    \item \textbf{Paràmetres i producte.} Donades les matrius $A = \begin{pmatrix} 1 & k \\ 0 & 1 \end{pmatrix}$ i $B = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, trobeu el valor de $k$ perquè es compleixi la igualtat $(A+B)^2 = A^2 + B^2$.
+\end{questions}
+
+\subsection{Potències de matrius}
+
+\begin{questions}[resume]
+    \item \textbf{Càlcul de potència n-èsima.} Sigui la matriu $A = \begin{pmatrix} 1 & 0 & 0 \\ 1 & 1 & 0 \\ 1 & 0 & 1 \end{pmatrix}$. 
+    \begin{questions}
+        \item Calculeu les potències $A^2$ i $A^3$.
+        \item Deduïu, per inducció, una fórmula general per a $A^n$.
+    \end{questions}
+
+    \item \textbf{Matriu cíclica.} Demostreu que la matriu $M = \begin{pmatrix} 0 & 1 \\ -1 & -1 \end{pmatrix}$ compleix que $M^3 = I_2$. Utilitzeu aquest resultat per calcular $M^{2026}$.
+\end{questions}
+
+\subsection{Raonament teòric i sistemes homogenis}
+
+\begin{questions}[resume]
+    \item \textbf{Propietat de la inversa.} Siguin $A$ i $B$ dues matrius quadrades d'ordre $n$ tals que $A \cdot B = I_n$. Demostreu que si $A$ és una matriu simètrica, aleshores es compleix que $(B^t)^{-1} = A$.
+
+    \item \textbf{Discussió de dimensions i solucions.} Donada la matriu:
+    \[
+        M = \begin{pmatrix} 1 & 0 & -1 \\ 0 & m & 3 \\ 4 & 1 & -m \end{pmatrix}
+    \]
+    \begin{questions}
+        \item Si l'equació és $MX = \mathbf{0}$, i sabem que $X$ és una matriu de dimensió $3 \times 2$, quina ha de ser la dimensió de la matriu nul·la $\mathbf{0}$ perquè l'equació sigui consistent? Justifiqueu la resposta.
+        \item Doneu les possibles dimensions de $X$ i de la matriu nul·la $\mathbf{0}$ perquè l'equació tingui sentit.
+        \item Determineu els valors del paràmetre $m$ per als quals l'equació $MX = \mathbf{0}$ (on $\mathbf{0}$ és ara la matriu nul·la d'ordre 3) té com a única solució la matriu nul·la $X = \mathbf{0}_{3 \times 3}$.
+    \end{questions}
+    \notaLateral[5]{Sistemes homogenis}{Una equació del tipus $AX = \mathbf{0}$ s'anomena sistema homogeni. Si $|A| \neq 0$, la matriu $A$ és invertible i l'única solució possible és la trivial: $X = A^{-1} \cdot \mathbf{0} = \mathbf{0}$.}
+
+
+\end{questions}
+
+\subsection{Recull d'exercicis de selectivitat (PAU)}
+
+\begin{questions}[resume]
+    \item \textitem{Catalunya — 2023 (Conv. ordinària, sèrie 1), Q2 — complet}
+    Considereu les dues matrius següents:
+    \[
+    A = \begin{pmatrix} 2 & -3 & -5 \\ -1 & 4 & 5 \\ 1 & -3 & -4 \end{pmatrix}, \quad B = \begin{pmatrix} 2 & 2 & 0 \\ -1 & -1 & 0 \\ 1 & 2 & 1 \end{pmatrix}
+    \]
+    \begin{questions}
+        \item Calculeu les matrius $A \cdot B$ i $B \cdot A$.
+        \item Siguin $C$ i $D$ dues matrius quadrades del mateix ordre que satisfan $C \cdot D = C$ i $D \cdot C = D$. Comproveu que les dues matrius, $C$ i $D$, són idempotents.
+    \end{questions}
+    \textit{NOTA: Una matriu quadrada s'anomena idempotent si coincideix amb el seu quadrat.}
+
+    \item \textitem{Catalunya — 2023 (Juny, sèrie 5), Q5 — complet}
+    Considereu la família $S$ de matrius de la forma $\begin{pmatrix} a & b \\ b & a \end{pmatrix}$, en què $a, b \in \mathbb{R}$.
+    \begin{questions}
+        \item Calculeu $\begin{pmatrix} 2 & 3 \\ 3 & 2 \end{pmatrix} \cdot \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}^{-1}$.
+        \item Trobeu totes les matrius de la família $S$, és a dir, de la forma $A = \begin{pmatrix} a & b \\ b & a \end{pmatrix}$, que verifiquin la igualtat $A^2 = I_2$, en què $I_2$ és la matriu identitat d'ordre $2$.
+    \end{questions}
+
+    \item \textitem{Catalunya — 2023 (Setembre, sèrie 2), Q1 — complet}
+    Siguin $A = \begin{pmatrix} 2 & 1 \\ 3 & 2 \end{pmatrix}$ i $B = \begin{pmatrix} 2 & -1 \\ -3 & 2 \end{pmatrix}$ dues matrius reals, i $I_2 = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$ la matriu identitat d'ordre $2$.
+    \begin{questions}
+        \item Comproveu que $(A - 2I_2)^2 = 3I_2$.
+        \item Utilitzant la igualtat de l'apartat anterior, trobeu la matriu inversa de la matriu $A$ en funció de les matrius $A$ i $I_2$, i comproveu que coincideix amb la matriu $B$.
+        \item Calculeu la matriu $X$ que satisfà la igualtat $A \cdot X = B$.
+    \end{questions}
+
+    \item \textitem{Catalunya — 2022 (Juny, sèrie 2), Q5 — complet}
+    Sigui la matriu
+    \[
+    X = \begin{pmatrix} a & 1 & 0 \\ 0 & b & 1 \\ 0 & 0 & c \end{pmatrix}
+    \]
+    que depèn dels paràmetres $a$, $b$ i $c$.
+    \begin{questions}
+        \item Calculeu les matrius $X$ tals que $X^2 = \begin{pmatrix} 1 & 0 & 1 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}$.
+        \item Determineu els valors de $a$, $b$ i $c$ perquè la matriu inversa de $X$ sigui
+        \[
+        X^{-1} = \begin{pmatrix} \dfrac{1}{2} & -\dfrac{1}{2} & -\dfrac{1}{2} \\[4pt] 0 & 1 & 1 \\[4pt] 0 & 0 & -1 \end{pmatrix}.
+        \]
+    \end{questions}
+
+    \item \textitem{Catalunya — 2022 (Juny, sèrie 5), Q1 — complet}
+    Siguin les matrius $C = \begin{pmatrix} -1 & 1 \\ -1 & 0 \end{pmatrix}$ i $A = \begin{pmatrix} 2 & 0 \\ 3 & -1 \end{pmatrix}$.
+    \begin{questions}
+        \item Comproveu que $C^3 = I_2$, en què $I_2$ és la matriu identitat d'ordre $2$, i deduïu que la matriu $C$ és invertible i que $C^{-1} = C^2$. Calculeu $C^{2022}$.
+        \item Resoleu l'equació matricial $C \cdot X = A - 2I_2$.
+    \end{questions}
+
+    \item \textitem{Catalunya — 2022 (Setembre, sèrie 3), Q3 — complet}
+    Considereu la matriu
+    \[
+    A = \begin{pmatrix} 1 & a & 3 \\ 2a & 5 & 3a \\ 7 & 4a & 9 \end{pmatrix}
+    \]
+    que depèn del paràmetre $a$.
+    \begin{questions}
+        \item Calculeu el rang de la matriu $A$ per als diferents valors del paràmetre $a$.
+        \item Si $X = \begin{pmatrix} x \\ y \\ z \end{pmatrix}$, resoleu l'equació matricial següent:
+        \[
+        \begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{pmatrix} \cdot X = \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix}.
+        \]
+    \end{questions}
+
+    \item \textitem{Catalunya — 2022 (Setembre, sèrie 3), Q5 — complet}
+    Sigui la matriu $A = \begin{pmatrix} a & a & 0 \\ 2 & a+1 & a-1 \\ 2a+1 & 0 & -a-3 \end{pmatrix}$, en què $a$ és un paràmetre real.
+    \begin{questions}
+        \item Calculeu els valors del paràmetre $a$ per als quals la matriu $A$ és invertible.
+        \item Per al cas $a = 3$, resoleu l'equació $A \cdot X = B - 3I_3$, en què $B = \begin{pmatrix} 4 & 0 & 0 \\ 0 & 4 & 0 \\ 0 & 0 & 4 \end{pmatrix}$.
+    \end{questions}
+\end{questions}

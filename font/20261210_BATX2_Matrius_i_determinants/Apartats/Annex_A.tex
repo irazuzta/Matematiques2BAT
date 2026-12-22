@@ -1,0 +1,81 @@
+\annex{Potència de matrius}
+
+\paragraph{}{Per a les matrius es pot \textbf{estendre} de manera natural la \textbf{definició} de potències d'exponent natural dels nombres reals. Recordem que si $a\in \mathbb{R}$ i $n\in \mathbb{N}$, aleshores es definia la potència de base $a$ i exponent $n$ com el producte $n$ cops de $a$:}
+
+\[ a^n = \underbrace{a \cdot a \cdot \dots \cdot a}_{n \text{ vegades}} \]
+
+\paragraph{}{Atès que el conjunt de les matrius té definit un producte intern, només ens \textbf{hem} d'assegurar que aquest producte es podrà fer tants cops com vulguem. Això ens ho garanteix el fet de restringir el conjunt a les matrius quadrades d'una mateixa dimensió. Per exemple, si $M$ i $N$ són dues matrius quadrades d'ordre $p$ ($p \times p$), aleshores té sentit el producte $M \cdot N$ (i, de fet, també $N \cdot M$) i el resultat és una nova matriu de la mateixa dimensió. Per tant, aquesta matriu resultant es podrà tornar a multiplicar per una nova matriu d'ordre $p$ i el procés es pot repetir indefinidament.}
+
+\subannex{Definició i casos especials}
+
+La potència d'una matriu només està definida per a \textbf{matrius quadrades}. Es basa en la multiplicació successiva de la matriu per ella mateixa:
+\[ A^n = \underbrace{A \cdot A \cdot \dots \cdot A}_{n \text{ vegades}} \]
+
+\paragraph{}{En aquest curs, els exercicis de potències solen ser de dos tipus: aquells on la matriu segueix una \textbf{llei de formació} que es pot deduir per inducció, i aquells on la matriu és \textbf{cíclica} (les seves potències es repeteixen cada cert interval).}
+
+\caixa{def}{Càlcul de potències $n$-èssimes}{
+Per trobar $A^n$ de forma general, el procediment consisteix a calcular les primeres potències ($A^2, A^3, A^4 \dots$) fins a detectar un patró repetitiu o una recurrència en els seus elements que ens permeti generalitzar el resultat per a qualsevol $n$.
+}
+
+\caixa{ex}{Exemple 1: Deducció per inducció}{
+Trobeu la fórmula general per a $A^n$ si $A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$:
+\begin{itemize}
+    \item $A^1 = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$
+    \item $A^2 = A \cdot A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$
+    \item $A^3 = A^2 \cdot A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 3 \\ 0 & 1 \end{pmatrix}$
+\end{itemize}
+S'observa que el patró es troba en l'element $a_{12}$, que coincideix amb l'exponent. Per tant: \textbf{$A^n = \begin{pmatrix} 1 & n \\ 0 & 1 \end{pmatrix}$}.
+}
+
+\caixa{ex}{Exemple 2: Matriu cíclica}{
+Si en calcular les potències d'una matriu arribem a la identitat ($A^k = I$), diem que la matriu és cíclica de període $k$. Per calcular una potència gran $A^N$, dividim $N$ entre $k$:
+\[ N = k \cdot q + r \implies A^N = (A^k)^q \cdot A^r = I^q \cdot A^r = A^r \]
+On $r$ és el \textbf{residu} de la divisió entera.
+}
+
+\notaLateral[5.5]{Matrius idempotents}{
+Una matriu és \textbf{idempotent} si $A^2 = A$. En aquest cas, és trivial deduir que $A^n = A$ per a qualsevol $n \geq 1$.\newline
+Es pot considerar una matriu cíclica de període $k=1$ (o que entra en bucle immediatament).
+}
+
+\caixa{def}{Matriu nilpotent}{
+Una matriu quadrada $A$ es diu \textbf{nilpotent} d'ordre $k$ si en elevar-la a aquesta potència el resultat és la matriu nul·la:
+\[ A^k = \mathbf{0} \]
+On $k$ és l'enter positiu més petit que compleix aquesta condició. Per a qualsevol potència superior $n > k$, es complirà també que $A^n = \mathbf{0}$.
+}
+
+\notaLateral[5.4]{Visualització}{
+Les matrius nilpotents solen tenir molts zeros, especialment a la diagonal principal i per sota d'aquesta (és a dir, solen ser triangulars superiors amb zeros a la diagonal).
+}
+
+\caixa{ex}{Exemple de matriu nilpotent}{
+Sigui la matriu $A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$:
+\begin{itemize}
+    \item $A^1 = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$
+    \item $A^2 = A \cdot A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix} = \mathbf{0}$
+\end{itemize}
+Per tant, la matriu $A$ és nilpotent d'ordre $2$.
+}
+
+% ---------------- Activitats de consolidació: Potències ----------------
+\subannex{Activitats de consolidació}
+
+\begin{questions}[resume]
+    \item \textbf{Càlcul per inducció.} Donada la matriu $A = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$:
+    \begin{questions}
+        \item Calculeu $A^2, A^3$ i $A^4$.
+        \item Deduïu l'expressió general de $A^n$.
+        \item Calculeu $A^{100}$.
+    \end{questions}
+
+    \item \textbf{Matrius cícliques.} Sigui la matriu $B = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$:
+    \begin{questions}
+        \item Comproveu que $B^4 = I$.
+        \item Calculeu $B^{17}$ i $B^{40}$.
+    \end{questions}
+    \notaLateral[3]{Divisió entera}{
+        Recordeu: si $B^4 = I$, llavors $B^{17} = B^{4 \cdot 4 + 1} = (B^4)^4 \cdot B^1 = I_{2} \cdot B = B$.
+    }
+
+    \item \textbf{Matrius nilpotents.} Comproveu que la matriu $C = \begin{pmatrix} 0 & 1 & 1 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}$ és nilpotent d'ordre 3. Què valdrà $C^{n}$ per a qualsevol $n \geq 3$?
+\end{questions}

@@ -6,7 +6,7 @@ En aquest tema definirem les matrius i els seus **tipus**, i aprendrem a fer-hi 
 
 <div class="no-print" markdown="1">
 
-**Apunts en PDF:** [descarrega la teoria de tot el tema en format de llibre](../assets/llibre/4_matrius-determinants.pdf).
+**Apunts en PDF:** [descarrega la teoria de tot el tema en format de llibre](../assets/llibre/4_matrius_determinants.pdf).
 
 </div>
 

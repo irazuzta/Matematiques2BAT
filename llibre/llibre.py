@@ -37,6 +37,7 @@ TEMES = {
     "limits-continuitat": 1,
     "derivades": 2,
     "integrals": 3,
+    "matrius-determinants": 4,
 }
 # Adreça del web publicat (per als codis QR que porten als interactius)
 WEB = "https://irazuzta.github.io/Matematiques2BAT/"

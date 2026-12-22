@@ -1,0 +1,90 @@
+\ProvidesPackage{Paquets/autoavaluacio}[2026/08/18 Versió Atòmica i Automàtica (v 1.0)]
+
+\RequirePackage[many]{tcolorbox}
+\RequirePackage{tabularx}
+\RequirePackage{stackengine}
+\RequirePackage{xcolor}
+\RequirePackage{changepage} % Requereix changepage per detectar pàgines parell/senar
+\strictpagecheck % Activa el control de pàgina estricte
+
+\newcounter{autoQ}
+\newcounter{solQ}
+
+% --- GEOMETRIA ---
+\newcommand{\extAval}{\dimexpr 5.5cm - 2.1cm\relax}
+
+% --- ESTIL UNIFICAT I AUTOMÀTIC ---
+\tcbset{
+    caixaAvalEstil/.style={
+        enhanced,
+        breakable=false,
+        before skip=15pt,
+        after skip=15pt,
+        colback=AvalFons,
+        colframe=AvalMarc,
+        boxrule=0.75mm,
+        sharp corners,
+        left=8pt, right=8pt, top=15pt, bottom=10pt,
+        nobeforeafter,
+        attach boxed title to top left={xshift=5mm, yshift=-3mm},
+        boxed title style={colback=AvalMarc, sharp corners, boxrule=0mm, boxsep=4pt},
+        coltitle=AvalTitolText,
+        fonttitle=\large\bfseries,
+        % --- DETECCIÓ AUTOMÀTICA PÀGINA DRETA/ESQUERRA ---
+        check odd page,
+        if odd page={
+            grow to right by=\extAval % A la pàgina senar (dreta) creix cap a la dreta
+        }{
+            grow to left by=\extAval  % A la pàgina parell (esquerra) creix cap a l'esquerra
+        }
+    }
+}
+
+% --- MACROS DE CONTROL ---
+%-- Afegeix una secció sense numerar. Conserva la numeració --
+\newcommand{\registrarSeccioAval}[1]{%
+    \sectionmark{#1}%
+    \addcontentsline{toc}{section}{#1}%
+}
+
+% --- CAIXA ÚNICA AUTOMÀTICA ---
+\DeclareTColorBox{caixaAval}{ o }{
+    caixaAvalEstil,
+    IfValueTF={#1}{
+        title={#1}
+    }{
+        notitle
+    }
+}
+
+% --- ELEMENTS INTERNS ---
+\newcommand{\filaAval}[2]{%
+    \vspace{8pt}\noindent
+    \begin{tabularx}{\linewidth}{@{} p{0.32\linewidth} | @{\hspace{10pt}} X @{}}
+        \raggedright \footnotesize
+        \begin{itemize}[leftmargin=12pt, labelsep=4pt, itemsep=2pt, topsep=0pt]
+            #1
+        \end{itemize}
+        & 
+        \refstepcounter{autoQ}%
+        \textbf{\circledex{\theautoQ}} #2
+    \end{tabularx}%
+    \par\vspace{6pt}
+    {\color{AvalLinia}\rule{\linewidth}{0.5pt}}
+    \par
+}
+
+\newcommand{\titolSolucions}{%
+    \par\vspace{5pt}\noindent
+    \def\stackalignment{l}%
+    \stackunder[0pt]{%
+        \colorbox{AvalMarc}{\textcolor{AvalTitolText}{\textbf{\large\MakeUppercase{\space Solucions Detallades\space}}}}%
+    }{\textcolor{AvalMarc}{\rule{\linewidth}{2pt}}}%
+    \par\vspace{15pt}\setcounter{solQ}{0}
+}
+
+\newcommand{\itemSol}[1]{%
+    \refstepcounter{solQ}\noindent\textbf{\circledex{\thesolQ}} #1 \par\vspace{15pt}
+}
+
+\newcommand{\comp}{\item[$\square$]}

@@ -1,0 +1,51 @@
+% --- PÀGINA 1: QÜESTIONS (Pàgina senar) ---
+\newpage
+\registrarSeccioAval{Autoavaluació: Matrius, Determinants i Rang}
+
+\begin{caixaAvalParell}[AUTOAVALUACIÓ: QÜESTIONS]
+    
+    \filaAval{
+        \comp Tipologia i notació.
+        \comp Transposició.
+    }{Donada una matriu $A \in \mathcal{M}_{1 \times 4}(\mathbb{R})$, de quin tipus de matriu es tracta? Si calculem la seva transposada $A^t$, quina serà la seva dimensió i com l'anomenarem?}
+
+    \filaAval{
+        \comp Producte i dimensions.
+        \comp Matriu nul·la.
+    }{Tenim l'equació $X \cdot M = \mathbf{0}$. Si $X$ és una matriu de dimensió $2 \times 3$ i $M$ és $3 \times 5$, quina ha de ser la dimensió exacta de la matriu nul·la $\mathbf{0}$? Justifiqueu-ho.}
+
+    \filaAval{
+        \comp Propietats dels determinants.
+        \comp Escalar i inversa.
+    }{Si $A$ és una matriu quadrada d'ordre $2$ amb $|A| = 3$, quin és el valor del determinant de la matriu $5 \cdot A^{-1}$?}
+
+    \filaAval{
+        \comp Rang de matrius.
+        \comp Independència lineal.
+    }{És possible que una matriu de dimensió $4 \times 3$ tingui rang 4? Raoneu la resposta basant-vos en el concepte de menor no nul.}
+
+    \filaAval{
+        \comp Rang amb paràmetres.
+        \comp Matrius singulars.
+    }{Trobeu el valor de $k$ perquè el rang de la matriu $B = \begin{pmatrix} 1 & 1 \\ 1 & k \end{pmatrix}$ sigui igual a 1. Què li passa a la inversa de $B$ en aquest cas?}
+
+\end{caixaAvalParell}
+
+% --- PÀGINA 2: SOLUCIONS (Pàgina parell) ---
+\newpage
+
+\begin{caixaAvalSenar}[AUTOAVALUACIÓ: SOLUCIONS]
+    %\titolSolucions
+
+    \itemSol{$A$ és una \textbf{matriu fila} (o vector fila). La seva transposada $A^t$ tindrà dimensió $4 \times 1$ i serà una \textbf{matriu columna} (o vector columna).}
+
+    \itemSol{Per la regla del producte $(2 \times 3) \cdot (3 \times 5)$, el resultat és una matriu de dimensió $2 \times 5$. Per tant, $\mathbf{0}$ ha de ser forçosament la matriu nul·la de dimensió $2 \times 5$.}
+
+    \itemSol{Apliquem les propietats: $|k \cdot M| = k^n \cdot |M|$ i $|M^{-1}| = 1/|M|$. En aquest cas, d'ordre $n=2$:
+    \[ |5 \cdot A^{-1}| = 5^2 \cdot |A^{-1}| = 25 \cdot \frac{1}{3} = \frac{25}{3} \approx 8,33 \]}
+
+    \itemSol{No. El rang d'una matriu està limitat pel mínim de les seves dimensions: $\rg{A} \leq \min(m, n)$. En una matriu $4 \times 3$, el menor més gran possible és d'ordre 3; per tant, el rang màxim és 3.}
+
+    \itemSol{Perquè $\rg{B}=1$, el seu determinant ha de ser 0: $|B| = k - 1 = 0 \implies k = 1$. En aquest cas, la matriu és \textbf{singular} (no té inversa) perquè el seu determinant és nul.}
+
+\end{caixaAvalSenar}

@@ -1,0 +1,304 @@
+\ProvidesPackage{Paquets/matematiques}[2026/08/18 Funcions i cconstants matemàtiques (v0.1)]
+
+\usepackage{amsmath}     % Funcions matemàtiques avançades
+\usepackage{amssymb}     % Símbols matemàtics
+\usepackage{tikz}        % Dibuixos gràfics
+\usepackage{stackengine} % Manipulació de pila per símbols
+\usepackage{graphicx}    % Manipulació gràfica i rotació de text
+\usepackage{xparse}      % Necessari per a \RenewDocumentCommand
+\usepackage{scalerel}    % Necessari per escalar objectes latex i que coincideixin amb la mida d'un altre objecte de referència
+
+%---------------------------------------------------------------
+% DECLARACIÓ I REDEFINICIÓ DE FUNCIONS MATEMÀTIQUES I CONSTANTS
+%---------------------------------------------------------------
+
+% Declaració d'operadors
+%---------------------------------------------------------------
+\DeclareMathOperator{\sgn}{sgn} % Signatura
+\DeclareMathOperator{\gr}{gr}   % Grau
+
+
+% Definició i redeclaració de funcions matemàtiques generals
+%---------------------------------------------------------------
+\renewcommand\min[2]{\underset{#1}{\text{mín }}#2}
+\renewcommand\max[2]{\underset{#1}{\text{màx }}#2}
+
+% Definició i redeclaració de funcions matemàtiques d'àlgebra
+%---------------------------------------------------------------
+\newcommand\rg[1]{\text{rg}{\left(#1\right)}}
+\newcommand\Dim[1]{\text{dim}{\left(#1\right)}}
+
+% Definició de funcions per tractament de límits de funcions
+%----------------------------------------------------------------
+%#1->variable, #2->valor on tendeix, #3->funció
+\newcommand{\limit}[3]{\mathop{\text{lím}}_{#1 \to #2} #3}
+
+% Definició i redeclaració de funcions trigonomètriques
+%---------------------------------------------------------------
+
+% Definició de \sinus amb paràmetres opcionals
+%#1-> argument (opcional), #2-> exponent de la potència (opcional), #3->parèntessis si passem el paràmetre p
+\NewDocumentCommand{\sinus}{o o o}{%
+    \ensuremath{ % Mode matemàtic garantit
+        \sin % Escrivim "sin"
+        % Afegim l'exponent si #2 està definit
+        \IfValueT{#2}{^{#2}} 
+        % Comprovem si #1 està definit i si #3 és 'p'
+        \IfValueT{#1}{%
+            \ifx#3p % Comprovem si #3 és "p"
+                \left( #1 \right) % Si és p, afegim parèntesis
+            \else
+                #1 % Si no és p, només afegim #1 sense parèntesis
+            \fi
+        }
+    }%
+}
+
+% Definició de \cosinus amb paràmetres opcionals
+%#1-> argument (opcional), #2-> exponent de la potència (opcional), #3->parèntessis si passem el paràmetre p
+\NewDocumentCommand{\cosinus}{o o o}{%
+    \ensuremath{ % Mode matemàtic garantit
+        \cos % Escrivim "sin"
+        % Afegim l'exponent si #2 està definit
+        \IfValueT{#2}{^{#2}} 
+        % Comprovem si #1 està definit i si #3 és 'p'
+        \IfValueT{#1}{%
+            \ifx#3p % Comprovem si #3 és "p"
+                \left( #1 \right) % Si és p, afegim parèntesis
+            \else
+                #1 % Si no és p, només afegim #1 sense parèntesis
+            \fi
+        }
+    }%
+}
+
+\renewcommand\tan{\text{tan}}
+% Definició de \tangent amb paràmetres opcionals
+%#1-> argument (opcional), #2-> exponent de la potència (opcional), #3->parèntessis si passem el paràmetre p
+\NewDocumentCommand{\tangent}{o o o}{%
+    \ensuremath{ % Mode matemàtic garantit
+        \tan % Escrivim "sin"
+        % Afegim l'exponent si #2 està definit
+        \IfValueT{#2}{^{#2}} 
+        % Comprovem si #1 està definit i si #3 és 'p'
+        \IfValueT{#1}{%
+            \ifx#3p % Comprovem si #3 és "p"
+                \left( #1 \right) % Si és p, afegim parèntesis
+            \else
+                #1 % Si no és p, només afegim #1 sense parèntesis
+            \fi
+        }
+    }%
+}
+
+% Definició i redeclaració de funcions geomètriques
+%---------------------------------------------------------------
+\newcommand\dist[2]{{\text{d}}\left(#1\text{,}#2\right)}
+
+% Redefinició de funcions logarítmiques
+\renewcommand{\log}[2]{\text{log}_{#1}\left(#2\right)}
+\renewcommand{\ln}[1]{\text{ln}\left(#1\right)}
+% DECLARACIÓ DE CONSTANTS MATEMÀTIQUES I UNITATS
+%---------------------------------------------------------------
+\newcommand{\e}{\text{e}}
+\newcommand{\rad}{\text{rad}}
+
+% DECLARACIÓ D'UNITATS FÍSIQUES I QUÍMIQUES
+%---------------------------------------------------------------
+
+% =========================================================
+% DEFINICIÓ D'UNITATS DE MESURA (S.I. I TEMPS)
+% =========================================================
+
+% Longitud
+\newcommand{\mm}{\text{mm}}
+\newcommand{\cm}{\text{cm}}
+\newcommand{\dm}{\text{dm}}
+\newcommand{\m}{\text{m}}
+\newcommand{\dam}{\text{dam}}
+\newcommand{\hm}{\text{hm}}
+\newcommand{\km}{\text{km}}
+
+% Massa
+\newcommand{\mg}{\text{mg}}
+\newcommand{\cg}{\text{cg}}
+\newcommand{\dg}{\text{dg}}
+\newcommand{\g}{\text{g}}
+\newcommand{\dagam}{\text{dag}} % He canviat \dcg per \dagam per evitar confusions
+\newcommand{\hg}{\text{hg}}
+\newcommand{\kg}{\text{kg}}
+
+% Temps
+\newcommand{\seg}{\text{s}}
+\newcommand{\minut}{\text{min}}
+\newcommand{\hora}{\text{h}}
+\newcommand{\dia}{\text{d}}
+\newcommand{\mes}{\text{ mes}}
+\newcommand{\mesos}{\text{ mesos}}
+\newcommand{\any}{\text{ any}}
+\newcommand{\anys}{\text{ anys}}
+
+% DECLARACIÓ I REDEFINICIÓ DE FUNCIONS I SÍMBOLS GEOMÈTRICS
+%---------------------------------------------------------------
+%  Símbol de triangle aa sobre d'un text
+\stackMath
+\newcommand\simbtriang[1]{ 
+    \ThisStyle{%
+        \setbox0=\hbox{$\SavedStyle#1$}%
+        \ensurestackMath{%
+        \stackon[1.5\LMpt]{\copy0}{\,\rotatebox{90}{%
+            $\SavedStyle\stretchto{\triangleright}{\dimexpr\wd0-4pt}$}}%
+        }%
+    }
+}
+
+%% Període per als nombres decimals
+\newcommand{\periode}[1]{%
+    \tikzmarknode{a}{#1}
+    \begin{tikzpicture}[overlay,remember picture]
+        \draw ([yshift=1pt]a.north west) to[bend left=20] ([yshift=1pt]a.north east);
+    \end{tikzpicture}%
+}
+
+% --- Definicions de símbols en línia: màxims, mínims, ... ---
+
+\newcommand{\simbMin}{%
+  \tikz[baseline=0.1ex, scale=0.2] 
+    \draw[thick,line cap=round] plot[domain=-1.2:1.2, samples=11] (\x, {\x*\x});%
+}
+
+\newcommand{\simbMax}{%
+  \tikz[baseline=-1.75ex, scale=0.2] % <-- Pujat de 0.1ex a 1.0ex
+    \draw[thick,line cap=round] plot[domain=-1.2:1.2, samples=11] (\x, {-\x*\x});%
+}
+
+\newcommand{\simbInfHorC}{%
+  \tikz[baseline=-0.5ex, scale=0.2] % <-- Pujat de 0.35ex a 0.5ex
+    \draw[thick,line cap=round] plot[domain=-1:1, samples=11] (\x, {\x*\x*\x*\x*\x});%
+}
+
+\newcommand{\simbInfHorD}{%
+  \tikz[baseline=-0.5ex, scale=0.2] % <-- Pujat de 0.35ex a 0.5ex
+    \draw[thick,line cap=round] plot[domain=-1:1, samples=11] (\x, {-\x*\x*\x*\x*\x});%
+}
+
+% --- Inflexió no horitzontal ---
+
+\newcommand{\simbInfDec}{%
+  \tikz[baseline=-0.5ex, scale=0.2]
+    \draw[thick,line cap=round] plot[domain=-1:1, samples=11] (\x, {-2*\x*\x*\x + \x});%
+}
+
+\newcommand{\simbInfCreix}{%
+  \tikz[baseline=-0.5ex, scale=0.2]
+    \draw[thick,line cap=round] plot[domain=-1:1, samples=11] (\x, {2*\x*\x*\x - \x});%
+}
+
+% --- Símbols Asímptota Vertical (AV) ---
+% Nomenclatura: simbAV[esquerra][dreta], p = +inf, m = -inf
+
+% AV: Esquerra -> -inf, Dreta -> +inf (Funció: 1/x)
+\newcommand{\simbAVmp}{%
+  \tikz[baseline=-0.5ex, scale=0.2] {
+    \clip (-1.5, -1.5) rectangle (1.5, 1.5);
+    \draw[thick, dotted, line cap=round] (0, -1.5) -- (0, 1.5);
+    \draw[thick, line cap=round] plot[domain=-1.5:-0.5, samples=11] (\x, {1/\x});
+    \draw[thick, line cap=round] plot[domain=0.5:1.5, samples=11] (\x, {1/\x});
+  }%
+}
+
+% AV: Esquerra -> +inf, Dreta -> -inf (Funció: -1/x)
+\newcommand{\simbAVpm}{%
+  \tikz[baseline=-0.5ex, scale=0.2] {
+    \clip (-1.5, -1.5) rectangle (1.5, 1.5);
+    \draw[thick, dotted, line cap=round] (0, -1.5) -- (0, 1.5);
+    \draw[thick, line cap=round] plot[domain=-1.5:-0.5, samples=11] (\x, {-1/\x});
+    \draw[thick, line cap=round] plot[domain=0.5:1.5, samples=11] (\x, {-1/\x});
+  }%
+}
+
+% AV: Esquerra -> +inf, Dreta -> +inf (Funció: 1/x^2)
+\newcommand{\simbAVpp}{%
+  \tikz[baseline=-0.5ex, scale=0.2] {
+    \clip (-1.5, -1.5) rectangle (1.5, 1.5);
+    \draw[thick, dotted, line cap=round] (0, -1.5) -- (0, 1.5);
+    \draw[thick, line cap=round] plot[domain=-1.2:-0.8, samples=11] (\x, {1/(\x*\x)});
+    \draw[thick, line cap=round] plot[domain=0.8:1.2, samples=11] (\x, {1/(\x*\x)});
+  }%
+}
+
+% AV: Esquerra -> -inf, Dreta -> -inf (Funció: -1/x^2)
+\newcommand{\simbAVmm}{%
+  \tikz[baseline=-0.5ex, scale=0.2] {
+    \clip (-1.5, -1.5) rectangle (1.5, 1.5);
+    \draw[thick, dotted, line cap=round] (0, -1.5) -- (0, 1.5);
+    \draw[thick, line cap=round] plot[domain=-1.2:-0.8, samples=11] (\x, {-1/(\x*\x)});
+    \draw[thick, line cap=round] plot[domain=0.8:1.2, samples=11] (\x, {-1/(\x*\x)});
+  }%
+}
+
+% --- Definicions dels pinzells per a TikZ: màxims, mínims, asímptotes... ---
+
+\tikzset{
+    % --- Símbol (pic) per a Mínim Relatiu ---
+    picMin/.pic={
+      \draw[thick,line cap=round, scale=0.3] plot[domain=-1.2:1.2, samples=11] (\x, {\x*\x-1.5});
+    },
+    % --- Símbol (pic) per a Màxim Relatiu ---
+    picMax/.pic={
+      \draw[thick,line cap=round, scale=0.3] plot[domain=-1.2:1.2, samples=11] (\x, {-\x*\x});
+    },
+    % --- Símbol (pic) per a Inflexió Horitzontal Creixent ---
+    picInfC/.pic={
+      \draw[thick,line cap=round, scale=0.3] plot[domain=-1:1, samples=11] (\x, {\x*\x*\x*\x*\x});
+    },
+    % --- Símbol (pic) per a Inflexió Horitzontal Decreixent ---
+    picInfD/.pic={
+      \draw[thick,line cap=round, scale=0.3] plot[domain=-1:1, samples=11] (\x, {-\x*\x*\x*\x*\x});
+    }, % <-- Coma afegida aquí!
+    % --- Símbol (pic) per a Inflexió Creixent ---
+    picInfCreix/.pic={
+      \draw[thick,line cap=round, scale=0.3] plot[domain=-1:1, samples=11] (\x, {-2*\x*\x*\x + \x});
+    },
+    % --- Símbol (pic) per a Inflexió Decreixent ---
+    picInfDec/.pic={
+      \draw[thick,line cap=round, scale=0.3] plot[domain=-1:1, samples=11] (\x, {2*\x*\x*\x - \x});
+    },
+    % --- Símbols (pic) per a Asímptotes Verticals ---
+    % AV: Esquerra -> -inf, Dreta -> +inf (Funció: 1/x)
+    picAVmp/.pic={
+        \begin{scope}
+            \clip (-1.5, -1.5) rectangle (1.5, 1.5);
+            \draw[thick, dotted, line cap=round] (0, -1.5) -- (0, 1.5);
+            \draw[thick, line cap=round] plot[domain=-1.5:-0.5, samples=11] (\x, {1/\x});
+            \draw[thick, line cap=round] plot[domain=0.5:1.5, samples=11] (\x, {1/\x});
+        \end{scope}
+    },
+    % AV: Esquerra -> +inf, Dreta -> -inf (Funció: -1/x)
+    picAVpm/.pic={
+        \begin{scope}
+            \clip (-1.5, -1.5) rectangle (1.5, 1.5);
+            \draw[thick, dotted, line cap=round] (0, -1.5) -- (0, 1.5);
+            \draw[thick, line cap=round] plot[domain=-1.5:-0.5, samples=11] (\x, {-1/\x});
+            \draw[thick, line cap=round] plot[domain=0.5:1.5, samples=11] (\x, {-1/\x});
+        \end{scope}
+    },
+    % AV: Esquerra -> +inf, Dreta -> +inf (Funció: 1/x^2)
+    picAVpp/.pic={
+        \begin{scope}
+            \clip (-1.5, -1.5) rectangle (1.5, 1.5);
+            \draw[thick, dotted, line cap=round] (0, -1.5) -- (0, 1.5);
+            \draw[thick, line cap=round] plot[domain=-1.2:-0.8, samples=11] (\x, {1/(\x*\x)});
+            \draw[thick, line cap=round] plot[domain=0.8:1.2, samples=11] (\x, {1/(\x*\x)});
+        \end{scope}
+    },
+    % AV: Esquerra -> -inf, Dreta -> -inf (Funció: -1/x^2)
+    picAVmm/.pic={
+        \begin{scope}
+            \clip (-1.5, -1.5) rectangle (1.5, 1.5);
+            \draw[thick, dotted, line cap=round] (0, -1.5) -- (0, 1.5);
+            \draw[thick, line cap=round] plot[domain=-1.2:-0.8, samples=11] (\x, {-1/(\x*\x)});
+            \draw[thick, line cap=round] plot[domain=0.8:1.2, samples=11] (\x, {-1/(\x*\x)});
+        \end{scope}
+    }
+}

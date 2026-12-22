@@ -1,0 +1,257 @@
+\section{Matrius}
+
+Les matrius van aparèixer originalment com una eina per representar i resoldre sistemes d'equacions lineals d'una manera més eficient. Tanmateix, a partir del segle XIX, es van començar a estudiar com a objectes matemàtics amb entitat pròpia. Avui dia, l'àlgebra matricial és el llenguatge fonamental en camps tan diversos com la computació gràfica (per rotar objectes en 3D), l'economia, la física quàntica o la intel·ligència artificial, ja que permeten manipular grans volums de dades de forma estructurada. Tot i que en aquest curs treballem principalment sobre $\mathbb{R}$, en àlgebra lineal també es poden considerar matrius amb entrades en $\mathbb{C}$ o en cossos generals.
+
+\subsection{Definicions prèvies}
+
+\caixa{def}{Matriu}{
+Una \textbf{matriu} és una disposició rectangular de nombres reals organitzats en $m$ files i $n$ columnes, tancats habitualment entre parèntesis o claudàtors.
+
+S'acostumen a designar amb lletres majúscules ($A, B, C \dots$), mentre que els seus elements es representen amb la mateixa lletra en minúscula i dos subíndexs ($a_{ij}$).
+}
+
+\caixa{def}{Dimensió d'una matriu}{
+Anomenem \textbf{dimensió} (o ordre) d'una matriu al nombre de files ($m$) i de columnes ($n$) que la componen. Utilitzarem la notació:
+\[ \Dim{A} = m \times n \]
+\begin{itemize}
+    \item El primer subíndex ($i$) indica la \textbf{fila} ($i = 1, \dots, m$).
+    \item El segon subíndex ($j$) indica la \textbf{columna} ($j = 1, \dots, n$).
+\end{itemize}
+}
+
+\paragraph{}{Més formalment, una matriu $A$ de dimensió $m \times n$ es pot denotar com $A = (a_{ij})$, on $1 \leq i \leq m$ i $1 \leq j \leq n$. La seva expressió expandida és:}
+
+\[
+A = \begin{pmatrix}
+a_{11} & a_{12} & a_{13} & \cdots & a_{1n} \\
+a_{21} & a_{22} & a_{23} & \cdots & a_{2n} \\
+a_{31} & a_{32} & a_{33} & \cdots & a_{3n} \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+a_{m1} & a_{m2} & a_{m3} & \cdots & a_{mn}
+\end{pmatrix}
+\]
+
+\caixa{def}{Igualtat de matrius}{
+Dues matrius $A$ i $B$ són \textbf{iguals} ($A = B$) si i només si compleixen simultàniament que:
+\begin{enumerate}
+    \item Tenen la mateixa dimensió: $\Dim{A} = \Dim{B}$.
+    \item Tots els seus elements homòlegs són iguals: $a_{ij} = b_{ij}$ per a tot $i, j$.
+\end{enumerate}
+}
+
+\notaLateral[8.5]{Subíndexs}{
+Recordeu que el primer subíndex sempre fa referència a la \textbf{fila} (horitzontal) i el segon a la \textbf{columna} (vertical). Així, $a_{31}$ és l'element de la tercera fila, primera columna.
+}
+
+\caixa{ex}{Matriu, dimensió i igualtat}{
+Considerem la matriu següent:
+\[ A = \begin{pmatrix} 
+2 & 0 & -1 \\ 
+5 & \pi & 8 
+\end{pmatrix} \]
+Aquesta matriu té $2$ files i $3$ columnes; per tant, $\Dim{A} = 2 \times 3$. Alguns dels seus elements són: $a_{11} = 2$ i $a_{22} = \pi$.
+
+Si definim una matriu $B$ tal que $\Dim{B} = 2 \times 3$ i $b_{ij} = a_{ij}$ per a cada posició, aleshores
+\[ A = B = \begin{pmatrix} 
+2 & 0 & -1 \\ 
+5 & \pi & 8 
+\end{pmatrix}. \]
+}
+
+\subsection{Tipus de matrius}
+
+\paragraph{}{Depenent de la seva forma o dels valors que contenen, les matrius reben noms específics que cal conèixer per avançar en el càlcul matricial:}
+
+% 0. MATRIU FILA I MATRIU COLUMNA (VECTORS)
+\caixa{def}{Matriu fila}{
+És aquella matriu que té una sola fila ($m=1$). També s'anomena \textbf{vector fila}.
+En general: $\Dim{A} = 1 \times n$.
+}
+\caixa{ex}{Matriu fila}{
+\[ A = \begin{pmatrix} 2 & -3 & 5 \end{pmatrix} \]
+és una matriu fila on $\Dim{A} = 1 \times 3$.
+}
+
+\caixa{def}{Matriu columna}{
+És aquella matriu que té una sola columna ($n=1$). També s'anomena \textbf{vector columna}.
+En general: $\Dim{A} = m \times 1$.
+}
+\caixa{ex}{Matriu columna}{
+\[ B = \begin{pmatrix} 4 \\ 0 \\ -1 \end{pmatrix} \]
+és una matriu columna on $\Dim{B} = 3 \times 1$.
+}
+
+\notaLateral[4.7]{Vectors}{
+En física i geometria, sovint treballem amb aquestes matrius per representar coordenades de punts o vectors en l'espai.
+}
+
+% 1. MATRIU NUL·LA
+\caixa{def}{Matriu nul·la}{
+És aquella on tots els seus elements són zero. Pot ser de qualsevol dimensió.
+
+En general:
+\[
+    0_{m \times n} = (a_{ij}) \quad \text{amb } a_{ij}=0 \text{ per a qualsevol } i, j
+\]
+}
+\caixa{ex}{Matriu nul·la}{
+\[
+    0_{2 \times 3} = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}
+\]
+és la matriu nul·la on $\Dim{0_{2\times 3}} = 2 \times 3$.
+}
+
+% 2. MATRIU QUADRADA
+\caixa{def}{Matriu quadrada}{
+És aquella que té el mateix nombre de files que de columnes ($m=n$). En aquest cas, diem que la matriu és d'\textbf{ordre $n$}, de manera que $\Dim{A} = n \times n$. 
+
+En una matriu quadrada, els elements $a_{ii}$ (on el número de fila i columna coincideixen) formen la \textbf{diagonal principal}.
+}
+\caixa{ex}{Matriu quadrada}{
+\[
+    A = \begin{pmatrix} 1 & -2 \\ 4 & 5 \end{pmatrix}
+\]
+és una matriu quadrada d'ordre $2$ ($\Dim{A} = 2 \times 2$). Els elements de la seva diagonal principal són $a_{11} = 1$ i $a_{22} = 5$.
+}
+
+% 3. MATRIU IDENTITAT
+\caixa{def}{Matriu identitat}{
+És una matriu quadrada on els elements de la diagonal principal són $1$ i la resta són $0$. Actua com l'element neutre del producte matricial per a matrius quadrades d'ordre $n$ (i, en general, compleix $I_m A = A = A I_n$ quan les dimensions són compatibles).
+
+En general:
+\[
+    I_n = (a_{ij}) \quad \text{amb } a_{ij} = \begin{cases} 1 & \text{si } i=j \\ 0 & \text{si } i \neq j \end{cases}
+\]
+}
+\caixa{ex}{Matriu identitat}{
+\[
+    I_3 = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}
+\]
+és la matriu identitat d'ordre $3$, on $\Dim{I_3} = 3 \times 3$.
+}
+
+% 4. MATRIU TRIANGULAR SUPERIOR
+\caixa{def}{Matriu triangular superior}{
+És una matriu quadrada on tots els elements situats per sota de la diagonal principal són zero.
+
+En general:
+\[
+    U = (a_{ij}) \quad \text{amb } a_{ij}=0 \text{ sempre que } i > j
+\]
+}
+\caixa{ex}{Matriu triangular superior}{
+\[
+    U = \begin{pmatrix} 2 & -1 & 5 \\ 0 & 3 & 4 \\ 0 & 0 & -2 \end{pmatrix}
+\]
+és una matriu triangular superior d'ordre $3$ ($\Dim{U} = 3 \times 3$).
+}
+
+% 5. MATRIU TRIANGULAR INFERIOR
+\caixa{def}{Matriu triangular inferior}{
+És una matriu quadrada on tots els elements situats per sobre de la diagonal principal són zero.
+
+En general:
+\[
+    L = (a_{ij}) \quad \text{amb } a_{ij}=0 \text{ sempre que } i < j
+\]
+}
+\caixa{ex}{Matriu triangular inferior}{
+\[
+    L = \begin{pmatrix} 1 & 0 & 0 \\ 4 & 5 & 0 \\ 7 & 8 & 9 \end{pmatrix}
+\]
+és una matriu triangular inferior d'ordre $3$ ($\Dim{L} = 3 \times 3$).
+}
+
+% 6. MATRIU TRANSPOSADA
+\caixa{def}{Matriu transposada}{
+Donada una matriu $A$, la seva transposada $A^t$ s'obté intercanviant files per columnes. 
+
+En general:
+\[
+    \text{Si } \Dim{A} = m \times n \implies \Dim{A^t} = n \times m
+\]
+}
+\caixa{ex}{Matriu transposada}{
+\[
+    A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \\ 5 & 6 \end{pmatrix} \implies A^t = \begin{pmatrix} 1 & 3 & 5 \\ 2 & 4 & 6 \end{pmatrix}
+\]
+En aquest cas, $\Dim{A} = 3 \times 2$ i $\Dim{A^t} = 2 \times 3$.
+}
+
+% 7. MATRIU SIMÈTRICA
+\caixa{def}{Matriu simètrica}{
+Una matriu quadrada és simètrica si coincideix amb la seva transposada ($A = A^t$). Això implica que els elements són idèntics respecte a la diagonal principal ($a_{ij} = a_{ji}$).
+}
+\caixa{ex}{Matriu simètrica}{
+\[
+    A = \begin{pmatrix} 1 & 5 & 0 \\ 5 & 2 & 3 \\ 0 & 3 & 4 \end{pmatrix}
+\]
+és una matriu simètrica d'ordre $3$, ja que $\Dim{A} = 3 \times 3$ i $A = A^t$.
+}
+
+% 8. MATRIU ANTISIMÈTRICA
+\caixa{def}{Matriu antisimètrica}{
+Una matriu quadrada és antisimètrica si la seva transposada és la seva oposada ($A^t = -A$). Això implica que la diagonal principal és de zeros i $a_{ij} = -a_{ji}$.
+}
+\caixa{ex}{Matriu antisimètrica}{
+\[
+    A = \begin{pmatrix} 0 & 2 & -1 \\ -2 & 0 & 4 \\ 1 & -4 & 0 \end{pmatrix}
+\]
+és una matriu antisimètrica d'ordre $3$.
+}
+
+\paragraph{}{Aquestes tipologies ens permetran identificar ràpidament quines matrius admeten transposició sense canvi d'ordre i, en les seccions següents, quines són compatibles per a la suma, el producte i el càlcul de determinants.}
+
+% ---------------- Activitats de consolidació ----------------
+\subsection{Activitats de consolidació}
+
+\begin{questions}
+    \item \textbf{Identificació d'elements i dimensió.} Donada la matriu:
+    \[ A = \begin{pmatrix} 
+    5 & 0 & -2 & 1 \\ 
+    3 & 4 & 7 & -8 \\ 
+    -1 & 2 & 0 & 6 
+    \end{pmatrix} \]
+    \begin{questions}
+        \item Determineu la dimensió de la matriu $A$.
+        \item Indiqueu els valors dels elements $a_{12}$, $a_{23}$ i $a_{31}$.
+        \item Quin element ocupa la posició $(2, 4)$?
+    \end{questions}
+
+    \item \textbf{Construcció de matrius.} Escriviu explícitament les matrius següents a partir de la seva definició genèrica:
+    \begin{questions}
+        \item Matriu $A = (a_{ij})$ d'ordre 3 tal que $a_{ij} = i + 2j$.
+        \item Matriu $B = (b_{ij})$ de dimensió $2 \times 3$ tal que $b_{ij} = i^2 - j$.
+    \end{questions}
+
+    \item \textbf{Classificació de tipus.} Classifiqueu les següents matrius segons les estructures especials estudiades (identitat, triangular superior/inferior, simètrica o antisimètrica):
+    \begin{questions}
+        \item $M = \begin{pmatrix} 1 & 0 & 0 \\ 4 & 2 & 0 \\ -1 & 5 & 3 \end{pmatrix}$
+        \item $N = \begin{pmatrix} 0 & 2 \\ -2 & 0 \end{pmatrix}$
+        \item $P = \begin{pmatrix} 5 & -1 \\ -1 & 3 \end{pmatrix}$
+        \item $Q = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}$
+    \end{questions}
+
+     \notaLateral[10]{Ordre $n$}{
+        Diem que una matriu és d'\textbf{ordre $n$} quan és una matriu quadrada de dimensió $n \times n$.
+    }
+    
+    \notaLateral[3]{Diagonal}{
+        La \textbf{diagonal principal} només està definida en matrius quadrades.
+    }
+
+    \item \textbf{Transposició i simetria.} Considereu la matriu $B = \begin{pmatrix} 2 & -1 & 0 \\ 4 & 3 & 6 \end{pmatrix}$.
+    \begin{questions}
+        \item Trobeu la matriu transposada $B^t$.
+        \item Quina és la dimensió de $B^t$?
+        \item Justifiqueu si és possible que una matriu de dimensió $2 \times 3$ sigui simètrica.
+    \end{questions}
+    \notaLateral[3]{Condició de simetria}{
+        Perquè $A = A^t$, la matriu ha de ser necessàriament \textbf{quadrada}.
+    }
+
+    \item \textbf{Igualtat de matrius.} Determineu els valors reals de $x$ i $y$ perquè es compleixi la igualtat:
+    \[
+    \begin{pmatrix} x + y & 3 \\ -1 & 2x - y \end{pmatrix} = \begin{pmatrix} 5 & 3 \\ -1 & 4 \end{pmatrix}.
+    \]
+\end{questions}

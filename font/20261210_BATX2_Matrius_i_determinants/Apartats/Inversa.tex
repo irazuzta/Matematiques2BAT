@@ -1,0 +1,220 @@
+\section{La matriu inversa}
+
+\paragraph{}{Si ens fixem en els nombres reals i les seves operacions, veiem que hi ha un nombre amb una característica especial pel que fa al producte: el nombre $1$. Aquest nombre és l'\textbf{element neutre}, ja que compleix:}
+\[ a \cdot 1 = 1 \cdot a = a \]
+A més, per a qualsevol altre nombre $p \neq 0$, existeix un \textbf{element invers}, $q$, tal que el seu producte ens dona l'element neutre:
+\[ p \cdot q = q \cdot p = 1 \]
+Aquest nombre és senzill de calcular: $\displaystyle q = \frac{1}{p} = p^{-1}$.
+
+\paragraph{}{Seria desitjable que amb les matrius quadrades d'ordre $n$ passés el mateix. La matriu que té un comportament anàleg al $1$ és la matriu identitat, $I_n$, que compleix que, per a qualsevol matriu $A$ amb $\Dim{A} = n \times n$:}
+\[ A \cdot I_n = I_n \cdot A = A \]
+Tanmateix, sota determinades condicions més restrictives que en els nombres reals, existeix una matriu $B = A^{-1}$ tal que:
+\[ A \cdot A^{-1} = A^{-1} \cdot A = I_n \]
+
+\paragraph{}{L'objectiu d'aquest apartat és determinar sota quines condicions una matriu té inversa i descriure els mètodes per calcular-la.}
+
+\notaLateral[3]{Matriu nul·la}{En el cas de la suma, la matriu nul·la $\mathbf{0}$ juga un paper equivalent al nombre $0$ real, sent l'element neutre de l'addició: $A + \mathbf{0} = A$.}
+
+\subsection{Definicions i resultats}
+
+\caixa{def}{Matriu inversa}{
+Diem que una matriu quadrada $A$ amb $\Dim{A} = n \times n$ és \textbf{invertible} (o \textbf{regular}) si existeix una matriu $A^{-1}$ tal que:
+\[ A \cdot A^{-1} = A^{-1} \cdot A = I_n \]
+Si una matriu no té inversa, s'anomena \textbf{singular}.
+}
+
+\caixa{prop}{Condició d'existència}{
+\label{res:mat_inversa} Una matriu quadrada $A$ té inversa si, i només si, el seu determinant és diferent de zero:
+\[ \exists A^{-1} \iff |A| \neq 0 \]
+}
+
+\caixa{ex}{Exemples d'existència}{
+\begin{itemize}
+    \item \textbf{Comprovació d'inversa ($2 \times 2$):} Siguin $A = \begin{pmatrix} 2 & 5 \\ 1 & 3 \end{pmatrix}$ i $B = \begin{pmatrix} 3 & -5 \\ -1 & 2 \end{pmatrix}$. Com que $|A| = 6 - 5 = 1 \neq 0$, sabem que $A$ té inversa. Si fem el producte $A \cdot B = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$, comprovem que, efectivament, $B = A^{-1}$.
+    \item \textbf{Discussió amb paràmetres ($3 \times 3$):} Sigui $M = \begin{pmatrix} 1 & 0 & k \\ 0 & 1 & 0 \\ 1 & 0 & 2 \end{pmatrix}$. Aplicant Sarrus, el determinant és $|M| = 2 - k$. Per la Propietat \ref{res:mat_inversa}, la matriu $M$ serà invertible sempre que $2 - k \neq 0$, és a dir, $k \neq 2$.
+\end{itemize}
+}
+
+\subsection{Càlcul de la matriu inversa}
+
+\subsubsection{Resolució de sistemes (mètode directe)}
+
+\paragraph{}{Aquest mètode consisteix a plantejar la matriu $A^{-1}$ amb incògnites i resoldre el sistema d'equacions que sorgeix de la definició $A \cdot A^{-1} = I_n$.}
+
+\caixa{ex}{Mètode directe $2 \times 2$}{
+Volem trobar la inversa de $A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$. Plantegem $A^{-1} = \begin{pmatrix} x & y \\ z & w \end{pmatrix}$:
+\[ \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix} \begin{pmatrix} x & y \\ z & w \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} \implies \begin{cases} x + 2z = 1 \\ y + 2w = 0 \\ z = 0 \\ w = 1 \end{cases} \implies 
+\]
+\[
+\implies \begin{cases} x = 1 \\ y = -2 \\ z = 0 \\ w = 1 \end{cases} \implies A^{-1} = \begin{pmatrix} 1 & -2 \\ 0 & 1 \end{pmatrix} \]
+}
+
+\paragraph{}{Aquest és un mètode intuïtiu quan la dimensió de $A$ és petita, però la seva complexitat augmenta ràpidament: en una matriu d'ordre 3, caldria resoldre 3 sistemes de 3 equacions (o un sistema de 9 equacions amb 9 incògnites).}
+
+\subsubsection{Mètode de la matriu d'adjunts}
+
+\paragraph{}{Un mètode més mecànic i ``lleuger'' per a matrius d'ordre superior és el basat en la matriu d'adjunts. Caldrà, però, que el determinant sigui diferent de $0$.}
+
+\caixa{def}{Menor complementari}{
+El \textbf{menor complementari} de l'element $a_{ij}$, denotat com $M_{ij}$, és el determinant de la matriu que resulta d'eliminar la fila $i$ i la columna $j$.
+}
+
+\caixa{def}{Adjunt d'un element}{
+L'\textbf{adjunt} de l'element $a_{ij}$, denotat com $A_{ij}$, és el seu menor complementari multiplicat per un signe posicional:
+\[ A_{ij} = (-1)^{i+j} \cdot M_{ij} \]
+\textit{Recordatori de signes:} $\begin{pmatrix} + & - & + \\ - & + & - \\ + & - & + \end{pmatrix}$
+}
+
+\caixa{def}{Matriu d'adjunts}{
+La \textbf{matriu d'adjunts}, $\text{Adj}(A)$, és la matriu formada pels adjunts de cada un dels elements de la matriu original $A$.
+}
+
+\caixa{ex}{Càlcul detallat de la matriu d'adjunts}{
+Sigui $A = \begin{pmatrix} 1 & 0 & 2 \\ -1 & 3 & 1 \\ 0 & 4 & 2 \end{pmatrix}$. Per trobar $\text{Adj}(A)$, calculem el determinant de cada posició eliminant la seva fila i columna, i aplicant el signe de la graella:
+
+\begin{itemize}
+    \item $A_{11} = +\begin{vmatrix} 3 & 1 \\ 4 & 2 \end{vmatrix} = 6-4 = \mathbf{2}$ \quad $A_{12} = -\begin{vmatrix} -1 & 1 \\ 0 & 2 \end{vmatrix} = -(-2-0) = \mathbf{2}$ \quad $A_{13} = +\begin{vmatrix} -1 & 3 \\ 0 & 4 \end{vmatrix} = \mathbf{-4}$
+    \item $A_{21} = -\begin{vmatrix} 0 & 2 \\ 4 & 2 \end{vmatrix} = -(0-8) = \mathbf{8}$ \quad $A_{22} = +\begin{vmatrix} 1 & 2 \\ 0 & 2 \end{vmatrix} = 2-0 = \mathbf{2}$ \quad $A_{23} = -\begin{vmatrix} 1 & 0 \\ 0 & 4 \end{vmatrix} = -(4-0) = \mathbf{-4}$
+    \item $A_{31} = +\begin{vmatrix} 0 & 2 \\ 3 & 1 \end{vmatrix} = 0-6 = \mathbf{-6}$ \quad $A_{32} = -\begin{vmatrix} 1 & 2 \\ -1 & 1 \end{vmatrix} = -(1-(-2)) = \mathbf{-3}$ \quad $A_{33} = +\begin{vmatrix} 1 & 0 \\ -1 & 3 \end{vmatrix} = 3-0 = \mathbf{3}$
+\end{itemize}
+
+Així doncs, la matriu d'adjunts és:
+\[ \text{Adj}(A) = \begin{pmatrix} 2 & 2 & -4 \\ 8 & 2 & -4 \\ -6 & -3 & 3 \end{pmatrix} \]
+}
+
+\paragraph{Càlcul de la inversa}{Amb el determinant i la matriu d'adjunts, la matriu inversa s'obté aplicant la fórmula següent:}
+
+\caixa{prop}{Fórmula de la matriu inversa}{
+\[ A^{-1} = \frac{1}{|A|} \cdot \left( \text{Adj}(A) \right)^t \]
+És a dir: es calcula la matriu d'adjunts, es \textbf{transposa} i es divideix cada element pel determinant de la matriu original.
+}
+
+\notaLateral[4.9]{Determinant no nul}{Observem, a partir de la fórmula, la importància que el determinant sigui no nul: si $|A| = 0$, la fracció no estaria definida, cosa que concorda amb la condició d'invertibilitat.}
+
+\caixa{ex}{Exemple complet pas a pas}{
+Calculeu la inversa de $C = \begin{pmatrix} 1 & 0 & 3 \\ 2 & 1 & 0 \\ 0 & 1 & 1 \end{pmatrix}$ (matriu diferent de l'exemple anterior).
+
+\textbf{1. Calculem el determinant:}
+\[ |C| = (1 \cdot 1 \cdot 1 + 0 + 2 \cdot 1 \cdot 3) - (0 + 0 + 0) = 1 + 6 = 7 \neq 0 \implies \exists C^{-1} \]
+
+\textbf{2. Calculem la matriu d'adjunts $\text{Adj}(C)$:}
+\[ \begin{matrix} 
+C_{11} = +\begin{vmatrix} 1 & 0 \\ 1 & 1 \end{vmatrix} = 1 & C_{12} = -\begin{vmatrix} 2 & 0 \\ 0 & 1 \end{vmatrix} = -2 & C_{13} = +\begin{vmatrix} 2 & 1 \\ 0 & 1 \end{vmatrix} = 2 \\
+C_{21} = -\begin{vmatrix} 0 & 3 \\ 1 & 1 \end{vmatrix} = 3 & C_{22} = +\begin{vmatrix} 1 & 3 \\ 0 & 1 \end{vmatrix} = 1 & C_{23} = -\begin{vmatrix} 1 & 0 \\ 0 & 1 \end{vmatrix} = -1 \\
+C_{31} = +\begin{vmatrix} 0 & 3 \\ 1 & 0 \end{vmatrix} = -3 & C_{32} = -\begin{vmatrix} 1 & 3 \\ 2 & 0 \end{vmatrix} = 6 & C_{33} = +\begin{vmatrix} 1 & 0 \\ 2 & 1 \end{vmatrix} = 1
+\end{matrix} \]
+Així, $\text{Adj}(C) = \begin{pmatrix} 1 & -2 & 2 \\ 3 & 1 & -1 \\ -3 & 6 & 1 \end{pmatrix}$.
+
+\textbf{3. Transposem la matriu d'adjunts:}
+\[ (\text{Adj}(C))^t = \begin{pmatrix} 1 & 3 & -3 \\ -2 & 1 & 6 \\ 2 & -1 & 1 \end{pmatrix} \]
+
+\textbf{4. Apliquem la fórmula final:}
+\[ C^{-1} = \frac{1}{7} \cdot \begin{pmatrix} 1 & 3 & -3 \\ -2 & 1 & 6 \\ 2 & -1 & 1 \end{pmatrix} = \begin{pmatrix} \frac{1}{7} & \frac{3}{7} & -\frac{3}{7} \\[4pt] -\frac{2}{7} & \frac{1}{7} & \frac{6}{7} \\[4pt] \frac{2}{7} & -\frac{1}{7} & \frac{1}{7} \end{pmatrix} \]
+}
+
+Per estar segurs, podem verificar que $C \cdot C^{-1} = I_3$ (i anàlogament $C^{-1} \cdot C = I_3$). En efecte:
+\[
+    C \cdot C^{-1} = \begin{pmatrix} 1 & 0 & 3 \\ 2 & 1 & 0 \\ 0 & 1 & 1 \end{pmatrix} \cdot \begin{pmatrix} \frac{1}{7} & \frac{3}{7} & -\frac{3}{7} \\[4pt] -\frac{2}{7} & \frac{1}{7} & \frac{6}{7} \\[4pt] \frac{2}{7} & -\frac{1}{7} & \frac{1}{7} \end{pmatrix} = I_3.
+\]
+
+\subsection{Propietats de la matriu inversa}
+
+\paragraph{}{La matriu inversa gaudeix d'unes propietats algebraiques que permeten agilitzar el càlcul i resoldre expressions complexes sense necessitat de calcular cada inversa individualment.}
+
+\caixa{prop}{Propietats fonamentals}{
+Siguin $A$ i $B$ dues matrius quadrades invertibles d'ordre $n$ i $k$ un escalar no nul:
+
+\begin{enumerate}
+    \item \textbf{Inversa de la inversa:} La inversa de la inversa és la matriu original.
+    \[ (A^{-1})^{-1} = A \]
+    \item \textbf{Inversa del producte:} La inversa d'un producte és el producte de les inverses en \textbf{ordre invers}.
+    \[ (A \cdot B)^{-1} = B^{-1} \cdot A^{-1} \]
+    \item \textbf{Inversa de la transposada:} L'operació d'invertir i transposar són commutatives.
+    \[ (A^t)^{-1} = (A^{-1})^t \]
+    \item \textbf{Inversa del producte per un escalar:}
+    \[ (k \cdot A)^{-1} = \frac{1}{k} \cdot A^{-1} \]
+    \item \textbf{Determinant de la inversa:} El determinant de la inversa és l'invers del determinant.
+    \[ |A^{-1}| = \frac{1}{|A|} \]
+\end{enumerate}
+}
+
+\notaLateral[4.3]{Compte amb el producte}{
+    La propietat $(A \cdot B)^{-1} = B^{-1} \cdot A^{-1}$ és crucial. En l'àlgebra de matrius, l'ordre importa (no hi ha propietat commutativa), i al ``desfer'' un producte, les matrius giren.
+}
+
+\caixa{ex}{Exemple d'aplicació}{
+Si ens demanen calcular el determinant de la inversa d'una matriu $A$ que té $|A| = 5$, no cal calcular tota la matriu $A^{-1}$ i després el seu determinant. Aplicant la propietat 5, sabem directament que:
+\[ |A^{-1}| = \frac{1}{|A|} = \frac{1}{5} = 0,2 \]
+}
+
+% ---------------- Activitats de consolidació: La matriu inversa ----------------
+\subsection{Activitats de consolidació}
+
+\begin{questions}[resume]
+    \item \textbf{Comprovació de la definició.} Donades les matrius $A = \begin{pmatrix} 1 & 2 \\ 1 & 3 \end{pmatrix}$ i $B = \begin{pmatrix} 3 & -2 \\ -1 & 1 \end{pmatrix}$:
+    \begin{questions}
+        \item Calculeu el producte $A \cdot B$ i $B \cdot A$. Què n'observeu?
+        \item Calculeu $|A|$ i $|B|$. Quina relació hi ha entre els determinants d'una matriu i la seva inversa?
+    \end{questions}
+
+    \item \textbf{Càlcul de la matriu inversa.} Trobeu la inversa de les següents matrius fent servir el mètode dels adjunts:
+    \begin{questions}
+        \item $M = \begin{pmatrix} 2 & -1 \\ 4 & 3 \end{pmatrix}$
+        \item $N = \begin{pmatrix} 1 & 0 & 2 \\ 2 & -1 & 3 \\ 0 & 2 & 1 \end{pmatrix}$
+    \end{questions}
+    \notaLateral[-1.5]{Ordre de passos}{
+        Recordeu: 
+        \begin{enumLat}
+            \item Determinant
+            \item Matriu d'adjunts
+            \item Transposada
+            \item Dividir pel determinant
+        \end{enumLat}
+        \textit{Nota: L'ordre dels passos 2 i 3 és intercanviable: $(\text{Adj}(A))^t = \text{Adj}(A^t)$.}
+    }
+
+    \item \textbf{Discussió de la matriu inversa.} Determineu per a quins valors del paràmetre $k \in \mathbb{R}$ la matriu $A$ no té inversa (és singular):
+    \[ A = \begin{pmatrix} 1 & k & 1 \\ 2 & 1 & 0 \\ 0 & 1 & k \end{pmatrix} \]
+
+    \item \textbf{Mètode directe vs. Adjunts.} Donada la matriu $B = \begin{pmatrix} 1 & a \\ 0 & 1 \end{pmatrix}$:
+    \begin{questions}
+        \item Trobeu $B^{-1}$ mitjançant la resolució d'un sistema d'equacions (mètode directe).
+        \item Comproveu que el resultat és el mateix aplicant la fórmula dels adjunts.
+    \end{questions}
+
+    \item \textbf{Càlcul a partir de les propietats dels determinants.} Sabent que $|A| = 5$ i que $A$ és d'ordre 3, quin serà el valor del determinant de la seva inversa, $|A^{-1}|$? I el de la matriu d'adjunts $|\text{Adj}(A)|$?
+
+    \item \textbf{La fórmula ràpida per a matrius $2 \times 2$.} Sovint és útil disposar d'una expressió directa per a la inversa de matrius d'ordre 2. 
+    \begin{questions}
+        \item Demostreu, utilitzant el mètode dels adjunts, que per a una matriu general $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ amb $|A| \neq 0$, la seva inversa sempre respon a l'estructura:
+        \[ A^{-1} = \frac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix} \]
+        \item Apliqueu aquesta fórmula per calcular de forma immediata la inversa de $M = \begin{pmatrix} 3 & 5 \\ 1 & 2 \end{pmatrix}$.
+    \end{questions}
+    
+    \notaLateral[5]{Regla mnemotècnica}{
+        Per fer la inversa d'una $2 \times 2$:
+        \begin{enumLat}
+            \item Intercanvieu els elements de la \textbf{diagonal principal}.
+            \item Canvieu el signe dels elements de la \textbf{diagonal secundària}.
+            \item Dividiu-ho tot pel \textbf{determinant}.
+        \end{enumLat}
+    }
+
+    \notaLateral{Escalars}{
+        Recordeu que $|k \cdot A| = k^n \cdot |A|$, on $n$ és l'ordre de la matriu.
+    }
+
+    \item Siguin $A$ i $B$ dues matrius quadrades d'ordre 3 tals que $|A| = 2$ i $|B| = -1$. Calculeu:
+    \begin{questions}
+        \item $|(A \cdot B)^{-1}|$
+        \item $|(2A)^{-1}|$
+        \item $|A^t \cdot (B^{-1})^2|$
+    \end{questions}
+
+    \item Demostreu que si una matriu $A$ compleix la igualtat $A^2 - A - I = \mathbf{0}$, aleshores la matriu és invertible i la seva inversa és $A^{-1} = A - I$.
+    \textit{(Ajuda: aïlleu $I_n$, traieu factor comú $A$ i comproveu tant $A(A - I_n) = I_n$ com $(A - I_n)A = I_n$.)}
+
+    \item Si $A$ és una matriu invertible i sabem que la inversa de la seva transposada és $(A^t)^{-1} = \begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix}$, quina és la matriu $A$? Justifiqueu quines propietats heu fet servir.
+
+    \item Considerem una matriu $M$ tal que $M^{-1} = \begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix}$. Calculeu la inversa de la matriu $2M$ (aplicant la propietat del producte per escalar $(kM)^{-1} = \tfrac{1}{k} M^{-1}$, no la inversa d'una suma).
+\end{questions}

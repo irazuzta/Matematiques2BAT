@@ -1,0 +1,824 @@
+% Document generat per exercicis/genera.py a partir de docs/matrius-determinants/practicar/
+% i exercicis/md/4_matrius_determinants-solucions.md. No l'editis a mà: torna'l a generar.
+\documentclass[13pt,a4paper]{extarticle}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{multicol}
+\setlength{\columnsep}{1.2em}
+\linespread{1.04}
+\renewcommand{\arraystretch}{1.28}
+\usepackage{newunicodechar}
+\newunicodechar{·}{\kern-.13em\textperiodcentered\kern-.13em}
+\usepackage{parskip}
+\setlength{\parindent}{0pt}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{patterns}
+\definecolor{blau}{HTML}{1565C0}
+\definecolor{vermell}{HTML}{C62828}
+\pgfplotsset{
+  eixos/.style={axis lines=middle, axis line style={-latex, thick},
+    xlabel={$x$}, ylabel={$y$}, grid=both, grid style={gray!20},
+    tick label style={font=\small}, width=7.5cm, height=6cm, clip mode=individual,
+    xlabel style={anchor=north west}, ylabel style={anchor=south east}},
+}
+\newcommand{\forat}[2]{\addplot[only marks, mark=*, mark size=2.2pt, mark options={fill=white, draw=blau, thick}] coordinates {(#1,#2)};}
+\newcommand{\punt}[2]{\addplot[only marks, mark=*, mark size=2.2pt, color=blau] coordinates {(#1,#2)};}
+
+\begin{document}
+\section*{Matrius i determinants: exercicis i problemes}
+
+\begin{quote}\small Llistat d'exercicis per practicar i consolidar els continguts del tema. Segueix l'ordre dels apunts i, dins de cada bloc, va de menys a més dificultat. Les respostes finals són al final; la resolució pas a pas de cada exercici és al web.\end{quote}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{1. Matrius i operacions}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{1.} \textbf{Elements i dimensió.} Donada la matriu\par
+
+\[
+A=\begin{pmatrix}5&0&-2&1\\3&4&7&-8\\-1&2&0&6\end{pmatrix}
+\]
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Quina és la dimensió d'$A$?
+\item \textbf{b)} Quant valen els elements $a_{12}$, $a_{23}$ i $a_{31}$?
+\item \textbf{c)} Quin element ocupa la posició $(2,4)$?
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{2.} \textbf{Construcció de matrius.} Escriu les matrius següents:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} La matriu $A=\left(a_{ij}\right)$ d'ordre $3$ amb $a_{ij}=i+2j$.
+\item \textbf{b)} La matriu $B=\left(b_{ij}\right)$ de dimensió $2\times3$ amb $b_{ij}=i^2-j$.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{3.} \textbf{Tipus de matrius.} Classifica les matrius següents (identitat, triangular superior o inferior, diagonal, simètrica, antisimètrica):\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $M=\begin{pmatrix}1&0&0\\4&2&0\\-1&5&3\end{pmatrix}$
+\item \textbf{b)} $N=\begin{pmatrix}0&2\\-2&0\end{pmatrix}$
+\item \textbf{c)} $P=\begin{pmatrix}5&-1\\-1&3\end{pmatrix}$
+\item \textbf{d)} $Q=\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{4.} \textbf{Transposada i simetria.} Considera la matriu $B=\begin{pmatrix}2&-1&0\\4&3&6\end{pmatrix}$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Troba la transposada $B^t$ i digues-ne la dimensió.
+\item \textbf{b)} Pot ser simètrica una matriu de dimensió $2\times3$? Justifica-ho.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{5.} \textbf{Igualtat de matrius.} Troba $x$ i $y$ perquè es compleixi\par
+
+\[
+\begin{pmatrix}x+y&3\\-1&2x-y\end{pmatrix}=\begin{pmatrix}5&3\\-1&4\end{pmatrix}
+\]
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{6.} \textbf{Suma i producte per un nombre.} Donades les matrius\par
+
+\[
+A=\begin{pmatrix}1&-2\\3&4\end{pmatrix},\quad B=\begin{pmatrix}0&3\\-1&5\end{pmatrix},\quad C=\begin{pmatrix}2&1\\0&-3\end{pmatrix}
+\]
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Calcula $2A-3B+C$.
+\item \textbf{b)} Troba la matriu $X$ tal que $A+X=B$.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{7.} \textbf{Dimensions i productes possibles.} Considera les matrius\par
+
+\[
+\begin{gathered}A=\begin{pmatrix}1&0\\-2&3\end{pmatrix},\quad B=\begin{pmatrix}5&1&4\\0&-2&6\end{pmatrix}\\[6pt]C=\begin{pmatrix}1\\7\\-3\end{pmatrix},\quad D=\begin{pmatrix}2&8&0\end{pmatrix}\end{gathered}
+\]
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Indica la dimensió de cada matriu.
+\item \textbf{b)} Quins dels productes $A\cdot B$, $B\cdot A$, $B\cdot C$, $C\cdot D$, $D\cdot C$ i $A\cdot D$ es poden fer? Quina dimensió té el resultat?
+\item \textbf{c)} Si $X$ és una matriu $2\times3$ i $M$ és una matriu $3\times5$, quina dimensió ha de tenir la matriu nul·la de l'equació $X\cdot M=O$?
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{8.} \textbf{Càlcul de productes.} Calcula els productes següents:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $\begin{pmatrix}2&1\\-3&0\end{pmatrix}\begin{pmatrix}4&-2\\1&5\end{pmatrix}$
+\item \textbf{b)} $\begin{pmatrix}1&2&3\end{pmatrix}\begin{pmatrix}-1\\0\\4\end{pmatrix}$
+\item \textbf{c)} $\begin{pmatrix}5\\2\end{pmatrix}\begin{pmatrix}1&-3\end{pmatrix}$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{9.} \textbf{No commutativitat i identitat.} Siguin $M=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ i $N=\begin{pmatrix}2&0\\1&1\end{pmatrix}$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Comprova que $M\cdot N\neq N\cdot M$.
+\item \textbf{b)} Comprova que $M\cdot I_2=I_2\cdot M=M$.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{10.} \textbf{El quadrat d'una suma.} Siguin $A=\begin{pmatrix}1&k\\0&1\end{pmatrix}$ i $B=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. Hi ha algun valor de $k$ per al qual es compleixi $(A+B)^2=A^2+B^2$?\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{11.} \textbf{Matrius i polinomis.} Donada $B=\begin{pmatrix}1&2\\3&4\end{pmatrix}$, calcula $B^2-5B-2I$. Quin resultat obtens?\par
+\end{minipage}\par\vspace{1.6mm}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{2. Potències de matrius}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{12.} \textbf{Potència per inducció.} Donada la matriu $A=\begin{pmatrix}1&0\\1&1\end{pmatrix}$:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Calcula $A^2$, $A^3$ i $A^4$.
+\item \textbf{b)} Dedueix l'expressió general d'$A^n$.
+\item \textbf{c)} Calcula $A^{100}$.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{13.} \textbf{Una matriu cíclica.} Sigui $B=\begin{pmatrix}1&-1\\1&0\end{pmatrix}$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Calcula $B^2$ i $B^3$, i dedueix que $B^6=I$.
+\item \textbf{b)} Calcula $B^{17}$ i $B^{40}$.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{14.} \textbf{Una matriu nilpotent.} Comprova que la matriu $C=\begin{pmatrix}0&1&1\\0&0&1\\0&0&0\end{pmatrix}$ és nilpotent d'ordre $3$. Quant val $C^n$ per a $n\geq3$?\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{15.} \textbf{Potència n-èsima d'una matriu d'ordre 3.} Sigui $A=\begin{pmatrix}1&0&0\\1&1&0\\1&0&1\end{pmatrix}$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Calcula $A^2$ i $A^3$.
+\item \textbf{b)} Dedueix una fórmula general per a $A^n$.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{16.} \textbf{Una potència molt gran.} Comprova que la matriu $M=\begin{pmatrix}0&1\\-1&-1\end{pmatrix}$ compleix $M^3=I$ i fes-ho servir per calcular $M^{2026}$.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{17.} \textbf{Arrels quadrades de la identitat.} Donada $A=\begin{pmatrix}a&0\\1&a\end{pmatrix}$, hi ha algun valor d'$a$ per al qual $A^2=I$?\par
+\end{minipage}\par\vspace{1.6mm}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{3. Determinants}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{18.} \textbf{Determinants d'ordre 2 i 3.} Calcula els determinants de les matrius següents:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $A=\begin{pmatrix}5&-2\\3&4\end{pmatrix}$
+\item \textbf{b)} $B=\begin{pmatrix}\frac12&4\\-1&6\end{pmatrix}$
+\item \textbf{c)} $C=\begin{pmatrix}1&2&1\\0&3&-1\\2&1&1\end{pmatrix}$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{19.} \textbf{Determinants nuls.} Sense calcular-los, justifica per què aquests determinants valen $0$:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $\begin{vmatrix}1&2&3\\4&5&6\\0&0&0\end{vmatrix}$
+\item \textbf{b)} $\begin{vmatrix}2&-1&4\\3&0&1\\4&-2&8\end{vmatrix}$
+\item \textbf{c)} $\begin{vmatrix}1&3&1\\2&0&2\\5&-1&5\end{vmatrix}$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{20.} \textbf{Propietats i operacions.} $M$ és una matriu d'ordre $3$ amb $\lvert M\rvert=-2$. Calcula:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $\lvert M^t\rvert$ & \textbf{b)} $\lvert3\cdot M\rvert$ \\[2pt]
+\textbf{c)} $\lvert M^2\rvert$ & \textbf{d)} el determinant de la matriu que s'obté intercanviant la primera i la tercera fila de $M$ \\[2pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{21.} \textbf{Raonament amb determinants.} $A$ i $B$ són matrius d'ordre $2$ amb $\lvert A\rvert=3$ i $\lvert B\rvert=-1$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Pot ser que $A\cdot B=O$? Justifica-ho calculant $\lvert A\cdot B\rvert$.
+\item \textbf{b)} Si sabem que $\lvert A+B\rvert=0$, podem afirmar que $A=-B$?
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{22.} \textbf{Una incògnita en un determinant.} Troba el valor d'$x$ que compleix\par
+
+\[
+\begin{vmatrix}1&0&1\\x&2&4\\1&1&0\end{vmatrix}=5
+\]
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{23.} \textbf{Determinants relacionats.} Sabent que\par
+
+\[
+\begin{vmatrix}x&y&z\\1&0&2\\1&1&1\end{vmatrix}=4
+\]
+
+calcula, sense fer servir Sarrus:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $\begin{vmatrix}x&y&z\\2&0&4\\3&3&3\end{vmatrix}$
+\item \textbf{b)} $\begin{vmatrix}1&1&1\\1&0&2\\x&y&z\end{vmatrix}$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{4. Matriu inversa}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{24.} \textbf{La definició d'inversa.} Donades les matrius $A=\begin{pmatrix}1&2\\1&3\end{pmatrix}$ i $B=\begin{pmatrix}3&-2\\-1&1\end{pmatrix}$:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Calcula $A\cdot B$ i $B\cdot A$. Què observes?
+\item \textbf{b)} Calcula $\lvert A\rvert$ i $\lvert B\rvert$. Quina relació hi ha entre el determinant d'una matriu i el de la seva inversa?
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{25.} \textbf{Càlcul de la inversa.} Calcula la inversa de les matrius següents pel mètode dels adjunts:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $M=\begin{pmatrix}2&-1\\4&3\end{pmatrix}$
+\item \textbf{b)} $N=\begin{pmatrix}1&0&2\\2&-1&3\\0&2&1\end{pmatrix}$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{26.} \textbf{Quan no hi ha inversa.} Per a quins valors de $k$ la matriu $A=\begin{pmatrix}1&k&1\\2&1&0\\0&1&k\end{pmatrix}$ no té inversa?\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{27.} \textbf{Dos mètodes.} Donada la matriu $B=\begin{pmatrix}1&a\\0&1\end{pmatrix}$:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Troba $B^{-1}$ resolent un sistema d'equacions.
+\item \textbf{b)} Comprova que el resultat coincideix amb el del mètode dels adjunts.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{28.} \textbf{La fórmula ràpida.}\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Demostra, amb el mètode dels adjunts, que si $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ i $ad-bc\neq0$, aleshores $A^{-1}=\dfrac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$.
+\item \textbf{b)} Aplica la fórmula per calcular la inversa de $M=\begin{pmatrix}3&5\\1&2\end{pmatrix}$.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{29.} \textbf{Existència d'inversa.} Per a quins valors de $k$ la matriu $A=\begin{pmatrix}1&2&1\\k&4&3\\-1&0&7\end{pmatrix}$ no és invertible?\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{30.} \textbf{Determinant de la inversa i de la matriu d'adjunts.}\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $A$ és una matriu d'ordre $3$ amb $\lvert A\rvert=5$. Quant valen $\lvert A^{-1}\rvert$ i $\lvert\operatorname{Adj}(A)\rvert$?
+\item \textbf{b)} $B$ és una matriu d'ordre $2$ amb $\lvert B\rvert=3$. Quant val $\lvert5\cdot B^{-1}\rvert$?
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{31.} \textbf{Determinants i inverses.} $A$ i $B$ són matrius d'ordre $3$ amb $\lvert A\rvert=2$ i $\lvert B\rvert=-1$. Calcula:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $\lvert(A\cdot B)^{-1}\rvert$ & \textbf{b)} $\lvert(2A)^{-1}\rvert$ \\[2pt]
+\textbf{c)} $\lvert A^t\cdot\left(B^{-1}\right)^2\rvert$ &  \\[2pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{32.} \textbf{Una expressió amb inversa i transposada.} $A$ és una matriu d'ordre $3$ amb $\lvert A\rvert=\dfrac12$. Calcula $\lvert2A^{-1}\cdot A^t\rvert$.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{33.} \textbf{Recuperar la matriu.} $A$ és una matriu invertible i la inversa de la seva transposada és $\left(A^t\right)^{-1}=\begin{pmatrix}1&2\\0&3\end{pmatrix}$. Troba $A$ i digues quines propietats fas servir.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{34.} \textbf{Inversa d'un múltiple.} Una matriu $M$ té inversa $M^{-1}=\begin{pmatrix}2&1\\5&3\end{pmatrix}$. Calcula la inversa de $2M$.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{5. Equacions matricials}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{35.} \textbf{Equacions elementals.} Resol les equacions matricials següents:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $2X+\begin{pmatrix}1&0\\4&2\end{pmatrix}=\begin{pmatrix}5&2\\0&6\end{pmatrix}$
+\item \textbf{b)} $\begin{pmatrix}1&2\\3&4\end{pmatrix}X=\begin{pmatrix}1&0\\0&1\end{pmatrix}$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{36.} \textbf{Una equació amb transposada.} Troba la matriu $X$ d'ordre $2$ que compleix\par
+
+\[
+X\begin{pmatrix}1&1\\0&1\end{pmatrix}-\begin{pmatrix}2&1\\3&0\end{pmatrix}^t=I
+\]
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{37.} \textbf{Un sistema d'equacions matricials.} Troba les matrius $X$ i $Y$ d'ordre $2$ que compleixen\par
+
+\[
+\left\{\begin{aligned}X+Y&=\begin{pmatrix}2&1\\3&0\end{pmatrix}\\[3pt]X-Y&=\begin{pmatrix}0&3\\-1&2\end{pmatrix}\end{aligned}\right.
+\]
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{38.} \textbf{Una equació d'ordre 3.} Siguin les matrius\par
+
+\[
+A=\begin{pmatrix}1&0&0\\1&1&0\\1&1&1\end{pmatrix},\qquad B=\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}
+\]
+
+Resol l'equació matricial $AX+B=I$.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{39.} \textbf{La inversa a partir d'una igualtat.} Demostra que, si una matriu quadrada $A$ compleix $A^2-A-I=O$, aleshores és invertible i $A^{-1}=A-I$.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{40.} \textbf{Una propietat de la inversa.} $A$ i $B$ són matrius quadrades d'ordre $n$ amb $A\cdot B=I$. Demostra que, si $A$ és simètrica, aleshores $\left(B^t\right)^{-1}=A$.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{41.} \textbf{Dimensions i solucions.} Considera la matriu\par
+
+\[
+M=\begin{pmatrix}1&0&-1\\0&m&3\\4&1&-m\end{pmatrix}
+\]
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} A l'equació $MX=O$, si $X$ és una matriu $3\times2$, quina dimensió ha de tenir la matriu nul·la $O$?
+\item \textbf{b)} En general, quines dimensions poden tenir $X$ i $O$ perquè l'equació tingui sentit?
+\item \textbf{c)} Ara $X$ i $O$ són d'ordre $3$. Per a quins valors de $m$ l'única solució de $MX=O$ és $X=O$?
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{6. Rang}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{42.} \textbf{Càlcul directe.} Troba el rang de les matrius següents:\par
+
+\[
+A=\begin{pmatrix}1&2&-1\\2&4&-2\end{pmatrix}\qquad B=\begin{pmatrix}1&0&3\\2&1&1\\3&2&-1\end{pmatrix}
+\]
+
+\[
+C=\begin{pmatrix}1&2&3\\0&1&2\\0&0&0\end{pmatrix}
+\]
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{43.} \textbf{Rang i inversa.} Justifica, a partir del rang, quines de les matrius $B$ i $C$ de l'exercici anterior són invertibles.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{44.} \textbf{Rang amb un paràmetre.} Troba el valor de $k$ per al qual la matriu següent té rang $2$, i digues quin rang té per a la resta de valors:\par
+
+\[
+M=\begin{pmatrix}1&1&1\\2&3&4\\3&4&k\end{pmatrix}
+\]
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{45.} \textbf{Propietats del rang.}\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Si $A$ és una matriu de dimensió $3\times5$, quin és el rang més gran que pot tenir?
+\item \textbf{b)} I si, a més, sabem que totes les files són iguals i no nul·les?
+\item \textbf{c)} Pot tenir rang $4$ una matriu de dimensió $4\times3$?
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{46.} \textbf{Discussió del rang.} Estudia el rang de les matrius següents segons els valors d'$a$:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $M=\begin{pmatrix}1&a&1\\a&1&a\\0&a&1\end{pmatrix}$
+\item \textbf{b)} $N=\begin{pmatrix}1&1&a\\3&2&0\\1&0&1\end{pmatrix}$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{47.} \textbf{Rang d'una matriu que no és quadrada.} Troba el rang de la matriu següent segons els valors de $m$:\par
+
+\[
+P=\begin{pmatrix}1&m&0&1\\m&1&m&0\\0&m&1&1\end{pmatrix}
+\]
+\end{minipage}\par\vspace{1.6mm}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{7. Determinants d'ordre n}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{48.} \textbf{Desenvolupament per una línia.} Calcula els determinants següents triant la fila o la columna més adequada:\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} $\begin{vmatrix}2&0&3&1\\0&1&0&0\\4&-1&2&0\\1&0&1&5\end{vmatrix}$
+\item \textbf{b)} $\begin{vmatrix}1&2&3&4\\0&0&2&0\\1&0&0&1\\3&1&1&2\end{vmatrix}$
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{49.} \textbf{Mètode de Gauss.} Calcula els determinants següents transformant la matriu en una de triangular superior:\par
+
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\textbf{a)} $\begin{vmatrix}1&1&1\\1&2&2\\1&2&3\end{vmatrix}$ & \textbf{b)} $\begin{vmatrix}2&4&-2\\1&3&2\\-1&-2&6\end{vmatrix}$ \\[2pt]
+\end{tabular}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{50.} \textbf{El mètode combinat.} Calcula el determinant següent fent zeros a la primera columna i desenvolupant per ella:\par
+
+\[
+\begin{vmatrix}1&1&1&1\\1&2&3&4\\1&3&6&10\\1&4&10&20\end{vmatrix}
+\]
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{51.} \textbf{La identitat d'ordre n.} Sense fer cap càlcul, digues quant val el determinant de la matriu identitat d'ordre $n$.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{8. Exercicis inspirats en les PAU}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{52.} \emph{PAU 2021, juny, sèrie 2, qüestió 5} \textperiodcentered\ [2,5 punts]\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Donada la matriu $A=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}$, resoleu l'equació matricial $A^2X=A-3I$, en què $I$ és la matriu identitat. [1,25 punts]
+\item \textbf{b)} Una matriu quadrada $M$ satisfà que $M^3-3M^2+3M-I=0$, en què $I$ és la matriu identitat. Justifiqueu que $M$ és invertible i expresseu la inversa de $M$ en funció de les matrius $M$ i $I$. [1,25 punts]
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{53.} \emph{PAU 2021, juny, sèrie 5, qüestió 1} \textperiodcentered\ [2,5 punts]\par
+
+Considereu les matrius $A=\begin{pmatrix}2&1\\-3&4\end{pmatrix}$, $B=\begin{pmatrix}1&1\\1&0\end{pmatrix}$ i $C=\begin{pmatrix}5&1\\0&7\end{pmatrix}$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Raoneu que la matriu $B$ és invertible i després calculeu $B^{-1}$. [1,25 punts]
+\item \textbf{b)} Calculeu la matriu $X$ que satisfà la igualtat $A+B\cdot X=C\cdot A$. [1,25 punts]
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{54.} \emph{PAU 2021, setembre, sèrie 1, qüestió 5} \textperiodcentered\ [2,5 punts]\par
+
+Sigui la matriu $A=\begin{pmatrix}a&a&0\\2&a+1&a-1\\2a+1&0&-a-3\end{pmatrix}$, en què $a$ és un paràmetre real.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Trobeu per a quins valors de $a$ la matriu $A$ és invertible. [1 punt]
+\item \textbf{b)} Comproveu que, per al cas $a=3$, la matriu $A$ és invertible i resoleu l'equació matricial $AX=B-3I$, en què $B$ és la matriu $B=\begin{pmatrix}6&3&3\\2&5&2\\1&1&4\end{pmatrix}$. [1,5 punts]
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{55.} \emph{PAU 2022, juny, sèrie 2, qüestió 5} \textperiodcentered\ [2,5 punts]\par
+
+Sigui la matriu $X=\begin{pmatrix}a&1&0\\0&b&1\\0&0&c\end{pmatrix}$, que depèn dels paràmetres $a$, $b$ i $c$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Calculeu les matrius $X$ tals que $X^2=\begin{pmatrix}1&0&1\\0&1&0\\0&0&1\end{pmatrix}$. [1,5 punts]
+\item \textbf{b)} Determineu els valors de $a$, $b$ i $c$ perquè la matriu inversa de $X$ sigui $X^{-1}=\begin{pmatrix}\frac12&-\frac12&-\frac12\\0&1&1\\0&0&-1\end{pmatrix}$. [1 punt]
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{56.} \emph{PAU 2022, juny, sèrie 5, qüestió 1} \textperiodcentered\ [2,5 punts]\par
+
+Siguin les matrius $C=\begin{pmatrix}-1&1\\-1&0\end{pmatrix}$ i $A=\begin{pmatrix}2&0\\3&-1\end{pmatrix}$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Comproveu que $C^3=I_2$, en què $I_2$ és la matriu identitat d'ordre $2$, i deduïu que la matriu $C$ és invertible i que $C^{-1}=C^2$. Calculeu $C^{2022}$. [1,5 punts]
+\item \textbf{b)} Resoleu l'equació matricial $C\cdot X=A-2I_2$. [1 punt]
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{57.} \emph{PAU 2022, setembre, sèrie 3, qüestió 3a} \textperiodcentered\ [1,25 punts]\par
+
+Considereu la matriu $A=\begin{pmatrix}1&a&3\\2a&5&3a\\7&4a&9\end{pmatrix}$, que depèn del paràmetre $a$. Calculeu el rang de la matriu $A$ per als diferents valors del paràmetre $a$.\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{58.} \emph{PAU 2023, juny, sèrie 1, qüestió 2} \textperiodcentered\ [2,5 punts]\par
+
+Considereu les dues matrius següents:\par
+
+\[
+A=\begin{pmatrix}2&-3&-5\\-1&4&5\\1&-3&-4\end{pmatrix}\qquad B=\begin{pmatrix}2&2&0\\-1&-1&0\\1&2&1\end{pmatrix}
+\]
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Calculeu les matrius $A\cdot B$ i $B\cdot A$. [1,5 punts]
+\item \textbf{b)} Siguin $C$ i $D$ dues matrius quadrades del mateix ordre que satisfan $C\cdot D=C$ i $D\cdot C=D$. Comproveu que les dues matrius, $C$ i $D$, són idempotents. [1 punt]
+\end{itemize}
+
+\emph{Nota: Una matriu quadrada s'anomena idempotent si coincideix amb el seu quadrat.}\par
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{59.} \emph{PAU 2023, juny, sèrie 5, qüestió 5} \textperiodcentered\ [2,5 punts]\par
+
+Considereu la família $S$ de matrius de la forma $\begin{pmatrix}a&b\\b&a\end{pmatrix}$, en què $a,b\in\mathbb{R}$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Calculeu $\begin{pmatrix}2&3\\3&2\end{pmatrix}\cdot\begin{pmatrix}2&1\\1&2\end{pmatrix}^{-1}$. [1,25 punts]
+\item \textbf{b)} Trobeu totes les matrius de la família $S$, és a dir, de la forma $A=\begin{pmatrix}a&b\\b&a\end{pmatrix}$, que verifiquin la igualtat $A^2=I$, en què $I$ és la matriu identitat d'ordre $2$. [1,25 punts]
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{60.} \emph{PAU 2023, setembre, sèrie 2, qüestió 1} \textperiodcentered\ [2,5 punts]\par
+
+Siguin $A=\begin{pmatrix}2&1\\3&2\end{pmatrix}$, $B=\begin{pmatrix}2&-1\\-3&2\end{pmatrix}$ i la matriu identitat d'ordre dos $I=\begin{pmatrix}1&0\\0&1\end{pmatrix}$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Comproveu que $(A-2I)^2=3I$. [0,5 punts]
+\item \textbf{b)} Utilitzant la igualtat de l'apartat anterior, trobeu la matriu inversa de la matriu $A$ en funció de les matrius $A$ i $I$, i comproveu que coincideix amb la matriu $B$. [1,25 punts]
+\item \textbf{c)} Calculeu la matriu $X$ que satisfà la igualtat $A\cdot X=B$. [0,75 punts]
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{61.} \emph{PAU 2024, juny, sèrie 5, qüestió 2} \textperiodcentered\ [2,5 punts]\par
+
+Considereu les matrius $P=\begin{pmatrix}2&1&-1\\2&1&0\\1&0&1\end{pmatrix}$, $Q=\begin{pmatrix}2&2&2\\2&2&2\\2&2&2\end{pmatrix}$ i $R=\begin{pmatrix}1&2&3\\1&1&1\\3&2&1\end{pmatrix}$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Decidiu si la matriu $P$ és invertible i, en cas de ser-ho, calculeu la seva inversa. Expliqueu detalladament el procediment seguit. [1,25 punts]
+\item \textbf{b)} Calculeu una matriu $X$ de $3$ files i $3$ columnes que compleixi $PX+Q=2R$. [1,25 punts]
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{62.} \emph{PAU 2025, juny, sèrie 4, exercici 4 (opció B)} \textperiodcentered\ [2,5 punts]\par
+
+Considereu les matrius $A=\begin{pmatrix}a&0\\1&a^2\end{pmatrix}$, on $a$ és un paràmetre real, i $B=\begin{pmatrix}2&0\\1&4\end{pmatrix}$.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{a)} Trobeu els valors de $a$ que fan que les matrius $A$ i $B$ commutin. (Dues matrius $A$ i $B$ commuten si $AB=BA$.) [0,75 punts]
+\item \textbf{b)} Trobeu els valors de $a$ per als quals la matriu $A$ és invertible. [0,75 punts]
+\item \textbf{c)} Trobeu els valors de $a$ per als quals $A^{-1}=A$. [1 punt]
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{63.} \emph{PAU 2026, juny, sèrie 5, exercicis 2.1 i 2.2} \textperiodcentered\ [0,75 punts + 0,75 punts]\par
+
+Considereu les matrius $M=\begin{pmatrix}3&3&0\\k-1&-1&-1\end{pmatrix}$ i $N=\begin{pmatrix}3&1\\k-1&0\\0&2\end{pmatrix}$, on $k$ és un nombre real qualsevol.\par
+
+\begin{itemize}[leftmargin=0pt,itemsep=3pt,topsep=3pt,parsep=0pt,label={}]
+\item \textbf{2.1.} Calculeu els valors de $k$ per als quals $MN$ és invertible.
+\item \textbf{2.2.} Calculeu els valors de $k$ per als quals $NM$ és invertible.
+\end{itemize}
+\end{minipage}\par\vspace{1.6mm}
+
+\vspace{1mm}\hrule\vspace{3mm}
+
+\section*{Solucions}
+\small\begin{multicols}{2}
+\textbf{Bloc 1.}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{1.} a) $3\times4$ \textperiodcentered\ b) $a_{12}=0$, $a_{23}=7$, $a_{31}=-1$ \textperiodcentered\ c) $a_{24}=-8$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{2.} a) $\begin{pmatrix}3&5&7\\4&6&8\\5&7&9\end{pmatrix}$ \textperiodcentered\ b) $\begin{pmatrix}0&-1&-2\\3&2&1\end{pmatrix}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{3.} a) triangular inferior \textperiodcentered\ b) antisimètrica \textperiodcentered\ c) simètrica \textperiodcentered\ d) identitat (també diagonal, triangular i simètrica).
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{4.} a) $B^t=\begin{pmatrix}2&4\\-1&3\\0&6\end{pmatrix}$, de dimensió $3\times2$ \textperiodcentered\ b) no: només les matrius quadrades poden ser simètriques.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{5.} $x=3$, $y=2$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{6.} a) $\begin{pmatrix}4&-12\\9&-10\end{pmatrix}$ \textperiodcentered\ b) $X=\begin{pmatrix}-1&5\\-4&1\end{pmatrix}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{7.} a) $2\times2$, $2\times3$, $3\times1$, $1\times3$ \textperiodcentered\ b) $AB$: $2\times3$; $BA$: no; $BC$: $2\times1$; $CD$: $3\times3$; $DC$: $1\times1$; $AD$: no \textperiodcentered\ c) $O_{2\times5}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{8.} a) $\begin{pmatrix}9&1\\-12&6\end{pmatrix}$ \textperiodcentered\ b) $(11)$ \textperiodcentered\ c) $\begin{pmatrix}5&-15\\2&-6\end{pmatrix}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{9.} a) $MN=\begin{pmatrix}3&1\\1&1\end{pmatrix}$, $NM=\begin{pmatrix}2&2\\1&2\end{pmatrix}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{10.} Cap valor: $AB+BA=\begin{pmatrix}k&2\\2&k\end{pmatrix}\neq O$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{11.} $B^2-5B-2I=O$.
+\end{minipage}\par\vspace{1.6mm}
+\textbf{Bloc 2.}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{12.} a) $A^2=\begin{pmatrix}1&0\\2&1\end{pmatrix}$, $A^3=\begin{pmatrix}1&0\\3&1\end{pmatrix}$, $A^4=\begin{pmatrix}1&0\\4&1\end{pmatrix}$ \textperiodcentered\ b) $A^n=\begin{pmatrix}1&0\\n&1\end{pmatrix}$ \textperiodcentered\ c) $A^{100}=\begin{pmatrix}1&0\\100&1\end{pmatrix}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{13.} a) $B^2=\begin{pmatrix}0&-1\\1&-1\end{pmatrix}$, $B^3=-I$ \textperiodcentered\ b) $B^{17}=\begin{pmatrix}0&1\\-1&1\end{pmatrix}$, $B^{40}=\begin{pmatrix}-1&1\\-1&0\end{pmatrix}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{14.} $C^2\neq O$, $C^3=O$; $C^n=O$ per a $n\geq3$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{15.} b) $A^n=\begin{pmatrix}1&0&0\\n&1&0\\n&0&1\end{pmatrix}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{16.} $M^{2026}=M=\begin{pmatrix}0&1\\-1&-1\end{pmatrix}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{17.} Cap valor: caldria $a^2=1$ i $2a=0$.
+\end{minipage}\par\vspace{1.6mm}
+\textbf{Bloc 3.}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{18.} a) $26$ \textperiodcentered\ b) $7$ \textperiodcentered\ c) $-6$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{19.} a) fila de zeros \textperiodcentered\ b) $F_3=2F_1$ \textperiodcentered\ c) $C_1=C_3$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{20.} a) $-2$ \textperiodcentered\ b) $-54$ \textperiodcentered\ c) $4$ \textperiodcentered\ d) $2$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{21.} a) no: $\lvert AB\rvert=-3\neq0$ \textperiodcentered\ b) no (per exemple, $A=\begin{pmatrix}3&0\\0&1\end{pmatrix}$, $B=\begin{pmatrix}-3&0\\0&\frac13\end{pmatrix}$).
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{22.} $x=11$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{23.} a) $24$ \textperiodcentered\ b) $-4$.
+\end{minipage}\par\vspace{1.6mm}
+\textbf{Bloc 4.}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{24.} a) $AB=BA=I$: $B=A^{-1}$ \textperiodcentered\ b) $\lvert A\rvert=\lvert B\rvert=1$; $\lvert A^{-1}\rvert=\dfrac{1}{\lvert A\rvert}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{25.} a) $\dfrac{1}{10}\begin{pmatrix}3&1\\-4&2\end{pmatrix}$ \textperiodcentered\ b) $\begin{pmatrix}-7&4&2\\-2&1&1\\4&-2&-1\end{pmatrix}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{26.} $k=\dfrac{1\pm\sqrt{17}}{4}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{27.} $B^{-1}=\begin{pmatrix}1&-a\\0&1\end{pmatrix}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{28.} b) $M^{-1}=\begin{pmatrix}2&-5\\-1&3\end{pmatrix}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{29.} $k=\dfrac{13}{7}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{30.} a) $\dfrac15$ i $25$ \textperiodcentered\ b) $\dfrac{25}{3}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{31.} a) $-\dfrac12$ \textperiodcentered\ b) $\dfrac{1}{16}$ \textperiodcentered\ c) $2$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{32.} $8$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{33.} $A=\begin{pmatrix}1&0\\-\frac23&\frac13\end{pmatrix}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{34.} $(2M)^{-1}=\begin{pmatrix}1&\frac12\\\frac52&\frac32\end{pmatrix}$.
+\end{minipage}\par\vspace{1.6mm}
+\textbf{Bloc 5.}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{35.} a) $\begin{pmatrix}2&1\\-2&2\end{pmatrix}$ \textperiodcentered\ b) $\begin{pmatrix}-2&1\\\frac32&-\frac12\end{pmatrix}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{36.} $X=\begin{pmatrix}3&0\\1&0\end{pmatrix}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{37.} $X=\begin{pmatrix}1&2\\1&1\end{pmatrix}$, $Y=\begin{pmatrix}1&-1\\2&-1\end{pmatrix}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{38.} $X=\begin{pmatrix}1&-1&-1\\-2&2&0\\0&-2&2\end{pmatrix}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{39.} $A(A-I)=(A-I)A=I$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{40.} $B=A^{-1}$ i $B^t=\left(A^t\right)^{-1}=A^{-1}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{41.} a) $3\times2$ \textperiodcentered\ b) $X$ de dimensió $3\times p$ i $O$ de dimensió $3\times p$ \textperiodcentered\ c) $m\neq1$ i $m\neq3$.
+\end{minipage}\par\vspace{1.6mm}
+\textbf{Bloc 6.}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{42.} $\operatorname{rang}(A)=1$, $\operatorname{rang}(B)=2$, $\operatorname{rang}(C)=2$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{43.} Cap de les dues: tenen rang $2<3$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{44.} $k=5$: rang $2$; $k\neq5$: rang $3$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{45.} a) $3$ \textperiodcentered\ b) $1$ \textperiodcentered\ c) no, com a molt $3$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{46.} a) $a=\pm1$: rang $2$; altrament, rang $3$ \textperiodcentered\ b) $a=-\dfrac12$: rang $2$; altrament, rang $3$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{47.} Rang $3$ per a tot $m$.
+\end{minipage}\par\vspace{1.6mm}
+\textbf{Bloc 7.}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{48.} a) $-38$ \textperiodcentered\ b) $-10$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{49.} a) $1$ \textperiodcentered\ b) $10$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{50.} $1$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{51.} $1$.
+\end{minipage}\par\vspace{1.6mm}
+\textbf{Bloc 8.}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{52.} a) $X=A^2-3A=\begin{pmatrix}0&1&-3\\-3&0&1\\1&-3&0\end{pmatrix}$ \textperiodcentered\ b) $M^{-1}=M^2-3M+3I$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{53.} a) $\lvert B\rvert=-1$; $B^{-1}=\begin{pmatrix}0&1\\1&-1\end{pmatrix}$ \textperiodcentered\ b) $X=\begin{pmatrix}-18&24\\23&-16\end{pmatrix}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{54.} a) $a\neq0,1,2$ \textperiodcentered\ b) $X=\begin{pmatrix}-5&-5&-5\\6&6&6\\-6&-6&-6\end{pmatrix}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{55.} a) $a=1,b=-1,c=1$ o $a=-1,b=1,c=-1$ \textperiodcentered\ b) $a=2$, $b=1$, $c=-1$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{56.} a) $C^{2022}=I_2$ \textperiodcentered\ b) $X=\begin{pmatrix}-3&3\\-3&3\end{pmatrix}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{57.} $a=\pm2$: rang $2$; altrament, rang $3$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{58.} a) $AB=A$, $BA=B$ \textperiodcentered\ b) $C^2=C$, $D^2=D$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{59.} a) $\dfrac13\begin{pmatrix}1&4\\4&1\end{pmatrix}$ \textperiodcentered\ b) $\pm I$ i $\pm\begin{pmatrix}0&1\\1&0\end{pmatrix}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{60.} b) $A^{-1}=4I-A=B$ \textperiodcentered\ c) $X=B^2=\begin{pmatrix}7&-4\\-12&7\end{pmatrix}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{61.} a) $P^{-1}=\begin{pmatrix}1&-1&1\\-2&3&-2\\-1&1&0\end{pmatrix}$ \textperiodcentered\ b) $X=\begin{pmatrix}4&4&4\\-8&-8&-8\\0&-2&-4\end{pmatrix}$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{62.} a) $a=2$ o $a=-1$ \textperiodcentered\ b) $a\neq0$ \textperiodcentered\ c) $a=-1$.
+\end{minipage}\par\vspace{1.6mm}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{63.} 2.1) $k\neq4$ i $k\neq-1$ \textperiodcentered\ 2.2) per a cap valor de $k$.
+\end{minipage}\par\vspace{1.6mm}
+\end{multicols}
+\end{document}

@@ -1,0 +1,124 @@
+\section{Operacions amb matrius}
+
+\subsection{Suma i resta de matrius}
+
+Per poder sumar o restar dues matrius, aquestes han de tenir \textbf{la mateixa dimensió}. El resultat és una matriu on cada element s'obté operant els elements que ocupen la mateixa posició.
+
+\caixa{def}{Suma i resta}{
+Siguin $A = (a_{ij})$ i $B = (b_{ij})$ dues matrius de dimensió $\Dim{A} = \Dim{B} = m \times n$. Es defineix la suma com la matriu $S = (s_{ij})$ tal que $\Dim{S} = m \times n$ i:
+\[ s_{ij} = a_{ij} + b_{ij} \quad \forall i, j \]
+De manera anàloga, la resta $D = A - B = A + (-1)B$ té dimensió $\Dim{D} = m \times n$ i elements:
+\[ d_{ij} = a_{ij} - b_{ij} \quad \forall i, j \]
+}
+
+\caixa{ex}{Suma}{
+Siguin $A = \begin{pmatrix} 2 & -1 \\ 3 & 0 \end{pmatrix}$ i $B = \begin{pmatrix} 5 & 4 \\ -1 & 2 \end{pmatrix}$, on $\Dim{A} = \Dim{B} = 2 \times 2$:
+\[ A + B = \begin{pmatrix} 2+5 & -1+4 \\ 3+(-1) & 0+2 \end{pmatrix} = \begin{pmatrix} 7 & 3 \\ 2 & 2 \end{pmatrix} \]
+}
+
+\subsection{Producte per un escalar}
+
+Multiplicar una matriu per un nombre real $k$ (anomenat escalar) equival a multiplicar cadascun dels elements de la matriu per aquest nombre.
+
+\caixa{def}{Producte per un escalar}{
+Sigui $k \in \mathbb{R}$ i $A = (a_{ij})$ una matriu amb $\Dim{A} = m \times n$. El producte $k \cdot A$ és la matriu tal que $\Dim{k \cdot A} = m \times n$ i:
+\[ k \cdot A = (k \cdot a_{ij}) \]
+}
+
+\caixa{ex}{Producte per un escalar}{
+Sigui $k = 3$ i $A = \begin{pmatrix} 1 & -2 \\ 0 & 5 \end{pmatrix}$ amb $\Dim{A} = 2 \times 2$:
+\[ 3 \cdot \begin{pmatrix} 1 & -2 \\ 0 & 5 \end{pmatrix} = \begin{pmatrix} 3 \cdot 1 & 3 \cdot (-2) \\ 3 \cdot 0 & 3 \cdot 5 \end{pmatrix} = \begin{pmatrix} 3 & -6 \\ 0 & 15 \end{pmatrix} \]
+}
+
+\subsection{Producte de matrius}
+
+A diferència de la suma, el producte de matrius no es fa element a element. Per poder multiplicar dues matrius, cal que el nombre de columnes de la primera coincideixi amb el nombre de files de la segona.
+
+\caixa{prop}{Condició de dimensionament}{
+Si la matriu $A$ té $\Dim{A} = m \times \mathbf{n}$ i la matriu $B$ té $\Dim{B} = \mathbf{n} \times p$, llavors el producte $A \cdot B$ és possible i la matriu resultant $C$ tindrà una dimensió de $\Dim{C} = m \times p$.
+}
+
+\caixa{def}{Càlcul de l'element $c_{ij}$}{
+L'element que ocupa la fila $i$ i la columna $j$ del producte $C = A \cdot B$ s'obté multiplicant la fila $i$ de la matriu $A$ per la columna $j$ de la matriu $B$ de la següent manera:
+\[ c_{ij} = a_{i1}b_{1j} + a_{i2}b_{2j} + \dots + a_{in}b_{nj} = \sum_{k=1}^{n} a_{ik}b_{kj} \]
+}
+
+\caixa{ex}{Producte de matrius}{
+Siguin $A = \begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix}$ amb $\Dim{A} = 2 \times 2$ i $B = \begin{pmatrix} 4 & 1 & 1 \\ -2 & 0 & 5 \end{pmatrix}$ amb $\Dim{B} = 2 \times 3$:
+\[ A \cdot B = \begin{pmatrix} 1\cdot4 + 2\cdot(-2) & 1\cdot 1 + 2\cdot 0 & 1\cdot 1 + 2\cdot 5 \\ 0\cdot 4 + 3\cdot(-2) & 0\cdot 1 + 3\cdot 0 & 0\cdot 1 + 3\cdot 5 \end{pmatrix} = \begin{pmatrix} 0 & 1 & 11 \\ -6 & 0 & 15 \end{pmatrix} \]
+On el resultat té una dimensió $\Dim{A \cdot B} = 2 \times 3$.
+}
+
+\paragraph{}{El producte de matrius té com a propietat que, en general, \textbf{no és commutatiu}:}
+
+\[ A \cdot B \neq B \cdot A \]
+En molts casos, fins i tot podria passar que $A \cdot B$ estigui definit però $B \cdot A$ no per incompatibilitat de dimensions.
+
+\caixa{ex}{No commutativitat de matrius $2\times 2$}{
+Siguin les matrius $A$ i $B$:
+\[ A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}, \quad B = \begin{pmatrix} 3 & 0 \\ 1 & 1 \end{pmatrix} \]
+Com que $\Dim{A} = \Dim{B} = 2 \times 2$, ambdós productes són possibles:
+\[ A \cdot B = \begin{pmatrix} 5 & 2 \\ 1 & 1 \end{pmatrix} \quad \text{mentre que} \quad B \cdot A = \begin{pmatrix} 3 & 6 \\ 1 & 3 \end{pmatrix} \]
+Com podem observar, $A \cdot B \neq B \cdot A$.
+}
+
+\notaLateral[5.9]{Dimensions i commutativitat}{
+Un cas extrem de no commutativitat és quan les dimensions ni tan sols permeten el segon producte. Per exemple, si $\Dim{A} = 2 \times 3$ i $\Dim{B} = 3 \times 4$:
+\begin{itemLat}
+    \item $A \cdot B$ es pot fer ($\Dim{A \cdot B} = 2 \times 4$).
+    \item $B \cdot A$ \textbf{no es pot calcular}:\newline
+    $\Dim{B} = 3 \times \mathbf{4}$ i $\Dim{A} = \mathbf{2} \times 3$ ($4 \neq 2$).
+\end{itemLat}
+}
+
+% ---------------- Activitats de consolidació: Operacions ----------------
+\subsection{Activitats de consolidació}
+
+\begin{questions}[resume]
+    \item \textbf{Suma i producte per un escalar.} Donades les matrius:
+    \[ A = \begin{pmatrix} 1 & -2 \\ 3 & 4 \end{pmatrix}, \quad B = \begin{pmatrix} 0 & 3 \\ -1 & 5 \end{pmatrix}, \quad C = \begin{pmatrix} 2 & 1 \\ 0 & -3 \end{pmatrix} \]
+    \begin{questions}
+        \item Calculeu $2A - 3B + C$.
+        \item Trobeu una matriu $X$ tal que $A + X = B$.
+    \end{questions}
+    \notaLateral[3]{Equacions lineals}{
+        Per aïllar la $X$ en una suma, operem com amb els nombres reals: $X = B - A$.
+    }
+
+    \item \textbf{Dimensions i productes possibles.} Considereu les següents matrius:
+    \[ A = \begin{pmatrix} 1 & 0 \\ -2 & 3 \end{pmatrix}, \quad B = \begin{pmatrix} 5 & 1 & 4 \\ 0 & -2 & 6 \end{pmatrix}, \quad C = \begin{pmatrix} 1 \\ 7 \\ -3 \end{pmatrix}, \quad D = \begin{pmatrix} 2 & 8 & 0 \end{pmatrix} \]
+    \begin{questions}
+        \item Indiqueu la dimensió de cada matriu utilitzant la notació $\Dim{M}$.
+        \item Determineu quins dels següents productes són possibles i, en cas afirmatiu, indiqueu la dimensió de la matriu resultant:
+        \begin{multicols}{3}
+            \begin{itemize}
+                \item $A \cdot B$
+                \item $B \cdot A$
+                \item $B \cdot C$
+                \item $C \cdot D$
+                \item $D \cdot C$
+                \item $A \cdot D$
+            \end{itemize}
+        \end{multicols}
+    \end{questions}
+
+    \notaLateral[-1.5]{Vector fila per columna}{
+        Si $\Dim{M} = 1 \times n$ i $\Dim{P} = n \times 1$, el resultat és una matriu $\Dim{M \cdot P} = 1 \times 1$ (en el càlcul pràctic sovint s'identifica amb l'escalar corresponent).
+    }
+
+    \item \textbf{Càlcul de productes.} Efectueu, si és possible, els següents productes de matrius:
+    \begin{questions}
+        \item $\begin{pmatrix} 2 & 1 \\ -3 & 0 \end{pmatrix} \cdot \begin{pmatrix} 4 & -2 \\ 1 & 5 \end{pmatrix}$
+        \item $\begin{pmatrix} 1 & 2 & 3 \end{pmatrix} \cdot \begin{pmatrix} -1 \\ 0 \\ 4 \end{pmatrix}$
+        \item $\begin{pmatrix} 5 \\ 2 \end{pmatrix} \cdot \begin{pmatrix} 1 & -3 \end{pmatrix}$
+    \end{questions}
+
+    \item \textbf{No commutativitat i identitat.} Donades $M = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ i $N = \begin{pmatrix} 2 & 0 \\ 1 & 1 \end{pmatrix}$:
+    \begin{questions}
+        \item Comproveu que $M \cdot N \neq N \cdot M$.
+        \item Comproveu que $M \cdot I_2 = I_2 \cdot M = M$.
+    \end{questions}
+    \notaLateral[3]{Matriu Identitat}{
+        $I_n$ és l'única matriu que commuta amb \textbf{qualsevol} matriu quadrada $A$ del seu mateix ordre. Per a una matriu $A$ concreta, també hi commuten, per exemple, les matrius escalars $\lambda I_n$ o les seves potències.
+    }
+\end{questions}

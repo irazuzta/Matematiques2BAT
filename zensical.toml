@@ -23,6 +23,7 @@ nav = [
   { "Matrius i determinants" = [
     { "Introducció" = "matrius-determinants/index.md" },
     { "Teoria" = [{ "Matrius" = "matrius-determinants/01_matrius.md" }, { "Operacions amb matrius" = "matrius-determinants/02_operacions.md" }, { "Potències de matrius" = "matrius-determinants/03_potencies.md" }, { "Determinants" = "matrius-determinants/04_determinants.md" }, { "La matriu inversa" = "matrius-determinants/05_matriu_inversa.md" }, { "Equacions matricials" = "matrius-determinants/06_equacions_matricials.md" }, { "El rang d'una matriu" = "matrius-determinants/07_rang.md" }, { "Determinants d'ordre n" = "matrius-determinants/08_determinants_ordre_n.md" }, { "Nota històrica" = "matrius-determinants/09_nota_historica.md" }] },
+    { "Per practicar" = ["matrius-determinants/practicar/index.md", { "Matrius i operacions" = "matrius-determinants/practicar/01_matrius_operacions.md" }, { "Potències de matrius" = "matrius-determinants/practicar/02_potencies.md" }, { "Determinants" = "matrius-determinants/practicar/03_determinants.md" }, { "Matriu inversa" = "matrius-determinants/practicar/04_inversa.md" }, { "Equacions matricials" = "matrius-determinants/practicar/05_equacions_matricials.md" }, { "Rang" = "matrius-determinants/practicar/06_rang.md" }, { "Determinants d'ordre n" = "matrius-determinants/practicar/07_determinants_ordre_n.md" }, { "Exercicis inspirats en les PAU" = "matrius-determinants/practicar/08_pau.md" }] },
   ] },
 ]
 
